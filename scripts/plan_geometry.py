@@ -196,12 +196,30 @@ def convert(args):
         if 'innerSpan' in o:
             opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)
         openings.append(opening)
-    fixtures = []
-    for f in trace.get('fixtures', []):
+    def convert_fixture(f):
         lo, hi = point(f['corners'][0]), point(f['corners'][1])
-        fixtures.append({'id': f['id'], 'name': f['name'], 'x': round((lo['x'] + hi['x']) / 2, 6),
-                         'z': round((lo['z'] + hi['z']) / 2, 6), 'width': round(abs(hi['x'] - lo['x']), 6),
-                         'depth': round(abs(hi['z'] - lo['z']), 6)})
+        return {'id': f['id'], 'name': f['name'], **({'kind': f['kind']} if 'kind' in f else {}),
+                'x': round((lo['x'] + hi['x']) / 2, 6), 'z': round((lo['z'] + hi['z']) / 2, 6),
+                'width': round(abs(hi['x'] - lo['x']), 6), 'depth': round(abs(hi['z'] - lo['z']), 6)}
+
+    fixtures = [convert_fixture(f) for f in trace.get('fixtures', [])]
+    attached = []
+    for space in trace.get('attachedSpaces', []):
+        boundary = space['boundary']
+        vertices = [point(v['point']) for v in boundary]
+        space_polygon = [[p['x'], p['z']] for p in vertices]
+        if area(space_polygon) <= 0:
+            raise ValueError(f"Attached space {space['roomNumber']} boundary must have positive area")
+        space_walls = [{'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
+                        'thickness': round(v.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale) * scale, 6),
+                        **({'kind': v['kind']} if 'kind' in v else {})}
+                       for i, v in enumerate(boundary)]
+        result = {'roomNumber': space['roomNumber'], 'kind': space['kind'], 'notes': space.get('boundaryNotes', ''), 'walls': space_walls,
+                  'fixtures': [convert_fixture(f) for f in space.get('fixtures', [])],
+                  'tracedSquareFeet': round(area(space_polygon) / 0.3048 ** 2, 4)}
+        if 'reportedArea' in space:
+            result['reportedArea'] = space['reportedArea']
+        attached.append(result)
     # Area comparison is a report only. It never changes coordinates or calibration.
     sqft = area(polygon) / 0.3048 ** 2
     envelope = (max(p[0] for p in polygon) - min(p[0] for p in polygon)) * (max(p[1] for p in polygon) - min(p[1] for p in polygon)) / 0.3048 ** 2
@@ -210,8 +228,13 @@ def convert(args):
         reported = trace['reportedArea']['squareFeet']
         report.update({'reportedSquareFeet': reported, 'differenceSquareFeet': round(sqft - reported, 4),
                        'differencePercent': round((sqft - reported) / reported * 100, 4)})
-    geometry = {'walls': walls, 'openings': openings, 'fixtures': fixtures, 'areaCheck': report,
+    geometry = {'walls': walls, 'openings': openings, 'fixtures': fixtures, 'areaCheck': report.copy(),
                 'pdfSha256': digest, 'metersPerPoint': scale}
+    if attached:
+        geometry['attachedSpaces'] = attached
+        report['attachedSpaces'] = [{'room': space['roomNumber'], 'tracedSquareFeet': space['tracedSquareFeet'],
+                                     'reportedSquareFeet': space['reportedArea']['squareFeet'] if 'reportedArea' in space else None}
+                                    for space in attached]
     if 'reportedArea' in trace:
         geometry['reportedArea'] = trace['reportedArea']
     output = Path(args.out)
@@ -234,6 +257,11 @@ def convert(args):
                       for offset in (opening['offset'] - opening['width'] / 2, opening['offset'] + opening['width'] / 2)]
             page.draw_line(*(p * page.derotation_matrix for p in points),
                            color=(0.9, 0.4, 0) if opening['kind'] == 'door' else (0, 0.35, 0.95), width=0.5)
+        for space in trace.get('attachedSpaces', []):
+            boundary = space['boundary']
+            for v, nxt in zip(boundary, boundary[1:] + boundary[:1]):
+                page.draw_line(*(fitz.Point(p) * page.derotation_matrix for p in (v['point'], nxt['point'])),
+                               color=(0.55, 0.2, 0.75), dashes='[2 2]' if v.get('kind') == 'allocation' else None, width=0.4)
         Path(args.preview).parent.mkdir(parents=True, exist_ok=True)
         page.get_pixmap(matrix=fitz.Matrix(8, 8), clip=fitz.Rect(trace['crop'])).save(args.preview)
     print(json.dumps(report, indent=2))

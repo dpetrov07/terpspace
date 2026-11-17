@@ -181,8 +181,17 @@ export const geometry: PlanGeometry = {
   "fixtures": [],
   "areaCheck": {
     "tracedSquareFeet": 148.0002,
-    "envelopeSquareFeet": 148.8549
+    "envelopeSquareFeet": 148.8549,
+    "reportedSquareFeet": 147,
+    "differenceSquareFeet": 1.0002,
+    "differencePercent": 0.6804
   },
   "pdfSha256": "f7fad3c0caa23610e840930a367ad51eb3f524c7f21474f7c7a3152e98ed1d18",
-  "metersPerPoint": 0.07198866320264527
+  "metersPerPoint": 0.07198866320264527,
+  "reportedArea": {
+    "squareFeet": 147,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
 };

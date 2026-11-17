@@ -313,8 +313,8 @@ export const geometry: PlanGeometry = {
   "metersPerPoint": 0.07623811905952974,
   "reportedArea": {
     "squareFeet": 207,
-    "provenance": "Visually transcribed 207sf label inside room 1142, drawing 434_1, page 1. Not a field measurement.",
-    "reference": "floor_plans/pyonchen1.pdf, page 1",
-    "areaBasis": "Reported drawing area; partition, built-in fixture and rounding conventions are not documented. No geometry has been fitted to this value."
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
   }
 };

@@ -48,10 +48,22 @@ export type FurniturePlacement = {
 export type FixtureFootprint = {
   id: string;
   name: string;
+  kind?: "sink" | "toilet" | "shower";
   x: number;
   z: number;
   width: number;
   depth: number;
+  source: SourceInfo;
+};
+
+export type AttachedSpace = {
+  roomNumber: string;
+  kind: "bathroom" | "closet" | "other";
+  notes?: string;
+  walls: Wall[];
+  fixtures: FixtureFootprint[];
+  tracedSquareFeet: number;
+  reportedArea?: { squareFeet: number; source: SourceInfo };
   source: SourceInfo;
 };
 
@@ -72,6 +84,7 @@ export type Room = {
   sources: { footprint: SourceInfo; height: SourceInfo; wallThickness: SourceInfo };
   openings: Opening[];
   fixtures: FixtureFootprint[];
+  attachedSpaces?: AttachedSpace[];
   defaultLayout: { source: SourceInfo; furniture: FurniturePlacement[] };
   reportedArea?: { squareFeet: number; source: SourceInfo };
 };
@@ -80,6 +93,15 @@ export type PlanGeometry = {
   walls: Wall[];
   openings: Omit<Opening, "planSource" | "verticalSource">[];
   fixtures: Omit<FixtureFootprint, "source">[];
+  attachedSpaces?: {
+    roomNumber: string;
+    kind: AttachedSpace["kind"];
+    notes?: string;
+    walls: Wall[];
+    fixtures: Omit<FixtureFootprint, "source">[];
+    tracedSquareFeet: number;
+    reportedArea?: { squareFeet: number; provenance: string; reference: string; areaBasis: string };
+  }[];
   areaCheck: { tracedSquareFeet: number; envelopeSquareFeet: number; reportedSquareFeet?: number; differenceSquareFeet?: number; differencePercent?: number };
   pdfSha256: string;
   metersPerPoint: number;

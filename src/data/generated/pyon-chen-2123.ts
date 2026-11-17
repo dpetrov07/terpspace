@@ -270,8 +270,111 @@ export const geometry: PlanGeometry = {
   "fixtures": [],
   "areaCheck": {
     "tracedSquareFeet": 214.1019,
-    "envelopeSquareFeet": 320.3785
+    "envelopeSquareFeet": 320.3785,
+    "reportedSquareFeet": 214,
+    "differenceSquareFeet": 0.1019,
+    "differencePercent": 0.0476
   },
   "pdfSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
-  "metersPerPoint": 0.07198866320264527
+  "metersPerPoint": 0.07198866320264527,
+  "attachedSpaces": [
+    {
+      "roomNumber": "2123A",
+      "kind": "bathroom",
+      "notes": "Bathroom 2123A has a drawn door from 2123. Top, right and bottom finished faces follow drawing 434_2 vectors 7283, 7006/7008 and 5037; short corner/door closures are explicit. The shared wall and door are already in 2123. Fixture rectangles bound plan symbols, not measured equipment sizes or heights.",
+      "walls": [
+        {
+          "id": "2123A-top",
+          "start": {
+            "x": -0.531276,
+            "z": -0.114462
+          },
+          "end": {
+            "x": 2.466332,
+            "z": -0.114462
+          },
+          "thickness": 0.0762
+        },
+        {
+          "id": "2123A-right",
+          "start": {
+            "x": 2.466332,
+            "z": -0.114462
+          },
+          "end": {
+            "x": 2.466332,
+            "z": 3.017045
+          },
+          "thickness": 0.0762
+        },
+        {
+          "id": "2123A-bottom",
+          "start": {
+            "x": 2.466332,
+            "z": 3.017045
+          },
+          "end": {
+            "x": -0.531276,
+            "z": 3.017045
+          },
+          "thickness": 0.0762
+        },
+        {
+          "id": "2123A-shared",
+          "start": {
+            "x": -0.531276,
+            "z": 3.017045
+          },
+          "end": {
+            "x": -0.531276,
+            "z": -0.114462
+          },
+          "thickness": 0.0762,
+          "kind": "allocation"
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "2123A-vanity",
+          "name": "Sink / vanity symbol",
+          "kind": "sink",
+          "x": 0.142537,
+          "z": 0.980486,
+          "width": 0.941611,
+          "depth": 0.980485
+        },
+        {
+          "id": "2123A-shower",
+          "name": "Shower enclosure symbol",
+          "kind": "shower",
+          "x": 1.816273,
+          "z": 0.747243,
+          "width": 0.945931,
+          "depth": 0.920015
+        },
+        {
+          "id": "2123A-toilet",
+          "name": "Toilet symbol",
+          "kind": "toilet",
+          "x": 2.148862,
+          "z": 2.507365,
+          "width": 0.63494,
+          "depth": 0.50968
+        }
+      ],
+      "tracedSquareFeet": 101.0412,
+      "reportedArea": {
+        "squareFeet": 78,
+        "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+        "reference": "floor_plans/pyon-chen-facilities-areas.json",
+        "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+      }
+    }
+  ],
+  "reportedArea": {
+    "squareFeet": 214,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
 };

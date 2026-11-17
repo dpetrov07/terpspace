@@ -1,17 +1,31 @@
 # Pyon-Chen bedroom candidate pipeline
 
-Updated 2026-11-16. **Room use is screened before catalog admission.** A close area match, RES/DRF-RR label, room number or matching footprint does not establish that a space is a student bedroom.
+Updated 2026-11-17. **Room use is screened before catalog admission.** A close area match, RES/DRF-RR label, room number or matching footprint does not establish that a space is a student bedroom.
+
+## Facilities area reference
+
+`floor_plans/pyon-chen-facilities-areas.json` contains all 446 user-supplied UMD Facilities room-number/area records: 3 zero-prefix, 64 first-floor, 75 second-floor, and 76 each on floors 3–6. Room numbers are strings, preserving `0103`, `1102A`, and similar suffixes. Floors 3–6 were expanded from the supplied floor-2 pattern, with the additional 19 sq. ft. `x115` rooms. All records say `900 RESIDENTIAL`, which is an administrative classification, not a bedroom assignment. The `x239` rooms carry the Director organization assignment. The underlying Facilities source and area convention were not independently inspected.
+
+The pipeline attaches each indexed room's own reported area to its trace before conversion. The area comparison is a diagnostic; vectors and calibration remain unchanged. For template reuse, a different reported area stops the copy for review. Equal area is only a candidate: target-PDF walls, openings, attached-space vectors and independent room-use checks still apply. `areas ROOM` lists same-suffix/equal-area candidates; `areas` shows unusually small or large spaces and reviewed non-bedroom cases. All 18 records under 40 sq. ft. now have plan-use reviews; `2204` is a 221 sq. ft. service-warning case that size alone would miss.
+
+All 16 likely-bedroom catalog traces have a matching Facilities record. Their signed main-room differences range from −0.12% (`1142`) to +0.88% (`1109`). The five `x123` main rooms compare 214.10 traced against 214 reported (+0.05%). Their separately numbered `x123A` bathrooms compare 101.04 traced against 78 reported (+29.54%). That large discrepancy requires review of the selected bathroom boundary and Facilities area basis; geometry was not fitted to area. A close main-room area match does not verify a bedroom assignment or physical measurement.
+
+## Auxiliary-space review and attached bathrooms
+
+The index now records every sub-40-sq.-ft. entry with the plan evidence and any supported connection. `1102A` (11 sq. ft.) is labeled lounge service beside 1102 and excluded. The four `x115` records (19 sq. ft.) sit in repeated TE/CU service clusters and are excluded. The five `x202A` rooms (19 sq. ft.) open toward large, unclassified `x202` spaces; they and the five `x239` rooms (37 sq. ft., separate corridor/service-edge doors beside TE rooms) remain uncertain and outside the selector. `1235D/F/G` (19/24/16 sq. ft.) are in the 1235 suite cluster, but their exclusive parent rooms are unresolved. These are review findings, not occupancy assignments.
+
+Plan doors connect bathrooms `2123A`, `3123A`, `4123A`, `5123A`, and `6123A` directly to their same-floor `x123` main rooms. The first-floor `1123A` likewise connects to 1123, but 1123 is not yet a modeled catalog room. The five `x123` candidates now render each numbered bathroom alongside the main-room floor with drawn walls, a shared connecting door, and schematic sink/vanity, shower and toilet symbols. Their area records remain separate. Bathroom wall and fixture vectors were checked on floors 2–6, and source overlays were visually reviewed. Ordinary closet recesses remain in the main-room outline; partitions with unknown height appear only as floor lines. `1235C` has bathroom-like fixtures, but its parent connection still needs review.
 
 ## Catalog correction
 
 - **1207 is excluded**: counter/casework runs and sink indicate a kitchen-like service layout. The exact official use is unverified; the geometry remains an archived extraction experiment.
 - **1148 is withheld as uncertain**: open allocation boundary, extensive glazing and unusual egress do not establish bedroom use. Its geometry remains an archived experiment.
-- Explicit lounges, bathrooms and spaces with specialized equipment are excluded. The reviewed index also records 1102 (printed LOUNGE), 2123A (bathroom fixtures), and 2204 (appliance-bank/service warning).
-- Ordinary closets and wardrobes do **not** disqualify a candidate. For 2123, the bathroom fixtures belong to separately numbered 2123A outside the main-room polygon.
+- Standalone lounges, kitchens and service rooms are excluded. The `x123A` bathrooms are attached to parent models but never appear as separate selector choices.
+- Ordinary closets and wardrobes do **not** disqualify a candidate. The `x123A` bathroom fixtures lie outside their main-room polygons.
 
-The viewer now contains **12 likely-bedroom candidates**, not 12 officially verified bedroom assignments. Nine are new in this batch. Room-use evidence, warnings and source-overlay review state are visible. No single/double/triple/RA/accessibility classification is assigned.
+The viewer now contains **16 likely-bedroom candidates**, not officially verified bedroom assignments. Room-use evidence, warnings and source-overlay review state are visible. No single/double/triple/RA/accessibility classification is assigned.
 
-The official [Pyon-Chen page](https://drf.umd.edu/facilities/residence-halls-communities/pyon-chen-hall) lists both residential and shared/service amenities. An [official UMD building description](https://umdrightnow.umd.edu/news-releases/university-of-maryland-dedicates-pyon-chen-residence-hall) mentions rooms with private bathrooms but does not map them to these room numbers. Neither source is an exact room-use inventory. An authorized inventory export would improve classification; none has been supplied.
+The official [Pyon-Chen page](https://drf.umd.edu/facilities/residence-halls-communities/pyon-chen-hall) lists both residential and shared/service amenities. An [official UMD building description](https://umdrightnow.umd.edu/news-releases/university-of-maryland-dedicates-pyon-chen-residence-hall) mentions rooms with private bathrooms but does not map them to these room numbers. Neither source nor the supplied Facilities area list is an exact room-use inventory.
 
 ## Nine additional candidates
 
@@ -19,17 +33,17 @@ The official [Pyon-Chen page](https://drf.umd.edu/facilities/residence-halls-com
 | --- | --- | --- | ---: | ---: | ---: | --- |
 | 1109 | 1 | New native-path selection; corner-column returns | 147.2821 | 146, printed label | +0.8782% | Reviewed |
 | 1111 | 1 | New native-path selection; compact room and closet notch | 148.0666 | 147, printed label | +0.7255% | Reviewed |
-| 2119 | 2 | New native-path selection; asymmetric closet fingers | 221.8710 | Unavailable | — | Reviewed |
-| 2123 | 2 | New L-shaped main-room selection; separate bathroom excluded | 214.1019 | Unavailable | — | Reviewed |
-| 2138 | 2 | Reused 2136 boundary; target opening overrides | 221.8096 | Unavailable | — | Pending |
-| 3103 | 3 | Target-native match to 2103 | 148.0002 | Unavailable | — | Pending |
-| 4136 | 4 | Target-native match to 2136 | 221.8096 | Unavailable | — | Pending |
-| 5103 | 5 | Target-native match to 2103 | 148.0002 | Unavailable | — | Pending |
-| 6142 | 6 | Target-native translated match to 2136 | 221.8096 | Unavailable | — | Pending |
+| 2119 | 2 | New native-path selection; asymmetric closet fingers | 221.8710 | 221, Facilities | +0.39% | Reviewed |
+| 2123 | 2 | New L-shaped main-room selection; separately numbered bathroom attached to model | 214.1019 | 214, Facilities | +0.05% | Reviewed |
+| 2138 | 2 | Reused 2136 boundary; target opening overrides | 221.8096 | 221, Facilities | +0.37% | Pending |
+| 3103 | 3 | Target-native match to 2103 | 148.0002 | 147, Facilities | +0.68% | Pending |
+| 4136 | 4 | Target-native match to 2136 | 221.8096 | 221, Facilities | +0.37% | Pending |
+| 5103 | 5 | Target-native match to 2103 | 148.0002 | 147, Facilities | +0.68% | Pending |
+| 6142 | 6 | Target-native translated match to 2136 | 221.8096 | 221, Facilities | +0.37% | Pending |
 
-New native selections were reviewed on the original source crops and colored overlays. Reused candidates passed target-vector checks, but their source-overlay review was deferred at the user's request. Final app/browser checks were also deferred. The earlier candidates 2136, 2103 and 1142 remain, bringing the catalog to 12.
+New native selections were reviewed on the original source crops and colored overlays. Five older reused candidates still have source-overlay review pending. The earlier candidates 2136, 2103 and 1142 remain; four newly reviewed `x123`/`x123A` pairs bring the catalog to 16.
 
-No dimension was adjusted to match area. The 1109/1111 residuals are larger than the earlier study's examples and remain visible. Their selected finished faces, column/partition accounting and inventory rounding need independent confirmation. Do not copy the 146/147 or first-floor 1123 area to other floors. The user-reported 221 remains attached to 2136 only.
+No dimension was adjusted to match area. The 1109/1111 residuals are larger than the earlier study's examples and remain visible. Their selected finished faces, column/partition accounting and inventory rounding need independent confirmation. Each floor now uses its own Facilities record; equal reported values do not prove equal geometry.
 
 These cases cover compact rooms, corner-column returns, deeper rooms and a substantially concave main-room outline across all six floors. No unverified exterior-corner lounge was included merely to increase shape variety. 2123 is a likely main bedroom with an adjacent bathroom, not a verified occupancy/accessibility subtype.
 
@@ -46,7 +60,7 @@ These cases cover compact rooms, corner-column returns, deeper rooms and a subst
 5. Automatic generation of the typed catalog imports and metadata. Adding an indexed room no longer requires editing the viewer or a TypeScript registry by hand.
 6. A local HTML review sheet, JSON area report and colored source crops: green boundary, orange doors, blue windows, gray dashed allocation boundaries.
 
-The viewer offers PDF selection, room-number selection, room-use evidence, a top-down extracted-footprint preview and the existing Three.js view. All 12 candidates now have separately generated illustrative furniture layouts; see [layout notes](PYON_CHEN_FURNITURE_LAYOUTS.md). Furnishing does not verify bedroom use or occupancy.
+The viewer offers PDF selection, room-number selection, room-use evidence, a top-down extracted-footprint preview and the existing Three.js view. The `x123` models include their connected bathrooms; only the main room receives illustrative furniture. Furnishing does not verify bedroom use or occupancy.
 
 ## Commands
 
@@ -55,6 +69,10 @@ From the repository root, using the existing optional PyMuPDF environment:
 ```bash
 # Reviewed likely-bedroom candidates; --all also shows exclusions/uncertain spaces.
 /tmp/umd-pdf-venv/bin/python scripts/room_pipeline.py list --all
+
+# Inspect area-based review flags or same-suffix/equal-area template candidates.
+python3 scripts/room_pipeline.py areas
+python3 scripts/room_pipeline.py areas 2136
 
 # Choose an indexed PDF and room; generate its geometry, source overlay and catalog wiring.
 /tmp/umd-pdf-venv/bin/python scripts/room_pipeline.py extract floor_plans/pyonchen3.pdf 3103
@@ -67,7 +85,9 @@ The review sheet is `/tmp/umd-bedroom-review/index.html`. Current batch artifact
 
 For a **new, unindexed** room, export vectors with `plan_geometry.py inspect`. Record room-use evidence first. Then either select native boundary paths/openings for a distinct shape, or use a reviewed `template` plus `translationPdfPoints`. An unknown number does not trigger a guessed room or automatic bedroom classification. Mismatching vectors stop reuse; use a reviewed opening override or a separate trace. After reviewing evidence, record the geometry review date and actual overlay-review state. The build writes `src/data/generated/room-catalog.ts`; do not edit that generated file.
 
-Excluded or uncertain entries never enter the residential catalog. Hard warning flags cover kitchens/counter-and-sink layouts, lounges, laundry, trash, bathrooms, mechanical and specialized fixtures. Ordinary closet and outside-adjacent-bathroom warnings are deliberately not blockers. These flags come from reviewed evidence, not automatic image recognition.
+An attached room requires its own numbered area record, a drawn door to the parent, a reviewed boundary and named fixture symbols in the parent trace's `attachedSpaces`. The converter uses the parent's PDF scale and coordinate origin for both polygons, leaving their areas separate. Template reuse requires an explicit `attachedRooms` map in the target index entry and checks the listed wall, shared-door and fixture vectors on the target PDF. A missing mapping or changed vector stops reuse. Review the target labels and colored overlay before marking its overlay reviewed; do not infer a parent from a suffix or size alone.
+
+Excluded, uncertain and attached-auxiliary entries never become standalone selector choices. A bathroom may appear inside a reviewed parent model when a plan door establishes the connection. Hard warning flags cover kitchens/counter-and-sink layouts, lounges, laundry, trash, standalone bathrooms, mechanical and specialized fixtures. Ordinary closets and attached bathrooms are not bedroom blockers. These flags come from reviewed evidence, not automatic image recognition.
 
 ## Remaining manual work and limits
 
@@ -77,4 +97,4 @@ Excluded or uncertain entries never enter the residential catalog. Hard warning 
 - Heights, wall assemblies, furniture assignment and bed settings remain unknown/placeholder unless separately sourced. Area agreement is not an exact-fit guarantee.
 - Curved walls, interior holes, semantic fixture detection and automatic bedroom recognition are unsupported. No scraper, database, OCR dependency or generic CAD parser was added.
 
-The next useful work is to finish the pending reviews and obtain independent room-use/area records before growing beyond likely candidates. This pipeline makes reviewed additions and repeated-shape reuse easier; it does not establish unattended, verified conversion of 50–100 bedrooms.
+The next useful work is to resolve the `x123A` 101.04-versus-78-sq.-ft. discrepancy against the Facilities area convention and source wall selection, then finish five older pending source overlays and obtain independent room-use assignments. This pipeline does not establish unattended conversion of every residence.

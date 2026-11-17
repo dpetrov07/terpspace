@@ -24,6 +24,13 @@ function fromCatalog(entry: typeof roomCatalog[number]): Room {
     },
     openings: geometry.openings.map((opening) => ({ ...opening, planSource, verticalSource })),
     fixtures: geometry.fixtures.map((fixture) => ({ ...fixture, source: planSource })),
+    attachedSpaces: geometry.attachedSpaces?.map((space) => ({
+      ...space,
+      fixtures: space.fixtures.map((fixture) => ({ ...fixture, source: { status: "estimated" as const, reference: planSource.reference, description: "Plan symbol footprint; vertical appearance is schematic." } })),
+      source: { status: "estimated" as const, reference: planSource.reference, description: space.notes ?? "Attached space traced from the floor plan." },
+      reportedArea: space.reportedArea ? { squareFeet: space.reportedArea.squareFeet,
+        source: { status: "reported" as const, reference: space.reportedArea.reference, description: `${space.reportedArea.provenance} ${space.reportedArea.areaBasis}` } } : undefined,
+    })),
     defaultLayout: { source: { status: "placeholder", description: "No furnished plan is available. Furniture configuration, quantities and occupancy are unassigned." }, furniture: [] },
     reportedArea: geometry.reportedArea ? {
       squareFeet: geometry.reportedArea.squareFeet,

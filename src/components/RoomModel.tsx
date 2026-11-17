@@ -1,13 +1,21 @@
-import type { Opening, Room, Wall } from "@/data/room";
+import type { FixtureFootprint, Opening, Room, Wall } from "@/data/room";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { Shape, Vector2 } from "three";
 import { inches } from "@/data/units";
 
 function WallModel({ room, wall }: { room: Room; wall: Wall }) {
-  if (wall.height === null || wall.kind === "allocation") return null;
-  const height = wall.height ?? room.height;
+  if (wall.kind === "allocation") return null;
   const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z;
   const length = Math.hypot(dx, dz);
+  if (wall.height === null) return (
+    <group position={[wall.start.x, 0, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
+      <mesh position={[length / 2, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[length, wall.thickness]} />
+        <meshBasicMaterial color="#b48443" />
+      </mesh>
+    </group>
+  );
+  const height = wall.height ?? room.height;
   const openings = room.openings.filter((opening) => opening.wallId === wall.id);
   const xCuts = [...new Set([0, length, ...openings.flatMap((o) => [o.offset - o.width / 2, o.offset + o.width / 2])])].sort((a, b) => a - b);
   const yCuts = [...new Set([0, height, ...openings.flatMap((o) => [o.bottom, o.bottom + o.height])])].sort((a, b) => a - b);
@@ -141,6 +149,30 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
   );
 }
 
+function FixtureModel({ fixture }: { fixture: FixtureFootprint }) {
+  if (!fixture.kind) return (
+    <mesh position={[fixture.x, 0.005, fixture.z]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[fixture.width, fixture.depth]} />
+      <meshBasicMaterial color="#d9a54b" transparent opacity={0.8} />
+    </mesh>
+  );
+  return (
+    <group position={[fixture.x, 0.015, fixture.z]}>
+      {fixture.kind === "toilet" ? <mesh scale={[fixture.width / 2, 0.015, fixture.depth / 2]}>
+        <sphereGeometry args={[1, 16, 12]} />
+        <meshBasicMaterial color="#f5f3ec" />
+      </mesh> : <mesh rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[fixture.width, fixture.depth]} />
+        <meshBasicMaterial color={fixture.kind === "shower" ? "#a9d2df" : "#f5f3ec"} />
+      </mesh>}
+      {fixture.kind !== "shower" && <mesh position={[0, 0.018, 0]} scale={[fixture.width * 0.34, 0.018, fixture.depth * 0.3]}>
+        <sphereGeometry args={[1, 16, 12]} />
+        <meshBasicMaterial color="#9bc7d7" />
+      </mesh>}
+    </group>
+  );
+}
+
 export function RoomModel({ room, showFurniture = true }: { room: Room; showFurniture?: boolean }) {
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   return (
@@ -150,11 +182,16 @@ export function RoomModel({ room, showFurniture = true }: { room: Room; showFurn
         <meshStandardMaterial color="#4a4c4e" />
       </mesh>
       {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
-      {room.fixtures.map((fixture) => (
-        <mesh key={fixture.id} position={[fixture.x, 0.005, fixture.z]} rotation={[-Math.PI / 2, 0, 0]}>
-          <planeGeometry args={[fixture.width, fixture.depth]} />
-          <meshBasicMaterial color="#d9a54b" transparent opacity={0.8} />
-        </mesh>
+      {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} />)}
+      {room.attachedSpaces?.map((space) => (
+        <group key={space.roomNumber}>
+          <mesh rotation={[-Math.PI / 2, 0, 0]}>
+            <shapeGeometry args={[new Shape(space.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)))]} />
+            <meshStandardMaterial color="#c9d8db" />
+          </mesh>
+          {space.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
+          {space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} />)}
+        </group>
       ))}
       {showFurniture && room.defaultLayout.furniture.map((item) => (
         <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]}>

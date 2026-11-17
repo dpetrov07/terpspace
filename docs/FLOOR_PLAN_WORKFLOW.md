@@ -1,6 +1,6 @@
 # A small, repeatable floor-plan extraction workflow
 
-The workflow is **screen room use → inspect/select → review a trace → generate data → cross-check**. Start with [the screened bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md) and `room_pipeline.py` for PDF/room lookup, template checks and automatic catalog wiring. 1207 and 1148 are archived geometry experiments and are not bedroom catalog examples. PyMuPDF reads PDF geometry; a person identifies wall faces, openings and room labels. There is no automatic room recognizer, OCR pipeline or general PDF parser in this project.
+The workflow is **screen room use and connections → inspect/select → review a trace → generate data → cross-check**. Start with [the screened bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md) and `room_pipeline.py` for PDF/room lookup, template checks and automatic catalog wiring. 1207 and 1148 are archived geometry experiments and are not bedroom catalog examples. PyMuPDF reads PDF geometry; a person identifies wall faces, openings, fixtures, connections and room labels. There is no automatic room recognizer, OCR pipeline or general PDF parser in this project.
 
 ## 1. Set up the optional extraction tool
 
@@ -49,6 +49,7 @@ Copy `floor_plans/traces/pyon-chen-2136.json` to a new trace and replace the sou
 - Record drawn wall-face separations as `thicknessPoints`, with interpretation documented. Use `heightUnknown: true` to avoid extruding an unknown partition. The enclosing wall height is still a clearly labeled visualization placeholder until verified.
 - For each opening, save its wall ID and two span endpoints. Separate **wall gap, inner window symbol span, door leaf and hinge** where the drawing distinguishes them. Put unsupported vertical dimensions in the explicit `bottomInches`/`heightInches` placeholder fields; do not call them measured.
 - Optional fixture rectangles are inferred footprints only. Omit ambiguous features rather than silently turning them into verified storage or furniture.
+- For a separately numbered attached space, record its own `attachedSpaces` boundary and named fixture symbol rectangles in the parent trace only after a door establishes the connection. Use the same scale and origin as the parent. Keep the two reported areas separate; trace the selected faces even if the reported areas disagree. Shared walls and doors should be drawn once. Mark schematic fixture appearance and unknown vertical dimensions.
 - Optional `reportedArea` carries square feet, provenance, reference and area-basis notes. Distinguish a PDF label, a directly retrieved official record and a user-reported value. Do not mark an inaccessible official record independently verified.
 
 The existing trace is an example, not a universal default: changing the PDF/room requires reviewing every coordinate, opening, fixture, placeholder and reported-area entry. A trace is the small remaining manual step; the renderer needs no room-specific geometry code.
@@ -67,11 +68,11 @@ Keep illustrative furniture and provenance in the small room definition. It atta
 
 The converter prints outer-envelope area, traced polygon area and optional signed differences in sq. ft. and percent. The application computes area from the same walls it renders.
 
-Always state the basis: the current 2136 trace includes apparent storage areas and excludes only drawn partition material. Its 221.81 sq. ft. differs from the user-reported 221 by +0.81 (+0.37%). The old rounded rectangle was 222.19; its agreement was not proof of correct geometry.
+Always state the basis: the current 2136 trace includes apparent storage areas and excludes only drawn partition material. Its 221.81 sq. ft. differs from the room-specific user-supplied Facilities 221 by +0.81 (+0.37%). The old rounded rectangle was 222.19; its agreement was not proof of correct geometry. The original Facilities export and area convention have not been independently inspected.
 
 When the difference is unexpected, inspect calibration, selected faces, concave cutouts, columns, the document date and whether reported area includes partitions/storage. Keep unresolved differences visible. **Never stretch a room, adjust one wall, remove inferred storage area or recalibrate to make the reported area match.** An equal area can describe many different shapes.
 
-First-floor labels are manually readable but not extractable as ordinary text. Sample values are recorded in `floor_plans/traces/pyon-chen-area-labels.csv`. Add source-specific labels to the appropriate trace after review; do not copy values between floors or equate rooms solely by area. If an authorized inventory CSV becomes available, record room number and area as metadata, then compare against independently traced geometry; no inventory integration is needed yet.
+First-floor labels are manually readable but not extractable as ordinary text. Sample values are recorded in `floor_plans/traces/pyon-chen-area-labels.csv`. The 446 user-supplied Facilities values are separately keyed by exact room number in `floor_plans/pyon-chen-facilities-areas.json`; the pipeline attaches each room's value to its trace. Keep PDF labels as independent evidence. Do not copy values between rooms or equate rooms solely by area. Run `python3 scripts/room_pipeline.py areas` to see unusually small/large spaces needing plan-use review, or `areas 2136` to see same-suffix/equal-area template candidates. These are review prompts, not bedroom classifications.
 
 ## 7. Reuse a footprint only with drawing evidence
 
@@ -81,7 +82,7 @@ First-floor labels are manually readable but not extractable as ordinary text. S
 
 The input is a **manually reviewed candidate list** with PDF/page and translations. The tool compares uninterrupted reference boundary segments at 0.01 displayed point precision. It deliberately omits the interrupted opening walls; review their ends and openings visually. It neither finds rooms nor checks occupancy, reflections, fixture equivalence or label placement. Check each sheet's calibration before treating a coordinate match as a size match.
 
-Fifteen selected repeated outlines currently pass. The original five geometry cases are documented separately; the selector now shows screened likely-bedroom candidates. Similar outlines with different face spans remain separate; the path-selection study does not automatically map every room number.
+Fifteen earlier selected repeated outlines pass. The `x123`/`x123A` group now also reuses reviewed main-room and bathroom geometry on floors 2–6 after checking target walls, door leaves and fixture vectors. Its `attachedRooms` mapping is explicit for each target floor; geometry reuse does not inherit room-use review. A reported-area mismatch stops template copying for review; equal reported area still requires target-PDF evidence. Similar outlines with different face spans remain separate; the path-selection study does not automatically map every room number.
 
 ## 8. Verify proportionally
 

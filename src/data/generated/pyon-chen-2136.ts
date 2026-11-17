@@ -210,8 +210,8 @@ export const geometry: PlanGeometry = {
   "metersPerPoint": 0.07198866320264527,
   "reportedArea": {
     "squareFeet": 221,
-    "provenance": "User-provided value attributed to UMD Facilities room inventory; not independently retrieved. Inventory currently requires login.",
-    "reference": "https://facilities.umd.edu/info-resources/building-inventory?page=13",
-    "areaBasis": "Unknown: confirm treatment of partitions/storage and rounding; never use to rescale geometry."
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
   }
 };

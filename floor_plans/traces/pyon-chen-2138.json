@@ -251,5 +251,11 @@
       "window",
       "door"
     ]
+  },
+  "reportedArea": {
+    "squareFeet": 221,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
   }
 }

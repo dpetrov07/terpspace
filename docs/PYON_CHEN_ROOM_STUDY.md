@@ -1,6 +1,6 @@
 # Pyon-Chen multi-room extraction study
 
-Reviewed 2026-11-16. This records the earlier five-case **geometry experiment**, not a residential catalog. **Correction:** kitchen-like 1207 is excluded, and open-passage 1148 is uncertain and withheld. See [the screened bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md) for the current 12 likely candidates and pending reviews. The five historical outlines use the same polygon floor and wall renderer. **These are drawing-derived room outlines, not verified occupancy templates.** No single/double/triple/RA classification is assigned. The first-floor RES/DRF-RR labels do not establish occupancy.
+Reviewed 2026-11-16. This records the earlier five-case **geometry experiment**, not a residential catalog. **Correction:** kitchen-like 1207 is excluded, and open-passage 1148 is uncertain and withheld. See [the screened bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md) for the current 16 likely candidates and pending reviews. The five historical outlines use the same polygon floor and wall renderer. **These are drawing-derived room outlines, not verified occupancy templates.** No single/double/triple/RA classification is assigned. The first-floor RES/DRF-RR labels do not establish occupancy.
 
 ## Cases and results
 

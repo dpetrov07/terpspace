@@ -418,6 +418,118 @@
       "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
     },
     {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3123",
+      "trace": "floor_plans/traces/pyon-chen-3123.json",
+      "template": "floor_plans/traces/pyon-chen-2123.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "attachedRooms": {
+        "2123A": "3123A"
+      },
+      "description": "Windowed bedroom candidate with attached bathroom 3123A",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan shows enclosed windowed main room 3123, corridor door and a separate door into numbered bathroom 3123A.",
+          "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+        ],
+        "warnings": [
+          "attached-bathroom",
+          "ordinary-wardrobe"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4123",
+      "trace": "floor_plans/traces/pyon-chen-4123.json",
+      "template": "floor_plans/traces/pyon-chen-2123.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "attachedRooms": {
+        "2123A": "4123A"
+      },
+      "description": "Windowed bedroom candidate with attached bathroom 4123A",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan shows enclosed windowed main room 4123, corridor door and a separate door into numbered bathroom 4123A.",
+          "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+        ],
+        "warnings": [
+          "attached-bathroom",
+          "ordinary-wardrobe"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5123",
+      "trace": "floor_plans/traces/pyon-chen-5123.json",
+      "template": "floor_plans/traces/pyon-chen-2123.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "attachedRooms": {
+        "2123A": "5123A"
+      },
+      "description": "Windowed bedroom candidate with attached bathroom 5123A",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan shows enclosed windowed main room 5123, corridor door and a separate door into numbered bathroom 5123A.",
+          "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+        ],
+        "warnings": [
+          "attached-bathroom",
+          "ordinary-wardrobe"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6123",
+      "trace": "floor_plans/traces/pyon-chen-6123.json",
+      "template": "floor_plans/traces/pyon-chen-2123.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "attachedRooms": {
+        "2123A": "6123A"
+      },
+      "description": "Windowed bedroom candidate with attached bathroom 6123A",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan shows enclosed windowed main room 6123, corridor door and a separate door into numbered bathroom 6123A.",
+          "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+        ],
+        "warnings": [
+          "attached-bathroom",
+          "ordinary-wardrobe"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1207",
       "trace": "floor_plans/traces/pyon-chen-1207.json",
@@ -475,16 +587,19 @@
       "pdf": "floor_plans/pyonchen2.pdf",
       "room": "2123A",
       "roomUse": {
-        "status": "excluded",
-        "reviewedAt": "2026-11-16",
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
         "evidence": [
-          "Separately numbered enclosure containing a sink and toilet; not included in main room 2123."
+          "Drawn door connects 2123A directly to main room 2123; sink, shower enclosure and toilet symbols are inside the separately numbered bathroom.",
+          "Its 78 sq. ft. Facilities record remains separate from the 214 sq. ft. main-room record."
         ],
         "warnings": [
           "bathroom"
         ]
       },
-      "overlayReview": "reviewed"
+      "overlayReview": "reviewed",
+      "parentRoom": "2123",
+      "spaceKind": "bathroom"
     },
     {
       "pdf": "floor_plans/pyonchen2.pdf",
@@ -500,6 +615,390 @@
         ]
       },
       "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1102A",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan labels 1102 as LOUNGE and adjacent 1102A as LGE SV, 11 sq. ft.; no independent bedroom outline."
+        ],
+        "warnings": [
+          "lounge-service"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "1102"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1123A",
+      "roomUse": {
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Drawn door connects the separately numbered 1123A directly to 1123; sink, shower and toilet symbols appear inside."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "parentRoom": "1123",
+      "spaceKind": "bathroom"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235C",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "75 sq. ft. enclosure in the 1235 cluster has plumbing/bathroom symbols; its parent residence and access need a separate connection trace."
+        ],
+        "warnings": [
+          "bathroom-fixtures",
+          "parent-unresolved"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235D",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+        ],
+        "warnings": [
+          "small-suite-auxiliary",
+          "parent-unresolved"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235F",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "24 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+        ],
+        "warnings": [
+          "small-suite-auxiliary",
+          "parent-unresolved"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235G",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "16 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+        ],
+        "warnings": [
+          "small-suite-auxiliary",
+          "parent-unresolved"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2202A",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment opens toward 2202 on the plan. The 653 sq. ft. 2202 space has no reviewed bedroom-use assignment."
+        ],
+        "warnings": [
+          "auxiliary-to-unclassified-space"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "2202"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3202A",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment opens toward 3202 on the plan. The 653 sq. ft. 3202 space has no reviewed bedroom-use assignment."
+        ],
+        "warnings": [
+          "auxiliary-to-unclassified-space"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "3202"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4202A",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment opens toward 4202 on the plan. The 653 sq. ft. 4202 space has no reviewed bedroom-use assignment."
+        ],
+        "warnings": [
+          "auxiliary-to-unclassified-space"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "4202"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5202A",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment opens toward 5202 on the plan. The 653 sq. ft. 5202 space has no reviewed bedroom-use assignment."
+        ],
+        "warnings": [
+          "auxiliary-to-unclassified-space"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "5202"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6202A",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment opens toward 6202 on the plan. The 653 sq. ft. 6202 space has no reviewed bedroom-use assignment."
+        ],
+        "warnings": [
+          "auxiliary-to-unclassified-space"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "adjacentRoom": "6202"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3115",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment sits within the TE 3113 / CU 3117 service cluster, with no bedroom window or bedroom door. Exact service use is unverified."
+        ],
+        "warnings": [
+          "service-cluster"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4115",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment sits within the TE 4113 / CU 4117 service cluster, with no bedroom window or bedroom door. Exact service use is unverified."
+        ],
+        "warnings": [
+          "service-cluster"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5115",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment sits within the TE 5113 / CU 5117 service cluster, with no bedroom window or bedroom door. Exact service use is unverified."
+        ],
+        "warnings": [
+          "service-cluster"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6115",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "19 sq. ft. compartment sits within the TE 6113 / CU 6117 service cluster, with no bedroom window or bedroom door. Exact service use is unverified."
+        ],
+        "warnings": [
+          "service-cluster"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2239",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "37 sq. ft. enclosure beside TE 2237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+        ],
+        "warnings": [
+          "small-telecom-adjacent"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3239",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "37 sq. ft. enclosure beside TE 3237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+        ],
+        "warnings": [
+          "small-telecom-adjacent"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4239",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "37 sq. ft. enclosure beside TE 4237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+        ],
+        "warnings": [
+          "small-telecom-adjacent"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5239",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "37 sq. ft. enclosure beside TE 5237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+        ],
+        "warnings": [
+          "small-telecom-adjacent"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6239",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "37 sq. ft. enclosure beside TE 6237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+        ],
+        "warnings": [
+          "small-telecom-adjacent"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3123A",
+      "roomUse": {
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan labels 3123A inside a sink/shower/toilet enclosure and draws a door directly from main room 3123.",
+          "Boundary, shared door leaf and fixture vectors match the reviewed floor-2 bathroom; reported area remains a separate 78 sq. ft. record."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "parentRoom": "3123",
+      "spaceKind": "bathroom"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4123A",
+      "roomUse": {
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan labels 4123A inside a sink/shower/toilet enclosure and draws a door directly from main room 4123.",
+          "Boundary, shared door leaf and fixture vectors match the reviewed floor-2 bathroom; reported area remains a separate 78 sq. ft. record."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "parentRoom": "4123",
+      "spaceKind": "bathroom"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5123A",
+      "roomUse": {
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan labels 5123A inside a sink/shower/toilet enclosure and draws a door directly from main room 5123.",
+          "Boundary, shared door leaf and fixture vectors match the reviewed floor-2 bathroom; reported area remains a separate 78 sq. ft. record."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "parentRoom": "5123",
+      "spaceKind": "bathroom"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6123A",
+      "roomUse": {
+        "status": "attached-auxiliary",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan labels 6123A inside a sink/shower/toilet enclosure and draws a door directly from main room 6123.",
+          "Boundary, shared door leaf and fixture vectors match the reviewed floor-2 bathroom; reported area remains a separate 78 sq. ft. record."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed",
+      "parentRoom": "6123",
+      "spaceKind": "bathroom"
     }
   ]
 }

@@ -60,6 +60,18 @@ All 12 likely-bedroom candidates now have an illustrative one-set default (bed, 
 
 A small entry-relative template fitter reuses official furniture definitions and separate placement objects. It checks concave containment, solid overlaps, door approaches/swings, window spans, inferred closet access, a 30-inch main aisle/desk-front allowance and 24-inch drawer/storage access. Room 2123 needs a one-set corner arrangement; 1142 and compact rooms do not fit the current two-set template. No drag editing, saving, product catalog or optimizing planner was added. See `docs/PYON_CHEN_FURNITURE_LAYOUTS.md` for assumptions and checks. Pending source overlays remain pending; browser visual verification was skipped.
 
+### Facilities room-area update — 2026-11-17
+
+The user-supplied UMD Facilities list is stored as 446 exact room-number/area pairs in `floor_plans/pyon-chen-facilities-areas.json`, including leading zeros and letter suffixes. The original source and measurement basis have not been independently inspected. Its common `900 RESIDENTIAL` code is not a bedroom assignment: 1207 remains excluded on kitchen-like plan evidence; 1148 remains uncertain and withheld; 1102 is a plan-labeled lounge; 2123A has bathroom fixtures; and 2204 has service-appliance evidence despite its ordinary 221 sq. ft. area. Size prompts review but does not decide use. The five `x239` rooms are 37 sq. ft. with a distinct Director organization assignment and need plan-use review.
+
+The existing pipeline now attaches a room's own Facilities area to reviewed traces and compares it with independently extracted geometry. All 12 likely-bedroom candidates have matches, from −0.12% to +0.88%; no dimensions or scale were fitted to area. Equal area and matching room-number suffixes suggest possible repeated templates, while a reported-area mismatch stops template copying for review; target PDF walls/openings and room use still need separate checks. `room_pipeline.py areas [ROOM]` exposes size review flags and possible repeated suffixes. Five reused source-overlay reviews remain pending. **Next:** finish those overlays, inspect the original Facilities area convention, and get room-use assignments before expanding the catalog.
+
+### Auxiliary-space and complete-room update — 2026-11-17
+
+All 18 Facilities records under 40 sq. ft. now have floor-plan-use reviews. The 11-sq.-ft. `1102A` is lounge service; the four 19-sq.-ft. `x115` rooms sit in TE/CU service clusters. These are excluded from the bedroom selector. The five 19-sq.-ft. `x202A` spaces open toward large `x202` rooms whose use is unresolved; the five 37-sq.-ft. `x239` rooms have separate corridor/service-edge doors beside TE rooms; and `1235D/F/G` are small compartments in the 1235 suite cluster without a verified exclusive bedroom parent. Those remain uncertain and are withheld. The plan also shows a direct bathroom door from 1123 into 1123A, but 1123 is not yet modeled. `1235C` has bathroom-like fixtures with unresolved parent access. Size alone made no classification.
+
+Five reviewed `x123` main rooms (floors 2–6) now render their separately numbered `x123A` bathrooms in the same 3D model. Parent links are explicit in the source index. Each bathroom has a scale-derived floor and walls, a shared connecting door, and schematic sink/vanity, shower and toilet symbols. Reuse on floors 3–6 checked the native bathroom wall, door-leaf and fixture vectors and visually reviewed each source overlay; the catalog now contains 16 likely-bedroom candidates. The main-room 214.10-versus-214-sq.-ft. comparison stays separate from the bathroom 101.04-versus-78-sq.-ft. comparison. The bathroom mismatch (+29.54%) remains flagged; no geometry was fitted to reported area. Closet recesses remain in the main-room outlines, with unknown-height partitions drawn only as floor lines. **Next:** resolve the bathroom area basis/boundary discrepancy, then finish five older pending overlays and obtain independent room-use assignments.
+
 ### Implementation update — 2026-11-16
 
 **Current residential pipeline correction:** Geometry samples are no longer treated as bedroom evidence. Kitchen-like 1207 is excluded and uncertain open-passage 1148 is withheld from the residential catalog. The source index independently records room-use evidence/warnings; ordinary closets are allowed, while explicit service uses and specialized fixtures block admission. Twelve likely-bedroom candidates now span floors 1–6, including nine added in this batch. No room has an officially verified bedroom/occupancy assignment.
@@ -466,7 +478,7 @@ For each implementation task:
 
 ### Task 2 — verified measurement integration
 
-**Status:** In progress. Reviewed PDF vectors, scale calibration and reported-area checks integrated. Official building-specific furniture dimensions, variants and source conflicts are recorded and used by the example meshes. Real architectural measurements, desk conflict, reported-area provenance/basis, room furniture assignment and occupancy remain unresolved. Furniture editing is deferred for the current accuracy work.
+**Status:** In progress. Reviewed PDF vectors, scale calibration and 446 supplied Facilities room-area records are integrated as cross-checks. Official building-specific furniture dimensions, variants and source conflicts are recorded and used by the example meshes. Real architectural measurements, the Facilities area basis, desk conflict, room furniture assignment and occupancy remain unresolved. Furniture editing is deferred for the current accuracy work.
 
 **Goal:** Replace placeholders with documented, permitted dimensions.
 
@@ -513,7 +525,7 @@ For each implementation task:
 
 ### Task 6 — second-room proof
 
-**Status:** Geometry sample proof complete. The residential catalog now gates by independent use review, with 12 likely-bedroom candidates; 1207/1148 remain excluded or uncertain research cases. Five reused source overlays and final application checks are pending. No official occupancy mapping or broad coverage claim is made.
+**Status:** Geometry sample proof complete. The catalog gates by independent plan-use review, with 16 likely-bedroom candidates and room-specific Facilities area checks. Five `x123` rooms include their connected, separately numbered bathrooms; small standalone or uncertain spaces remain outside the selector. 1207/1148 remain excluded or uncertain research cases. Equal reported areas only suggest reuse, and different areas stop template copying pending review. Five older reused source overlays and independent occupancy mapping remain open.
 
 **Goal:** Verify the architecture is expandable.
 

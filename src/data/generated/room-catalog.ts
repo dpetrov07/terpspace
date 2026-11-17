@@ -11,6 +11,10 @@ import { geometry as geometry8 } from "./pyon-chen-3103";
 import { geometry as geometry9 } from "./pyon-chen-4136";
 import { geometry as geometry10 } from "./pyon-chen-5103";
 import { geometry as geometry11 } from "./pyon-chen-6142";
+import { geometry as geometry12 } from "./pyon-chen-3123";
+import { geometry as geometry13 } from "./pyon-chen-4123";
+import { geometry as geometry14 } from "./pyon-chen-5123";
+import { geometry as geometry15 } from "./pyon-chen-6123";
 
 export const roomCatalog = [
   { geometry: geometry0, notes: {
@@ -144,7 +148,7 @@ export const roomCatalog = [
   "roomLabel": "2123",
   "drawing": "434_2, plotted 2021-07-14",
   "description": "L-shaped bedroom candidate beside separate bathroom",
-  "boundaryNotes": "Extract only main room 2123; the sink and toilet in separately numbered bathroom 2123A are outside this polygon. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Bathroom-adjacent evidence is distinct from a sink/toilet inside the selected room. Door hinges are projected onto the selected wall plane.",
+  "boundaryNotes": "Main room 2123 and its separately numbered bathroom 2123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
   "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
   "roomUse": {
     "status": "likely-bedroom",
@@ -265,5 +269,93 @@ export const roomCatalog = [
   },
   "geometryReviewedAt": "2026-11-16",
   "overlayReview": "pending"
+} },
+  { geometry: geometry12, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3123",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Windowed bedroom candidate with attached bathroom 3123A",
+  "boundaryNotes": "Target PDF matches 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments under the reviewed translation. Room label/use still require separate review. Main room 3123 and its separately numbered bathroom 3123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-17",
+    "evidence": [
+      "Plan shows enclosed windowed main room 3123, corridor door and a separate door into numbered bathroom 3123A.",
+      "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+    ],
+    "warnings": [
+      "attached-bathroom",
+      "ordinary-wardrobe"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-17",
+  "overlayReview": "reviewed"
+} },
+  { geometry: geometry13, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4123",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Windowed bedroom candidate with attached bathroom 4123A",
+  "boundaryNotes": "Target PDF matches 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments under the reviewed translation. Room label/use still require separate review. Main room 4123 and its separately numbered bathroom 4123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-17",
+    "evidence": [
+      "Plan shows enclosed windowed main room 4123, corridor door and a separate door into numbered bathroom 4123A.",
+      "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+    ],
+    "warnings": [
+      "attached-bathroom",
+      "ordinary-wardrobe"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-17",
+  "overlayReview": "reviewed"
+} },
+  { geometry: geometry14, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5123",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Windowed bedroom candidate with attached bathroom 5123A",
+  "boundaryNotes": "Target PDF matches 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments under the reviewed translation. Room label/use still require separate review. Main room 5123 and its separately numbered bathroom 5123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-17",
+    "evidence": [
+      "Plan shows enclosed windowed main room 5123, corridor door and a separate door into numbered bathroom 5123A.",
+      "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+    ],
+    "warnings": [
+      "attached-bathroom",
+      "ordinary-wardrobe"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-17",
+  "overlayReview": "reviewed"
+} },
+  { geometry: geometry15, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6123",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Windowed bedroom candidate with attached bathroom 6123A",
+  "boundaryNotes": "Target PDF matches 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments under the reviewed translation. Room label/use still require separate review. Main room 6123 and its separately numbered bathroom 6123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-17",
+    "evidence": [
+      "Plan shows enclosed windowed main room 6123, corridor door and a separate door into numbered bathroom 6123A.",
+      "Sink, shower and toilet symbols are in the attached bathroom; occupancy and official bedroom assignment remain unverified."
+    ],
+    "warnings": [
+      "attached-bathroom",
+      "ordinary-wardrobe"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-17",
+  "overlayReview": "reviewed"
 } }
 ] as const;

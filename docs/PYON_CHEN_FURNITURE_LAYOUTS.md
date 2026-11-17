@@ -1,6 +1,6 @@
 # Illustrative furniture layouts
 
-Updated 2026-11-17. All **12 likely-bedroom candidates** now load with one bed, desk and dresser, using the existing official UMD furniture definitions. This is a planning example, not an occupancy classification or an official supplied-furniture list. The kitchen-like and uncertain spaces remain excluded from the catalog.
+Updated 2026-11-17. All **16 likely-bedroom candidates** now load with one bed, desk and dresser in the main room, using the existing official UMD furniture definitions. Attached bathrooms contain only schematic fixtures. This is a planning example, not an occupancy classification or an official supplied-furniture list. The kitchen-like and uncertain spaces remain excluded from the catalog.
 
 ## Available arrangements
 
@@ -9,7 +9,7 @@ Updated 2026-11-17. All **12 likely-bedroom candidates** now load with one bed, 
 | 2136, 2119, 2138, 4136, 6142 | One set | Mirrored one set; two sets |
 | 2103, 1109, 1111, 3103, 5103 | One set | Mirrored one set |
 | 1142 | One set | Mirrored one set |
-| 2123 | One set, corner arrangement | No other current template passed |
+| 2123, 3123, 4123, 5123, 6123 | One set, corner arrangement | No other current template passed |
 
 A set is an 85 × 39-inch adjustable bed, the PDF's 42 × 26-inch desk/hutch, and a 30 × 24-inch dresser. Metric dimensions come from the shared definitions. The desk's conflicting webpage dimensions remain visible. The raised bed setting remains illustrative; bunk/configuration assignments are unverified.
 

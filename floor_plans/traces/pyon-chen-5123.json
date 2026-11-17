@@ -1,0 +1,400 @@
+{
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "sha256": "f7fad3c0caa23610e840930a367ad51eb3f524c7f21474f7c7a3152e98ed1d18",
+  "page": 1,
+  "drawing": "434_5, plotted 2021-07-14",
+  "roomLabel": "5123",
+  "description": "Windowed bedroom candidate with attached bathroom 5123A",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    1046,
+    68,
+    1125,
+    165
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    {
+      "path": 6463,
+      "items": [
+        0
+      ],
+      "id": "path-6900"
+    },
+    {
+      "path": 6471,
+      "items": [
+        0
+      ],
+      "id": "path-6908"
+    },
+    {
+      "path": 11379,
+      "items": [
+        0
+      ],
+      "id": "path-11816"
+    },
+    {
+      "path": 6844,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-7281"
+    },
+    {
+      "path": 9160,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9597"
+    },
+    {
+      "path": 9158,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9595"
+    },
+    {
+      "path": 6852,
+      "items": [
+        0
+      ],
+      "id": "path-7289"
+    },
+    {
+      "path": 9168,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9605"
+    },
+    {
+      "path": 9170,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9607"
+    },
+    {
+      "path": 9166,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9603"
+    },
+    {
+      "path": 11927,
+      "items": [
+        0
+      ],
+      "id": "path-12364"
+    },
+    {
+      "path": 11933,
+      "items": [
+        0
+      ],
+      "id": "path-12370"
+    },
+    {
+      "path": 4602,
+      "items": [
+        0
+      ],
+      "id": "path-5039"
+    },
+    {
+      "path": 4606,
+      "items": [
+        0
+      ],
+      "id": "path-5043"
+    },
+    {
+      "path": 6551,
+      "items": [
+        0
+      ],
+      "id": "path-6988"
+    }
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ]
+    },
+    {
+      "id": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          1051.8,
+          159.42
+        ],
+        "span": [
+          [
+            1051.8,
+            146.7
+          ],
+          [
+            1051.8,
+            159.42
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bathroom-door",
+      "kind": "door",
+      "wallId": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          1078.92,
+          156.84
+        ],
+        "openAngleDegrees": -90,
+        "span": [
+          [
+            1078.92,
+            156.84
+          ],
+          [
+            1091.58,
+            156.84
+          ]
+        ]
+      }
+    }
+  ],
+  "fixtures": [],
+  "attachedSpaces": [
+    {
+      "roomNumber": "5123A",
+      "kind": "bathroom",
+      "vectorPaths": [
+        6846,
+        6569,
+        6571,
+        4600,
+        11927,
+        18103,
+        9112,
+        12127,
+        1587,
+        1589
+      ],
+      "boundary": [
+        {
+          "wallId": "5123A-top",
+          "point": [
+            1076.58,
+            116.1
+          ]
+        },
+        {
+          "wallId": "5123A-right",
+          "point": [
+            1118.22,
+            116.1
+          ]
+        },
+        {
+          "wallId": "5123A-bottom",
+          "point": [
+            1118.22,
+            159.6
+          ]
+        },
+        {
+          "wallId": "5123A-shared",
+          "point": [
+            1076.58,
+            159.6
+          ],
+          "kind": "allocation"
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "5123A-vanity",
+          "name": "Sink / vanity symbol",
+          "kind": "sink",
+          "corners": [
+            [
+              1079.4,
+              124.5
+            ],
+            [
+              1092.48,
+              138.12
+            ]
+          ]
+        },
+        {
+          "id": "5123A-shower",
+          "name": "Shower enclosure symbol",
+          "kind": "shower",
+          "corners": [
+            [
+              1102.62,
+              121.68
+            ],
+            [
+              1115.76,
+              134.46
+            ]
+          ]
+        },
+        {
+          "id": "5123A-toilet",
+          "name": "Toilet symbol",
+          "kind": "toilet",
+          "corners": [
+            [
+              1109.4,
+              148.98
+            ],
+            [
+              1118.22,
+              156.06
+            ]
+          ]
+        }
+      ],
+      "boundaryNotes": "Bathroom 5123A has a drawn door from 2123. Top, right and bottom finished faces follow drawing 434_5 vectors 7283, 7006/7008 and 5037; short corner/door closures are explicit. The shared wall and door are already in 2123. Fixture rectangles bound plan symbols, not measured equipment sizes or heights.",
+      "reportedArea": {
+        "squareFeet": 78,
+        "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+        "reference": "floor_plans/pyon-chen-facilities-areas.json",
+        "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+      }
+    }
+  ],
+  "boundaryNotes": "Target PDF matches 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments under the reviewed translation. Room label/use still require separate review. Main room 5123 and its separately numbered bathroom 5123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "derivation": {
+    "template": "floor_plans/traces/pyon-chen-2123.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      0
+    ],
+    "boundarySegmentsMatched": 15,
+    "openingFeatureSegmentsMatched": 3,
+    "reviewedOpeningOverrides": []
+  },
+  "reportedArea": {
+    "squareFeet": 214,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

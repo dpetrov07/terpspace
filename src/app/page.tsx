@@ -68,6 +68,16 @@ export default function Home() {
             {room.roomUse?.evidence.map((evidence) => <p key={evidence}>{evidence}</p>)}
           </details>
           <RoomFootprint room={room} showFurniture={showFurniture} />
+          {room.attachedSpaces?.map((space) => {
+            const difference = space.reportedArea ? space.tracedSquareFeet - space.reportedArea.squareFeet : undefined;
+            return <section key={space.roomNumber}>
+              <h2>Attached {space.kind} · {space.roomNumber}</h2>
+              <p>{space.fixtures.map((fixture) => fixture.name).join(", ")}. Footprints follow plan symbols; fixture heights and appearance are schematic.</p>
+              <p>Traced area: {space.tracedSquareFeet.toFixed(2)} sq. ft.{space.reportedArea && difference !== undefined && ` Facilities: ${space.reportedArea.squareFeet} sq. ft.; difference ${difference > 0 ? "+" : ""}${difference.toFixed(2)} sq. ft.`}</p>
+              <p>{space.source.description}</p>
+              {difference !== undefined && Math.abs(difference / space.reportedArea!.squareFeet) > 0.05 && <p className="note">Area basis or selected boundary needs review; no dimensions were changed to match the reported area.</p>}
+            </section>;
+          })}
           <h2>Illustrative furniture layout</h2>
           <p>Each example set contains one bed, desk and dresser. Quantities and bed settings are illustrative; occupancy and supplied furniture remain unverified.</p>
           <details className="source-details">
@@ -80,7 +90,7 @@ export default function Home() {
             <li><strong>From vectors:</strong> selected wall faces, floor outline and annotated door/window spans. Closures and room labels require manual review.</li>
             <li><strong>Wall thickness:</strong> {room.sources.wallThickness.status}. {room.sources.wallThickness.description}</li>
             <li><strong>Unknown:</strong> actual ceiling, door/window heights and sill. Retained placeholder heights are used for the outer walls and openings.</li>
-            <li><strong>Unmodeled details:</strong> unknown partition heights are not extruded. Allocation boundaries close the floor area without creating a wall.</li>
+            <li><strong>Unmodeled details:</strong> unknown partition heights appear only as floor lines. Allocation boundaries close the floor area without creating a wall.</li>
             {room.fixtures.length > 0 && <li><span className="storage-key" /> Amber areas mark inferred storage footprints; purpose and height are unconfirmed.</li>}
             <li><strong>Furniture:</strong> {room.defaultLayout.furniture.length ? "Available only as an illustrative arrangement; assignment and bed settings are unconfirmed." : "No furnished plan available; no furniture configuration is assumed."}</li>
           </ul>
@@ -95,7 +105,7 @@ export default function Home() {
             <details className="source-details" open>
               <summary>Area cross-check · ≈ {area.toFixed(2)} sq. ft.</summary>
               <dl>
-                <div><dt>Traced floor</dt><dd>{area.toFixed(2)} sq. ft.</dd></div>
+                <div><dt>Main room only</dt><dd>{area.toFixed(2)} sq. ft.</dd></div>
                 <div><dt>Reported</dt><dd>{room.reportedArea.squareFeet} sq. ft.</dd></div>
                 <div><dt>Difference</dt><dd>{difference > 0 ? "+" : ""}{difference.toFixed(2)} ({(difference / room.reportedArea.squareFeet * 100).toFixed(2)}%)</dd></div>
               </dl>

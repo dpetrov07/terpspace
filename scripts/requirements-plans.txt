@@ -1,0 +1,2 @@
+# Extraction tool only; not an application dependency.
+PyMuPDF==1.26.5

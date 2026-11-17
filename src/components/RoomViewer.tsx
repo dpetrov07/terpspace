@@ -3,16 +3,19 @@
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import type { Room } from "@/data/room";
+import { roomBounds } from "@/data/room-geometry";
 import { RoomModel } from "./RoomModel";
 
 export function RoomViewer({ room }: { room: Room }) {
+  const bounds = roomBounds(room);
+  const distance = Math.max(bounds.width, bounds.depth);
   return (
-    <Canvas camera={{ position: [220, 170, 260], fov: 45, near: 1, far: 1000 }}>
+    <Canvas camera={{ position: [bounds.centerX + distance, distance * 0.8, bounds.centerZ + distance * 1.2], fov: 45, near: 0.025, far: 100 }}>
       <color attach="background" args={["#dfe3e5"]} />
       <ambientLight intensity={2} />
-      <directionalLight position={[100, 200, 80]} intensity={2} />
+      <directionalLight position={[3, 6, 2]} intensity={2} />
       <RoomModel room={room} />
-      <OrbitControls target={[0, 35, 0]} enablePan enableZoom minDistance={110} maxDistance={650} maxPolarAngle={Math.PI / 2 - 0.05} />
+      <OrbitControls target={[bounds.centerX, room.height * 0.36, bounds.centerZ]} enablePan enableZoom minDistance={distance * 0.5} maxDistance={distance * 3} maxPolarAngle={Math.PI / 2 - 0.05} />
     </Canvas>
   );
 }

@@ -1,0 +1,550 @@
+# UMD Room Planner — Product, Architecture & Implementation Roadmap
+
+> **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
+> **Status:** Early prototype. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
+> **Last updated:** 2026-11-16
+>
+> **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
+
+---
+
+## 1. Product vision
+
+Build a web-based room planner for University of Maryland students so they can **see a reasonably accurate 3D model of their dorm or apartment before moving in**, understand usable space, rearrange furniture, and eventually preview additional furniture/products at real-world scale.
+
+### Primary user story
+
+> As a UMD student moving into a dorm, I want to choose my room, inspect its layout, move furniture around, and check whether additional items fit, so I can plan my room before arriving in person.
+
+### End-to-end target user workflow
+
+1. **Choose a room:** University → residence hall/building → room type → optionally floor and exact room number (only where a verified mapping exists).
+2. **Inspect:** Open a 3D room model with correctly scaled walls, openings, furniture, measurements, and orbit/pan/zoom controls.
+3. **Arrange:** Select furniture, drag it across the floor, rotate it, and receive clear feedback when an attempted placement is invalid.
+4. **Customize:** Add/remove permitted items, starting with generic furniture; later browse a real-dimension product catalog.
+5. **Save:** Preserve one or more arrangements and load them later; eventually share with a roommate.
+6. **Plan purchases (later):** See fit warnings, basic dimensions, product details, and optional external shopping links.
+7. **AI-assisted suggestions (much later):** Suggest layouts based on constraints/preferences; human user retains control.
+
+**Core value proposition:** This is a **room planning tool**, not merely a 3D tour. Accurate geometry, usable furniture manipulation, and reliable fit checks matter more than photorealism.
+
+---
+
+## 2. Starting state and known gaps
+
+### Known from the current repo summary
+
+- Stack: **Next.js, React, React Three Fiber, Three.js**.
+- Renders **one Pyon-Chen double**.
+- Basic rectangular room with walls, door, window, and simple bed/desk/dresser shapes.
+- Supports camera **orbit, pan, and zoom**.
+- Room dimensions/opening positions are **placeholders**.
+- Furniture positions are **hardcoded and fixed**.
+- No room picker, editor, persistence, or catalog.
+
+### Agent verification required
+
+Before coding, identify actual source files for:
+
+- Page entry point and 3D canvas/scene setup.
+- Room and furniture rendering components.
+- Camera controls, units, axes, transforms, and geometry assumptions.
+- Existing models/assets, styles, types, data sources, and storage.
+- Build/test/lint scripts and dependency versions.
+
+Do **not** invent repo-specific paths or claim features are implemented until verified.
+
+### Implementation update — 2026-11-16
+
+Repo audit and room data extraction are complete. Phase 1 now uses a reviewed **PDF vector trace** and independent graphic scale-bar calibration. Room 2136's outer envelope is about 11 ft 3.53 in × 19 ft 9.56 in; the floor includes two drawn partition notches. Its traced area is **221.81 sq. ft.**, compared with **221 sq. ft. supplied by the user and attributed to Facilities** (+0.81 / +0.37%). The inventory value has not been independently retrieved because room inventory requires login. Area is a cross-check and never adjusts calibration or dimensions.
+
+The shared renderer now uses an ordered wall loop and polygon floor, with openings located along stable wall IDs. It supports simple concave outlines without room-specific JSX. The door gap/leaf and hinge interpretation were corrected using vectors; unknown storage partition heights are not extruded. The earlier raster measurements are superseded. Ceiling/opening heights remain placeholders; apparent storage and the furniture arrangement remain unverified for this room. The UI names the **2136 outline** without asserting double occupancy.
+
+A small PyMuPDF development tool exports paths, converts manually reviewed traces to metric data, and compares selected translated boundary segments. Fifteen room outlines (floor prefixes 2–6 with suffixes 136, 138 and 142) have matching uninterrupted footprint segments in the drawings; this is not an occupancy map or proof of matching openings. Other similar shapes remain separate. First-floor printed area labels are recorded independently; no corresponding room-area labels were observed on floors 2–6. The additional ground-floor PDF is also noted.
+
+**Phase 1 remains in progress:** no architectural measurement is field verified. Current priority is to strengthen the room/area provenance and review one distinct second trace before furniture editing. No editor, persistence, catalog or room selector was added.
+
+See `docs/PYON_CHEN_PLAN_NOTES.md` for evidence and remaining uncertainties, and `docs/FLOOR_PLAN_WORKFLOW.md` for the repeatable extraction and reported-area checks.
+
+---
+
+## 3. Scope and milestones
+
+### MVP: one trustworthy, editable Pyon-Chen double
+
+Required for MVP:
+
+- [ ] One room geometry definition backed by sourced/verified measurements.
+- [x] Room rendered from structured data, not geometry hardcoded throughout JSX.
+- [ ] Correctly scaled beds, desks, dressers, door/window openings (where verified).
+- [ ] Select and drag movable furniture along the floor.
+- [ ] Rotate furniture in 90-degree steps.
+- [ ] Prevent placement outside walls / overlapping blocked footprints (simple 2D checks).
+- [ ] Save and reload furniture arrangements locally.
+- [ ] Reset to default furniture arrangement.
+- [x] Clearly show which dimensions are verified vs approximate.
+- [ ] Basic usable desktop editor and inspect mode.
+
+Not required for MVP:
+
+- Full UMD building coverage, exact room lookup, user accounts, online sync, multiplayer, real-time collaboration, AI, photorealistic models, commerce integration, automated floor-plan parsing, sophisticated physics or architectural CAD.
+
+### Roadmap by phase
+
+| Phase | Outcome | Main deliverables | Exit criterion |
+|---|---|---|---|
+| **0. Repo audit** | Understand the existing prototype | File map, data flow, constraints, smallest change plan | Agent can explain current rendering path and identify hardcoded data |
+| **1. Accurate room foundation** | One data-driven room | Measurements/provenance, consistent units, room schema, Pyon-Chen rendering | Room loads from data and matches verified reference dimensions |
+| **2. Furniture editing** | Usable rearrangement | Selection, drag, rotation, boundary/overlap checks, reset | User can rearrange all movable MVP pieces without breaking camera interaction |
+| **3. Persistence & polish** | Reusable layouts | Versioned local save/load, basic controls, labels, feedback | Reload keeps positions, reset restores defaults, malformed saves fail safely |
+| **4. Room expansion** | More than one room | Room selector, room types, shared renderer, non-rectangular migration plan | Add a second room via data with minimal/no renderer changes |
+| **5. Furniture catalog** | Try extra items | Generic item definitions, add/remove, dimension-aware sizing, product URLs | User can place a new item and see whether it fits |
+| **6. Future enhancements** | Richer planning | Share links/cloud save, complex floor plans, higher fidelity models, AI suggestions | Introduced only in response to tested user demand |
+
+Phases are **dependency order, not hard calendar promises**. It is fine to overlap small UX tasks, but prioritize reliable geometry before catalog breadth.
+
+---
+
+## 4. Architecture map (target, not necessarily current)
+
+```mermaid
+flowchart TD
+    UI[Next.js UI: room picker / editor panels / controls]
+    Catalog[Room and furniture definitions]
+    State[Editor state: selected item + placements]
+    Scene[React Three Fiber scene]
+    Geometry[Room / furniture mesh builders]
+    Validation[Placement validator: 2D footprints]
+    Storage[Local layout store: localStorage]
+    Future[(Optional cloud DB / catalog API)]
+
+    UI --> State
+    UI --> Catalog
+    Catalog --> State
+    State --> Validation
+    State --> Scene
+    Catalog --> Geometry
+    Geometry --> Scene
+    State <--> Storage
+    Future -. later .-> Storage
+    Future -. later .-> Catalog
+```
+
+### Architectural separation
+
+- **Room definition:** Static architectural facts: walls, floor polygon, height, door/window openings, default fixtures, provenance.
+- **Furniture/item definitions:** Dimensions, category, whether movable, and optional model/visual representation.
+- **Layout/placements:** The items in a room, each with item ID, position, orientation, and optional variant. These are user-editable.
+- **Scene renderer:** Purely converts room + placements into Three.js objects; should not own saved room data.
+- **Editor/controller:** Selection, pointer/drag interactions, rotations, undo (optional), camera/edit-mode coordination.
+- **Validation:** Pure geometric rules for fit and collision, independent from rendering.
+- **Persistence:** Serializes/deserializes layouts without making the renderer responsible for storage.
+
+### Suggested code organization (adapt to existing repo; do not restructure just to match)
+
+```text
+src/
+  app/                       # Next.js routes / app shell (if app router)
+  components/
+    room/                     # Canvas, room geometry, furniture meshes
+    editor/                   # Toolbar, item inspector, room selector
+  data/
+    rooms/                    # Pyon-Chen and other room definitions
+    furniture/                # Furniture definitions and dimensions
+  lib/
+    geometry/                 # Bounds, footprints, rotations, overlap checks
+    persistence/              # Local save/load/version migration
+  types/                      # Room, Furniture, Placement, Layout types
+```
+
+These paths are **illustrative**. Respect existing conventions.
+
+---
+
+## 5. Data model and coordinate rules
+
+### Invariants
+
+1. **Use meters internally** for geometry, positions, and dimensions; convert to feet/inches only for display.
+2. Choose and document a consistent world coordinate system, suggested: **X = room width, Z = room length, Y = height**, floor at `Y = 0`.
+3. Room geometry describes immutable architecture. User layouts store item placements separately.
+4. Every movable object must have a footprint and stable unique instance ID.
+5. No room or product measurements should be presented as verified without source evidence.
+6. Keep schema versioning simple, explicit, and backward-aware.
+
+### Conceptual TypeScript types (adapt to repo)
+
+```ts
+type MeasurementStatus = "verified" | "estimated" | "reported" | "placeholder";
+
+type SourceInfo = {
+  description: string;         // e.g. source document / measured on-site
+  url?: string;                // only if sharable/authorized
+  checkedAt?: string;          // ISO date
+  status: MeasurementStatus;
+  notes?: string;
+};
+
+type Vec2 = { x: number; z: number };
+type Vec3 = { x: number; y: number; z: number };
+
+type Opening = {
+  id: string;
+  kind: "door" | "window";
+  wallId: string;
+  offsetFromWallStartM: number;
+  widthM: number;
+  bottomM: number;             // e.g. window sill; 0 for door
+  heightM: number;
+  source?: SourceInfo;
+};
+
+type RoomDefinition = {
+  id: string;                  // e.g. pyon-chen-double-a
+  buildingId: string;
+  roomTypeLabel: string;
+  floorBoundary: Vec2[];       // clockwise or counterclockwise polygon
+  wallHeightM: number;
+  openings: Opening[];
+  defaultLayoutId: string;
+  source: SourceInfo;
+  // Optional verified exact-room mappings, added later
+};
+
+type FurnitureDefinition = {
+  id: string;                  // e.g. umd-standard-desk
+  label: string;
+  dimensionsM: { width: number; depth: number; height: number };
+  movable: boolean;
+  source?: SourceInfo;
+  modelUrl?: string;           // optional future GLB/GLTF
+  externalProductUrl?: string; // optional future shopping link
+};
+
+type FurniturePlacement = {
+  instanceId: string;          // unique even for two beds of same type
+  furnitureId: string;
+  position: Vec3;              // center/anchor convention must be documented
+  rotationYDeg: 0 | 90 | 180 | 270;
+};
+
+type Layout = {
+  schemaVersion: 1;
+  id: string;
+  roomId: string;
+  name: string;
+  placements: FurniturePlacement[];
+  updatedAt: string;           // UTC ISO timestamp
+};
+```
+
+**Pragmatic exception:** The existing renderer may begin with `{ widthM, lengthM }` for rectangles. That's acceptable for the first room if a future polygon boundary can be added without rewriting every subsystem. Avoid implementing generalized CAD-style topology prematurely. For non-rectangular rooms, a polygon footprint and wall segments will eventually be necessary.
+
+### Data source and confidence policy
+
+For each room, track:
+
+- Where room dimensions came from (public residence-life drawing, authorized floor plan, on-site measurement, etc.).
+- Which wall lengths, openings, furniture dimensions, and room-number mappings are **verified** vs **approximate**.
+- Last verification date if available.
+- Missing/uncertain measurements prominently; do not claim exact fit when geometry is estimated.
+- Whether a floor plan can legally/appropriately be stored or published. **Do not include nonpublic access-controlled drawings or sensitive building details without permission.** Prefer derived dimensions you have permission to use.
+
+### Suggested initial data-gathering checklist
+
+- [ ] Confirm which Pyon-Chen double subtype is being modeled.
+- [ ] Measure/verify interior width, length, and ceiling height.
+- [ ] Verify door position, width, and approximate swing/clearance.
+- [ ] Verify window position, sill height, and width.
+- [ ] Verify dimensions and default positions of each included bed, desk, and dresser.
+- [ ] Record source for every dimension and any known room variants.
+- [ ] Explicitly flag unresolved values so the UI does not imply false precision.
+
+---
+
+## 6. Editor interaction workflow
+
+### Modes
+
+- **View mode:** Orbit/pan/zoom; no accidental furniture movement.
+- **Edit mode:** Click an object to select; drag selected movable objects along floor plane; camera controls should not fight dragging.
+
+### Selection → drag → validate → commit
+
+```mermaid
+flowchart TD
+    A[Pointer selects movable item] --> B[Show selection outline / controls]
+    B --> C[Drag item on floor plane]
+    C --> D[Compute candidate position]
+    D --> E{Within room and no blocked overlap?}
+    E -- Yes --> F[Preview valid position]
+    E -- No --> G[Preview invalid position / keep last valid]
+    F --> H[Pointer release]
+    G --> H
+    H --> I[Commit last valid placement]
+    I --> J[Update in-memory layout]
+    J --> K[Save to localStorage / explicit Save]
+```
+
+### MVP behavior details
+
+- Clicking empty space deselects the active item.
+- Dragging uses an intersection with the **floor plane**; lock furniture vertical movement.
+- Maintain item orientation during dragging.
+- Rotation starts with **90° increments**; free rotation is not required.
+- Validation occurs in the X/Z floor plane and uses rectangular oriented footprints. At 0/90/180/270°, basic width/depth swaps are enough for the rectangular MVP.
+- Treat walls and immovable built-ins as constraints. Furniture can be movable or fixed according to definition.
+- Door swing/required clearance may start as a warning zone rather than a physics-grade rule, but flag it clearly.
+- Windows do not block floor footprints unless there is a relevant sill/fixture constraint.
+- On invalid placement, provide simple visual feedback and reject/clamp the change; never save an invalid state silently.
+- Basic controls: **Select, Drag, Rotate, Reset, Save**. Add Delete/Add only when catalog/custom items exist.
+- Avoid heavyweight transform gizmos and physics engines until simple pointer interaction proves insufficient.
+
+### Placement validation — initial rules
+
+1. Compute rotated item footprint centered at candidate X/Z.
+2. Require the entire footprint to remain inside the floor boundary (rectangle for initial room).
+3. Reject overlap with other blocking item footprints and designated architectural obstacles.
+4. Allow a small geometry tolerance to avoid floating-point flicker.
+5. Return a result such as `{ valid: boolean, reason?: string }` so UI feedback is independent of validation implementation.
+6. Do **not** treat collision checks as proof of safe clearance; label exact-fit confidence based on underlying measurements.
+
+**Later:** generalized polygon containment, irregular room cutouts, free-angle SAT/OBB collision detection, walkable clearance, outlet locations, furniture stacking/loft configurations.
+
+---
+
+## 7. Saving and room expansion
+
+### Persistence MVP
+
+- Use `localStorage` first; no auth or cloud database.
+- Save a `Layout` keyed by `roomId` and schema version (or a stable layout ID).
+- Sanitize/validate parsed saved data on load; fall back to defaults if malformed or incompatible.
+- Include a **Reset to default** operation that does not mutate original room definitions.
+- Clarify whether Save is explicit or autosave; begin with whichever is simpler and consistent. Provide clear UI feedback.
+- Avoid putting unserializable Three.js objects in saved state.
+
+### Adding more rooms
+
+First add **a second room variant** as a proof that the data-driven design actually works. Then expand to common buildings/room types as accurate information becomes available.
+
+**Room identification rules:**
+
+- Distinguish verified room types from exact room-number mappings.
+- Never claim every room in a building is identical because they share a hall name.
+- If the floor/room number is unverified, select by generic **room type** and label it accordingly.
+- If source access is limited, ship a small number of accurate room templates rather than a broad inaccurate catalog.
+
+---
+
+## 8. Furniture catalog (after the editable MVP)
+
+### First version
+
+- Small local catalog of useful items (mini fridge, storage shelf, chair, rug, couch, lamp).
+- Accurate dimensions and clear units; generic shapes are sufficient initially.
+- Search/filter categories and an **Add to room** action.
+- On add, place near the center or an available location, then let the user move it. If there is no valid spot, communicate that.
+- Allow removal of **user-added** items; optional restrictions for institution-provided items.
+
+### Later product integrations
+
+- Real products and external links (e.g., IKEA, Target) when a stable catalog source is available.
+- Model/image URLs are optional; never sacrifice scale accuracy to use a prettier model.
+- Affiliate links, live inventory, pricing scrapers, and commerce APIs are explicitly out of the initial scope.
+- Respect brand licenses, model attribution, and terms for third-party assets.
+
+---
+
+## 9. User interface map
+
+### MVP desktop layout
+
+```text
++-----------------------------------------------------------------------+
+| UMD Room Planner     [Pyon-Chen / Double]   [View/Edit]  [Save] [Reset]|
++------------------+------------------------------------+---------------+
+| Room information | 3D ROOM CANVAS                     | Selected item |
+| - room type      | orbit / pan / zoom                 | - name        |
+| - dimensions     | drag and rotate in edit mode       | - dimensions  |
+| - accuracy notes |                                    | - rotate      |
+| - legend         |                                    | - fit warning |
++------------------+------------------------------------+---------------+
+```
+
+### UI principles
+
+- The canvas should be the focus; keep controls obvious and sparse.
+- Show a simple feet/inches dimension readout even if internal units are metric.
+- Distinguish *verified* room sizes from estimates to build trust.
+- Provide clear visual selected/invalid states, plus accessible text controls.
+- Desktop editing first; mobile usability later, but do not make the page unusable on smaller screens.
+- A 2D top-down toggle is useful after basic editing; it is optional for MVP unless geometry inspection is otherwise awkward.
+
+---
+
+## 10. Development workflow for a coding agent
+
+### Working style (important)
+
+Act like a **pragmatic senior developer**: smallest useful change, no speculative abstractions, no unnecessary dependencies, no overengineered testing, and no unrelated refactors.
+
+For each implementation task:
+
+1. **Inspect:** Read relevant files and locate current implementation before editing.
+2. **Summarize briefly:** State existing behavior, the simplest change, and any critical open assumptions.
+3. **Implement one vertical slice:** Change as few files as reasonably possible; keep UI functional.
+4. **Verify proportionally:** Run relevant type/build checks and a few focused tests/manual checks; do not run long unrelated suites by default.
+5. **Report:** List files changed, behavior added, remaining limitations, and next smallest step.
+6. **Update this roadmap:** Mark accepted milestones done only after checking actual behavior; record meaningful design decisions.
+
+### Agent guardrails
+
+- Do not implement all phases in one pass.
+- Do not substitute invented room dimensions with "realistic" guesses and label them accurate.
+- Do not silently assume exact room numbers map to the same plan.
+- Do not build auth, multiplayer, databases, APIs, AI, a product scraper, or an entire design system to deliver Phase 1–3.
+- Do not rewrite the app solely to achieve the suggested directory tree or type signatures.
+- Favor lightweight geometry utilities over physics engines.
+- Keep room architecture immutable and editor layout mutable.
+- Avoid massive generated 3D assets or heavy model downloads for the first release.
+- Make uncertainties and blockers explicit; keep progressing on independent tasks when real measurements are pending.
+- Ask for user input only when it truly blocks a correct decision (e.g., whether a supplied drawing may be used, incompatible choices in room geometry).
+
+### Testing expectations (small, targeted)
+
+- Geometry: check fit inside room, out-of-bounds rejection, 90° rotations, and overlap rejection.
+- Persistence: save/reload round trip, reset, and invalid saved data fallback.
+- Rendering: manually verify item dragging, camera controls, and door/window positions against room data.
+- Build/typecheck: run project-standard commands when practical.
+- Avoid full e2e infrastructure unless regressions justify it.
+
+---
+
+## 11. Recommended immediate work queue
+
+### Task 0 — repo audit (first agent task)
+
+**Status:** Complete; see `docs/PYON_CHEN_PLAN_NOTES.md`.
+
+**Goal:** Understand what exists before implementation.
+
+- Read `package.json` and relevant scene/rendering files.
+- Identify current room definition, meshes, item transforms, camera controls, and unit conventions.
+- Produce a compact file map of the actual repository.
+- Note any difference between repo reality and this spec.
+- Recommend the smallest first refactor.
+
+**Done when:** The agent can point to the exact files required to make room geometry data-driven without changing unrelated code.
+
+### Task 1 — room definition extraction
+
+**Status:** Complete. Sources, metric units and a separate default layout retained. An ordered wall loop now defines a polygon floor; generated vector geometry replaces manually entered room dimensions.
+
+**Goal:** Render the current Pyon-Chen prototype from a single source of data.
+
+- Add a minimal typed room definition and furniture instance definition.
+- Extract hardcoded width/length/height, openings, and starter furniture into data.
+- Keep currently unknown measurements flagged `placeholder`.
+- Ensure visuals are unchanged (except minor fixes) after extraction.
+
+**Done when:** Editing room data changes the geometry; components no longer duplicate room measurements.
+
+### Task 2 — verified measurement integration
+
+**Status:** In progress. Reviewed PDF vectors and scale calibration integrated, with separate reported-area checks and a documented extraction workflow. Real measurements, reported-area provenance/basis and occupancy confirmation remain unresolved. Furniture editing is deferred for the current accuracy work.
+
+**Goal:** Replace placeholders with documented, permitted dimensions.
+
+- Obtain measurements from the user or approved sources.
+- Store provenance and confidence.
+- Update geometry and any derived furniture footprints.
+- Clearly mark remaining unknowns in UI/notes.
+
+**Done when:** A user can tell which measurements are verified and the room is visibly scaled accordingly.
+
+**If measurements are unavailable:** Complete Task 1, leave data explicitly labeled placeholders, and move on to editor mechanics. Do not block all engineering work or invent measurements.
+
+### Task 3 — select and drag
+
+**Goal:** Move one movable furniture item reliably.
+
+- Add click selection and floor-plane dragging.
+- Prevent camera gestures from competing with dragging.
+- Keep positions in React/editor state instead of directly mutating meshes only.
+- Extend to other movable starter furniture.
+
+**Done when:** All movable items can be selected and repositioned predictably.
+
+### Task 4 — rotate and validate
+
+**Goal:** Prevent obviously impossible layouts.
+
+- Rotate by 90°.
+- Compute 2D footprints and room boundary checks.
+- Reject item overlap with blocking objects.
+- Display a clear invalid-placement signal.
+
+**Done when:** Invalid drags/rotations are not committed; valid ones work.
+
+### Task 5 — local persistence
+
+**Goal:** Keep layouts between visits.
+
+- Save/load versioned placement data.
+- Implement reset to default.
+- Add basic Save/Reset controls and errors/fallbacks.
+
+**Done when:** A layout survives reload and reset restores the original arrangement.
+
+### Task 6 — second-room proof
+
+**Goal:** Verify the architecture is expandable.
+
+- Add another verified room or a clearly labeled sample variant.
+- Add a minimal room-type picker.
+- Verify layout state is tied to the correct room ID.
+
+**Done when:** Switching room definitions requires no room-specific scene rewrite.
+
+### Task 7 — starter add/remove catalog
+
+**Goal:** Move beyond provided furniture.
+
+- Define a small set of generic products and dimensions.
+- Add item insertion/removal and use the existing collision checks.
+- Add catalog browsing only as needed.
+
+**Done when:** A user can add a mini fridge/shelf, move/rotate it, save, and reload it.
+
+---
+
+## 12. Open questions and decisions to defer
+
+| Question | Default decision for now |
+|---|---|
+| How accurate are UMD plans? | Use confidence/provenance; do not assert accuracy without evidence. |
+| Should room IDs map to exact rooms? | Only after verification; otherwise use room templates. |
+| Rectangle vs polygon room models? | Implemented an ordered interior-face wall loop and simple polygon floor, including concave notches. General CAD topology remains out of scope. |
+| What units? | Meters internally; imperial display for users. |
+| How should collision work? | 2D floor footprints and 90° rotation; no physics engine. |
+| Should layouts sync between devices? | Not yet; localStorage first. |
+| Should AI infer furniture placement? | No; add only after manual editing works well. |
+| Should products have realistic 3D models? | Not required; correct dimensions first. |
+| How to handle rooms/furniture with unknown dimensions? | Flag estimated/placeholder, limit exact-fit claims. |
+| Can UMD floor plans be published? | Check source permissions and building/security sensitivities before storing/sharing. |
+
+---
+
+## 13. Final MVP acceptance scenario
+
+A student visits the site and selects the **Pyon-Chen double**. They see a room with clearly indicated measurement confidence. They orbit around it, switch to Edit, select a desk, drag it to another valid position, rotate it 90°, and try (unsuccessfully) to push it through a wall or over another desk. They save their layout, reload the browser, and see the same arrangement. They can reset it to the default. No account or database is needed.
+
+**This scenario is the quality bar for the initial release.** It matters more than number of supported buildings, shader quality, or feature count.
+
+---
+
+## 14. Suggested first prompt to hand to an agent
+
+> Read `PROJECT_ROADMAP.md` and inspect the actual repository. First, map the relevant files and explain the current room rendering/data flow. Then implement **Task 1: room definition extraction**, with the smallest practical refactor. Keep existing visuals working. Do not invent measurements, add new infrastructure, or implement later roadmap phases. Run only relevant checks, summarize what changed, and identify the next step.
+

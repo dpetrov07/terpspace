@@ -20,5 +20,11 @@ h1 { margin: 0; font-size: clamp(28px, 4vw, 42px); line-height: 1.1; }
 .details dt { font-weight: 600; }
 .details dd { margin: 0; white-space: nowrap; }
 .details .note { padding-top: 4px; font-size: 13px; }
+.accuracy-notes { padding-left: 18px; color: #60696e; font-size: 13px; line-height: 1.5; }
+.accuracy-notes li { margin-bottom: 10px; }
+.storage-key { display: inline-block; width: 10px; height: 10px; background: #d9a54b; }
+.source-details { margin: 18px 0 24px; font-size: 13px; }
+.source-details summary { cursor: pointer; }
+.source-details p { margin-top: 10px; font-size: 12px; overflow-wrap: anywhere; }
 @media (max-width: 800px) { .page { padding: 18px; } .header { align-items: start; } .workspace { grid-template-columns: 1fr; } .viewer { height: 65vh; min-height: 400px; } }
 @media (max-width: 520px) { .header { flex-direction: column; } .room-size { text-align: left; } .viewer-hint { font-size: 11px; } }

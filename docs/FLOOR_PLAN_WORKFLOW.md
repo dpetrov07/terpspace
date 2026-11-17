@@ -1,0 +1,77 @@
+# A small, repeatable floor-plan extraction workflow
+
+The workflow is **inspect → select → review a trace → generate data → cross-check**. PyMuPDF reads PDF geometry; a person identifies wall faces, openings and room labels. There is no automatic room recognizer, OCR pipeline or general PDF parser in this project.
+
+## 1. Set up the optional extraction tool
+
+From the repository root:
+
+```bash
+python3 -m venv /tmp/umd-pdf-venv
+/tmp/umd-pdf-venv/bin/pip install -r scripts/requirements-plans.txt
+```
+
+This is independent of `npm install`; the app consumes generated metric data and does not need Python or PyMuPDF.
+
+## 2. Inspect a page, then a room crop
+
+```bash
+/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py inspect floor_plans/pyonchen2.pdf --out /tmp/pyonchen2
+/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py inspect floor_plans/pyonchen2.pdf --crop 988 340 1086 398 --out /tmp/room2136
+```
+
+Each command writes a PNG reference and JSON vector paths. All exported coordinates use **displayed PDF points**, top-left origin, x right, y down; the library's page rotation matrix is applied before export. Crop coordinates use that same system. The path listing includes nearby curves and rectangles as evidence. `--min-length` filters short path bounds, not semantic objects; use a smaller value for small details. Outlined room-number and area glyphs will also appear as paths.
+
+Render and read the full page first: identify room labels, title/drawing date, scale bar, door swing and likely fixtures. Do not infer occupancy from size or the count of objects in an illustrative 3D layout.
+
+## 3. Select evidence and author a small trace
+
+Copy `floor_plans/traces/pyon-chen-2136.json` to a new trace and replace the source evidence:
+
+- Record PDF path, SHA-256 (`shasum -a 256 <file>`), page, drawing/date, observed room label and coordinate convention.
+- Select two graphic scale-bar endpoints and the labeled feet between them. Check intermediate ticks and the nominal printed scale. Recalibrate each different sheet. Neither pixel resolution nor reported area belongs in the calibration.
+- Select **one consistent finished interior face**, rather than mixing centerlines, outer faces, finish lines and stroke edges. Save the selected endpoints in `boundary`; each vertex names the outgoing `wallId`. Close the loop without repeating the first vertex. Include material projections when supported by the drawing.
+- Record a convenient origin and orthonormal `axes` mapping PDF x/y into model x/z. The resulting wall loop must have positive signed x/z area (interior on the left of each directed segment).
+- Record drawn wall-face separations as `thicknessPoints`, with interpretation documented. Use `heightUnknown: true` to avoid extruding an unknown partition. The enclosing wall height is still a clearly labeled visualization placeholder until verified.
+- For each opening, save its wall ID and two span endpoints. Separate **wall gap, inner window symbol span, door leaf and hinge** where the drawing distinguishes them. Put unsupported vertical dimensions in the explicit `bottomInches`/`heightInches` placeholder fields; do not call them measured.
+- Optional fixture rectangles are inferred footprints only. Omit ambiguous features rather than silently turning them into verified storage or furniture.
+- Optional `reportedArea` carries square feet, provenance, reference and area-basis notes. Distinguish a PDF label, a directly retrieved official record and a user-reported value. Do not mark an inaccessible official record independently verified.
+
+The existing trace is an example, not a universal default: changing the PDF/room requires reviewing every coordinate, opening, fixture, placeholder and reported-area entry. A trace is the small remaining manual step; the renderer needs no room-specific geometry code.
+
+## 4. Generate metric geometry and visually review the overlay
+
+```bash
+/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py convert floor_plans/traces/pyon-chen-2136.json --out src/data/generated/pyon-chen-2136.ts --preview /tmp/room2136-traced.png
+```
+
+The converter checks the PDF checksum, winding and opening spans, calculates meters from the independent scale bar, and writes a typed geometry module. Review the green overlay against the source drawing before accepting the trace. A successful conversion is not a guarantee that the chosen wall face or room label is correct.
+
+Keep illustrative furniture and provenance in the small room definition. It attaches the generated walls/openings/fixtures and a default layout; an empty layout is valid. Use the shared renderer for rectangular or concave simple polygons. Avoid editing generated coordinates directly: fix the trace and regenerate.
+
+## 5. Cross-check reported square footage
+
+The converter prints outer-envelope area, traced polygon area and optional signed differences in sq. ft. and percent. The application computes area from the same walls it renders.
+
+Always state the basis: the current 2136 trace includes apparent storage areas and excludes only drawn partition material. Its 221.81 sq. ft. differs from the user-reported 221 by +0.81 (+0.37%). The old rounded rectangle was 222.19; its agreement was not proof of correct geometry.
+
+When the difference is unexpected, inspect calibration, selected faces, concave cutouts, columns, the document date and whether reported area includes partitions/storage. Keep unresolved differences visible. **Never stretch a room, adjust one wall, remove inferred storage area or recalibrate to make the reported area match.** An equal area can describe many different shapes.
+
+First-floor labels are manually readable but not extractable as ordinary text. Sample values are recorded in `floor_plans/traces/pyon-chen-area-labels.csv`. Add source-specific labels to the appropriate trace after review; do not copy values between floors or equate rooms solely by area. If an authorized inventory CSV becomes available, record room number and area as metadata, then compare against independently traced geometry; no inventory integration is needed yet.
+
+## 6. Reuse a footprint only with drawing evidence
+
+```bash
+/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py compare floor_plans/traces/pyon-chen-footprint-group.json
+```
+
+The input is a **manually reviewed candidate list** with PDF/page and translations. The tool compares uninterrupted reference boundary segments at 0.01 displayed point precision. It deliberately omits the interrupted opening walls; review their ends and openings visually. It neither finds rooms nor checks occupancy, reflections, fixture equivalence or label placement. Check each sheet's calibration before treating a coordinate match as a size match.
+
+Fifteen selected room outlines currently pass. Similar outlines with different face spans remain separate. To expand, first trace another distinct shape, confirm its area/boundary, and only then consider a selector or broader grouping.
+
+## 7. Verify proportionally
+
+- Inspect the overlay and final 3D view for floor shape, openings and orientation.
+- Check loop closure, polygon area, opening offsets, the door leaf's inward direction and illustrative footprint bounds after geometry changes.
+- Run `npm run typecheck` and `npm run build`.
+- Update the plan notes and roadmap with source confidence and unresolved measurements. A vector-derived coordinate is still a scale-based estimate until independently verified.

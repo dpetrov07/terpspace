@@ -1,4 +1,6 @@
 import type { FixtureFootprint, Opening, Room, Wall } from "@/data/room";
+import type { FurniturePlacement } from "@/data/room";
+import type { ThreeEvent } from "@react-three/fiber";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { Shape, Vector2 } from "three";
 import { inches } from "@/data/units";
@@ -9,9 +11,9 @@ function WallModel({ room, wall }: { room: Room; wall: Wall }) {
   const length = Math.hypot(dx, dz);
   if (wall.height === null) return (
     <group position={[wall.start.x, 0, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
-      <mesh position={[length / 2, 0.006, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-        <planeGeometry args={[length, wall.thickness]} />
-        <meshBasicMaterial color="#b48443" />
+      <mesh position={[length / 2, inches(72) / 2, -wall.thickness / 2]}>
+        <boxGeometry args={[length, inches(72), wall.thickness]} />
+        <meshStandardMaterial color="#d9cfbb" transparent opacity={0.72} />
       </mesh>
     </group>
   );
@@ -96,10 +98,16 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
           );
         }))}
         {mattress && mattressThickness !== undefined && (
-          <mesh position={[0, support + mattressThickness / 2, 0]}>
-            <boxGeometry args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} />
-            <meshStandardMaterial color="#ddd9cd" />
-          </mesh>
+          <>
+            <mesh position={[0, support + mattressThickness / 2, 0]}>
+              <boxGeometry args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} />
+              <meshStandardMaterial color="#d9e2e8" />
+            </mesh>
+            <mesh position={[-length * 0.32, support + mattressThickness + inches(1), 0]}>
+              <boxGeometry args={[inches(14), inches(2), depth * 0.7]} />
+              <meshStandardMaterial color="#f7f5ef" />
+            </mesh>
+          </>
         )}
       </group>
     );
@@ -130,9 +138,25 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
           <boxGeometry args={[length, trim, hutchDepth]} />
           <meshStandardMaterial color="#bb9167" />
         </mesh>
+        <mesh position={[0, worktop + inches(10), -depth / 2 + hutchDepth / 2]}>
+          <boxGeometry args={[length - trim * 2, inches(1), hutchDepth]} />
+          <meshStandardMaterial color="#a67c57" />
+        </mesh>
       </group>
     );
   }
+  if (item.category === "dresser" && height !== null) return (
+    <group>
+      <mesh position={[0, height / 2, 0]}>
+        <boxGeometry args={[length, height, depth]} />
+        <meshStandardMaterial color="#9d7755" />
+      </mesh>
+      {[0, 1, 2, 3].map((row) => <group key={row} position={[0, height * (row + 0.5) / 4, depth / 2 + 0.003]}>
+        <mesh><boxGeometry args={[length - inches(2), height / 4 - inches(1), inches(0.3)]} /><meshStandardMaterial color="#bd9870" /></mesh>
+        <mesh position={[0, 0, inches(0.2)]}><boxGeometry args={[inches(5), inches(0.5), inches(0.4)]} /><meshStandardMaterial color="#55585a" /></mesh>
+      </group>)}
+    </group>
+  );
   if (height === null) {
     return (
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
@@ -151,10 +175,11 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
 
 function FixtureModel({ fixture }: { fixture: FixtureFootprint }) {
   if (!fixture.kind) return (
-    <mesh position={[fixture.x, 0.005, fixture.z]} rotation={[-Math.PI / 2, 0, 0]}>
-      <planeGeometry args={[fixture.width, fixture.depth]} />
-      <meshBasicMaterial color="#d9a54b" transparent opacity={0.8} />
-    </mesh>
+    <group position={[fixture.x, 0, fixture.z]}>
+      <mesh position={[0, inches(72) / 2, 0]}><boxGeometry args={[fixture.width, inches(72), fixture.depth]} /><meshStandardMaterial color="#d4c5a6" transparent opacity={0.42} /></mesh>
+      <mesh position={[-fixture.width / 4, inches(72) / 2, fixture.depth / 2]}><boxGeometry args={[fixture.width / 2 - inches(0.3), inches(72), inches(0.5)]} /><meshStandardMaterial color="#b99d76" transparent opacity={0.8} /></mesh>
+      <mesh position={[fixture.width / 4, inches(72) / 2, fixture.depth / 2]}><boxGeometry args={[fixture.width / 2 - inches(0.3), inches(72), inches(0.5)]} /><meshStandardMaterial color="#c6ac85" transparent opacity={0.8} /></mesh>
+    </group>
   );
   return (
     <group position={[fixture.x, 0.015, fixture.z]}>
@@ -173,7 +198,7 @@ function FixtureModel({ fixture }: { fixture: FixtureFootprint }) {
   );
 }
 
-export function RoomModel({ room, showFurniture = true }: { room: Room; showFurniture?: boolean }) {
+export function RoomModel({ room, showFurniture = true, selectedId, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; selectedId: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   return (
     <group>
@@ -194,7 +219,11 @@ export function RoomModel({ room, showFurniture = true }: { room: Room; showFurn
         </group>
       ))}
       {showFurniture && room.defaultLayout.furniture.map((item) => (
-        <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]}>
+        <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} onPointerDown={(event) => onFurnitureDown(event, item)} onPointerMove={(event) => onFurnitureMove(event, item)} onPointerUp={onFurnitureUp}>
+          {selectedId === item.id && <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+            <planeGeometry args={[furniture[item.furnitureId].dimensions.length + inches(2), furniture[item.furnitureId].dimensions.depth + inches(2)]} />
+            <meshBasicMaterial color="#379cc1" transparent opacity={0.35} depthWrite={false} />
+          </mesh>}
           <FurnitureModel furnitureId={item.furnitureId} />
         </group>
       ))}

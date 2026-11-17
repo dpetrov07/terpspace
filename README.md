@@ -7,7 +7,7 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000. Select a source PDF and room number to compare likely-bedroom outlines. Use and occupancy remain unverified beyond the recorded plan evidence. Drag to orbit, right drag to pan, and scroll to zoom. Illustrative furniture is shown initially for all 16 candidates. Choose a one-set, mirrored or two-set example where the current checks permit it; those choices do not establish occupancy.
+Open http://localhost:3000. Select a source PDF and room number to compare likely-bedroom outlines. Use and occupancy remain unverified beyond the recorded plan evidence. Click furniture to select, drag it to a valid floor position, rotate it 90 degrees or reset the chosen example. Drag empty space to orbit, right drag to pan, and scroll to zoom. Edits are not saved. Illustrative furniture is shown initially for all 16 candidates; example quantities do not establish occupancy.
 
 The reference model uses a reviewed PDF vector trace of room 2136, calibrated against the drawing's graphic scale bar. Its concave floor includes two partition notches. The traced area is approximately 221.81 sq. ft., compared with 221 supplied by the user and attributed to UMD Facilities; the reported value has not been independently retrieved. Area is a cross-check, not a calibration input. Occupancy, real heights, storage function, and room-specific furniture remain unconfirmed.
 

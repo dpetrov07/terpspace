@@ -7,6 +7,8 @@ import { furniture, furnitureSources } from "@/data/furniture";
 import { layoutsByRoom, rooms } from "@/data/rooms";
 import { displayInches, feetAndInches } from "@/data/units";
 import { roomAreaSquareFeet, roomBounds } from "@/data/room-geometry";
+import { canPlaceFurniture } from "@/lib/furniture-layouts";
+import type { FurniturePlacement } from "@/data/room";
 
 export default function Home() {
   const [roomId, setRoomId] = useState(rooms[0].id);
@@ -15,7 +17,21 @@ export default function Home() {
   const definition = rooms.find((candidate) => candidate.id === roomId)!;
   const layouts = layoutsByRoom[roomId];
   const layout = layouts.find((candidate) => candidate.id === layoutId) ?? layouts[0];
-  const room = { ...definition, defaultLayout: { source: layout.source, furniture: layout.furniture } };
+  const editKey = `${roomId}/${layout.id}`;
+  const [edit, setEdit] = useState<{ key: string; furniture: FurniturePlacement[]; selected: string | null; message: string } | null>(null);
+  const placements = edit?.key === editKey ? edit.furniture : layout.furniture;
+  const selected = edit?.key === editKey ? edit.selected : null;
+  const message = edit?.key === editKey ? edit.message : "";
+  const room = { ...definition, defaultLayout: { source: layout.source, furniture: placements } };
+  function select(id: string | null) { setEdit({ key: editKey, furniture: placements, selected: id, message: "" }); }
+  function move(item: FurniturePlacement) {
+    if (!canPlaceFurniture(room, placements, item)) { setEdit({ key: editKey, furniture: placements, selected: item.id, message: "That position is blocked." }); return; }
+    setEdit({ key: editKey, furniture: placements.map((current) => current.id === item.id ? item : current), selected: item.id, message: "" });
+  }
+  function rotate() {
+    const item = placements.find((current) => current.id === selected);
+    if (item) move({ ...item, rotation: (item.rotation + 90) % 360 });
+  }
   const pdfs = [...new Set(rooms.map((candidate) => candidate.plan?.pdf).filter(Boolean))];
   const pdfRooms = rooms.filter((candidate) => candidate.plan?.pdf === room.plan?.pdf);
   const bounds = roomBounds(room);
@@ -53,11 +69,14 @@ export default function Home() {
           <input type="checkbox" checked={showFurniture && room.defaultLayout.furniture.length > 0} disabled={!room.defaultLayout.furniture.length} onChange={(event) => setShowFurniture(event.target.checked)} />
           Show illustrative furniture
         </label>
+        <button type="button" onClick={rotate} disabled={!selected || !showFurniture}>Rotate selected 90°</button>
+        <button type="button" onClick={() => setEdit({ key: editKey, furniture: layout.furniture, selected: null, message: "Original layout restored." })}>Reset layout</button>
       </div>
+      <p className="note">Click furniture to select, then drag it across the floor. Orbit and pan from empty space. {selected && `Selected: ${furniture[placements.find((item) => item.id === selected)!.furnitureId].name}.`} {message}</p>
       <section className="workspace" aria-label="Room planner">
         <div className="viewer">
-          <RoomViewer key={room.id} room={room} showFurniture={showFurniture} />
-          <div className="viewer-hint">Drag to orbit · Right drag to pan · Scroll to zoom</div>
+          <RoomViewer key={editKey} room={room} showFurniture={showFurniture} selectedId={selected} onSelect={select} onMove={move} />
+          <div className="viewer-hint">Drag furniture to move · Drag empty space to orbit · Right drag to pan · Scroll to zoom</div>
         </div>
         <aside className="details">
           <h2>Room-use review</h2>
@@ -90,8 +109,8 @@ export default function Home() {
             <li><strong>From vectors:</strong> selected wall faces, floor outline and annotated door/window spans. Closures and room labels require manual review.</li>
             <li><strong>Wall thickness:</strong> {room.sources.wallThickness.status}. {room.sources.wallThickness.description}</li>
             <li><strong>Unknown:</strong> actual ceiling, door/window heights and sill. Retained placeholder heights are used for the outer walls and openings.</li>
-            <li><strong>Unmodeled details:</strong> unknown partition heights appear only as floor lines. Allocation boundaries close the floor area without creating a wall.</li>
-            {room.fixtures.length > 0 && <li><span className="storage-key" /> Amber areas mark inferred storage footprints; purpose and height are unconfirmed.</li>}
+            <li><strong>Closet partitions:</strong> traced recesses are shown as approximate 72-inch partitions; actual height and door construction are unknown. Allocation boundaries do not create a wall.</li>
+            {room.fixtures.length > 0 && <li><span className="storage-key" /> Inferred storage footprints have schematic cabinet doors; their purpose, orientation and height need confirmation.</li>}
             <li><strong>Furniture:</strong> {room.defaultLayout.furniture.length ? "Available only as an illustrative arrangement; assignment and bed settings are unconfirmed." : "No furnished plan available; no furniture configuration is assumed."}</li>
           </ul>
           <details className="source-details">

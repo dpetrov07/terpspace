@@ -128,6 +128,14 @@ export function validateFurnitureLayout(room: Room, items: FurniturePlacement[])
   return errors;
 }
 
+export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
+  const footprint = furnitureFootprint(candidate);
+  if (!footprintInside(room, footprint)) return false;
+  if (items.some((item) => item.id !== candidate.id && overlaps(footprint, furnitureFootprint(item), inches(1)))) return false;
+  if (room.fixtures.some((fixture) => overlaps(footprint, fixture))) return false;
+  return !room.openings.some((opening) => opening.kind === "door" && overlaps(footprint, openingRect(room, opening.id, inches(30))));
+}
+
 type LocalItem = { id: string; furnitureId: FurnitureId; x: number; z: number; rotation: number };
 function template(f: Frame, type: "single-side" | "single-corner" | "two-window", offset: number): LocalItem[] {
   const W = f.width / inches(1), z = offset;

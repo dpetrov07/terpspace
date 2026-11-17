@@ -72,6 +72,12 @@ All 18 Facilities records under 40 sq. ft. now have floor-plan-use reviews. The 
 
 Five reviewed `x123` main rooms (floors 2–6) now render their separately numbered `x123A` bathrooms in the same 3D model. Parent links are explicit in the source index. Each bathroom has a scale-derived floor and walls, a shared connecting door, and schematic sink/vanity, shower and toilet symbols. Reuse on floors 3–6 checked the native bathroom wall, door-leaf and fixture vectors and visually reviewed each source overlay; the catalog now contains 16 likely-bedroom candidates. The main-room 214.10-versus-214-sq.-ft. comparison stays separate from the bathroom 101.04-versus-78-sq.-ft. comparison. The bathroom mismatch (+29.54%) remains flagged; no geometry was fitted to reported area. Closet recesses remain in the main-room outlines, with unknown-height partitions drawn only as floor lines. **Next:** resolve the bathroom area basis/boundary discrepancy, then finish five older pending overlays and obtain independent room-use assignments.
 
+### Furniture editor and model update — 2026-11-17
+
+Current work shifts to the existing 16 room models; floor-plan extraction and catalog growth are paused. Furniture can be selected, dragged on the floor, rotated 90 degrees and reset to the chosen example layout. Invalid placements stay at the last valid position. The shared check uses the main-room polygon, existing furniture, fixture footprints and door approach areas, so irregular floors and attached bathrooms remain outside furniture placement. Orbit controls pause during a furniture drag. Edits are local to the selected room/layout and are not saved. The bed gained a mattress and pillow, the desk a shelf, and the dresser visible drawers and handles; official overall dimensions remain unchanged. Traced closet recesses now use approximate 72-inch partitions, and inferred storage footprints have schematic cabinet fronts. Their real heights, doors and use remain unverified.
+
+The `x123A` bathroom area mismatch (101.04 traced versus 78 reported), uncertain suite/auxiliary classifications, and five older pending source overlays stay documented for later work. **Next:** have a person try dragging and rotating in compact, concave and bathroom-attached rooms; adjust only concrete interaction or visual issues they find. Saving, shopping and new rooms remain deferred.
+
 ### Implementation update — 2026-11-16
 
 **Current residential pipeline correction:** Geometry samples are no longer treated as bedroom evidence. Kitchen-like 1207 is excluded and uncertain open-passage 1148 is withheld from the residential catalog. The source index independently records room-use evidence/warnings; ordinary closets are allowed, while explicit service uses and specialized fixtures block admission. Twelve likely-bedroom candidates now span floors 1–6, including nine added in this batch. No room has an officially verified bedroom/occupancy assignment.
@@ -103,11 +109,11 @@ Required for MVP:
 - [ ] One room geometry definition backed by sourced/verified measurements.
 - [x] Room rendered from structured data, not geometry hardcoded throughout JSX.
 - [ ] Correctly scaled beds, desks, dressers, door/window openings (where verified). Furniture dimensions are now sourced; desk conflict, room assignment and architectural verification remain open.
-- [ ] Select and drag movable furniture along the floor.
-- [ ] Rotate furniture in 90-degree steps.
-- [ ] Prevent placement outside walls / overlapping blocked footprints (simple 2D checks).
+- [x] Select and drag movable furniture along the floor.
+- [x] Rotate furniture in 90-degree steps.
+- [x] Prevent placement outside walls / overlapping blocked footprints (simple 2D checks).
 - [ ] Save and reload furniture arrangements locally.
-- [ ] Reset to default furniture arrangement.
+- [x] Reset to default furniture arrangement.
 - [x] Clearly show which dimensions are verified vs approximate.
 - [ ] Basic usable desktop editor and inspect mode.
 

@@ -6,7 +6,7 @@ import type { Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { RoomModel } from "./RoomModel";
 
-export function RoomViewer({ room }: { room: Room }) {
+export function RoomViewer({ room, showFurniture = true }: { room: Room; showFurniture?: boolean }) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
   return (
@@ -14,7 +14,7 @@ export function RoomViewer({ room }: { room: Room }) {
       <color attach="background" args={["#dfe3e5"]} />
       <ambientLight intensity={2} />
       <directionalLight position={[3, 6, 2]} intensity={2} />
-      <RoomModel room={room} />
+      <RoomModel room={room} showFurniture={showFurniture} />
       <OrbitControls target={[bounds.centerX, room.height * 0.36, bounds.centerZ]} enablePan enableZoom minDistance={distance * 0.5} maxDistance={distance * 3} maxPolarAngle={Math.PI / 2 - 0.05} />
     </Canvas>
   );

@@ -2,7 +2,7 @@
 
 > **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
 > **Status:** Early prototype. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
-> **Last updated:** 2026-11-16
+> **Last updated:** 2026-11-17
 >
 > **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
 
@@ -54,7 +54,17 @@ Before coding, identify actual source files for:
 
 Do **not** invent repo-specific paths or claim features are implemented until verified.
 
+### Furniture layout update — 2026-11-17
+
+All 12 likely-bedroom candidates now have an illustrative one-set default (bed, desk and dresser). Five larger shapes also offer a checked two-set example, and eleven rooms offer a mirrored one-set example. Quantities never establish occupancy. The existing room/PDF selectors continue working; furniture is initially visible and a layout selector chooses only checked examples.
+
+A small entry-relative template fitter reuses official furniture definitions and separate placement objects. It checks concave containment, solid overlaps, door approaches/swings, window spans, inferred closet access, a 30-inch main aisle/desk-front allowance and 24-inch drawer/storage access. Room 2123 needs a one-set corner arrangement; 1142 and compact rooms do not fit the current two-set template. No drag editing, saving, product catalog or optimizing planner was added. See `docs/PYON_CHEN_FURNITURE_LAYOUTS.md` for assumptions and checks. Pending source overlays remain pending; browser visual verification was skipped.
+
 ### Implementation update — 2026-11-16
+
+**Current residential pipeline correction:** Geometry samples are no longer treated as bedroom evidence. Kitchen-like 1207 is excluded and uncertain open-passage 1148 is withheld from the residential catalog. The source index independently records room-use evidence/warnings; ordinary closets are allowed, while explicit service uses and specialized fixtures block admission. Twelve likely-bedroom candidates now span floors 1–6, including nine added in this batch. No room has an officially verified bedroom/occupancy assignment.
+
+`room_pipeline.py` adds PDF/room lookup, checksum/scale checks, target-native template matching including openings, reviewed overrides for real opening differences, colored source overlays, a local review report and automatic catalog wiring. The UI selects a PDF and room, shows use evidence and an extracted footprint. Four new native selections were source-overlay reviewed; five reused candidates are vector-checked with overlay review pending. Final application checks were deferred at the user's request. See `docs/PYON_CHEN_BEDROOM_PIPELINE.md` for the corrected catalog, commands, area results and limits.
 
 Repo audit and room data extraction are complete. Phase 1 now uses a reviewed **PDF vector trace** and independent graphic scale-bar calibration. Room 2136's outer envelope is about 11 ft 3.53 in × 19 ft 9.56 in; the floor includes two drawn partition notches. Its traced area is **221.81 sq. ft.**, compared with **221 sq. ft. supplied by the user and attributed to Facilities** (+0.81 / +0.37%). The inventory value has not been independently retrieved because room inventory requires login. Area is a cross-check and never adjusts calibration or dimensions.
 
@@ -62,9 +72,13 @@ The shared renderer now uses an ordered wall loop and polygon floor, with openin
 
 A small PyMuPDF development tool exports paths, converts manually reviewed traces to metric data, and compares selected translated boundary segments. Fifteen room outlines (floor prefixes 2–6 with suffixes 136, 138 and 142) have matching uninterrupted footprint segments in the drawings; this is not an occupancy map or proof of matching openings. Other similar shapes remain separate. First-floor printed area labels are recorded independently; no corresponding room-area labels were observed on floors 2–6. The additional ground-floor PDF is also noted.
 
-**Phase 1 remains in progress:** no architectural measurement is field verified. Current priority is to strengthen the room/area provenance and review one distinct second trace before furniture editing. No editor, persistence, catalog or room selector was added.
+**Phase 1 remains in progress:** no architectural measurement is field verified. Current priority is to finish deferred source-overlay/application checks, strengthen room-use/area provenance and make reviewed additions easier before furniture editing or bulk coverage. The original five-case geometry study is archived; the viewer now selects screened likely-bedroom candidates. Furniture editing, persistence and product catalogs remain unimplemented.
 
 See `docs/PYON_CHEN_PLAN_NOTES.md` for evidence and remaining uncertainties, and `docs/FLOOR_PLAN_WORKFLOW.md` for the repeatable extraction and reported-area checks.
+
+**Multi-room workflow study:** Added four reviewed path-selection traces alongside 2136. The converter joins native vector segments, splits intersections, trims dangling overruns, emits polygons/openings, and supports explicit allocation boundaries and outward doors. Those five outlines proved the geometry path, but they did not prove residential use; 1207 and 1148 are now withheld. Only 2136 retains optional illustrative furniture. First-floor comparisons: 1142 = 206.75 vs 207 sq. ft., 1207 = 249.52 vs 251, 1148 = 252.60 vs 252. Room 2103 = 148.00 with no reported area available. Calibration/coordinates were not fitted to areas. Heights and new-sample wall thicknesses are labeled placeholders. Path picking, room interpretation, openings/closures and overlay review remain manual; unattended conversion at hundreds-of-rooms scale is not proven. See `docs/PYON_CHEN_ROOM_STUDY.md`.
+
+**Furniture source update:** Official Pyon-Chen webpage and furniture PDF reviewed. `src/data/furniture.ts` now stores building-specific definitions for the adjustable lifted bed, separate PDF single-bed configuration, bunk assembly, XL/twin mattresses, desk and dresser. Metric dimensions retain original inches, per-source observations/URLs, checked date and confidence. The desk is unresolved: webpage 42 × 24 × 53 in versus PDF 42 × 26 × 56 in. The example uses the PDF dimensions with the conflict visible. General mattress thicknesses remain unknown; the PDF's 6-inch callout is limited to its lifted-bed illustration. Room placements reference definition IDs and remain illustrative. Existing meshes use the sourced bed geometry, desk/hutch and 39-inch dresser height; internal construction is schematic. See `docs/PYON_CHEN_FURNITURE_SPECS.md`. This does not confirm furniture assignment/occupancy or complete Phase 1.
 
 ---
 
@@ -76,7 +90,7 @@ Required for MVP:
 
 - [ ] One room geometry definition backed by sourced/verified measurements.
 - [x] Room rendered from structured data, not geometry hardcoded throughout JSX.
-- [ ] Correctly scaled beds, desks, dressers, door/window openings (where verified).
+- [ ] Correctly scaled beds, desks, dressers, door/window openings (where verified). Furniture dimensions are now sourced; desk conflict, room assignment and architectural verification remain open.
 - [ ] Select and drag movable furniture along the floor.
 - [ ] Rotate furniture in 90-degree steps.
 - [ ] Prevent placement outside walls / overlapping blocked footprints (simple 2D checks).
@@ -452,7 +466,7 @@ For each implementation task:
 
 ### Task 2 — verified measurement integration
 
-**Status:** In progress. Reviewed PDF vectors and scale calibration integrated, with separate reported-area checks and a documented extraction workflow. Real measurements, reported-area provenance/basis and occupancy confirmation remain unresolved. Furniture editing is deferred for the current accuracy work.
+**Status:** In progress. Reviewed PDF vectors, scale calibration and reported-area checks integrated. Official building-specific furniture dimensions, variants and source conflicts are recorded and used by the example meshes. Real architectural measurements, desk conflict, reported-area provenance/basis, room furniture assignment and occupancy remain unresolved. Furniture editing is deferred for the current accuracy work.
 
 **Goal:** Replace placeholders with documented, permitted dimensions.
 
@@ -498,6 +512,8 @@ For each implementation task:
 **Done when:** A layout survives reload and reset restores the original arrangement.
 
 ### Task 6 — second-room proof
+
+**Status:** Geometry sample proof complete. The residential catalog now gates by independent use review, with 12 likely-bedroom candidates; 1207/1148 remain excluded or uncertain research cases. Five reused source overlays and final application checks are pending. No official occupancy mapping or broad coverage claim is made.
 
 **Goal:** Verify the architecture is expandable.
 

@@ -1,0 +1,505 @@
+{
+  "notes": "Reviewed room-use and geometry index, not an official housing inventory. Only likely-bedroom entries with completed geometry review enter the viewer. RES, area and room number are not bedroom proofs.",
+  "sources": {
+    "floor_plans/pyonchen1.pdf": {
+      "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+      "page": 1,
+      "drawing": "434_1, plotted 2023-03-06",
+      "scale": {
+        "start": [
+          406.14,
+          366.9
+        ],
+        "end": [
+          526.08,
+          366.9
+        ],
+        "feet": 30
+      }
+    },
+    "floor_plans/pyonchen2.pdf": {
+      "sha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+      "page": 1,
+      "drawing": "434_2, plotted 2021-07-14",
+      "scale": {
+        "start": [
+          394.02,
+          365.22
+        ],
+        "end": [
+          521.04,
+          365.22
+        ],
+        "feet": 30
+      }
+    },
+    "floor_plans/pyonchen3.pdf": {
+      "sha256": "68d3a9191e358a56cd29fee11cfc563429a01c764c4e2ce28315b524e575f16e",
+      "page": 1,
+      "drawing": "434_3, plotted 2021-07-14",
+      "scale": {
+        "start": [
+          394.02,
+          365.22
+        ],
+        "end": [
+          521.04,
+          365.22
+        ],
+        "feet": 30
+      }
+    },
+    "floor_plans/pyonchen4.pdf": {
+      "sha256": "d13e401fbf264bbefab70afa899cfcd4ed6121861a629313bafe0495ce9e9dc1",
+      "page": 1,
+      "drawing": "434_4, plotted 2021-07-14",
+      "scale": {
+        "start": [
+          394.02,
+          365.22
+        ],
+        "end": [
+          521.04,
+          365.22
+        ],
+        "feet": 30
+      }
+    },
+    "floor_plans/pyonchen5.pdf": {
+      "sha256": "f7fad3c0caa23610e840930a367ad51eb3f524c7f21474f7c7a3152e98ed1d18",
+      "page": 1,
+      "drawing": "434_5, plotted 2021-07-14",
+      "scale": {
+        "start": [
+          394.02,
+          365.22
+        ],
+        "end": [
+          521.04,
+          365.22
+        ],
+        "feet": 30
+      }
+    },
+    "floor_plans/pyonchen6.pdf": {
+      "sha256": "293f47fcc396bfe882dd99ea4242dab2ba4731e0c3ee84afdc61f27237ad35f6",
+      "page": 1,
+      "drawing": "434_6, plotted 2021-07-14",
+      "scale": {
+        "start": [
+          394.02,
+          365.22
+        ],
+        "end": [
+          521.04,
+          365.22
+        ],
+        "feet": 30
+      }
+    }
+  },
+  "rooms": [
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2136",
+      "trace": "floor_plans/traces/pyon-chen-2136.json",
+      "description": "Reference bedroom candidate with two closet notches",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Reviewed enclosed room in repeated side-wing residential row; exterior window, one corridor door and ordinary closet recesses.",
+          "No specialized service fixtures inside selected outline. Official bedroom/occupancy mapping not available."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2103",
+      "trace": "floor_plans/traces/pyon-chen-2103.json",
+      "description": "Compact bedroom candidate with one closet notch",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Reviewed enclosed windowed room in repeated central residential row; one corridor door and ordinary closet finger.",
+          "No internal counters, plumbing or service equipment. Exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1142",
+      "trace": "floor_plans/traces/pyon-chen-1142.json",
+      "description": "Stepped bedroom candidate with exterior returns",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Printed 1142 / RES / DRF-RR / 207sf, plus enclosed room, one door, exterior window and ordinary closet layout.",
+          "RES label alone is not bedroom proof; no specialized fixture is visible inside the selected outline."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1109",
+      "trace": "floor_plans/traces/pyon-chen-1109.json",
+      "description": "Bedroom candidate with corner-column returns",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Printed 1109 / RES / DRF-RR / 146sf. Enclosed windowed room in repeated residential wing with ordinary closet partition.",
+          "Corner projections are columns, not counters. No sink, toilet or appliance run inside the selected outline."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed",
+      "geometryReviewBasis": "Selected native paths and source overlay reviewed."
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1111",
+      "trace": "floor_plans/traces/pyon-chen-1111.json",
+      "description": "Compact bedroom candidate with closet notch",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Printed 1111 / RES / DRF-RR / 147sf. Enclosed exterior-window room with corridor door and ordinary closet.",
+          "Repeated residential-wing context and absence of specialized fixtures support likely-bedroom status; no occupancy inferred."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed",
+      "geometryReviewBasis": "Selected native paths and source overlay reviewed."
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2119",
+      "trace": "floor_plans/traces/pyon-chen-2119.json",
+      "description": "Deeper bedroom candidate with asymmetric closet fingers",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed windowed room in repeated residential row, one corridor door and two ordinary closet fingers.",
+          "Sink/service symbols west of this room are outside the selected outline."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed",
+      "geometryReviewBasis": "Selected native paths and source overlay reviewed."
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2123",
+      "trace": "floor_plans/traces/pyon-chen-2123.json",
+      "description": "L-shaped bedroom candidate beside separate bathroom",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Main room 2123 is separate from bathroom 2123A; the sink and toilet lie outside this selected polygon.",
+          "Exterior window, corridor entry, ordinary wardrobe recesses and adjacent private bathroom support likely-bedroom status. Accessibility/occupancy subtype is not assigned."
+        ],
+        "warnings": [
+          "adjacent-bathroom-outside-outline",
+          "ordinary-wardrobe"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed",
+      "geometryReviewBasis": "Selected native paths and source overlay reviewed."
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2138",
+      "trace": "floor_plans/traces/pyon-chen-2138.json",
+      "description": "Reviewed translated side-wing bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed windowed room in residential row; ordinary closet recesses only.",
+          "Source label and surrounding symbols reviewed independently; geometry must match 2136 including openings."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        50.82
+      ],
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              994.44,
+              413.4
+            ],
+            [
+              994.44,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              993.9,
+              414.12
+            ],
+            [
+              993.9,
+              425.4
+            ]
+          ],
+          "notes": "Target face endpoints at y413.40/426.12 differ from literal translation. Window symbol verified in target PDF."
+        },
+        "door": {
+          "span": [
+            [
+              1078.26,
+              413.4
+            ],
+            [
+              1078.26,
+              427.56
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                1065.36,
+                414.42
+              ],
+              [
+                1078.08,
+                414.42
+              ]
+            ],
+            "hinge": [
+              1078.08,
+              414.42
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target leaf edges at y414.12 and 414.72 (paths 16221 and 16217). Centerline y414.42; no copied reference opening."
+        }
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "pending",
+      "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3103",
+      "trace": "floor_plans/traces/pyon-chen-3103.json",
+      "description": "Reviewed compact bedroom candidate, floor 3",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed windowed central-row room 3103; one corridor door, ordinary closet and no service fixtures.",
+          "Review is separate from matching the floor-2 geometry; occupancy unassigned."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "pending",
+      "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4136",
+      "trace": "floor_plans/traces/pyon-chen-4136.json",
+      "description": "Reviewed side-wing bedroom candidate, floor 4",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed windowed side-wing room 4136, one corridor door and ordinary closet recesses; no specialized fixtures inside.",
+          "Room-use review is independent of the geometry match."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "pending",
+      "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5103",
+      "trace": "floor_plans/traces/pyon-chen-5103.json",
+      "description": "Reviewed compact bedroom candidate, floor 5",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed windowed central-row room 5103 with ordinary closet, corridor door and no specialized service fixtures.",
+          "Neither floor prefix nor area alone determines use."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "pending",
+      "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6142",
+      "trace": "floor_plans/traces/pyon-chen-6142.json",
+      "description": "Reviewed side-wing bedroom candidate, floor 6",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Enclosed room 6142 with exterior window, corridor door and ordinary closets in residential row.",
+          "No internal service fixtures; use and label are reviewed separately from the translated geometry."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "pending",
+      "geometryReviewBasis": "Target vector boundary/jamb/leaf evidence checked; source-overlay review deferred by user."
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1207",
+      "trace": "floor_plans/traces/pyon-chen-1207.json",
+      "description": "Archived kitchen-like geometry study",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Long counter/casework runs, sink and specialized layout are warning signs of a kitchen/service space.",
+          "Exact official use is not established; excluded conservatively from the bedroom catalog."
+        ],
+        "warnings": [
+          "counters-and-sink"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1148",
+      "trace": "floor_plans/traces/pyon-chen-1148.json",
+      "description": "Archived uncertain open-passage geometry study",
+      "roomUse": {
+        "status": "uncertain",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Open room-allocation boundary to corridor, extensive glazing and unusual exterior egress.",
+          "Cannot establish that this is a student bedroom; retained for geometry research only."
+        ],
+        "warnings": [
+          "open-allocation-boundary",
+          "unusual-egress"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-16",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1102",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Printed LOUNGE label in the first-floor plan."
+        ],
+        "warnings": [
+          "lounge"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2123A",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Separately numbered enclosure containing a sink and toilet; not included in main room 2123."
+        ],
+        "warnings": [
+          "bathroom"
+        ]
+      },
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2204",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-11-16",
+        "evidence": [
+          "Banks of specialized appliances along the wall; likely laundry/service room, not a bedroom. Exact official use is unverified."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "reviewed"
+    }
+  ]
+}

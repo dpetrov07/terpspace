@@ -1,0 +1,157 @@
+{
+  "pdf": "floor_plans/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1207",
+  "description": "L-shaped room with column recesses",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    281,
+    86,
+    353,
+    173
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    3472,
+    3478,
+    8822,
+    8826,
+    10360,
+    10354,
+    10346,
+    8830,
+    14543,
+    14497,
+    14567,
+    14561,
+    10328,
+    10340,
+    14535,
+    6253
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          297.9,
+          93.54
+        ],
+        [
+          309.9,
+          93.54
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          337.68,
+          147.66
+        ],
+        [
+          337.68,
+          160.98
+        ]
+      ]
+    },
+    {
+      "id": "occluded-wall",
+      "span": [
+        [
+          286.2,
+          142.2
+        ],
+        [
+          286.2,
+          154.5
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "bottomInches": 0,
+      "heightInches": 80,
+      "span": [
+        [
+          337.68,
+          147.66
+        ],
+        [
+          337.68,
+          160.98
+        ]
+      ],
+      "leaf": {
+        "span": [
+          [
+            325.5,
+            160.05
+          ],
+          [
+            337.5,
+            160.05
+          ]
+        ],
+        "hinge": [
+          337.5,
+          160.05
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "bottomInches": 34,
+      "heightInches": 48,
+      "span": [
+        [
+          297.9,
+          93.54
+        ],
+        [
+          309.9,
+          93.54
+        ]
+      ]
+    }
+  ],
+  "fixtures": [],
+  "boundaryNotes": "Trace the architectural outline and column recesses, not the internal casework outlines. The sink/casework obscures part of the left wall: an explicit straight closure from (286.2,142.2) to (286.2,154.5) retains its floor area. This closure needs confirmation; cabinets/sink volumes are omitted. RES/DRF-RR is printed, but no occupancy type is established.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "reportedArea": {
+    "squareFeet": 251,
+    "provenance": "Visually transcribed 251sf label inside room 1207, drawing 434_1, page 1. Not a field measurement.",
+    "reference": "floor_plans/pyonchen1.pdf, page 1",
+    "areaBasis": "Reported drawing area; partition, built-in fixture and rounding conventions are not documented. No geometry has been fitted to this value."
+  }
+}

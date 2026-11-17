@@ -1,0 +1,40 @@
+import type { Room, SourceInfo } from "./room";
+import { inches } from "./units";
+import { pyonChenDouble } from "./pyon-chen-double";
+import { roomCatalog } from "./generated/room-catalog";
+import { createIllustrativeLayouts, type FurnitureLayout } from "../lib/furniture-layouts";
+
+function fromCatalog(entry: typeof roomCatalog[number]): Room {
+  const { geometry, notes: trace } = entry;
+  const plan = { pdf: trace.pdf, roomNumber: trace.roomLabel };
+  if (trace.roomLabel === "2136" && trace.pdf === "floor_plans/pyonchen2.pdf") {
+    return { ...pyonChenDouble, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview };
+  }
+  const planSource: SourceInfo = {
+    status: "estimated", reference: `${trace.pdf}, page 1, drawing ${trace.drawing}, room ${trace.roomLabel}`,
+    description: trace.boundaryNotes,
+  };
+  const verticalSource: SourceInfo = { status: "placeholder", description: trace.limitations };
+  return {
+    id: `pyon-chen-${trace.roomLabel}-outline`, name: `Pyon-Chen · Room ${trace.roomLabel}`, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
+    height: inches(96), walls: geometry.walls,
+    sources: {
+      footprint: planSource, height: verticalSource,
+      wallThickness: { status: "placeholder", description: "Uniform 3-inch visualization thickness; wall-face positions come from vectors but thicknesses have not been measured for this sample." },
+    },
+    openings: geometry.openings.map((opening) => ({ ...opening, planSource, verticalSource })),
+    fixtures: geometry.fixtures.map((fixture) => ({ ...fixture, source: planSource })),
+    defaultLayout: { source: { status: "placeholder", description: "No furnished plan is available. Furniture configuration, quantities and occupancy are unassigned." }, furniture: [] },
+    reportedArea: geometry.reportedArea ? {
+      squareFeet: geometry.reportedArea.squareFeet,
+      source: { status: "reported", reference: geometry.reportedArea.reference, description: `${geometry.reportedArea.provenance} ${geometry.reportedArea.areaBasis}` },
+    } : undefined,
+  };
+}
+
+export const layoutsByRoom: Record<string, FurnitureLayout[]> = {};
+export const rooms: Room[] = roomCatalog.map(fromCatalog).map((room) => {
+  const layouts = createIllustrativeLayouts(room);
+  layoutsByRoom[room.id] = layouts;
+  return { ...room, defaultLayout: { source: layouts[0].source, furniture: layouts[0].furniture } };
+});

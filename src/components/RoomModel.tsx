@@ -1,10 +1,10 @@
 import type { Opening, Room, Wall } from "@/data/room";
-import { furniture } from "@/data/furniture";
+import { furniture, type FurnitureId } from "@/data/furniture";
 import { Shape, Vector2 } from "three";
 import { inches } from "@/data/units";
 
 function WallModel({ room, wall }: { room: Room; wall: Wall }) {
-  if (wall.height === null) return null;
+  if (wall.height === null || wall.kind === "allocation") return null;
   const height = wall.height ?? room.height;
   const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z;
   const length = Math.hypot(dx, dz);
@@ -64,51 +64,84 @@ function OpeningModel({ opening }: { opening: Opening }) {
   );
 }
 
-function FurnitureModel({ kind }: { kind: keyof typeof furniture }) {
-  const { length, depth, height } = furniture[kind];
-  if (kind === "bed") {
+function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
+  const item = furniture[furnitureId];
+  const { length, depth, height } = item.dimensions;
+  const trim = inches(2); // Schematic timber/panel thickness, not a published measurement.
+  if (item.category === "bed" && height !== null && item.measurements.supportHeight !== undefined) {
+    const support = item.measurements.supportHeight;
+    const mattress = item.mattressId ? furniture[item.mattressId as FurnitureId] : undefined;
+    const mattressThickness = item.measurements.illustratedMattressThickness;
     return (
       <group>
-        <mesh position={[0, inches(13), 0]}>
-          <boxGeometry args={[length, inches(6), depth]} />
+        <mesh position={[0, support - trim / 2, 0]}>
+          <boxGeometry args={[length - trim * 2, trim, depth - trim * 2]} />
           <meshStandardMaterial color="#92765a" />
         </mesh>
-        <mesh position={[0, inches(19), 0]}>
-          <boxGeometry args={[length - inches(3), inches(6), depth - inches(3)]} />
-          <meshStandardMaterial color="#ddd9cd" />
+        {[-1, 1].flatMap((end) => [-1, 1].map((side) => {
+          const postHeight = end === 1 ? height : item.measurements.footboardHeight ?? height;
+          return (
+            <mesh key={`${end}-${side}`} position={[end * (length / 2 - trim / 2), postHeight / 2, side * (depth / 2 - trim / 2)]}>
+              <boxGeometry args={[trim, postHeight, trim]} />
+              <meshStandardMaterial color="#917255" />
+            </mesh>
+          );
+        }))}
+        {mattress && mattressThickness !== undefined && (
+          <mesh position={[0, support + mattressThickness / 2, 0]}>
+            <boxGeometry args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} />
+            <meshStandardMaterial color="#ddd9cd" />
+          </mesh>
+        )}
+      </group>
+    );
+  }
+  if (item.category === "desk" && height !== null && item.measurements.worktopHeight !== undefined && item.measurements.hutchHeight !== undefined && item.measurements.hutchDepth !== undefined) {
+    const worktop = item.measurements.worktopHeight;
+    const hutchHeight = item.measurements.hutchHeight;
+    const hutchDepth = item.measurements.hutchDepth;
+    return (
+      <group>
+        <mesh position={[0, worktop - trim / 2, 0]}>
+          <boxGeometry args={[length, trim, depth]} />
+          <meshStandardMaterial color="#bb9167" />
         </mesh>
-        <mesh position={[length / 2 - inches(1), height / 2, 0]}>
-          <boxGeometry args={[inches(2), height, depth]} />
-          <meshStandardMaterial color="#917255" />
+        {[-1, 1].map((side) => (
+          <group key={side}>
+            <mesh position={[side * (length / 2 - trim / 2), (worktop - trim) / 2, 0]}>
+              <boxGeometry args={[trim, worktop - trim, depth]} />
+              <meshStandardMaterial color="#a67c57" />
+            </mesh>
+            <mesh position={[side * (length / 2 - trim / 2), worktop + hutchHeight / 2, -depth / 2 + hutchDepth / 2]}>
+              <boxGeometry args={[trim, hutchHeight, hutchDepth]} />
+              <meshStandardMaterial color="#a67c57" />
+            </mesh>
+          </group>
+        ))}
+        <mesh position={[0, height - trim / 2, -depth / 2 + hutchDepth / 2]}>
+          <boxGeometry args={[length, trim, hutchDepth]} />
+          <meshStandardMaterial color="#bb9167" />
         </mesh>
       </group>
     );
   }
-  if (kind === "desk") {
+  if (height === null) {
     return (
-      <group>
-        <mesh position={[0, height - inches(1), 0]}>
-          <boxGeometry args={[length, inches(2), depth]} />
-          <meshStandardMaterial color="#bb9167" />
-        </mesh>
-        {[-1, 1].flatMap((x) => [-1, 1].map((z) => (
-          <mesh key={`${x}-${z}`} position={[x * (length / 2 - inches(1)), (height - inches(2)) / 2, z * (depth / 2 - inches(1))]}>
-            <boxGeometry args={[inches(2), height - inches(2), inches(2)]} />
-            <meshStandardMaterial color="#373e43" />
-          </mesh>
-        )))}
-      </group>
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+        <planeGeometry args={[length, depth]} />
+        <meshStandardMaterial color="#ddd9cd" />
+      </mesh>
     );
   }
   return (
     <mesh position={[0, height / 2, 0]}>
       <boxGeometry args={[length, height, depth]} />
-      <meshStandardMaterial color="#a67c57" />
+      <meshStandardMaterial color="#a67c57" wireframe={item.category === "bunk-bed"} />
     </mesh>
   );
 }
 
-export function RoomModel({ room }: { room: Room }) {
+export function RoomModel({ room, showFurniture = true }: { room: Room; showFurniture?: boolean }) {
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   return (
     <group>
@@ -123,9 +156,9 @@ export function RoomModel({ room }: { room: Room }) {
           <meshBasicMaterial color="#d9a54b" transparent opacity={0.8} />
         </mesh>
       ))}
-      {room.defaultLayout.furniture.map((item) => (
+      {showFurniture && room.defaultLayout.furniture.map((item) => (
         <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]}>
-          <FurnitureModel kind={item.kind} />
+          <FurnitureModel furnitureId={item.furnitureId} />
         </group>
       ))}
     </group>

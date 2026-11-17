@@ -35,17 +35,7 @@ export const pyonChenDouble: Room = {
     source: { status: "reported", reference: geometry.reportedArea.reference, description: geometry.reportedArea.provenance + " " + geometry.reportedArea.areaBasis },
   } : undefined,
   defaultLayout: {
-    source: {
-      status: "placeholder",
-      description: "Illustrative two-person arrangement, not shown in the plans. Desks moved away from apparent storage footprints; all furniture positions need confirmation.",
-    },
-    furniture: [
-      { id: "bed-left", kind: "bed", x: inches(-47), z: inches(-64), rotation: 90 },
-      { id: "bed-right", kind: "bed", x: inches(47), z: inches(-64), rotation: 90 },
-      { id: "desk-left", kind: "desk", x: inches(-54), z: inches(54), rotation: 90 },
-      { id: "desk-right", kind: "desk", x: inches(54), z: inches(54), rotation: 90 },
-      { id: "dresser-left", kind: "dresser", x: inches(-54), z: inches(5), rotation: 90 },
-      { id: "dresser-right", kind: "dresser", x: inches(54), z: inches(5), rotation: 90 },
-    ],
+    source: { status: "placeholder", description: "Illustrative layouts are attached separately by the room catalog; no official arrangement is known." },
+    furniture: [],
   },
 };

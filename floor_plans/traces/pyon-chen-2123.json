@@ -1,0 +1,184 @@
+{
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "sha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+  "page": 1,
+  "drawing": "434_2, plotted 2021-07-14",
+  "roomLabel": "2123",
+  "description": "L-shaped bedroom candidate beside separately numbered bathroom",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    1046,
+    68,
+    1125,
+    165
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    6900,
+    6908,
+    11816,
+    {
+      "path": 7281,
+      "heightUnknown": true
+    },
+    {
+      "path": 9597,
+      "heightUnknown": true
+    },
+    {
+      "path": 9595,
+      "heightUnknown": true
+    },
+    7289,
+    {
+      "path": 9605,
+      "heightUnknown": true
+    },
+    {
+      "path": 9607,
+      "heightUnknown": true
+    },
+    {
+      "path": 9603,
+      "heightUnknown": true
+    },
+    12364,
+    12370,
+    5039,
+    5043,
+    6988
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ]
+    },
+    {
+      "id": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "spanPath": 16894,
+        "hinge": [
+          1051.8,
+          159.42
+        ]
+      }
+    },
+    {
+      "id": "bathroom-door",
+      "kind": "door",
+      "wallId": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "spanPath": 18540,
+        "hinge": [
+          1078.92,
+          156.84
+        ],
+        "openAngleDegrees": -90
+      }
+    }
+  ],
+  "fixtures": [],
+  "boundaryNotes": "Extract only main room 2123; the sink and toilet in separately numbered bathroom 2123A are outside this polygon. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Bathroom-adjacent evidence is distinct from a sink/toilet inside the selected room. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted."
+}

@@ -11,10 +11,11 @@ Reviewed 2026-11-16. **The earlier raster-derived measurements below are superse
 - `src/data/room-geometry.ts`: bounds and polygon area derived from the wall loop.
 - `src/components/RoomModel.tsx`: polygon floor and wall segments with openings; no four-wall assumption. Unknown storage partition heights are not extruded.
 - `src/components/RoomViewer.tsx`: canvas, lighting, orbit/pan/zoom and camera framing from bounds.
-- `src/app/page.tsx`: estimates, unknowns, illustrative items and reported-area comparison.
+- `src/data/rooms.ts`: consumes the automatically generated, room-use-screened catalog; layouts are empty where furnishings are unknown.
+- `src/app/page.tsx`: room selector, estimates, unknowns, optional illustrative items and reported-area comparison.
 - `scripts/plan_geometry.py`: thin PyMuPDF inspection/conversion utility, not an automatic room recognizer.
 
-No room selector, furniture editing, persistence or catalog has been added.
+The selector now offers 12 screened likely-bedroom candidates, with room-use evidence kept separate from geometry matches. Kitchen-like 1207 and uncertain 1148 are excluded from that catalog. See [the multi-room study](PYON_CHEN_ROOM_STUDY.md) for the four added path-selection traces, area comparisons and remaining manual work. Furniture editing, persistence and catalogs remain unimplemented.
 
 ## Documents and area labels
 
@@ -62,7 +63,7 @@ The selected coordinates and observed path indices are stored in the trace. Indi
 | Storage footprints | 26 × 36 in each | **26.02 × 36.05 in** each, outside the partition strips | Storage/wardrobe function is inferred; fixtures remain amber floor markers. |
 | Wall face separation | Uniform 3 in placeholder | Exterior about **10.37 in**, side/corridor **8.50 in**, partition strips **4.93 in** | Scale estimates of selected face separations, not verified wall assembly details. |
 | Ceiling / opening heights | Prototype values | Retained 8 ft ceiling, 80 in door, 34 in sill and 48 in window | Unknown; explicit visualization placeholders. |
-| Furniture | Prototype dimensions and layout | Retained illustrative arrangement | No furnished plan or room-specific furniture schedule; not verified for 2136. |
+| Furniture | Prototype dimensions and layout | Published UMD specifications now drive selected example meshes; see [furniture source audit](PYON_CHEN_FURNITURE_SPECS.md) | Desk sources conflict; no room-specific furniture assignment or arrangement is verified for 2136. |
 
 No architectural dimension is marked `verified`. The confirmed document observations are the room labels, drawn lines/swing symbols, scale-bar labels and first-floor printed area labels. Their physical interpretation still needs confirmation.
 
@@ -104,10 +105,10 @@ All 12 boundary vertices are present as drawn endpoints; the two interrupted doo
 - **2140**: width 47.76 points, about 0.17 inches narrower. This could be drawing quantization, but it is not an exact coordinate match.
 - **2137 and 2139**, across the corridor: side-face spans are respectively 47.46 and 47.10 points, versus 47.82. They also have mirrored entry/storage arrangements. Do not apply a simple mirror of 2136 without tracing them.
 - **2103**, a central-wing example: outer envelope about 43.56 × 61.26 points (roughly 10.29 × 14.47 ft). This is a clearly different footprint family; no occupancy is assigned.
-- **2148/end-room outlines** and first-floor large/shared spaces have jogs or other differences. They need separate reviewed traces. The shared polygon renderer can represent simple concave outlines, but these rooms have not been integrated.
+- **2148/end-room outlines** and first-floor large/shared spaces have jogs or other differences. Separate traces are required. The new study integrates first-floor 1148 as an end/corner case; no floor-2 2148 mapping is inferred.
 - First-floor rooms have their own calibration, a newer drawing date and local projections; do not treat the floor-2 equivalence list as applicable to floor 1.
 
-The official [Residential Facilities page](https://drf.umd.edu/facilities/residence-halls-communities/pyon-chen-hall) describes singles and doubles at building level and warns that room dimensions are approximate. It does not establish the occupancy of 2136. Its published furniture dimensions provide a useful later source; the current illustrative furniture remains explicitly unverified for this room.
+The official [Residential Facilities page](https://drf.umd.edu/facilities/residence-halls-communities/pyon-chen-hall) describes singles and doubles at building level and warns that room dimensions are approximate. It does not establish the occupancy of 2136. Its furniture dimensions and linked PDF have now been integrated into the shared definitions; see [the furniture source audit](PYON_CHEN_FURNITURE_SPECS.md). Published dimensions do not establish room-specific furniture assignment or arrangement.
 
 ## Data and workflow decisions
 
@@ -122,6 +123,8 @@ See [the repeatable extraction workflow](FLOOR_PLAN_WORKFLOW.md) for inspection,
 3. Verify selected wall faces, clear dimensions, ceiling/opening heights and sill height on site or from dimensioned drawings.
 4. Confirm storage function, partition height and usable dimensions; check any omitted projections.
 5. Verify room-specific furniture, heights and arrangement.
-6. Review another distinct footprint with the same workflow before adding a room selector.
+6. Improve source-path selection and expand independent checks before attempting bulk coverage; five distinct sample outlines and the selector are now implemented.
 
 Phase 1 remains **in progress**. Vector precision and a close reported-area check improve confidence in the extraction process without establishing verified physical dimensions.
+
+Current room-use corrections, nine additional candidates and pending reviews are documented in [the bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md). The five-case geometry study is not evidence that all five spaces are bedrooms.

@@ -13,6 +13,91 @@ def area(points):
     return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1])) / 2
 
 
+def selected_boundary(trace, scale, page, drawings):
+    """Join reviewed straight paths; split intersections and remove dangling overruns."""
+    segments = []
+    for selection in trace['boundaryPaths']:
+        spec = {'path': selection} if isinstance(selection, int) else selection
+        items = drawings[spec['path']]['items']
+        if 'items' in spec:
+            items = [items[i] for i in spec['items']]
+        for item in items:
+            if item[0] != 'l':
+                raise ValueError('Select straight wall paths only; annotate curves separately')
+            points = [p * page.rotation_matrix for p in item[1:3]]
+            segments.append((tuple((round(p.x, 2), round(p.y, 2)) for p in points),
+                             {**spec, 'id': spec.get('id', f"path-{spec['path']}")}))
+    for bridge in trace.get('boundaryBridges', []):
+        segments.append((tuple(tuple(p) for p in bridge['span']), bridge))
+
+    def cross(a, b):
+        return a[0] * b[1] - a[1] * b[0]
+
+    def subtract(a, b):
+        return (a[0] - b[0], a[1] - b[1])
+
+    cuts = [{a, b} for (a, b), _ in segments]
+    for i, ((a, b), _) in enumerate(segments):
+        r = subtract(b, a)
+        for j in range(i + 1, len(segments)):
+            (c, d), _ = segments[j]
+            s = subtract(d, c)
+            denominator = cross(r, s)
+            if abs(denominator) < 1e-8:
+                continue
+            t = cross(subtract(c, a), s) / denominator
+            u = cross(subtract(c, a), r) / denominator
+            if -1e-7 <= t <= 1 + 1e-7 and -1e-7 <= u <= 1 + 1e-7:
+                p = (round(a[0] + t * r[0], 2), round(a[1] + t * r[1], 2))
+                cuts[i].add(p)
+                cuts[j].add(p)
+    edges = {}
+    for ((a, _), spec), points in zip(segments, cuts):
+        ordered = sorted(points, key=lambda p: math.dist(a, p))
+        for start, end in zip(ordered, ordered[1:]):
+            edges[tuple(sorted((start, end)))] = spec
+    total = len(edges)
+    while True:
+        adjacency = {}
+        for a, b in edges:
+            adjacency.setdefault(a, []).append(b)
+            adjacency.setdefault(b, []).append(a)
+        dangling = {p for p, neighbours in adjacency.items() if len(neighbours) == 1}
+        if not dangling:
+            break
+        edges = {edge: spec for edge, spec in edges.items() if not dangling.intersection(edge)}
+    if not edges or any(len(v) != 2 for v in adjacency.values()):
+        raise ValueError('Selected paths do not form a simple closed loop; review gaps/branches')
+    first = min(adjacency)
+    loop = [first]
+    previous, current = None, first
+    while True:
+        nxt = next(p for p in adjacency[current] if p != previous)
+        if nxt == first:
+            break
+        loop.append(nxt)
+        previous, current = current, nxt
+    if len(loop) != len(edges):
+        raise ValueError('Multiple loops selected; review the candidate paths')
+    axes = trace['axes']
+    transformed = [[x * axes[k][0] + y * axes[k][1] for k in ['x', 'z']] for x, y in loop]
+    if area(transformed) < 0:
+        loop.reverse()
+    boundary, used_ids = [], set()
+    for start, end in zip(loop, loop[1:] + loop[:1]):
+        spec = edges[tuple(sorted((start, end)))]
+        wall_id = spec['id']
+        if wall_id in used_ids:
+            wall_id = f'{wall_id}-{len(boundary)}'
+        used_ids.add(wall_id)
+        boundary.append({'wallId': wall_id, 'point': list(start),
+                         'thicknessPoints': spec.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale),
+                         **({'heightUnknown': True} if spec.get('heightUnknown') else {}),
+                         **({'kind': 'allocation'} if spec.get('kind') == 'allocation' else {})})
+    print(f'Joined {len(segments)} selected segments into {len(boundary)} edges; pruned {total - len(edges)} overrun pieces')
+    return boundary
+
+
 def inspect(args):
     page = fitz.open(args.pdf)[args.page - 1]
     crop = fitz.Rect(args.crop) if args.crop else page.rect
@@ -53,7 +138,22 @@ def convert(args):
         raise ValueError('PDF has changed: review the trace before regenerating')
     a, b = trace['scale']['start'], trace['scale']['end']
     scale = trace['scale']['feet'] * 0.3048 / math.dist(a, b)
+    page = fitz.open(pdf)[trace['page'] - 1]
+    drawings = page.get_drawings()
+    if 'boundaryPaths' in trace:
+        trace['boundary'] = selected_boundary(trace, scale, page, drawings)
+    if 'origin' not in trace:
+        xs, ys = zip(*(v['point'] for v in trace['boundary']))
+        trace['origin'] = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2]
     origin = trace['origin']
+
+    def span(spec):
+        if 'spanPath' not in spec:
+            return spec['span']
+        items = drawings[spec['spanPath']]['items']
+        if len(items) != 1 or items[0][0] != 'l':
+            raise ValueError('spanPath must select a single straight vector segment')
+        return [[p.x, p.y] for p in (v * page.rotation_matrix for v in items[0][1:3])]
 
     def point(p):
         # Explicit basis vectors support rotation/reflection without room-specific code.
@@ -68,7 +168,8 @@ def convert(args):
     for i, v in enumerate(trace['boundary']):
         walls.append({'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
                       'thickness': round(v['thicknessPoints'] * scale, 6),
-                      **({'height': None} if v.get('heightUnknown') else {})})
+                      **({'height': None} if v.get('heightUnknown') else {}),
+                      **({'kind': 'allocation'} if v.get('kind') == 'allocation' else {})})
     by_id = {w['id']: w for w in walls}
     openings = []
     for o in trace['openings']:
@@ -80,7 +181,7 @@ def convert(args):
             p = point(p)
             return ((p['x'] - start['x']) * (end['x'] - start['x']) + (p['z'] - start['z']) * (end['z'] - start['z'])) / length
 
-        offsets = sorted(along(p) for p in o['span'])
+        offsets = sorted(along(p) for p in span(o))
         if not (0 <= offsets[0] < offsets[1] <= length + 1e-5):
             raise ValueError(f"Opening {o['id']} falls outside its wall")
         opening = {'id': o['id'], 'kind': o['kind'], 'wallId': o['wallId'],
@@ -88,9 +189,10 @@ def convert(args):
                    'bottom': o['bottomInches'] * 0.0254, 'height': o['heightInches'] * 0.0254}
         if 'leaf' in o:
             leaf = o['leaf']
-            opening['doorLeaf'] = {'width': round(math.dist(*leaf['span']) * scale, 6),
+            opening['doorLeaf'] = {'width': round(math.dist(*span(leaf)) * scale, 6),
                                    'hingeOffset': round(along(leaf['hinge']), 6),
-                                   'extendsTowardStart': leaf['extendsTowardStart'], 'openAngleDegrees': 90}
+                                   'extendsTowardStart': leaf.get('extendsTowardStart', along(leaf['hinge']) > sum(offsets) / 2),
+                                   'openAngleDegrees': leaf.get('openAngleDegrees', 90)}
         if 'innerSpan' in o:
             opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)
         openings.append(opening)
@@ -118,14 +220,25 @@ def convert(args):
                       'import type { PlanGeometry } from "../room";\n\n'
                       'export const geometry: PlanGeometry = ' + json.dumps(geometry, indent=2) + ';\n')
     if args.preview:
-        page = fitz.open(pdf)[trace['page'] - 1]
+        source_edges = {}
         for v, nxt in zip(trace['boundary'], trace['boundary'][1:] + trace['boundary'][:1]):
+            source_edges[v['wallId']] = (v['point'], nxt['point'])
             page.draw_line(fitz.Point(v['point']) * page.derotation_matrix,
-                           fitz.Point(nxt['point']) * page.derotation_matrix, color=(0, 0.6, 0.25), width=0.25)
+                           fitz.Point(nxt['point']) * page.derotation_matrix,
+                           color=(0.5, 0.5, 0.5) if v.get('kind') == 'allocation' else (0, 0.6, 0.25),
+                           dashes='[2 2]' if v.get('kind') == 'allocation' else None, width=0.25)
+        for opening in openings:
+            a, b = source_edges[opening['wallId']]
+            length = math.dist(a, b) * scale
+            points = [fitz.Point([a[i] + (b[i] - a[i]) * offset / length for i in (0, 1)])
+                      for offset in (opening['offset'] - opening['width'] / 2, opening['offset'] + opening['width'] / 2)]
+            page.draw_line(*(p * page.derotation_matrix for p in points),
+                           color=(0.9, 0.4, 0) if opening['kind'] == 'door' else (0, 0.35, 0.95), width=0.5)
         Path(args.preview).parent.mkdir(parents=True, exist_ok=True)
         page.get_pixmap(matrix=fitz.Matrix(8, 8), clip=fitz.Rect(trace['crop'])).save(args.preview)
     print(json.dumps(report, indent=2))
     print(f'Wrote {output}')
+    return geometry
 
 
 def compare(args):
@@ -154,22 +267,23 @@ def compare(args):
     print('Footprint evidence only; review openings, scale calibration, room labels, and occupancy separately.')
 
 
-parser = argparse.ArgumentParser(description=__doc__)
-sub = parser.add_subparsers(dest='command', required=True)
-i = sub.add_parser('inspect', help='Export visible vector coordinates and a reference crop; no room recognition')
-i.add_argument('pdf')
-i.add_argument('--page', type=int, default=1)
-i.add_argument('--crop', nargs=4, type=float)
-i.add_argument('--min-length', type=float, default=2)
-i.add_argument('--out', required=True)
-i.set_defaults(run=inspect)
-c = sub.add_parser('convert', help='Convert a reviewed trace to metric TypeScript data; no automatic tracing')
-c.add_argument('trace')
-c.add_argument('--out', required=True)
-c.add_argument('--preview', help='PNG showing the selected boundary over the source drawing')
-c.set_defaults(run=convert)
-g = sub.add_parser('compare', help='Check a manually selected group against translated reference boundary segments')
-g.add_argument('group')
-g.set_defaults(run=compare)
-args = parser.parse_args()
-args.run(args)
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='command', required=True)
+    i = sub.add_parser('inspect', help='Export visible vector coordinates and a reference crop; no room recognition')
+    i.add_argument('pdf')
+    i.add_argument('--page', type=int, default=1)
+    i.add_argument('--crop', nargs=4, type=float)
+    i.add_argument('--min-length', type=float, default=2)
+    i.add_argument('--out', required=True)
+    i.set_defaults(run=inspect)
+    c = sub.add_parser('convert', help='Convert a reviewed trace to metric TypeScript data; no automatic tracing')
+    c.add_argument('trace')
+    c.add_argument('--out', required=True)
+    c.add_argument('--preview', help='PNG showing the selected boundary over the source drawing')
+    c.set_defaults(run=convert)
+    g = sub.add_parser('compare', help='Check a manually selected group against translated reference boundary segments')
+    g.add_argument('group')
+    g.set_defaults(run=compare)
+    args = parser.parse_args()
+    args.run(args)

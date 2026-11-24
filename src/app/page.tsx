@@ -28,6 +28,7 @@ export default function Home() {
   const room = { ...definition, defaultLayout: { source: layout.source, furniture: placements } };
   const floor = room.plan!.roomNumber[0];
   const floorRooms = rooms.filter((candidate) => candidate.plan?.roomNumber.startsWith(floor)).sort((a, b) => a.plan!.roomNumber.localeCompare(b.plan!.roomNumber));
+  const roomGroups = [...new Set(floorRooms.map((candidate) => candidate.plan!.roomNumber.slice(0, 2)))];
   const modeled = new Set(rooms.map((candidate) => candidate.plan?.roomNumber));
   const unavailable = Object.keys(areas).filter((number) => number.startsWith(floor) && !modeled.has(number));
   const bounds = roomBounds(room);
@@ -64,7 +65,9 @@ export default function Home() {
         </select>
         <label htmlFor="room-select">Room</label>
         <select id="room-select" value={roomId} onChange={(event) => changeRoom(event.target.value)}>
-          {floorRooms.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.plan?.roomNumber}</option>)}
+          {roomGroups.map((group) => <optgroup key={group} label={`${group}00–${group}99`}>
+            {floorRooms.filter((candidate) => candidate.plan!.roomNumber.startsWith(group)).map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.plan?.roomNumber}</option>)}
+          </optgroup>)}
         </select>
         <span className="room-count">{floorRooms.length} modeled on this floor</span>
         <label htmlFor="layout-select">Starting layout</label>

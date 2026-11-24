@@ -1,0 +1,261 @@
+{
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "sha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+  "page": 1,
+  "drawing": "434_2, plotted 2021-07-14",
+  "roomLabel": "2227",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down; page rotation already applied.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "origin": [
+    81.33,
+    317.67
+  ],
+  "axes": {
+    "x": [
+      0,
+      1
+    ],
+    "z": [
+      1,
+      0
+    ]
+  },
+  "crop": [
+    32.98,
+    288.7,
+    130.98,
+    346.7
+  ],
+  "boundary": [
+    {
+      "wallId": "exterior",
+      "point": [
+        39.42,
+        294.72
+      ],
+      "thicknessPoints": 3.66
+    },
+    {
+      "wallId": "side-right",
+      "point": [
+        39.42,
+        341.4
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-right-inner",
+      "point": [
+        108.78,
+        341.4
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-tip",
+      "point": [
+        108.78,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-outer",
+      "point": [
+        110.52,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "entry-right",
+      "point": [
+        110.52,
+        341.4
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        123.24,
+        341.4
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        123.24,
+        294.72
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-left-outer",
+      "point": [
+        110.52,
+        294.72
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-tip",
+      "point": [
+        110.52,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-inner",
+      "point": [
+        108.78,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "side-left",
+      "point": [
+        108.78,
+        294.72
+      ],
+      "thicknessPoints": 3
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "exterior",
+      "span": [
+        [
+          39.42,
+          311.82
+        ],
+        [
+          39.24,
+          323.82
+        ]
+      ],
+      "innerSpan": [
+        [
+          38.16,
+          312.54
+        ],
+        [
+          38.16,
+          323.82
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48,
+      "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          123.24,
+          311.1
+        ],
+        [
+          123.06,
+          324.54
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "span": [
+          [
+            110.34,
+            311.82
+          ],
+          [
+            123.06,
+            311.82
+          ]
+        ],
+        "hinge": [
+          123.06,
+          311.82
+        ],
+        "extendsTowardStart": true
+      },
+      "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "storage-left",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          110.52,
+          294.72
+        ],
+        [
+          123.24,
+          303.42
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "storage-right",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          110.52,
+          332.88
+        ],
+        [
+          123.24,
+          341.4
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "derivation": {
+    "template": "floor_plans/traces/pyon-chen-2231.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      -102.12
+    ],
+    "boundarySegmentsMatched": 10,
+    "openingFeatureSegmentsMatched": 4,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 2
+  },
+  "reportedArea": {
+    "squareFeet": 219,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

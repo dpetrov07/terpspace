@@ -57,6 +57,106 @@ import { geometry as geometry54 } from "./pyon-chen-3139";
 import { geometry as geometry55 } from "./pyon-chen-4139";
 import { geometry as geometry56 } from "./pyon-chen-5139";
 import { geometry as geometry57 } from "./pyon-chen-6139";
+import { geometry as geometry58 } from "./pyon-chen-2105";
+import { geometry as geometry59 } from "./pyon-chen-2107";
+import { geometry as geometry60 } from "./pyon-chen-2109";
+import { geometry as geometry61 } from "./pyon-chen-2121";
+import { geometry as geometry62 } from "./pyon-chen-2135";
+import { geometry as geometry63 } from "./pyon-chen-2141";
+import { geometry as geometry64 } from "./pyon-chen-2143";
+import { geometry as geometry65 } from "./pyon-chen-2145";
+import { geometry as geometry66 } from "./pyon-chen-2229";
+import { geometry as geometry67 } from "./pyon-chen-3105";
+import { geometry as geometry68 } from "./pyon-chen-3107";
+import { geometry as geometry69 } from "./pyon-chen-3109";
+import { geometry as geometry70 } from "./pyon-chen-3121";
+import { geometry as geometry71 } from "./pyon-chen-3135";
+import { geometry as geometry72 } from "./pyon-chen-3141";
+import { geometry as geometry73 } from "./pyon-chen-3143";
+import { geometry as geometry74 } from "./pyon-chen-3145";
+import { geometry as geometry75 } from "./pyon-chen-3229";
+import { geometry as geometry76 } from "./pyon-chen-4105";
+import { geometry as geometry77 } from "./pyon-chen-4107";
+import { geometry as geometry78 } from "./pyon-chen-4109";
+import { geometry as geometry79 } from "./pyon-chen-4121";
+import { geometry as geometry80 } from "./pyon-chen-4135";
+import { geometry as geometry81 } from "./pyon-chen-4141";
+import { geometry as geometry82 } from "./pyon-chen-4143";
+import { geometry as geometry83 } from "./pyon-chen-4145";
+import { geometry as geometry84 } from "./pyon-chen-4229";
+import { geometry as geometry85 } from "./pyon-chen-5105";
+import { geometry as geometry86 } from "./pyon-chen-5107";
+import { geometry as geometry87 } from "./pyon-chen-5109";
+import { geometry as geometry88 } from "./pyon-chen-5121";
+import { geometry as geometry89 } from "./pyon-chen-5135";
+import { geometry as geometry90 } from "./pyon-chen-5141";
+import { geometry as geometry91 } from "./pyon-chen-5143";
+import { geometry as geometry92 } from "./pyon-chen-5145";
+import { geometry as geometry93 } from "./pyon-chen-5229";
+import { geometry as geometry94 } from "./pyon-chen-6105";
+import { geometry as geometry95 } from "./pyon-chen-6107";
+import { geometry as geometry96 } from "./pyon-chen-6109";
+import { geometry as geometry97 } from "./pyon-chen-6121";
+import { geometry as geometry98 } from "./pyon-chen-6135";
+import { geometry as geometry99 } from "./pyon-chen-6141";
+import { geometry as geometry100 } from "./pyon-chen-6143";
+import { geometry as geometry101 } from "./pyon-chen-6145";
+import { geometry as geometry102 } from "./pyon-chen-6229";
+import { geometry as geometry103 } from "./pyon-chen-2111";
+import { geometry as geometry104 } from "./pyon-chen-2213";
+import { geometry as geometry105 } from "./pyon-chen-2226";
+import { geometry as geometry106 } from "./pyon-chen-3111";
+import { geometry as geometry107 } from "./pyon-chen-3213";
+import { geometry as geometry108 } from "./pyon-chen-3226";
+import { geometry as geometry109 } from "./pyon-chen-4111";
+import { geometry as geometry110 } from "./pyon-chen-4213";
+import { geometry as geometry111 } from "./pyon-chen-4226";
+import { geometry as geometry112 } from "./pyon-chen-5111";
+import { geometry as geometry113 } from "./pyon-chen-5213";
+import { geometry as geometry114 } from "./pyon-chen-5226";
+import { geometry as geometry115 } from "./pyon-chen-6111";
+import { geometry as geometry116 } from "./pyon-chen-6213";
+import { geometry as geometry117 } from "./pyon-chen-6226";
+import { geometry as geometry118 } from "./pyon-chen-2209";
+import { geometry as geometry119 } from "./pyon-chen-2211";
+import { geometry as geometry120 } from "./pyon-chen-2227";
+import { geometry as geometry121 } from "./pyon-chen-2228";
+import { geometry as geometry122 } from "./pyon-chen-2230";
+import { geometry as geometry123 } from "./pyon-chen-2232";
+import { geometry as geometry124 } from "./pyon-chen-2233";
+import { geometry as geometry125 } from "./pyon-chen-2235";
+import { geometry as geometry126 } from "./pyon-chen-3209";
+import { geometry as geometry127 } from "./pyon-chen-3211";
+import { geometry as geometry128 } from "./pyon-chen-3227";
+import { geometry as geometry129 } from "./pyon-chen-3228";
+import { geometry as geometry130 } from "./pyon-chen-3230";
+import { geometry as geometry131 } from "./pyon-chen-3232";
+import { geometry as geometry132 } from "./pyon-chen-3233";
+import { geometry as geometry133 } from "./pyon-chen-3235";
+import { geometry as geometry134 } from "./pyon-chen-4209";
+import { geometry as geometry135 } from "./pyon-chen-4211";
+import { geometry as geometry136 } from "./pyon-chen-4227";
+import { geometry as geometry137 } from "./pyon-chen-4228";
+import { geometry as geometry138 } from "./pyon-chen-4230";
+import { geometry as geometry139 } from "./pyon-chen-4232";
+import { geometry as geometry140 } from "./pyon-chen-4233";
+import { geometry as geometry141 } from "./pyon-chen-4235";
+import { geometry as geometry142 } from "./pyon-chen-5209";
+import { geometry as geometry143 } from "./pyon-chen-5211";
+import { geometry as geometry144 } from "./pyon-chen-5227";
+import { geometry as geometry145 } from "./pyon-chen-5228";
+import { geometry as geometry146 } from "./pyon-chen-5230";
+import { geometry as geometry147 } from "./pyon-chen-5232";
+import { geometry as geometry148 } from "./pyon-chen-5233";
+import { geometry as geometry149 } from "./pyon-chen-5235";
+import { geometry as geometry150 } from "./pyon-chen-6209";
+import { geometry as geometry151 } from "./pyon-chen-6211";
+import { geometry as geometry152 } from "./pyon-chen-6227";
+import { geometry as geometry153 } from "./pyon-chen-6228";
+import { geometry as geometry154 } from "./pyon-chen-6230";
+import { geometry as geometry155 } from "./pyon-chen-6232";
+import { geometry as geometry156 } from "./pyon-chen-6233";
+import { geometry as geometry157 } from "./pyon-chen-6235";
 
 export const roomCatalog = [
   { geometry: geometry0, notes: {
@@ -1300,6 +1400,2214 @@ export const roomCatalog = [
     ]
   },
   "geometryReviewedAt": "2026-11-17",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry58, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2105",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry59, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2107",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry60, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2109",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry61, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2121",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry62, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2135",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2135 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry63, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2141",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2141 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry64, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2143",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2143 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry65, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2145",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2145 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry66, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2229",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 1 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry67, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3105",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2105 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry68, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3107",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2107 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry69, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3109",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2109 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry70, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3121",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2121 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry71, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3135",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2135 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3135 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry72, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3141",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2141 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3141 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry73, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3143",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2143 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3143 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry74, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3145",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2145 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3145 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry75, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3229",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2229 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry76, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4105",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2105 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry77, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4107",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2107 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry78, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4109",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2109 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry79, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4121",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2121 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry80, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4135",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2135 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4135 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry81, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4141",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2141 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4141 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry82, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4143",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2143 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4143 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry83, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4145",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2145 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4145 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry84, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4229",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2229 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry85, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5105",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2105 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry86, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5107",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2107 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry87, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5109",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2109 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry88, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5121",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2121 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry89, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5135",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2135 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5135 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry90, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5141",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2141 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5141 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry91, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5143",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2143 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5143 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry92, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5145",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2145 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5145 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry93, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5229",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2229 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry94, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6105",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2105 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry95, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6107",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2107 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry96, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6109",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2109 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry97, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6121",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2121 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry98, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6135",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2135 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6135 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry99, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6141",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2141 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6141 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry100, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6143",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2143 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6143 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.46-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry101, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6145",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2145 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6145 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry102, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6229",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2229 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry103, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2111",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry104, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2213",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry105, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2226",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry106, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3111",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2111 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry107, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3213",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2213 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry108, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3226",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2226 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry109, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4111",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2111 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry110, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4213",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2213 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry111, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4226",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2226 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry112, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5111",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2111 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry113, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5213",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2213 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry114, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5226",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2226 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry115, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6111",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2111 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 0.8 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Finished interior face paths; close across the door/window gaps. The three sides of the apparent storage partition have unknown height and are not extruded. No room-specific area is available on this sheet.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry116, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6213",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2213 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry117, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6226",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2226 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry118, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2209",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry119, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2211",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry120, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2227",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry121, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2228",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2228 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry122, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2230",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2230 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry123, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2232",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 2232 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry124, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2233",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry125, notes: {
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "roomLabel": "2235",
+  "drawing": "434_2, plotted 2021-07-14",
+  "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+  "boundaryNotes": "Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+      "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed",
+      "reported-area-differs-from-template"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry126, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3209",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2209 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry127, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3211",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2211 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry128, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3227",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2227 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry129, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3228",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2228 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3228 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry130, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3230",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2230 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3230 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry131, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3232",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2232 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3232 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry132, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3233",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2233 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry133, notes: {
+  "pdf": "floor_plans/pyonchen3.pdf",
+  "roomLabel": "3235",
+  "drawing": "434_3, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2235 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry134, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4209",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2209 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry135, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4211",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2211 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry136, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4227",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2227 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry137, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4228",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2228 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4228 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry138, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4230",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2230 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4230 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry139, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4232",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2232 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 4232 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry140, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4233",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2233 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry141, notes: {
+  "pdf": "floor_plans/pyonchen4.pdf",
+  "roomLabel": "4235",
+  "drawing": "434_4, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2235 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry142, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5209",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2209 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry143, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5211",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2211 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry144, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5227",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2227 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry145, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5228",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2228 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5228 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry146, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5230",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2230 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5230 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry147, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5232",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2232 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 5232 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry148, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5233",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2233 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry149, notes: {
+  "pdf": "floor_plans/pyonchen5.pdf",
+  "roomLabel": "5235",
+  "drawing": "434_5, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2235 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry150, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6209",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2209 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry151, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6211",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2211 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 1 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 14 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry152, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6227",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2227 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry153, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6228",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2228 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6228 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry154, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6230",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2230 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6230 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry155, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6232",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2232 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 6232 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry156, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6233",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2233 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
+  "overlayReview": "pending"
+} },
+  { geometry: geometry157, notes: {
+  "pdf": "floor_plans/pyonchen6.pdf",
+  "roomLabel": "6235",
+  "drawing": "434_6, plotted 2021-07-14",
+  "description": "Upper-floor vector match to 2235 bedroom candidate",
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Trace finished interior faces, including both partition fingers. Close the perimeter across openings. Storage purpose/height is inferred; no partition height is assigned.",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "roomUse": {
+    "status": "likely-bedroom",
+    "reviewedAt": "2026-11-24",
+    "evidence": [
+      "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+      "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+    ],
+    "warnings": [
+      "ordinary-closets",
+      "plan-use-unconfirmed"
+    ]
+  },
+  "geometryReviewedAt": "2026-11-24",
   "overlayReview": "pending"
 } }
 ] as const;

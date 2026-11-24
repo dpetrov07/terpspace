@@ -2282,6 +2282,2542 @@
         0,
         0
       ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2105",
+      "trace": "floor_plans/traces/pyon-chen-2105.json",
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        46.56,
+        0.0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2107",
+      "trace": "floor_plans/traces/pyon-chen-2107.json",
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        93.18,
+        0.0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2109",
+      "trace": "floor_plans/traces/pyon-chen-2109.json",
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        139.74,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.8,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2121",
+      "trace": "floor_plans/traces/pyon-chen-2121.json",
+      "template": "floor_plans/traces/pyon-chen-2119.json",
+      "translationPdfPoints": [
+        50.82,
+        0.0
+      ],
+      "vectorTolerancePdfPoints": 1.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2135",
+      "trace": "floor_plans/traces/pyon-chen-2135.json",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0.24,
+        -50.94
+      ],
+      "vectorTolerancePdfPoints": 1.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2141",
+      "trace": "floor_plans/traces/pyon-chen-2141.json",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0.0,
+        101.58
+      ],
+      "vectorTolerancePdfPoints": 1.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2143",
+      "trace": "floor_plans/traces/pyon-chen-2143.json",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0.0,
+        152.4
+      ],
+      "vectorTolerancePdfPoints": 1.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2145",
+      "trace": "floor_plans/traces/pyon-chen-2145.json",
+      "template": "floor_plans/traces/pyon-chen-2139.json",
+      "translationPdfPoints": [
+        0.24,
+        152.94
+      ],
+      "vectorTolerancePdfPoints": 1.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2229",
+      "trace": "floor_plans/traces/pyon-chen-2229.json",
+      "template": "floor_plans/traces/pyon-chen-2231.json",
+      "translationPdfPoints": [
+        0,
+        -50.82
+      ],
+      "vectorTolerancePdfPoints": 1,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3105",
+      "trace": "floor_plans/traces/pyon-chen-3105.json",
+      "template": "floor_plans/traces/pyon-chen-2105.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2105 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3107",
+      "trace": "floor_plans/traces/pyon-chen-3107.json",
+      "template": "floor_plans/traces/pyon-chen-2107.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2107 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3109",
+      "trace": "floor_plans/traces/pyon-chen-3109.json",
+      "template": "floor_plans/traces/pyon-chen-2109.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2109 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3121",
+      "trace": "floor_plans/traces/pyon-chen-3121.json",
+      "template": "floor_plans/traces/pyon-chen-2121.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2121 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3135",
+      "trace": "floor_plans/traces/pyon-chen-3135.json",
+      "template": "floor_plans/traces/pyon-chen-2135.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2135 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3141",
+      "trace": "floor_plans/traces/pyon-chen-3141.json",
+      "template": "floor_plans/traces/pyon-chen-2141.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2141 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3143",
+      "trace": "floor_plans/traces/pyon-chen-3143.json",
+      "template": "floor_plans/traces/pyon-chen-2143.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2143 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3145",
+      "trace": "floor_plans/traces/pyon-chen-3145.json",
+      "template": "floor_plans/traces/pyon-chen-2145.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2145 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3229",
+      "trace": "floor_plans/traces/pyon-chen-3229.json",
+      "template": "floor_plans/traces/pyon-chen-2229.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2229 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4105",
+      "trace": "floor_plans/traces/pyon-chen-4105.json",
+      "template": "floor_plans/traces/pyon-chen-2105.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2105 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4107",
+      "trace": "floor_plans/traces/pyon-chen-4107.json",
+      "template": "floor_plans/traces/pyon-chen-2107.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2107 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4109",
+      "trace": "floor_plans/traces/pyon-chen-4109.json",
+      "template": "floor_plans/traces/pyon-chen-2109.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2109 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4121",
+      "trace": "floor_plans/traces/pyon-chen-4121.json",
+      "template": "floor_plans/traces/pyon-chen-2121.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2121 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4135",
+      "trace": "floor_plans/traces/pyon-chen-4135.json",
+      "template": "floor_plans/traces/pyon-chen-2135.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2135 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4141",
+      "trace": "floor_plans/traces/pyon-chen-4141.json",
+      "template": "floor_plans/traces/pyon-chen-2141.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2141 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4143",
+      "trace": "floor_plans/traces/pyon-chen-4143.json",
+      "template": "floor_plans/traces/pyon-chen-2143.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2143 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4145",
+      "trace": "floor_plans/traces/pyon-chen-4145.json",
+      "template": "floor_plans/traces/pyon-chen-2145.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2145 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4229",
+      "trace": "floor_plans/traces/pyon-chen-4229.json",
+      "template": "floor_plans/traces/pyon-chen-2229.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2229 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5105",
+      "trace": "floor_plans/traces/pyon-chen-5105.json",
+      "template": "floor_plans/traces/pyon-chen-2105.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2105 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5107",
+      "trace": "floor_plans/traces/pyon-chen-5107.json",
+      "template": "floor_plans/traces/pyon-chen-2107.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2107 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5109",
+      "trace": "floor_plans/traces/pyon-chen-5109.json",
+      "template": "floor_plans/traces/pyon-chen-2109.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2109 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5121",
+      "trace": "floor_plans/traces/pyon-chen-5121.json",
+      "template": "floor_plans/traces/pyon-chen-2121.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2121 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5135",
+      "trace": "floor_plans/traces/pyon-chen-5135.json",
+      "template": "floor_plans/traces/pyon-chen-2135.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2135 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5141",
+      "trace": "floor_plans/traces/pyon-chen-5141.json",
+      "template": "floor_plans/traces/pyon-chen-2141.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2141 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5143",
+      "trace": "floor_plans/traces/pyon-chen-5143.json",
+      "template": "floor_plans/traces/pyon-chen-2143.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2143 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5145",
+      "trace": "floor_plans/traces/pyon-chen-5145.json",
+      "template": "floor_plans/traces/pyon-chen-2145.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2145 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5229",
+      "trace": "floor_plans/traces/pyon-chen-5229.json",
+      "template": "floor_plans/traces/pyon-chen-2229.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2229 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6105",
+      "trace": "floor_plans/traces/pyon-chen-6105.json",
+      "template": "floor_plans/traces/pyon-chen-2105.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2105 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2105 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6107",
+      "trace": "floor_plans/traces/pyon-chen-6107.json",
+      "template": "floor_plans/traces/pyon-chen-2107.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2107 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2107 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6109",
+      "trace": "floor_plans/traces/pyon-chen-6109.json",
+      "template": "floor_plans/traces/pyon-chen-2109.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2109 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2109 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6121",
+      "trace": "floor_plans/traces/pyon-chen-6121.json",
+      "template": "floor_plans/traces/pyon-chen-2121.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2121 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2121 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6135",
+      "trace": "floor_plans/traces/pyon-chen-6135.json",
+      "template": "floor_plans/traces/pyon-chen-2135.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2135 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2135 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6141",
+      "trace": "floor_plans/traces/pyon-chen-6141.json",
+      "template": "floor_plans/traces/pyon-chen-2141.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2141 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2141 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6143",
+      "trace": "floor_plans/traces/pyon-chen-6143.json",
+      "template": "floor_plans/traces/pyon-chen-2143.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2143 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2143 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6145",
+      "trace": "floor_plans/traces/pyon-chen-6145.json",
+      "template": "floor_plans/traces/pyon-chen-2145.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2145 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2145 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6229",
+      "trace": "floor_plans/traces/pyon-chen-6229.json",
+      "template": "floor_plans/traces/pyon-chen-2229.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2229 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2229 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2111",
+      "trace": "floor_plans/traces/pyon-chen-2111.json",
+      "template": "floor_plans/traces/pyon-chen-2109.json",
+      "translationPdfPoints": [
+        47.28,
+        0.0
+      ],
+      "vectorTolerancePdfPoints": 2.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2213",
+      "trace": "floor_plans/traces/pyon-chen-2213.json",
+      "template": "floor_plans/traces/pyon-chen-2121.json",
+      "translationPdfPoints": [
+        -838.62,
+        0.0
+      ],
+      "vectorTolerancePdfPoints": 2.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2226",
+      "trace": "floor_plans/traces/pyon-chen-2226.json",
+      "template": "floor_plans/traces/pyon-chen-2145.json",
+      "translationPdfPoints": [
+        -954.54,
+        -253.44
+      ],
+      "vectorTolerancePdfPoints": 2.0,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "Plan pattern matches a screened bedroom candidate. Official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3111",
+      "trace": "floor_plans/traces/pyon-chen-3111.json",
+      "template": "floor_plans/traces/pyon-chen-2111.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2111 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3213",
+      "trace": "floor_plans/traces/pyon-chen-3213.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2213 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3226",
+      "trace": "floor_plans/traces/pyon-chen-3226.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2226 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4111",
+      "trace": "floor_plans/traces/pyon-chen-4111.json",
+      "template": "floor_plans/traces/pyon-chen-2111.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2111 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4213",
+      "trace": "floor_plans/traces/pyon-chen-4213.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2213 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4226",
+      "trace": "floor_plans/traces/pyon-chen-4226.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2226 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5111",
+      "trace": "floor_plans/traces/pyon-chen-5111.json",
+      "template": "floor_plans/traces/pyon-chen-2111.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2111 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5213",
+      "trace": "floor_plans/traces/pyon-chen-5213.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2213 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5226",
+      "trace": "floor_plans/traces/pyon-chen-5226.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2226 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6111",
+      "trace": "floor_plans/traces/pyon-chen-6111.json",
+      "template": "floor_plans/traces/pyon-chen-2111.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2111 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2111 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6213",
+      "trace": "floor_plans/traces/pyon-chen-6213.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2213 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2213 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6226",
+      "trace": "floor_plans/traces/pyon-chen-6226.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2226 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2226 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2209",
+      "trace": "floor_plans/traces/pyon-chen-2209.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        102.3,
+        0
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2211",
+      "trace": "floor_plans/traces/pyon-chen-2211.json",
+      "template": "floor_plans/traces/pyon-chen-2213.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2227",
+      "trace": "floor_plans/traces/pyon-chen-2227.json",
+      "template": "floor_plans/traces/pyon-chen-2231.json",
+      "translationPdfPoints": [
+        0,
+        -102.12
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2228",
+      "trace": "floor_plans/traces/pyon-chen-2228.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        50.82
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2230",
+      "trace": "floor_plans/traces/pyon-chen-2230.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        101.16
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2232",
+      "trace": "floor_plans/traces/pyon-chen-2232.json",
+      "template": "floor_plans/traces/pyon-chen-2226.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2233",
+      "trace": "floor_plans/traces/pyon-chen-2233.json",
+      "template": "floor_plans/traces/pyon-chen-2231.json",
+      "translationPdfPoints": [
+        0,
+        50.76
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2235",
+      "trace": "floor_plans/traces/pyon-chen-2235.json",
+      "template": "floor_plans/traces/pyon-chen-2231.json",
+      "translationPdfPoints": [
+        0,
+        101.58
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn door, window and apparent wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "Room number is drawn at this enclosed space on the floor plan; selected wall, door, window and partition vectors were checked against the target PDF.",
+          "The source room has a different Facilities area; the target-native trace was separately compared with this room\u2019s own area. Official room use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "reported-area-differs-from-template"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3209",
+      "trace": "floor_plans/traces/pyon-chen-3209.json",
+      "template": "floor_plans/traces/pyon-chen-2209.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2209 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3211",
+      "trace": "floor_plans/traces/pyon-chen-3211.json",
+      "template": "floor_plans/traces/pyon-chen-2211.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2211 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3227",
+      "trace": "floor_plans/traces/pyon-chen-3227.json",
+      "template": "floor_plans/traces/pyon-chen-2227.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2227 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3228",
+      "trace": "floor_plans/traces/pyon-chen-3228.json",
+      "template": "floor_plans/traces/pyon-chen-2228.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2228 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3230",
+      "trace": "floor_plans/traces/pyon-chen-3230.json",
+      "template": "floor_plans/traces/pyon-chen-2230.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2230 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3232",
+      "trace": "floor_plans/traces/pyon-chen-3232.json",
+      "template": "floor_plans/traces/pyon-chen-2232.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2232 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3233",
+      "trace": "floor_plans/traces/pyon-chen-3233.json",
+      "template": "floor_plans/traces/pyon-chen-2233.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2233 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3235",
+      "trace": "floor_plans/traces/pyon-chen-3235.json",
+      "template": "floor_plans/traces/pyon-chen-2235.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2235 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4209",
+      "trace": "floor_plans/traces/pyon-chen-4209.json",
+      "template": "floor_plans/traces/pyon-chen-2209.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2209 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4211",
+      "trace": "floor_plans/traces/pyon-chen-4211.json",
+      "template": "floor_plans/traces/pyon-chen-2211.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2211 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4227",
+      "trace": "floor_plans/traces/pyon-chen-4227.json",
+      "template": "floor_plans/traces/pyon-chen-2227.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2227 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4228",
+      "trace": "floor_plans/traces/pyon-chen-4228.json",
+      "template": "floor_plans/traces/pyon-chen-2228.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2228 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4230",
+      "trace": "floor_plans/traces/pyon-chen-4230.json",
+      "template": "floor_plans/traces/pyon-chen-2230.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2230 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4232",
+      "trace": "floor_plans/traces/pyon-chen-4232.json",
+      "template": "floor_plans/traces/pyon-chen-2232.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2232 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4233",
+      "trace": "floor_plans/traces/pyon-chen-4233.json",
+      "template": "floor_plans/traces/pyon-chen-2233.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2233 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4235",
+      "trace": "floor_plans/traces/pyon-chen-4235.json",
+      "template": "floor_plans/traces/pyon-chen-2235.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2235 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5209",
+      "trace": "floor_plans/traces/pyon-chen-5209.json",
+      "template": "floor_plans/traces/pyon-chen-2209.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2209 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5211",
+      "trace": "floor_plans/traces/pyon-chen-5211.json",
+      "template": "floor_plans/traces/pyon-chen-2211.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2211 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5227",
+      "trace": "floor_plans/traces/pyon-chen-5227.json",
+      "template": "floor_plans/traces/pyon-chen-2227.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2227 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5228",
+      "trace": "floor_plans/traces/pyon-chen-5228.json",
+      "template": "floor_plans/traces/pyon-chen-2228.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2228 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5230",
+      "trace": "floor_plans/traces/pyon-chen-5230.json",
+      "template": "floor_plans/traces/pyon-chen-2230.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2230 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5232",
+      "trace": "floor_plans/traces/pyon-chen-5232.json",
+      "template": "floor_plans/traces/pyon-chen-2232.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2232 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5233",
+      "trace": "floor_plans/traces/pyon-chen-5233.json",
+      "template": "floor_plans/traces/pyon-chen-2233.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2233 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5235",
+      "trace": "floor_plans/traces/pyon-chen-5235.json",
+      "template": "floor_plans/traces/pyon-chen-2235.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2235 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6209",
+      "trace": "floor_plans/traces/pyon-chen-6209.json",
+      "template": "floor_plans/traces/pyon-chen-2209.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2209 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2209 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6211",
+      "trace": "floor_plans/traces/pyon-chen-6211.json",
+      "template": "floor_plans/traces/pyon-chen-2211.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2211 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2211 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6227",
+      "trace": "floor_plans/traces/pyon-chen-6227.json",
+      "template": "floor_plans/traces/pyon-chen-2227.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2227 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2227 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6228",
+      "trace": "floor_plans/traces/pyon-chen-6228.json",
+      "template": "floor_plans/traces/pyon-chen-2228.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2228 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2228 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6230",
+      "trace": "floor_plans/traces/pyon-chen-6230.json",
+      "template": "floor_plans/traces/pyon-chen-2230.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2230 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2230 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6232",
+      "trace": "floor_plans/traces/pyon-chen-6232.json",
+      "template": "floor_plans/traces/pyon-chen-2232.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2232 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2232 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6233",
+      "trace": "floor_plans/traces/pyon-chen-6233.json",
+      "template": "floor_plans/traces/pyon-chen-2233.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2233 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2233 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6235",
+      "trace": "floor_plans/traces/pyon-chen-6235.json",
+      "template": "floor_plans/traces/pyon-chen-2235.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Upper-floor vector match to 2235 bedroom candidate",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
+          "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
     }
   ]
 }

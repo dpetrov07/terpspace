@@ -2,7 +2,7 @@
 
 > **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
 > **Status:** Early prototype. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
-> **Last updated:** 2026-11-17
+> **Last updated:** 2026-11-24
 >
 > **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
 
@@ -105,6 +105,14 @@ The catalog now contains **58 plan-screened bedroom candidates: 3 on floor 1 and
 The starting furniture arrangement now follows the **apparent wardrobe count**: one wardrobe prefers one bed/desk/dresser set; two wardrobes prefer two sets if the existing floor, door, storage and access checks accept them. This is an occupancy assumption, not a verified assignment. Room 1142 has two apparent storage footprints but no checked two-set arrangement, so it retains one set and needs manual review rather than an overlapping second set. The editor, alternate checked layouts and reset remain available. Room-use exclusions and uncertain auxiliary spaces are unchanged.
 
 The 446 Facilities records are not a bedroom denominator; many entries are service, shared or unclassified. The remaining upper-floor room shapes require new traces or explicit room-number/use evidence before catalog admission. **Manual inspection:** check the new `x134`, `x137`, `x139` and `x140` room labels and source overlays, wardrobe orientation and furniture fit; confirm 1142's storage/occupancy; resolve the existing `x123A` bathroom area discrepancy. The website and visual UI were not opened for this update.
+
+### Building-wide Facilities ledger and vector expansion — 2026-11-24
+
+The catalog now has **158 plan-screened bedroom candidates: 3 on floor 1 and 31 on each of floors 2–6**. Twenty additional floor-2 bedroom shapes (`2105`, `2107`, `2109`, `2111`, `2121`, `2135`, `2141`, `2143`, `2145`, `2209`, `2211`, `2213`, `2226`, `2227`, `2228`, `2229`, `2230`, `2232`, `2233`, `2235`) were derived from existing traces with bounded matching to the target PDF's actual wall, opening and apparent wardrobe vectors. The matching allowance is recorded per trace (at most 2 PDF points); target coordinates replace the source coordinates. Eight source/target pairs had different reported areas and were admitted only after their target-native traced area differed by at most 2% from that room's own Facilities value. All 80 corresponding upper-floor rooms passed the pipeline's exact vector and area-template checks. The models retain the existing furniture editor and floor selector, which now groups room numbers by hundred range. No website, screenshot, source overlay or other visual review was performed.
+
+The [coverage report](docs/PYON_CHEN_COVERAGE.md) accounts for every one of the **446** supplied Facilities records: **158 modeled bedroom candidates, 6 reviewed attached spaces, 8 reviewed exclusions, and 274 unresolved records**. Five attached `x123A` bathrooms are in modeled parents; `1123A` remains linked to unmodeled `1123`. Unresolved records include 15 previously reviewed uncertain cases and 259 records without a completed use/geometry review. These are not presumed bedrooms or excluded spaces. The 446 Facilities residential code remains a mixed-use denominator, and no official bedroom or occupancy assignments are available.
+
+**Coverage remains incomplete.** Distinct central-row, end-room, first-floor and other upper-floor footprints did not pass template reuse and still need native traces and plan-use decisions. The new models' source overlays and several area discrepancies (up to +1.62% against the supplied Facilities figures) require manual review; the existing `x123A` bathroom area-basis discrepancy remains open. Continue with those shapes, connected `1123A`, and independent room-use records. Do not copy geometry to the remaining records solely to increase the modeled count.
 
 ### Implementation update — 2026-11-16
 

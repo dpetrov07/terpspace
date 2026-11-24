@@ -199,6 +199,7 @@ def convert(args):
     def convert_fixture(f):
         lo, hi = point(f['corners'][0]), point(f['corners'][1])
         return {'id': f['id'], 'name': f['name'], **({'kind': f['kind']} if 'kind' in f else {}),
+                **({'front': f['front']} if 'front' in f else {}),
                 'x': round((lo['x'] + hi['x']) / 2, 6), 'z': round((lo['z'] + hi['z']) / 2, 6),
                 'width': round(abs(hi['x'] - lo['x']), 6), 'depth': round(abs(hi['z'] - lo['z']), 6)}
 

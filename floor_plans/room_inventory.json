@@ -999,6 +999,1289 @@
       "overlayReview": "reviewed",
       "parentRoom": "6123",
       "spaceKind": "bathroom"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4103",
+      "trace": "floor_plans/traces/pyon-chen-4103.json",
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 4103 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 4103 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2103; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6103",
+      "trace": "floor_plans/traces/pyon-chen-6103.json",
+      "template": "floor_plans/traces/pyon-chen-2103.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 6103 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 6103 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2103; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3119",
+      "trace": "floor_plans/traces/pyon-chen-3119.json",
+      "template": "floor_plans/traces/pyon-chen-2119.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 3119 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 3119 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2119; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4119",
+      "trace": "floor_plans/traces/pyon-chen-4119.json",
+      "template": "floor_plans/traces/pyon-chen-2119.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 4119 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 4119 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2119; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5119",
+      "trace": "floor_plans/traces/pyon-chen-5119.json",
+      "template": "floor_plans/traces/pyon-chen-2119.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 5119 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 5119 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2119; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6119",
+      "trace": "floor_plans/traces/pyon-chen-6119.json",
+      "template": "floor_plans/traces/pyon-chen-2119.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 6119 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 6119 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2119; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3136",
+      "trace": "floor_plans/traces/pyon-chen-3136.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 3136 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 3136 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5136",
+      "trace": "floor_plans/traces/pyon-chen-5136.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 5136 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 5136 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6136",
+      "trace": "floor_plans/traces/pyon-chen-6136.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 6136 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 6136 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3138",
+      "trace": "floor_plans/traces/pyon-chen-3138.json",
+      "template": "floor_plans/traces/pyon-chen-2138.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 3138 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 3138 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2138; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4138",
+      "trace": "floor_plans/traces/pyon-chen-4138.json",
+      "template": "floor_plans/traces/pyon-chen-2138.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 4138 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 4138 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2138; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5138",
+      "trace": "floor_plans/traces/pyon-chen-5138.json",
+      "template": "floor_plans/traces/pyon-chen-2138.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 5138 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 5138 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2138; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6138",
+      "trace": "floor_plans/traces/pyon-chen-6138.json",
+      "template": "floor_plans/traces/pyon-chen-2138.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Room 6138 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 6138 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2138; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2142",
+      "trace": "floor_plans/traces/pyon-chen-2142.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "description": "Room 2142 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 2142 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3142",
+      "trace": "floor_plans/traces/pyon-chen-3142.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "description": "Room 3142 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 3142 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4142",
+      "trace": "floor_plans/traces/pyon-chen-4142.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "description": "Room 4142 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 4142 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5142",
+      "trace": "floor_plans/traces/pyon-chen-5142.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        0,
+        152.4
+      ],
+      "description": "Room 5142 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 5142 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall and opening vectors are checked against reviewed room 2136; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2231",
+      "trace": "floor_plans/traces/pyon-chen-2231.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        -955.02,
+        50.82
+      ],
+      "description": "Room 2231 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 2231 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall, jamb, window, and door vectors were checked against the 2136 layout; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              39.42,
+              413.4
+            ],
+            [
+              39.42,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              38.16,
+              414.12
+            ],
+            [
+              38.16,
+              425.4
+            ]
+          ],
+          "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+        },
+        "door": {
+          "span": [
+            [
+              123.24,
+              412.74
+            ],
+            [
+              123.24,
+              426.84
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                110.34,
+                413.73
+              ],
+              [
+                123.06,
+                413.73
+              ]
+            ],
+            "hinge": [
+              123.06,
+              413.73
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+        }
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "reviewed"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3231",
+      "trace": "floor_plans/traces/pyon-chen-3231.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        -955.02,
+        50.82
+      ],
+      "description": "Room 3231 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 3231 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall, jamb, window, and door vectors were checked against the 2136 layout; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              39.42,
+              413.4
+            ],
+            [
+              39.42,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              38.16,
+              414.12
+            ],
+            [
+              38.16,
+              425.4
+            ]
+          ],
+          "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+        },
+        "door": {
+          "span": [
+            [
+              123.24,
+              412.74
+            ],
+            [
+              123.24,
+              426.84
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                110.34,
+                413.73
+              ],
+              [
+                123.06,
+                413.73
+              ]
+            ],
+            "hinge": [
+              123.06,
+              413.73
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+        }
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4231",
+      "trace": "floor_plans/traces/pyon-chen-4231.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        -955.02,
+        50.82
+      ],
+      "description": "Room 4231 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 4231 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall, jamb, window, and door vectors were checked against the 2136 layout; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              39.42,
+              413.4
+            ],
+            [
+              39.42,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              38.16,
+              414.12
+            ],
+            [
+              38.16,
+              425.4
+            ]
+          ],
+          "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+        },
+        "door": {
+          "span": [
+            [
+              123.24,
+              412.74
+            ],
+            [
+              123.24,
+              426.84
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                110.34,
+                413.73
+              ],
+              [
+                123.06,
+                413.73
+              ]
+            ],
+            "hinge": [
+              123.06,
+              413.73
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+        }
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5231",
+      "trace": "floor_plans/traces/pyon-chen-5231.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        -955.02,
+        50.82
+      ],
+      "description": "Room 5231 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 5231 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall, jamb, window, and door vectors were checked against the 2136 layout; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              39.42,
+              413.4
+            ],
+            [
+              39.42,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              38.16,
+              414.12
+            ],
+            [
+              38.16,
+              425.4
+            ]
+          ],
+          "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+        },
+        "door": {
+          "span": [
+            [
+              123.24,
+              412.74
+            ],
+            [
+              123.24,
+              426.84
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                110.34,
+                413.73
+              ],
+              [
+                123.06,
+                413.73
+              ]
+            ],
+            "hinge": [
+              123.06,
+              413.73
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+        }
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6231",
+      "trace": "floor_plans/traces/pyon-chen-6231.json",
+      "template": "floor_plans/traces/pyon-chen-2136.json",
+      "translationPdfPoints": [
+        -955.02,
+        50.82
+      ],
+      "description": "Room 6231 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan label 6231 lies inside an enclosed, windowed room with a corridor door and ordinary closet recesses.",
+          "Target PDF wall, jamb, window, and door vectors were checked against the 2136 layout; exact bedroom assignment remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "openingOverrides": {
+        "window": {
+          "span": [
+            [
+              39.42,
+              413.4
+            ],
+            [
+              39.42,
+              426.12
+            ]
+          ],
+          "innerSpan": [
+            [
+              38.16,
+              414.12
+            ],
+            [
+              38.16,
+              425.4
+            ]
+          ],
+          "notes": "Target window jamb and symbol vectors; vertical window dimensions remain approximate."
+        },
+        "door": {
+          "span": [
+            [
+              123.24,
+              412.74
+            ],
+            [
+              123.24,
+              426.84
+            ]
+          ],
+          "leaf": {
+            "span": [
+              [
+                110.34,
+                413.73
+              ],
+              [
+                123.06,
+                413.73
+              ]
+            ],
+            "hinge": [
+              123.06,
+              413.73
+            ],
+            "extendsTowardStart": true
+          },
+          "notes": "Target door jamb and leaf vectors; centered leaf between drawn edges."
+        }
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2140",
+      "trace": "floor_plans/traces/pyon-chen-2140.json",
+      "description": "Room 2140 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 2140 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2140 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3140",
+      "trace": "floor_plans/traces/pyon-chen-3140.json",
+      "description": "Room 3140 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 3140 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2140 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2140.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4140",
+      "trace": "floor_plans/traces/pyon-chen-4140.json",
+      "description": "Room 4140 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 4140 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2140 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2140.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5140",
+      "trace": "floor_plans/traces/pyon-chen-5140.json",
+      "description": "Room 5140 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 5140 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2140 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2140.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6140",
+      "trace": "floor_plans/traces/pyon-chen-6140.json",
+      "description": "Room 6140 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 6140 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2140 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2140.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2134",
+      "trace": "floor_plans/traces/pyon-chen-2134.json",
+      "description": "Room 2134 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 2134 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2134 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3134",
+      "trace": "floor_plans/traces/pyon-chen-3134.json",
+      "description": "Room 3134 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 3134 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2134 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2134.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4134",
+      "trace": "floor_plans/traces/pyon-chen-4134.json",
+      "description": "Room 4134 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 4134 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2134 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2134.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5134",
+      "trace": "floor_plans/traces/pyon-chen-5134.json",
+      "description": "Room 5134 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 5134 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2134 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2134.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6134",
+      "trace": "floor_plans/traces/pyon-chen-6134.json",
+      "description": "Room 6134 \u00b7 plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify room 6134 in the repeated residential wing with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and window/door vectors match the 2134 base trace; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2134.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2137",
+      "trace": "floor_plans/traces/pyon-chen-2137.json",
+      "description": "Room 2137 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 2137 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3137",
+      "trace": "floor_plans/traces/pyon-chen-3137.json",
+      "description": "Room 3137 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 3137 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4137",
+      "trace": "floor_plans/traces/pyon-chen-4137.json",
+      "description": "Room 4137 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 4137 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5137",
+      "trace": "floor_plans/traces/pyon-chen-5137.json",
+      "description": "Room 5137 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 5137 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6137",
+      "trace": "floor_plans/traces/pyon-chen-6137.json",
+      "description": "Room 6137 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 6137 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2137.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2139",
+      "trace": "floor_plans/traces/pyon-chen-2139.json",
+      "description": "Room 2139 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 2139 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3139",
+      "trace": "floor_plans/traces/pyon-chen-3139.json",
+      "description": "Room 3139 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 3139 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2139.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4139",
+      "trace": "floor_plans/traces/pyon-chen-4139.json",
+      "description": "Room 4139 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 4139 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2139.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5139",
+      "trace": "floor_plans/traces/pyon-chen-5139.json",
+      "description": "Room 5139 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 5139 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2139.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6139",
+      "trace": "floor_plans/traces/pyon-chen-6139.json",
+      "description": "Room 6139 \u00b7 mirrored plan-derived layout",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-17",
+        "evidence": [
+          "Plan notes identify 6139 across the corridor in a repeated bedroom-shaped row with an exterior window, corridor door and two apparent wardrobes.",
+          "Target PDF wall, jamb and opening vectors were checked; exact bedroom use remains unverified."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "source-overlay-pending"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-17",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2139.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ]
     }
   ]
 }

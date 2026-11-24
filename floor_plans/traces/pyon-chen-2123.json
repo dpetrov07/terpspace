@@ -178,12 +178,39 @@
       }
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1067.4,
+          116.34
+        ],
+        [
+          1076.58,
+          130.38
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
   "attachedSpaces": [
     {
       "roomNumber": "2123A",
       "kind": "bathroom",
-      "vectorPaths": [7283, 7006, 7008, 5037, 12364, 18540, 9549, 12564, 1994, 1999],
+      "vectorPaths": [
+        7283,
+        7006,
+        7008,
+        5037,
+        12364,
+        18540,
+        9549,
+        12564,
+        1994,
+        1999
+      ],
       "boundary": [
         {
           "wallId": "2123A-top",

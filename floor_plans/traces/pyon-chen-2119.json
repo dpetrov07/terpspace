@@ -139,7 +139,38 @@
       }
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          987.0,
+          145.2
+        ],
+        [
+          995.88,
+          159.6
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "wardrobe-2",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          948.06,
+          145.2
+        ],
+        [
+          957.54,
+          159.6
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
   "boundaryNotes": "Enclosed exterior-window room in a repeated residential row. Two ordinary closet fingers have different lengths; both are retained as unknown-height notches. Service sinks shown to the west lie outside the selected room. Do not copy a first-floor area label to this room.",
   "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
   "reportedArea": {

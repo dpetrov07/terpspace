@@ -130,7 +130,23 @@
       }
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          812.4,
+          159.12
+        ],
+        [
+          821.04,
+          172.74
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
   "boundaryNotes": "Finished interior faces around two corner-column returns and one ordinary closet partition. Closet/storage symbols alone are not an exclusion. No counter run, sink, toilet or specialized fixture lies within the selected outline. RES/DRF-RR alone does not prove bedroom use.",
   "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
   "reportedArea": {

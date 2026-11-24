@@ -178,7 +178,17 @@ export const geometry: PlanGeometry = {
       "innerWidth": 0.812032
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "front": "z-",
+      "x": 1.239644,
+      "z": 1.686695,
+      "width": 0.656537,
+      "depth": 1.036637
+    }
+  ],
   "areaCheck": {
     "tracedSquareFeet": 148.0002,
     "envelopeSquareFeet": 148.8549,

@@ -1,0 +1,249 @@
+{
+  "pdf": "floor_plans/pyonchen2.pdf",
+  "sha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+  "page": 1,
+  "drawing": "434_2, plotted 2021-07-14",
+  "roomLabel": "2134",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down; page rotation already applied.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30,
+    "notes": "Outer edges of the 0 and 30 ft graphic bar blocks. Check 10 ft at x436.38 and 20 ft at x478.68."
+  },
+  "origin": [
+    1036.35,
+    318.39
+  ],
+  "axes": {
+    "x": [
+      0,
+      1
+    ],
+    "z": [
+      1,
+      0
+    ]
+  },
+  "crop": [
+    988,
+    289.18,
+    1086,
+    347.18
+  ],
+  "boundary": [
+    {
+      "wallId": "exterior",
+      "point": [
+        994.44,
+        294.72
+      ],
+      "thicknessPoints": 3.66
+    },
+    {
+      "wallId": "side-right",
+      "point": [
+        994.44,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-right-inner",
+      "point": [
+        1063.8,
+        342.06
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-tip",
+      "point": [
+        1063.8,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-outer",
+      "point": [
+        1065.54,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "entry-right",
+      "point": [
+        1065.54,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        1078.26,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        1078.26,
+        294.72
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-left-outer",
+      "point": [
+        1065.54,
+        294.72
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-tip",
+      "point": [
+        1065.54,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-inner",
+      "point": [
+        1063.8,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "side-left",
+      "point": [
+        1063.8,
+        294.72
+      ],
+      "thicknessPoints": 3
+    }
+  ],
+  "boundaryNotes": "2134 has the 2136 partition pattern with target-native 47.34-point width. Finished faces and opening vectors were selected from drawing 434_2; room use and cabinet construction remain unverified.",
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "exterior",
+      "span": [
+        [
+          994.44,
+          311.82
+        ],
+        [
+          994.44,
+          324.54
+        ]
+      ],
+      "innerSpan": [
+        [
+          993.9,
+          312.54
+        ],
+        [
+          993.9,
+          323.82
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48,
+      "notes": "Gap between wall returns; inner span is a drawn window symbol, not a verified glass or clear opening dimension. Vertical dimensions are legacy placeholders."
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          1078.26,
+          311.82
+        ],
+        [
+          1078.26,
+          325.92
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "span": [
+          [
+            1065.36,
+            312.84
+          ],
+          [
+            1078.08,
+            312.84
+          ]
+        ],
+        "hinge": [
+          1078.08,
+          312.84
+        ],
+        "extendsTowardStart": true
+      },
+      "notes": "40-inch wall gap versus approximately 36-inch drawn leaf. Hinge is at smaller displayed y, i.e. model negative x. Height remains a legacy placeholder."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "storage-left",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          1065.54,
+          294.72
+        ],
+        [
+          1078.26,
+          303.42
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "storage-right",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          1065.54,
+          332.88
+        ],
+        [
+          1078.26,
+          342.06
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "description": "Plan-derived bedroom candidate in repeated wing",
+  "reportedArea": {
+    "squareFeet": 221,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

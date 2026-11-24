@@ -164,7 +164,38 @@
       ]
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          491.82
+        ],
+        [
+          1052.34,
+          500.52
+        ]
+      ],
+      "front": "x-"
+    },
+    {
+      "id": "wardrobe-2",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          528.3
+        ],
+        [
+          1052.34,
+          537.0
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
   "boundaryNotes": "Trace the finished side faces around the exterior step and column returns. Apparent storage partition fingers are floor notches only; their heights/function are unknown. Floor area includes the apparent storage areas. RES/DRF-RR is printed, not occupancy.",
   "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
   "reportedArea": {

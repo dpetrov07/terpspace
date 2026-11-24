@@ -173,14 +173,23 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
   );
 }
 
-function FixtureModel({ fixture }: { fixture: FixtureFootprint }) {
-  if (!fixture.kind) return (
-    <group position={[fixture.x, 0, fixture.z]}>
-      <mesh position={[0, inches(72) / 2, 0]}><boxGeometry args={[fixture.width, inches(72), fixture.depth]} /><meshStandardMaterial color="#d4c5a6" transparent opacity={0.42} /></mesh>
-      <mesh position={[-fixture.width / 4, inches(72) / 2, fixture.depth / 2]}><boxGeometry args={[fixture.width / 2 - inches(0.3), inches(72), inches(0.5)]} /><meshStandardMaterial color="#b99d76" transparent opacity={0.8} /></mesh>
-      <mesh position={[fixture.width / 4, inches(72) / 2, fixture.depth / 2]}><boxGeometry args={[fixture.width / 2 - inches(0.3), inches(72), inches(0.5)]} /><meshStandardMaterial color="#c6ac85" transparent opacity={0.8} /></mesh>
-    </group>
-  );
+function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room }) {
+  if (!fixture.kind) {
+    const centerZ = (Math.min(...room.walls.map((wall) => wall.start.z)) + Math.max(...room.walls.map((wall) => wall.start.z))) / 2;
+    const front = fixture.front ?? (fixture.z > centerZ ? "z-" : "z+");
+    const sideways = front.startsWith("x"), width = sideways ? fixture.depth : fixture.width, depth = sideways ? fixture.width : fixture.depth;
+    const angle = { "z-": 0, "z+": Math.PI, "x-": Math.PI / 2, "x+": -Math.PI / 2 }[front];
+    return <group position={[fixture.x, 0, fixture.z]} rotation={[0, angle, 0]}>
+      <mesh position={[0, inches(36), 0]}><boxGeometry args={[width, inches(72), depth]} /><meshStandardMaterial color="#b7a280" /></mesh>
+      <mesh position={[0, inches(70), 0]}><boxGeometry args={[width + inches(1), inches(2), depth + inches(1)]} /><meshStandardMaterial color="#80684d" /></mesh>
+      {[-1, 1].map((side) => <group key={side} position={[side * width / 4, inches(36), -(depth / 2 + inches(0.3))]}>
+        <mesh><boxGeometry args={[width / 2 - inches(0.5), inches(68), inches(0.6)]} /><meshStandardMaterial color="#cdb994" /></mesh>
+        <mesh position={[0, inches(12), -inches(0.35)]}><boxGeometry args={[width / 2 - inches(3), inches(0.6), inches(0.3)]} /><meshStandardMaterial color="#9b815c" /></mesh>
+        <mesh position={[0, -inches(12), -inches(0.35)]}><boxGeometry args={[width / 2 - inches(3), inches(0.6), inches(0.3)]} /><meshStandardMaterial color="#9b815c" /></mesh>
+        <mesh position={[-side * width / 8, 0, -inches(0.5)]}><boxGeometry args={[inches(0.5), inches(5), inches(0.5)]} /><meshStandardMaterial color="#55514a" /></mesh>
+      </group>)}
+    </group>;
+  }
   return (
     <group position={[fixture.x, 0.015, fixture.z]}>
       {fixture.kind === "toilet" ? <mesh scale={[fixture.width / 2, 0.015, fixture.depth / 2]}>
@@ -207,7 +216,7 @@ export function RoomModel({ room, showFurniture = true, selectedId, onFurnitureD
         <meshStandardMaterial color="#4a4c4e" />
       </mesh>
       {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
-      {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} />)}
+      {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
       {room.attachedSpaces?.map((space) => (
         <group key={space.roomNumber}>
           <mesh rotation={[-Math.PI / 2, 0, 0]}>
@@ -215,7 +224,7 @@ export function RoomModel({ room, showFurniture = true, selectedId, onFurnitureD
             <meshStandardMaterial color="#c9d8db" />
           </mesh>
           {space.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
-          {space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} />)}
+          {space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
         </group>
       ))}
       {showFurniture && room.defaultLayout.furniture.map((item) => (

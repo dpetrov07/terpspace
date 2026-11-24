@@ -31,7 +31,7 @@ export function RoomFootprint({ room, showFurniture = true }: { room: Room; show
           return <line key={opening.id} x1={w.start.x + dx * a / length} y1={w.start.z + dz * a / length} x2={w.start.x + dx * b / length} y2={w.start.z + dz * b / length} stroke={opening.kind === "door" ? "#ce6d24" : "#247cd4"} strokeWidth={0.065} />;
         })}
       </svg>
-      <figcaption>Plan view · orange doors · blue windows · attached spaces shaded blue · fixture symbols and furniture are schematic</figcaption>
+      <figcaption>Floor plan · doors in orange · windows in blue</figcaption>
     </figure>
   );
 }

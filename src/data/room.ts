@@ -53,6 +53,7 @@ export type FixtureFootprint = {
   z: number;
   width: number;
   depth: number;
+  front?: "x+" | "x-" | "z+" | "z-";
   source: SourceInfo;
 };
 

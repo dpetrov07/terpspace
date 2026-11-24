@@ -136,6 +136,17 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
   return !room.openings.some((opening) => opening.kind === "door" && overlaps(footprint, openingRect(room, opening.id, inches(30))));
 }
 
+export function rotatedPlacement(room: Room, items: FurniturePlacement[], item: FurniturePlacement, degrees: number) {
+  const rotation = (item.rotation + degrees + 360) % 360;
+  for (const distance of [0, 2, 4, 6, 9, 12]) {
+    for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+      const candidate = { ...item, rotation, x: item.x + inches(dx * distance), z: item.z + inches(dz * distance) };
+      if (canPlaceFurniture(room, items, candidate)) return candidate;
+    }
+  }
+  return null;
+}
+
 type LocalItem = { id: string; furnitureId: FurnitureId; x: number; z: number; rotation: number };
 function template(f: Frame, type: "single-side" | "single-corner" | "two-window", offset: number): LocalItem[] {
   const W = f.width / inches(1), z = offset;
@@ -156,7 +167,8 @@ function place(f: Frame, items: LocalItem[], mirrored: boolean): FurniturePlacem
 
 export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const f = frameFor(room), layouts: FurnitureLayout[] = [];
-  const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements, generated from checked templates using published UMD sizes. They do not establish room occupancy, supplied furniture or an official layout." };
+  const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
+  const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     let found = false;
     for (const type of configuration === "two-sets" ? ["two-window"] as const : ["single-side", "single-corner"] as const) {
@@ -174,6 +186,7 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
     }
   }
   if (!layouts.length) layouts.push({ id: "unfurnished", name: "No checked template fits", source, furniture: [], notes: ["No complete furniture set met the conservative template checks; manual placement is needed."] });
-  if (!layouts.some((l) => l.id === "two-sets")) layouts[0].notes.push("No two-set template met the clearance checks for this shape; this does not determine actual occupancy.");
+  if (wardrobes >= 2 && !layouts.some((l) => l.id === "two-sets")) layouts[0].notes.push("Two apparent wardrobes suggest two furniture sets, but no checked two-set arrangement fits this traced floor. Room occupancy needs confirmation.");
+  layouts.sort((a, b) => Number(b.id === (wardrobes >= 2 ? "two-sets" : "one-set")) - Number(a.id === (wardrobes >= 2 ? "two-sets" : "one-set")));
   return layouts;
 }

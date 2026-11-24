@@ -274,7 +274,23 @@
       }
     }
   ],
-  "fixtures": [],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1067.4,
+          116.34
+        ],
+        [
+          1076.58,
+          130.38
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
   "attachedSpaces": [
     {
       "roomNumber": "3123A",

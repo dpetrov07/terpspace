@@ -185,6 +185,7 @@ export const geometry: PlanGeometry = {
     {
       "id": "storage-left",
       "name": "Apparent storage",
+      "front": "z-",
       "x": -1.390821,
       "z": 2.559197,
       "width": 0.660856,
@@ -193,6 +194,7 @@ export const geometry: PlanGeometry = {
     {
       "id": "storage-right",
       "name": "Apparent storage",
+      "front": "z-",
       "x": 1.390821,
       "z": 2.559197,
       "width": 0.660856,

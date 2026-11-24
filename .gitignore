@@ -1,3 +1,26 @@
 node_modules
 .next
 *.tsbuildinfo
+
+# Recreated from the tracked PDFs, source traces, and room inventory.
+/src/data/generated/
+/floor_plans/pyon-chen-coverage.json
+/floor_plans/traces/pyon-chen-*.json
+!/floor_plans/traces/pyon-chen-1109.json
+!/floor_plans/traces/pyon-chen-1111.json
+!/floor_plans/traces/pyon-chen-1142.json
+!/floor_plans/traces/pyon-chen-1148.json
+!/floor_plans/traces/pyon-chen-1207.json
+!/floor_plans/traces/pyon-chen-2101.json
+!/floor_plans/traces/pyon-chen-2102.json
+!/floor_plans/traces/pyon-chen-2103.json
+!/floor_plans/traces/pyon-chen-2104.json
+!/floor_plans/traces/pyon-chen-2119.json
+!/floor_plans/traces/pyon-chen-2123.json
+!/floor_plans/traces/pyon-chen-2134.json
+!/floor_plans/traces/pyon-chen-2136.json
+!/floor_plans/traces/pyon-chen-2137.json
+!/floor_plans/traces/pyon-chen-2139.json
+!/floor_plans/traces/pyon-chen-2140.json
+!/floor_plans/traces/pyon-chen-2144.json
+!/floor_plans/traces/pyon-chen-2234.json

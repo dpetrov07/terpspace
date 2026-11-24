@@ -64,7 +64,7 @@ output = {'source': 'floor_plans/pyon-chen-facilities-areas.json',
 Path('floor_plans/pyon-chen-coverage.json').write_text(json.dumps(output, indent=2) + '\n')
 
 lines = ['# Pyon-Chen Facilities coverage', '',
-         'This ledger accounts for all 446 user-supplied Facilities records classified `900 RESIDENTIAL`. That classification does not identify bedrooms. The exact status and evidence for each room are in [`pyon-chen-coverage.json`](../floor_plans/pyon-chen-coverage.json).', '',
+         'This ledger accounts for all 446 user-supplied Facilities records classified `900 RESIDENTIAL`. That classification does not identify bedrooms. Run `npm run generate:rooms` to recreate `floor_plans/pyon-chen-coverage.json` with the exact status and evidence for each room.', '',
          '| Floor | Modeled bedrooms | Attached spaces | Excluded | Unresolved | Total |',
          '|---|---:|---:|---:|---:|---:|']
 for floor in sorted(by_floor):
@@ -74,12 +74,21 @@ lines += [f"| **Total** | **{totals['modeled-bedroom']}** | **{totals['attached-
           f'Modeled bedrooms have scale-derived wall, door, window and apparent wardrobe geometry. Their occupancy and official use are unconfirmed. {pending_overlays} source overlays remain pending review; visual inspection was excluded from this work.', '',
           f"Of the {totals['attached-space']} reviewed attached spaces, {sum(r['includedInParentModel'] for r in records if r['category'] == 'attached-space')} are included in modeled parents. Room 1123A is linked to unmodeled 1123 and remains a parent-model task.", '',
           'Reviewed attached spaces: ' + ', '.join(r['room'] for r in records if r['category'] == 'attached-space') + '.', '',
-          'Reviewed exclusions: ' + ', '.join(r['room'] for r in records if r['category'] == 'excluded') + '.', '',
-          f"Unresolved includes {unresolved_status['uncertain']} plan-reviewed uncertain spaces and {unresolved_status['unreviewed']} records without a use or geometry review. Their Facilities area, room number and residential code alone cannot establish bedroom use. See the JSON ledger for every room and its review status.", '',
+          'Reviewed exclusions: ' + ', '.join(sorted(r['room'] for r in records if r['category'] == 'excluded')) + '.', '',
+          f"Unresolved includes {unresolved_status['uncertain']} plan-reviewed uncertain space{'s' if unresolved_status['uncertain'] != 1 else ''} and {unresolved_status['unreviewed']} records without a use or geometry review. Their Facilities area, room number and residential code alone cannot establish bedroom use. See the JSON ledger for every room and its review status.", '',
+          '## Remaining records by floor and reported area', '',
+          '| Floor | Under 100 sq. ft. | 100–199 | 200–299 | 300+ |',
+          '|---|---:|---:|---:|---:|']
+for floor in sorted(by_floor):
+    remaining = [r['squareFeet'] for r in records if r['floor'] == floor and r['category'] == 'unresolved']
+    lines.append(f"| {floor} | {sum(a < 100 for a in remaining)} | {sum(100 <= a < 200 for a in remaining)} | {sum(200 <= a < 300 for a in remaining)} | {sum(a >= 300 for a in remaining)} |")
+lines += ['', 'The repeated `x112` spaces (147 sq. ft.) need a separate compact trace: the floor-2 vector outline measured 143.11 sq. ft. (−2.64% from Facilities), so it was withheld. The repeated `x147` end rooms (221 sq. ft.) did not pass the current boundary reuse check; a provisional floor-2 outline differed by −2.19% and was withheld. Other repeated 200–299 sq. ft. corridor and wing rooms may share geometry, but area and room suffix alone do not prove that.', '',
+          'The 66–81 sq. ft. `x126–x133` and `x218–x225` clusters still need plan-use and parent-door review. The large `x201/x202` spaces (478/653 sq. ft.) have no supported bedroom assignment. First-floor and ground-floor records need separate review.', '',
           '## Manual review', '',
           '- Determine official room uses and occupancy from an authorized housing or Facilities source, especially the unreviewed records and small numbered spaces.',
           '- Inspect pending source overlays and furniture/wardrobe orientation for the modeled candidates.',
-          '- Trace distinct bedroom shapes that did not pass vector template reuse, including the remaining central row and end rooms.',
+          '- Check the repeated `x101` area convention: the native outline is 147.99 versus 145 Facilities sq. ft. (+2.06%); its 0.34-PDF-point drafted corner gap is explicitly bridged in the source trace.',
+          '- Trace distinct bedroom shapes that did not pass vector template reuse, including the remaining central row and end rooms. Confirm parent assignments for the excluded `1235C/D/F/G` and `x202A` auxiliary spaces if they later enter a parent model.',
           '- Model 1123 with its connected 1123A bathroom; resolve the x123A bathroom area-basis discrepancy.', '']
 Path('docs/PYON_CHEN_COVERAGE.md').write_text('\n'.join(lines))
 print(dict(totals))

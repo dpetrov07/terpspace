@@ -3,9 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "generate:rooms": "bash scripts/generate_rooms.sh",
+    "predev": "bash scripts/generate_rooms.sh --if-missing",
     "dev": "next dev",
+    "prebuild": "bash scripts/generate_rooms.sh --if-missing",
     "build": "next build",
     "start": "next start",
+    "pretypecheck": "bash scripts/generate_rooms.sh --if-missing",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

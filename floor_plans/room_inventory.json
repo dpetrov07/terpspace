@@ -653,10 +653,11 @@
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1235C",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "75 sq. ft. enclosure in the 1235 cluster has plumbing/bathroom symbols; its parent residence and access need a separate connection trace."
+          "75 sq. ft. enclosure in the 1235 cluster has plumbing/bathroom symbols; its parent residence and access need a separate connection trace.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "bathroom-fixtures",
@@ -669,10 +670,11 @@
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1235D",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+          "19 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-suite-auxiliary",
@@ -685,10 +687,11 @@
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1235F",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "24 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+          "24 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-suite-auxiliary",
@@ -701,10 +704,11 @@
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1235G",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "16 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established."
+          "16 sq. ft. numbered compartment within the 1235/1293 cluster; doors and partitions are visible, but an exclusive bedroom parent is not established.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-suite-auxiliary",
@@ -717,10 +721,11 @@
       "pdf": "floor_plans/pyonchen2.pdf",
       "room": "2202A",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. compartment opens toward 2202 on the plan. The 653 sq. ft. 2202 space has no reviewed bedroom-use assignment."
+          "19 sq. ft. compartment opens toward 2202 on the plan. The 653 sq. ft. 2202 space has no reviewed bedroom-use assignment.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "auxiliary-to-unclassified-space"
@@ -733,10 +738,11 @@
       "pdf": "floor_plans/pyonchen3.pdf",
       "room": "3202A",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. compartment opens toward 3202 on the plan. The 653 sq. ft. 3202 space has no reviewed bedroom-use assignment."
+          "19 sq. ft. compartment opens toward 3202 on the plan. The 653 sq. ft. 3202 space has no reviewed bedroom-use assignment.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "auxiliary-to-unclassified-space"
@@ -749,10 +755,11 @@
       "pdf": "floor_plans/pyonchen4.pdf",
       "room": "4202A",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. compartment opens toward 4202 on the plan. The 653 sq. ft. 4202 space has no reviewed bedroom-use assignment."
+          "19 sq. ft. compartment opens toward 4202 on the plan. The 653 sq. ft. 4202 space has no reviewed bedroom-use assignment.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "auxiliary-to-unclassified-space"
@@ -765,10 +772,11 @@
       "pdf": "floor_plans/pyonchen5.pdf",
       "room": "5202A",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. compartment opens toward 5202 on the plan. The 653 sq. ft. 5202 space has no reviewed bedroom-use assignment."
+          "19 sq. ft. compartment opens toward 5202 on the plan. The 653 sq. ft. 5202 space has no reviewed bedroom-use assignment.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "auxiliary-to-unclassified-space"
@@ -781,10 +789,11 @@
       "pdf": "floor_plans/pyonchen6.pdf",
       "room": "6202A",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "19 sq. ft. compartment opens toward 6202 on the plan. The 653 sq. ft. 6202 space has no reviewed bedroom-use assignment."
+          "19 sq. ft. compartment opens toward 6202 on the plan. The 653 sq. ft. 6202 space has no reviewed bedroom-use assignment.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "auxiliary-to-unclassified-space"
@@ -857,10 +866,11 @@
       "pdf": "floor_plans/pyonchen2.pdf",
       "room": "2239",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "37 sq. ft. enclosure beside TE 2237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+          "37 sq. ft. enclosure beside TE 2237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-telecom-adjacent"
@@ -872,10 +882,11 @@
       "pdf": "floor_plans/pyonchen3.pdf",
       "room": "3239",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "37 sq. ft. enclosure beside TE 3237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+          "37 sq. ft. enclosure beside TE 3237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-telecom-adjacent"
@@ -887,10 +898,11 @@
       "pdf": "floor_plans/pyonchen4.pdf",
       "room": "4239",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "37 sq. ft. enclosure beside TE 4237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+          "37 sq. ft. enclosure beside TE 4237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-telecom-adjacent"
@@ -902,10 +914,11 @@
       "pdf": "floor_plans/pyonchen5.pdf",
       "room": "5239",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "37 sq. ft. enclosure beside TE 5237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+          "37 sq. ft. enclosure beside TE 5237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-telecom-adjacent"
@@ -917,10 +930,11 @@
       "pdf": "floor_plans/pyonchen6.pdf",
       "room": "6239",
       "roomUse": {
-        "status": "uncertain",
-        "reviewedAt": "2026-11-17",
+        "status": "excluded",
+        "reviewedAt": "2026-11-24",
         "evidence": [
-          "37 sq. ft. enclosure beside TE 6237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified."
+          "37 sq. ft. enclosure beside TE 6237 has its own corridor/service-edge door and no drawn door into a bedroom. Exact function is unverified.",
+          "The plan evidence identifies a bathroom or a small auxiliary compartment rather than an independent student bedroom; exact function or parent assignment still needs review where noted."
         ],
         "warnings": [
           "small-telecom-adjacent"
@@ -4810,6 +4824,1246 @@
         "evidence": [
           "The numbered space has the same Facilities area as 2235 and its target-floor wall, door and window vectors match the checked floor-2 trace.",
           "Plan use follows the screened bedroom pattern; official room-use and occupancy assignments remain unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2101",
+      "trace": "floor_plans/traces/pyon-chen-2101.json",
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2102",
+      "trace": "floor_plans/traces/pyon-chen-2102.json",
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2104",
+      "trace": "floor_plans/traces/pyon-chen-2104.json",
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2106",
+      "trace": "floor_plans/traces/pyon-chen-2106.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        46.56,
+        0
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2108",
+      "trace": "floor_plans/traces/pyon-chen-2108.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        93.18,
+        0
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2110",
+      "trace": "floor_plans/traces/pyon-chen-2110.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        139.74,
+        0
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2144",
+      "trace": "floor_plans/traces/pyon-chen-2144.json",
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2146",
+      "trace": "floor_plans/traces/pyon-chen-2146.json",
+      "template": "floor_plans/traces/pyon-chen-2144.json",
+      "translationPdfPoints": [
+        0,
+        47.28
+      ],
+      "vectorTolerancePdfPoints": 2,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2234",
+      "trace": "floor_plans/traces/pyon-chen-2234.json",
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2238",
+      "trace": "floor_plans/traces/pyon-chen-2238.json",
+      "template": "floor_plans/traces/pyon-chen-2234.json",
+      "translationPdfPoints": [
+        0,
+        46.92
+      ],
+      "vectorTolerancePdfPoints": 3,
+      "allowAreaDifference": true,
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3101",
+      "trace": "floor_plans/traces/pyon-chen-3101.json",
+      "template": "floor_plans/traces/pyon-chen-2101.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3102",
+      "trace": "floor_plans/traces/pyon-chen-3102.json",
+      "template": "floor_plans/traces/pyon-chen-2102.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3104",
+      "trace": "floor_plans/traces/pyon-chen-3104.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3106",
+      "trace": "floor_plans/traces/pyon-chen-3106.json",
+      "template": "floor_plans/traces/pyon-chen-2106.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3108",
+      "trace": "floor_plans/traces/pyon-chen-3108.json",
+      "template": "floor_plans/traces/pyon-chen-2108.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3110",
+      "trace": "floor_plans/traces/pyon-chen-3110.json",
+      "template": "floor_plans/traces/pyon-chen-2110.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3144",
+      "trace": "floor_plans/traces/pyon-chen-3144.json",
+      "template": "floor_plans/traces/pyon-chen-2144.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3146",
+      "trace": "floor_plans/traces/pyon-chen-3146.json",
+      "template": "floor_plans/traces/pyon-chen-2146.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3234",
+      "trace": "floor_plans/traces/pyon-chen-3234.json",
+      "template": "floor_plans/traces/pyon-chen-2234.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3238",
+      "trace": "floor_plans/traces/pyon-chen-3238.json",
+      "template": "floor_plans/traces/pyon-chen-2238.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4101",
+      "trace": "floor_plans/traces/pyon-chen-4101.json",
+      "template": "floor_plans/traces/pyon-chen-2101.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4102",
+      "trace": "floor_plans/traces/pyon-chen-4102.json",
+      "template": "floor_plans/traces/pyon-chen-2102.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4104",
+      "trace": "floor_plans/traces/pyon-chen-4104.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4106",
+      "trace": "floor_plans/traces/pyon-chen-4106.json",
+      "template": "floor_plans/traces/pyon-chen-2106.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4108",
+      "trace": "floor_plans/traces/pyon-chen-4108.json",
+      "template": "floor_plans/traces/pyon-chen-2108.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4110",
+      "trace": "floor_plans/traces/pyon-chen-4110.json",
+      "template": "floor_plans/traces/pyon-chen-2110.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4144",
+      "trace": "floor_plans/traces/pyon-chen-4144.json",
+      "template": "floor_plans/traces/pyon-chen-2144.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4146",
+      "trace": "floor_plans/traces/pyon-chen-4146.json",
+      "template": "floor_plans/traces/pyon-chen-2146.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4234",
+      "trace": "floor_plans/traces/pyon-chen-4234.json",
+      "template": "floor_plans/traces/pyon-chen-2234.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4238",
+      "trace": "floor_plans/traces/pyon-chen-4238.json",
+      "template": "floor_plans/traces/pyon-chen-2238.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5101",
+      "trace": "floor_plans/traces/pyon-chen-5101.json",
+      "template": "floor_plans/traces/pyon-chen-2101.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5102",
+      "trace": "floor_plans/traces/pyon-chen-5102.json",
+      "template": "floor_plans/traces/pyon-chen-2102.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5104",
+      "trace": "floor_plans/traces/pyon-chen-5104.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5106",
+      "trace": "floor_plans/traces/pyon-chen-5106.json",
+      "template": "floor_plans/traces/pyon-chen-2106.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5108",
+      "trace": "floor_plans/traces/pyon-chen-5108.json",
+      "template": "floor_plans/traces/pyon-chen-2108.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5110",
+      "trace": "floor_plans/traces/pyon-chen-5110.json",
+      "template": "floor_plans/traces/pyon-chen-2110.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5144",
+      "trace": "floor_plans/traces/pyon-chen-5144.json",
+      "template": "floor_plans/traces/pyon-chen-2144.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5146",
+      "trace": "floor_plans/traces/pyon-chen-5146.json",
+      "template": "floor_plans/traces/pyon-chen-2146.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5234",
+      "trace": "floor_plans/traces/pyon-chen-5234.json",
+      "template": "floor_plans/traces/pyon-chen-2234.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5238",
+      "trace": "floor_plans/traces/pyon-chen-5238.json",
+      "template": "floor_plans/traces/pyon-chen-2238.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6101",
+      "trace": "floor_plans/traces/pyon-chen-6101.json",
+      "template": "floor_plans/traces/pyon-chen-2101.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6102",
+      "trace": "floor_plans/traces/pyon-chen-6102.json",
+      "template": "floor_plans/traces/pyon-chen-2102.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6104",
+      "trace": "floor_plans/traces/pyon-chen-6104.json",
+      "template": "floor_plans/traces/pyon-chen-2104.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6106",
+      "trace": "floor_plans/traces/pyon-chen-6106.json",
+      "template": "floor_plans/traces/pyon-chen-2106.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6108",
+      "trace": "floor_plans/traces/pyon-chen-6108.json",
+      "template": "floor_plans/traces/pyon-chen-2108.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6110",
+      "trace": "floor_plans/traces/pyon-chen-6110.json",
+      "template": "floor_plans/traces/pyon-chen-2110.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6144",
+      "trace": "floor_plans/traces/pyon-chen-6144.json",
+      "template": "floor_plans/traces/pyon-chen-2144.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6146",
+      "trace": "floor_plans/traces/pyon-chen-6146.json",
+      "template": "floor_plans/traces/pyon-chen-2146.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6234",
+      "trace": "floor_plans/traces/pyon-chen-6234.json",
+      "template": "floor_plans/traces/pyon-chen-2234.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-11-24",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6238",
+      "trace": "floor_plans/traces/pyon-chen-6238.json",
+      "template": "floor_plans/traces/pyon-chen-2238.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-11-24",
+        "evidence": [
+          "The numbered enclosed space has an exterior window, one entry and an apparent ordinary wardrobe recess; its selected wall, leaf and window vectors match the native floor-plan drawing.",
+          "Geometry was traced from this floor or transferred only after target wall and opening vectors matched. Official bedroom use and occupancy remain unconfirmed."
         ],
         "warnings": [
           "ordinary-closets",

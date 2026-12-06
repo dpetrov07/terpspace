@@ -39,6 +39,7 @@ export default function RoomsPage() {
   const [layoutId, setLayoutId] = useState<string | null>(null);
   const [addId, setAddId] = useState<FurnitureId>("pyon-chen-desk");
   const [view, setView] = useState<"perspective" | "top">("perspective");
+  const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
   const [edit, setEdit] = useState<Edit | null>(null);
   const definition = rooms.find((candidate) => candidate.id === roomId)!;
@@ -100,7 +101,15 @@ export default function RoomsPage() {
       message: fits ? "" : "Placement blocked. Move or rotate this item until it fits, or revert its placement.", dirty: fits ? true : original.dirty,
       invalid: fits ? undefined : original });
   }
-  function move(item: FurniturePlacement) { place(item); }
+  function move(item: FurniturePlacement) {
+    if (invalid) {
+      place(item);
+      return true;
+    }
+    if (!canPlaceFurniture(room, placements, item)) return false;
+    setEdit({ roomId, furniture: placements.map((current) => current.id === item.id ? item : current), selected: item.id, message: "", dirty: true });
+    return true;
+  }
   function rotate(degrees: number) {
     if (!active) return;
     place({ ...active, rotation: (active.rotation + degrees + 360) % 360 });
@@ -152,11 +161,12 @@ export default function RoomsPage() {
       </header>
       <div className="editor-main">
         <section className="editor-canvas" aria-label="3D room editor">
-          <RoomViewer key={roomId} room={room} showFurniture={showFurniture} selectedId={selected} invalidId={invalid ? selected : null} onSelect={select} onMove={move} view={view} resetViewKey={resetViewKey} />
+          <RoomViewer room={room} showFurniture={showFurniture} wallMode={wallMode} selectedId={selected} invalidId={invalid ? selected : null} onSelect={select} onMove={move} view={view} resetViewKey={resetViewKey} />
           <div className="camera-controls" role="group" aria-label="Camera controls">
             <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
             <button type="button" className={view === "top" ? "active" : ""} onClick={() => setView("top")} title="Top-down view" aria-label="Top-down view" aria-pressed={view === "top"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             <button type="button" onClick={() => setResetViewKey((key) => key + 1)} title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27 13a11 11 0 1 0 1 6M27 5v8h-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <button type="button" className={wallMode === "transparent" ? "active" : ""} onClick={() => setWallMode((mode) => mode === "adaptive" ? "transparent" : "adaptive")} title={wallMode === "adaptive" ? "Show transparent walls" : "Use camera-facing walls"} aria-label={wallMode === "adaptive" ? "Show transparent walls" : "Use camera-facing walls"} aria-pressed={wallMode === "transparent"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 6h22v20H5zM12 6v20M20 6v20" stroke="currentColor" strokeWidth="2" strokeDasharray="4 2" /></svg></button>
           </div>
           {invalid && <div className="canvas-warning" role="status">Move or rotate the red item until it fits, or revert its placement.</div>}
         </section>

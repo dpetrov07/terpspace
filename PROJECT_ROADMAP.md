@@ -146,6 +146,42 @@ The editor now uses the home screen's purple visual language in a viewport-filli
 
 The shared desk model now uses four legs and a rear modesty panel under the worktop, plus a back behind its hutch; this replaces wall-like side slabs while keeping the published 42 × 26 × 56-inch outer dimensions. Dressers gained a contrasting top surface within their existing 30 × 24 × 39-inch envelope. These construction details remain schematic. Valid selection now uses a light purple footprint and outline; red remains the blocked-placement signal. Room geometry, placement logic, interactions and saved layouts are unchanged. Browser review was intentionally skipped; manually inspect desks and dressers from all sides and at 0°, 90°, 180° and 270° in several rooms.
 
+### Furniture stability and drag correction — 2026-12-05
+
+The dresser body now stops beneath its top cap, and its top drawer fronts stop below that cap; desk hutch sides and back stop under the top shelf, while its middle shelf fits between the back and front. These remove coplanar or intersecting visible surfaces without changing outer dimensions. Ordinary dragging now rejects blocked positions and keeps the last valid placement. The pointer offset rebases at a collision so moving away responds immediately. Only rotation may create a temporary red invalid placement; that item can still be dragged or rotated to a valid pose or reverted. The existing polygon, fixture, doorway and furniture checks remain the source of placement decisions. No browser or screenshot verification was performed; manually inspect desk/dresser surfaces and drag against walls, closets, door approaches and furniture in compact or concave rooms.
+
+### Furniture appearance and open closets — 2026-12-05
+
+User-provided Pyon-Chen room and closet photos now guide the shared mesh colors and simple construction: light oak with dark rails on beds, dark metal desk frames with oak worktop and hutch shelves, and plain oak dresser drawers. The bunk is a two-tier schematic within its published outer dimensions; its platform heights are illustrative because component elevations are unresolved. Apparent closet fixtures now show open white mounting rails, wire shelf and rod instead of cabinet bodies, fronts and handles. Existing official outer furniture sizes, traced closet footprints/orientations, placement checks, saving and room catalog data are unchanged. A desk chair was left out at the user's direction because no official chair photo or dimensions were available. Browser visual review was skipped; inspect furniture and closet orientation in representative rooms and view angles.
+
+### Material, lighting, and closet orientation pass — 2026-12-05
+
+The shared furniture meshes now use a local 1K CC0 [Poly Haven Oak Veneer 03](https://polyhaven.com/a/oak_veneer_03) color texture with restrained light and warm oak tints; upright bed posts turn the grain vertically. Matte mattress and dark metal materials remain simple. The viewer uses lower ambient fill, warm directional light, and a 1024-pixel shadow map for furniture shadows on the floor. Wall opacity is lower so foreground walls wash out the room less. Closet rack orientation now checks which side of each traced fixture opens into the room polygon and corrects source-facing tags when they point into a wall; ambiguous openings keep the source tag. Furniture dimensions, collision footprints, room data, controls, and saved layouts are unchanged. Browser visual review was intentionally skipped; manually inspect wood scale, shadow strength, wall visibility, and closets in mirrored, rotated, and compact rooms.
+
+### Furniture finish and starting layouts — 2026-12-05
+
+Bed posts, desk tops, dresser tops and drawer fronts now use warmer, darker oak tints closer to the dresser sides. The dresser has wider drawer gaps over a recessed dark reveal, using one additional thin panel. Starting templates pull side-wall furniture one inch closer to the wall. A new wall-aligned one-set candidate puts the bed at the far end, desk midway, and dresser nearer the entrance when the existing clearance checks allow it; rooms that do not fit retain their previous checked arrangement. The two-set template keeps its existing order because the alternative tested against the current room and access clearances did not fit. All 208 modeled rooms still have a valid default; stable layout IDs and room-specific saved data remain unchanged. Browser visual review was skipped; inspect drawer definition and representative compact, mirrored, and two-set layouts manually.
+
+### Room scene polish and cutaway walls — 2026-12-05
+
+Walls now render opaque with visible thickness. A wall on the camera side of the room hides during orbiting, leaving a low cut edge; door gaps stay open, and narrow baseboards define the remaining walls. These trim pieces are visual details, not measured architecture. Daylight now aims at each room's center with a soft shadow map, lower ambient fill, and furniture receiving shadows. The existing local oak texture also adds restrained grain to the gray floor; mattresses use a matte fabric sheen and metal frames share one rough dark material. No post-processing or new dependencies were added. Room outlines, furniture sizes and positions, placement checks, orbit controls, and saving are unchanged. Browser review was skipped; manually inspect wall transitions, door openings, floor texture scale, and shadows in compact, concave, and bathroom-attached rooms.
+
+### Camera and furniture finish polish — 2026-12-05
+
+The editor's existing canvas controls now include a cutaway/transparent wall toggle. Transparent mode keeps the full walls at low opacity; cutaway remains the default. The perspective camera sits lower and looks farther along room depth, while top-down mode and reset still use the same fit logic. Slightly more ambient fill and softer daylight reduce shadow contrast. The Twin XL mattress has lightly rounded edges within its existing dimensions, the four dresser drawer gaps read darker, and closet tracks, wire shelf and rod use restrained gray metal contrast against white walls. Room geometry, furniture measurements, placement logic, saved layouts and the editor panel are unchanged. Browser review was skipped; manually inspect wall modes, camera framing, shadows and furniture details in several room shapes.
+
+### Wall and floor surface finish — 2026-12-05
+
+The main-room walls now use the fine normal detail from [Poly Haven White Plaster 02](https://polyhaven.com/a/white_plaster_02) over a clean off-white painted base; the color photo was too gray for the intended interior. Wall panel UVs follow their actual lengths and heights, so the 1-meter plaster detail does not stretch over short or long segments. The main floor uses local 1K color and normal maps from [Poly Haven Laminate Floor 03](https://polyhaven.com/a/laminate_floor_03), repeated at its approximately 2.1-meter source scale with restrained roughness and normal strength. A 2-centimeter visual slab below the existing floor plane gives the perimeter a defined edge; the measured floor surface stays at its original height. All three new maps are local CC0 JPEGs shared across rooms. Cutaway/transparent walls, baseboards, furniture, controls, dimensions, collisions and saving remain unchanged. Browser visual review was skipped; inspect wall texture subtlety, floor color and repeat scale, slab edge, and room visibility manually.
+
+### Thin walls and cooler floor — 2026-12-05
+
+The wall renderer now extrudes one continuous surface per traced wall, with the existing door notches and window holes, instead of assembling many visible boxes. Its interior face stays on the measured wall line; the outward visual thickness is capped at 1.25 inches. Baseboards are slimmer and sit on the room side of the wall. Camera-facing walls now fade to 24% opacity rather than disappear; other walls stay opaque. The existing wall toggle switches between this adaptive view and making all walls translucent. The clean off-white plaster normal finish remains, while the laminate floor receives a cooler gray tint, slightly softer normal detail and higher roughness. No room footprints, openings, closet fixtures, furniture, placement checks or saved layouts were changed. Browser visual review was skipped; inspect corners, opening edges, camera-side fading and floor color manually.
+
+### Window detail and photo-guided double defaults — 2026-12-05
+
+The flat blue window panels are replaced by recessed glass, slim frame rails and simple interior blind slats. Every frame uses its traced opening width, height and wall position; the photographed window is appearance guidance only. A shared two-set template now tries beds lengthwise against opposite side walls near the window, desks against those walls with their work surfaces facing the center aisle, and dressers farther toward the entrance with drawers facing inward. The existing layout validator accepts it in 125 of 208 modeled rooms; the remaining rooms keep their collision-safe one-set/corner alternatives. The existing two-set layout ID and item IDs remain stable, and room-specific localStorage layouts continue to load without being overwritten. Darker trim and a cooler gray floor tint better match the supplied room photo. Furniture dimensions, traced geometry, closets, editor interactions and saving code are unchanged. Browser visual review was skipped; inspect window frame/blinds, mirrored room orientation, entry/closet clearance and floor tone manually.
+
 ### Implementation update — 2026-11-16
 
 **Current residential pipeline correction:** Geometry samples are no longer treated as bedroom evidence. Kitchen-like 1207 is excluded and uncertain open-passage 1148 is withheld from the residential catalog. The source index independently records room-use evidence/warnings; ordinary closets are allowed, while explicit service uses and specialized fixtures block admission. Twelve likely-bedroom candidates now span floors 1–6, including nine added in this batch. No room has an officially verified bedroom/occupancy assignment.
@@ -378,10 +414,10 @@ flowchart TD
     C --> D[Compute candidate position]
     D --> E{Within room and no blocked overlap?}
     E -- Yes --> F[Preview valid position]
-    E -- No --> G[Show invalid position in red]
+    E -- No --> G[Keep last valid drag position]
     F --> H[Pointer release]
     G --> H
-    H --> I[Move or turn until valid, or cancel to revert]
+    H --> I[Commit last valid drag placement]
     I --> J[Update in-memory layout]
     J --> K[Save to localStorage / explicit Save]
 ```
@@ -396,7 +432,7 @@ flowchart TD
 - Treat walls and immovable built-ins as constraints. Furniture can be movable or fixed according to definition.
 - Door swing/required clearance may start as a warning zone rather than a physics-grade rule, but flag it clearly.
 - Windows do not block floor footprints unless there is a relevant sill/fixture constraint.
-- On invalid placement, show the blocked item in red and keep it editable until it fits or the user cancels; never save an invalid state.
+- Reject invalid drags at the last valid position. A blocked rotation stays red and editable until it fits or the user reverts; never save an invalid state.
 - Basic controls: **Select, Drag, Rotate, Reset, Save**. Add Delete/Add only when catalog/custom items exist.
 - Avoid heavyweight transform gizmos and physics engines until simple pointer interaction proves insufficient.
 
@@ -580,7 +616,7 @@ For each implementation task:
 
 ### Task 4 — rotate and validate
 
-**Status:** Implemented with 90-degree turns, red invalid previews and a cancel/revert action; manual interaction review remains.
+**Status:** Implemented with valid-only dragging, 90-degree turns, red invalid rotation previews and a revert action; manual interaction review remains.
 
 **Goal:** Prevent obviously impossible layouts.
 
@@ -589,7 +625,7 @@ For each implementation task:
 - Flag item overlap with blocking objects and require a valid placement before saving or switching rooms.
 - Display a clear invalid-placement signal.
 
-**Done when:** Invalid drags/rotations remain editable but cannot be saved; valid ones work, and cancel restores the prior position.
+**Done when:** Invalid drags stay at the last valid position; invalid rotations remain editable but cannot be saved, and revert restores the prior position.
 
 ### Task 5 — local persistence
 

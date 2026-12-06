@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
-import { PerspectiveCamera, Plane, Vector3 } from "three";
+import { DirectionalLight, PerspectiveCamera, Plane, Vector3 } from "three";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { RoomModel } from "./RoomModel";
@@ -15,7 +15,7 @@ function FitCamera({ room, view, resetKey, padding }: { room: Room; view: "persp
     if (!(camera instanceof PerspectiveCamera)) return;
     const bounds = roomBounds(room);
     const target = new Vector3(bounds.centerX, room.height * 0.4, bounds.centerZ);
-    const direction = view === "top" ? new Vector3(0, 1, 0) : new Vector3(1, 0.95, 1).normalize();
+    const direction = view === "top" ? new Vector3(0, 1, 0) : new Vector3(0.85, 0.72, 1.25).normalize();
     camera.up.set(0, 1, 0);
     camera.position.copy(target).add(direction);
     camera.lookAt(target);
@@ -35,11 +35,26 @@ function FitCamera({ room, view, resetKey, padding }: { room: Room; view: "persp
   return null;
 }
 
-export function RoomViewer({ room, showFurniture = true, selectedId, invalidId = null, onSelect, onMove, readOnly = false, view = "perspective", resetViewKey = 0 }: { room: Room; showFurniture?: boolean; selectedId: string | null; invalidId?: string | null; onSelect: (id: string | null) => void; onMove: (item: FurniturePlacement) => void; readOnly?: boolean; view?: "perspective" | "top"; resetViewKey?: number }) {
+function Daylight({ room }: { room: Room }) {
+  const { scene } = useThree();
+  const light = useRef<DirectionalLight>(null);
+  const bounds = roomBounds(room);
+  const span = Math.max(bounds.width, bounds.depth);
+  useEffect(() => {
+    if (!light.current) return;
+    const target = light.current.target;
+    target.position.set(bounds.centerX, 0, bounds.centerZ);
+    scene.add(target);
+    return () => { scene.remove(target); };
+  }, [scene, room.id, bounds.centerX, bounds.centerZ]);
+  return <directionalLight ref={light} position={[bounds.centerX + span, room.height * 3, bounds.centerZ + span]} color="#fff4df" intensity={2.25} castShadow shadow-mapSize={[1024, 1024]} shadow-radius={4} shadow-bias={-0.0002} shadow-normalBias={0.01} shadow-camera-left={-span * 1.5} shadow-camera-right={span * 1.5} shadow-camera-top={span * 1.5} shadow-camera-bottom={-span * 1.5} shadow-camera-near={0.1} shadow-camera-far={span * 8} />;
+}
+
+export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", selectedId, invalidId = null, onSelect, onMove, readOnly = false, view = "perspective", resetViewKey = 0 }: { room: Room; showFurniture?: boolean; wallMode?: "adaptive" | "transparent"; selectedId: string | null; invalidId?: string | null; onSelect: (id: string | null) => void; onMove: (item: FurniturePlacement) => boolean | void; readOnly?: boolean; view?: "perspective" | "top"; resetViewKey?: number }) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
   const [dragging, setDragging] = useState(false);
-  const drag = useRef<{ id: string; dx: number; dz: number } | null>(null);
+  const drag = useRef<{ id: string; dx: number; dz: number; lastX: number; lastZ: number } | null>(null);
   const plane = useRef(new Plane(new Vector3(0, 1, 0), 0));
   const point = useRef(new Vector3());
   function down(event: ThreeEvent<PointerEvent>, item: FurniturePlacement) {
@@ -47,7 +62,7 @@ export function RoomViewer({ room, showFurniture = true, selectedId, invalidId =
     event.stopPropagation();
     if (invalidId && invalidId !== item.id) return;
     if (!event.ray.intersectPlane(plane.current, point.current)) return;
-    drag.current = { id: item.id, dx: item.x - point.current.x, dz: item.z - point.current.z };
+    drag.current = { id: item.id, dx: item.x - point.current.x, dz: item.z - point.current.z, lastX: item.x, lastZ: item.z };
     onSelect(item.id);
     setDragging(true);
     (event.target as unknown as { setPointerCapture: (id: number) => void }).setPointerCapture(event.pointerId);
@@ -55,7 +70,14 @@ export function RoomViewer({ room, showFurniture = true, selectedId, invalidId =
   function move(event: ThreeEvent<PointerEvent>, item: FurniturePlacement) {
     if (drag.current?.id !== item.id || !event.ray.intersectPlane(plane.current, point.current)) return;
     event.stopPropagation();
-    onMove({ ...item, x: point.current.x + drag.current.dx, z: point.current.z + drag.current.dz });
+    const x = point.current.x + drag.current.dx, z = point.current.z + drag.current.dz;
+    if (onMove({ ...item, x, z }) === false) {
+      drag.current.dx = drag.current.lastX - point.current.x;
+      drag.current.dz = drag.current.lastZ - point.current.z;
+    } else {
+      drag.current.lastX = x;
+      drag.current.lastZ = z;
+    }
   }
   function up(event: ThreeEvent<PointerEvent>) {
     if (!drag.current) return;
@@ -66,13 +88,13 @@ export function RoomViewer({ room, showFurniture = true, selectedId, invalidId =
     if (target.hasPointerCapture(event.pointerId)) target.releasePointerCapture(event.pointerId);
   }
   return (
-    <Canvas style={{ touchAction: "none", cursor: dragging ? "grabbing" : "grab" }} onPointerMissed={() => { if (!readOnly && !invalidId) onSelect(null); }} camera={{ fov: 45, near: 0.025, far: 100 }}>
+    <Canvas shadows="percentage" style={{ touchAction: "none", cursor: dragging ? "grabbing" : "grab" }} onPointerMissed={() => { if (!readOnly && !invalidId) onSelect(null); }} camera={{ fov: 45, near: 0.025, far: 100 }}>
       <FitCamera room={room} view={view} resetKey={resetViewKey} padding={readOnly ? 1.13 : 1.05} />
       <color attach="background" args={["#dce4e7"]} />
-      <ambientLight intensity={1.35} />
-      <hemisphereLight args={["#ffffff", "#8b9291", 1.4]} />
-      <directionalLight position={[4, 8, 5]} intensity={2.2} />
-      <RoomModel room={room} showFurniture={showFurniture} selectedId={selectedId} invalidId={invalidId} onFurnitureDown={down} onFurnitureMove={move} onFurnitureUp={up} />
+      <ambientLight intensity={0.48} />
+      <hemisphereLight args={["#f6f8ff", "#7b8586", 0.85]} />
+      <Daylight room={room} />
+      <RoomModel room={room} showFurniture={showFurniture} wallMode={wallMode} selectedId={selectedId} invalidId={invalidId} onFurnitureDown={down} onFurnitureMove={move} onFurnitureUp={up} />
       <OrbitControls key={`${view}-${resetViewKey}`} enabled={!dragging} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
     </Canvas>
   );

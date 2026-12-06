@@ -45,7 +45,7 @@ export default function Home() {
       </section>
 
       <section className="home-preview" aria-label={`3D preview of room ${room.plan!.roomNumber}`}>
-        <RoomViewer key={roomId} room={room} selectedId={null} onSelect={() => {}} onMove={() => {}} readOnly />
+        <RoomViewer room={room} selectedId={null} onSelect={() => {}} onMove={() => {}} readOnly />
         <div className="home-preview-badge">Pyon-Chen Hall · Floor {floor} · Room {room.plan!.roomNumber}</div>
       </section>
     </div>

@@ -136,17 +136,6 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
   return !room.openings.some((opening) => opening.kind === "door" && overlaps(footprint, openingRect(room, opening.id, inches(30))));
 }
 
-export function rotatedPlacement(room: Room, items: FurniturePlacement[], item: FurniturePlacement, degrees: number) {
-  const rotation = (item.rotation + degrees + 360) % 360;
-  for (const distance of [0, 2, 4, 6, 9, 12]) {
-    for (const [dx, dz] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [1, -1], [-1, 1], [-1, -1]]) {
-      const candidate = { ...item, rotation, x: item.x + inches(dx * distance), z: item.z + inches(dz * distance) };
-      if (canPlaceFurniture(room, items, candidate)) return candidate;
-    }
-  }
-  return null;
-}
-
 type LocalItem = { id: string; furnitureId: FurnitureId; x: number; z: number; rotation: number };
 function template(f: Frame, type: "single-side" | "single-corner" | "two-window", offset: number): LocalItem[] {
   const W = f.width / inches(1), z = offset;

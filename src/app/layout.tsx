@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "UMD Dorm Room Planner",
-  description: "A scaled 3D prototype of a Pyon-Chen double room.",
+  title: "Maryland Room Planner",
+  description: "Explore plan-based Pyon-Chen rooms and save furniture layouts.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

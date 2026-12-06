@@ -1,8 +1,8 @@
 # UMD Room Planner — Product, Architecture & Implementation Roadmap
 
 > **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
-> **Status:** Early prototype. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
-> **Last updated:** 2026-11-24
+> **Status:** 208 room candidates with a working browser-based furniture editor. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
+> **Last updated:** 2026-12-05
 >
 > **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
 
@@ -119,6 +119,20 @@ The [coverage report](docs/PYON_CHEN_COVERAGE.md) accounts for every one of the 
 The ledger now has **208 plan-screened bedroom candidates, 6 attached spaces, 22 exclusions and 210 unresolved records**, totaling all 446 Facilities spaces. Fifty bedroom candidates were added on floors 2–6: `x101`, `x102`, `x104`, `x106`, `x108`, `x110`, `x144`, `x146`, `x234` and `x238`. Five hand-selected floor-2 traces cover distinct compact top-row, opposite-corridor and side-wing shapes. The existing translation pipeline checked target-native wall, door, window and apparent wardrobe vectors on each copied floor and retained target coordinates. Facilities area differences for the new models range from −1.64% to +2.06%; the `x101` +2.06% difference and its 0.34-PDF-point drafted corner closure need manual review. Geometry was not resized to match Facilities.
 
 Fourteen previously plan-reviewed non-bedroom auxiliaries were moved out of unresolved: the fixture-marked `1235C` bathroom, small `1235D/F/G` compartments, five `x202A` compartments and five `x239` service-adjacent enclosures. Their exact use or parent assignment still needs review where recorded; none appears in the bedroom selector. The unresolved groups are now broken down by floor and Facilities area in [the coverage report](docs/PYON_CHEN_COVERAGE.md). Repeated `x112` and `x147` layouts were withheld after distinct boundary or area checks failed. Small `x126–x133` and `x218–x225` clusters, large `x201/x202` spaces, other end rooms and the first floor need separate plan-use and geometry work. All 208 models retain the existing furniture layouts and editor. Source overlays and website visuals were left for manual inspection as requested.
+
+### Application focus — 2026-11-24
+
+Room extraction is paused at 208 candidates. The site now opens with a minimal room preview and one **Explore Rooms** action. The editor has a larger 3D viewport, floor/room/layout selection, a compact furniture list, add/remove controls using the existing published Pyon-Chen definitions, and 90-degree rotation. Added items use the existing footprint, fixture and door checks to find a clear starting position; the same checks still reject blocked moves. Room geometry and furniture dimensions were not changed.
+
+**Save layout** writes versioned placements and the selected starting-layout ID to browser `localStorage`, keyed by room ID. Returning to a room loads its saved layout; malformed/incompatible data falls back to the starting layout. **Reset** restores the selected starting layout and removes that room's saved data. Saving is explicit and stays on the current device. Changing the starting layout makes an unsaved edit. This is one saved arrangement per room; a generic product catalog and cross-device sharing remain later work.
+
+TypeScript and the normal production build checks passed. The generated room catalog and coverage JSON are ignored artifacts; `predev`, `prebuild` and `pretypecheck` are configured to regenerate them when missing from tracked PDFs, traces and inventory. No staged deletions were present in the working tree during this update. An extra missing-file generation check was stopped at the user's request, and both files were restored. Website and screenshot review were intentionally left to the user. Manually check drag, rotation, add/remove, save/reload/reset and room switching, especially in compact and concave rooms.
+
+### Room editor usability — 2026-12-05
+
+Room extraction remains paused at 208 modeled candidates. The 3D camera now fits each room's complete bounds (including attached spaces) to the viewport and refits on resize. The room picker uses floor buttons and a searchable list of modeled room numbers on that floor. The furniture panel keeps selection, two 90-degree turn actions, removal, add, save and reset in a shorter flow; the item size and instructions no longer repeat throughout the panel. Lighting, wall visibility and floor contrast were adjusted without changing geometry or furniture dimensions.
+
+Moving or turning furniture now shows the requested position even when it overlaps another item or crosses the main-room boundary. A blocked item has a red footprint and outline. The user can keep moving or turning that item, or use **Revert placement** to restore its last valid placement. Until resolved, other furniture, layout and room controls, hiding furniture, reset and save are disabled; navigation from the editor is guarded. Existing saved layouts remain version 1 and still load through the same validation. TypeScript and production build checks passed. Website and screenshot inspection were intentionally skipped. **Manual review:** check camera fit at wide and narrow viewport sizes, rotation and recovery near walls/other furniture in compact and attached-bathroom rooms, floor search, browser back behavior while a placement is blocked, and save/reload/reset.
 
 ### Implementation update — 2026-11-16
 
@@ -352,10 +366,10 @@ flowchart TD
     C --> D[Compute candidate position]
     D --> E{Within room and no blocked overlap?}
     E -- Yes --> F[Preview valid position]
-    E -- No --> G[Preview invalid position / keep last valid]
+    E -- No --> G[Show invalid position in red]
     F --> H[Pointer release]
     G --> H
-    H --> I[Commit last valid placement]
+    H --> I[Move or turn until valid, or cancel to revert]
     I --> J[Update in-memory layout]
     J --> K[Save to localStorage / explicit Save]
 ```
@@ -370,7 +384,7 @@ flowchart TD
 - Treat walls and immovable built-ins as constraints. Furniture can be movable or fixed according to definition.
 - Door swing/required clearance may start as a warning zone rather than a physics-grade rule, but flag it clearly.
 - Windows do not block floor footprints unless there is a relevant sill/fixture constraint.
-- On invalid placement, provide simple visual feedback and reject/clamp the change; never save an invalid state silently.
+- On invalid placement, show the blocked item in red and keep it editable until it fits or the user cancels; never save an invalid state.
 - Basic controls: **Select, Drag, Rotate, Reset, Save**. Add Delete/Add only when catalog/custom items exist.
 - Avoid heavyweight transform gizmos and physics engines until simple pointer interaction proves insufficient.
 
@@ -541,6 +555,8 @@ For each implementation task:
 
 ### Task 3 — select and drag
 
+**Status:** Implemented in the existing editor; manual interaction review remains.
+
 **Goal:** Move one movable furniture item reliably.
 
 - Add click selection and floor-plane dragging.
@@ -552,16 +568,20 @@ For each implementation task:
 
 ### Task 4 — rotate and validate
 
+**Status:** Implemented with 90-degree turns, red invalid previews and a cancel/revert action; manual interaction review remains.
+
 **Goal:** Prevent obviously impossible layouts.
 
 - Rotate by 90°.
 - Compute 2D footprints and room boundary checks.
-- Reject item overlap with blocking objects.
+- Flag item overlap with blocking objects and require a valid placement before saving or switching rooms.
 - Display a clear invalid-placement signal.
 
-**Done when:** Invalid drags/rotations are not committed; valid ones work.
+**Done when:** Invalid drags/rotations remain editable but cannot be saved; valid ones work, and cancel restores the prior position.
 
 ### Task 5 — local persistence
+
+**Status:** Implemented with explicit per-room localStorage saving, loading and reset; browser reload review remains.
 
 **Goal:** Keep layouts between visits.
 
@@ -584,6 +604,8 @@ For each implementation task:
 **Done when:** Switching room definitions requires no room-specific scene rewrite.
 
 ### Task 7 — starter add/remove catalog
+
+**Status:** Add/remove works with existing Pyon-Chen furniture definitions. A separate generic product catalog has not been added.
 
 **Goal:** Move beyond provided furniture.
 

@@ -32,7 +32,7 @@ function WallModel({ room, wall }: { room: Room; wall: Wall }) {
           return (
             <mesh key={`${xi}-${yi}`} position={[cx, cy, -wall.thickness / 2]}>
               <boxGeometry args={[right - left, top - bottom, wall.thickness]} />
-              <meshStandardMaterial color="#ecebe6" transparent opacity={wall.id === "exterior" ? 0.85 : 0.25} depthWrite={false} />
+              <meshStandardMaterial color="#f3f1e9" roughness={0.92} transparent opacity={wall.id === "exterior" ? 0.85 : 0.52} depthWrite={false} />
             </mesh>
           );
         })
@@ -54,7 +54,7 @@ function OpeningModel({ opening }: { opening: Opening }) {
       <group position={[hinge, 0, 0]} rotation={[0, angle, 0]}>
         <mesh position={[direction * width / 2, y, 0]}>
           <boxGeometry args={[width, opening.height - inches(1), inches(1.5)]} />
-          <meshStandardMaterial color="#a78661" transparent opacity={0.6} depthWrite={false} />
+          <meshStandardMaterial color="#9b704c" roughness={0.8} transparent opacity={0.72} depthWrite={false} />
         </mesh>
       </group>
     );
@@ -207,13 +207,13 @@ function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room
   );
 }
 
-export function RoomModel({ room, showFurniture = true, selectedId, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; selectedId: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
+export function RoomModel({ room, showFurniture = true, selectedId, invalidId = null, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; selectedId: string | null; invalidId?: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   return (
     <group>
       <mesh rotation={[-Math.PI / 2, 0, 0]}>
         <shapeGeometry args={[floor]} />
-        <meshStandardMaterial color="#4a4c4e" />
+        <meshStandardMaterial color="#858f94" roughness={0.9} />
       </mesh>
       {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
       {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
@@ -228,12 +228,16 @@ export function RoomModel({ room, showFurniture = true, selectedId, onFurnitureD
         </group>
       ))}
       {showFurniture && room.defaultLayout.furniture.map((item) => (
-        <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} onPointerDown={(event) => onFurnitureDown(event, item)} onPointerMove={(event) => onFurnitureMove(event, item)} onPointerUp={onFurnitureUp}>
+        <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} onPointerDown={(event) => onFurnitureDown(event, item)} onPointerMove={(event) => onFurnitureMove(event, item)} onPointerUp={onFurnitureUp} onPointerCancel={onFurnitureUp}>
           {selectedId === item.id && <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[furniture[item.furnitureId].dimensions.length + inches(2), furniture[item.furnitureId].dimensions.depth + inches(2)]} />
-            <meshBasicMaterial color="#379cc1" transparent opacity={0.35} depthWrite={false} />
+            <meshBasicMaterial color={invalidId === item.id ? "#e02d3e" : "#a6192e"} transparent opacity={invalidId === item.id ? 0.8 : 0.35} depthWrite={false} />
           </mesh>}
           <FurnitureModel furnitureId={item.furnitureId} />
+          {invalidId === item.id && <mesh position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
+            <boxGeometry args={[furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1)]} />
+            <meshBasicMaterial color="#d91f32" wireframe depthTest={false} />
+          </mesh>}
         </group>
       ))}
     </group>

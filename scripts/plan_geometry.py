@@ -191,7 +191,7 @@ def convert(args):
             leaf = o['leaf']
             opening['doorLeaf'] = {'width': round(math.dist(*span(leaf)) * scale, 6),
                                    'hingeOffset': round(along(leaf['hinge']), 6),
-                                   'extendsTowardStart': leaf.get('extendsTowardStart', along(leaf['hinge']) > sum(offsets) / 2),
+                                   'extendsTowardStart': along(leaf['hinge']) > sum(offsets) / 2,
                                    'openAngleDegrees': leaf.get('openAngleDegrees', 90)}
         if 'innerSpan' in o:
             opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)

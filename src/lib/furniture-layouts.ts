@@ -1,5 +1,5 @@
 import { furniture, type FurnitureId } from "../data/furniture";
-import type { FurniturePlacement, Point, Room, SourceInfo } from "../data/room";
+import type { FixtureFootprint, FurniturePlacement, Point, Room, SourceInfo } from "../data/room";
 import { inches } from "../data/units";
 
 export type FurnitureLayout = {
@@ -27,6 +27,21 @@ function containsPoint(room: Room, p: Point) {
     if ((a.z > p.z) !== (b.z > p.z) && p.x < a.x + (p.z - a.z) * (b.x - a.x) / (b.z - a.z)) inside = !inside;
   }
   return inside;
+}
+export function closetFront(fixture: FixtureFootprint, room: Room) {
+  const offset = inches(2);
+  const candidates = {
+    "x-": { x: fixture.x - fixture.width / 2 - offset, z: fixture.z },
+    "x+": { x: fixture.x + fixture.width / 2 + offset, z: fixture.z },
+    "z-": { x: fixture.x, z: fixture.z - fixture.depth / 2 - offset },
+    "z+": { x: fixture.x, z: fixture.z + fixture.depth / 2 + offset },
+  } as const;
+  const open = (Object.keys(candidates) as (keyof typeof candidates)[]).filter((side) => containsPoint(room, candidates[side]));
+  if (fixture.width >= fixture.depth && fixture.front && open.includes(fixture.front)) return fixture.front;
+  const longSide = open.filter((side) => fixture.width < fixture.depth ? side.startsWith("x") : side.startsWith("z"));
+  if (longSide.length === 1) return longSide[0];
+  if (fixture.front && open.includes(fixture.front)) return fixture.front;
+  return open[0] ?? fixture.front ?? "z-";
 }
 export function footprintInside(room: Room, r: Rect) {
   const left = r.x - r.width / 2, right = r.x + r.width / 2, top = r.z - r.depth / 2, bottom = r.z + r.depth / 2;
@@ -64,6 +79,12 @@ function openingRect(room: Room, id: string, depth: number, padding = 0): Rect {
 
 function storage(room: Room, f: Frame) {
   const bodies: Rect[] = room.fixtures.map((fixture) => ({ ...local(f, fixture), width: Math.abs(f.u.x) < 0.5 ? fixture.depth : fixture.width, depth: Math.abs(f.u.x) < 0.5 ? fixture.width : fixture.depth }));
+  const fixtureClearance: Rect[] = room.fixtures.map((fixture) => {
+    const front = closetFront(fixture, room), extra = inches(24);
+    return { x: fixture.x + (front === "x-" ? -extra / 2 : front === "x+" ? extra / 2 : 0),
+      z: fixture.z + (front === "z-" ? -extra / 2 : front === "z+" ? extra / 2 : 0),
+      width: fixture.width + (front.startsWith("x") ? extra : 0), depth: fixture.depth + (front.startsWith("z") ? extra : 0) };
+  });
   const groups: Point[][] = [];
   for (let i = 0; i < room.walls.length; i++) {
     if (room.walls[i].height !== null) continue;
@@ -88,8 +109,8 @@ function storage(room: Room, f: Frame) {
     sideBodies.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, width: x1 - x0, depth: z1 - z0 });
     sideAccess.push({ x: (x0 + x1 - inches(24)) / 2, z: (z0 + z1) / 2, width: x1 - x0 + inches(24), depth: z1 - z0 });
   }
-  const clearance = bodies.map((r) => ({ ...r, z: r.z - inches(12), depth: r.depth + inches(24) }));
-  return { reserved: [...clearance, ...sideAccess].map((r) => worldRect(f, r)), bodies: [...bodies, ...sideBodies].map((r) => worldRect(f, r)) };
+  const inferredClearance = bodies.slice(room.fixtures.length).map((r) => ({ ...r, z: r.z - inches(12), depth: r.depth + inches(24) }));
+  return { reserved: [...fixtureClearance, ...[...inferredClearance, ...sideAccess].map((r) => worldRect(f, r))], bodies: [...bodies, ...sideBodies].map((r) => worldRect(f, r)) };
 }
 
 export function validateFurnitureLayout(room: Room, items: FurniturePlacement[]): string[] {
@@ -137,11 +158,12 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
 }
 
 type LocalItem = { id: string; furnitureId: FurnitureId; x: number; z: number; rotation: number };
-function template(f: Frame, type: "single-dorm" | "single-side" | "single-corner" | "two-dorm" | "two-window", offset: number): LocalItem[] {
+function template(f: Frame, type: "single-dorm" | "single-side" | "single-corner-entry" | "single-corner" | "two-dorm" | "two-window", offset: number): LocalItem[] {
   const W = f.width / inches(1), z = offset;
   const item = (id: string, furnitureId: FurnitureId, x: number, z: number, rotation: number): LocalItem => ({ id, furnitureId, x: inches(x), z: inches(z), rotation });
   if (type === "single-dorm") return [item("bed-1", bed, 21.5, 60.5 + z, 90), item("desk-1", desk, W - 15, 84 + z, 270), item("dresser-1", dresser, W - 14, 137 + z, 270)];
   if (type === "single-side") return [item("bed-1", bed, 21.5, 60.5 + z, 90), item("desk-1", desk, W - 15, 39 + z, 270), item("dresser-1", dresser, W - 14, 78 + z, 270)];
+  if (type === "single-corner-entry") return [item("bed-1", bed, W - 22.5, 60.5 + z, 90), item("dresser-1", dresser, 15, f.depth / inches(1) - 42, 90), item("desk-1", desk, 16, 57 + z, 90)];
   if (type === "single-corner") return [item("bed-1", bed, W - 22.5, 60.5 + z, 90), item("dresser-1", dresser, 15, 18 + z, 90), item("desk-1", desk, 16, 57 + z, 90)];
   if (type === "two-dorm") return [item("bed-1", bed, 21.5, 44 + z, 90), item("bed-2", bed, W - 21.5, 44 + z, 90),
     item("desk-1", desk, 15, 112 + z, 90), item("desk-2", desk, W - 15, 112 + z, 270),
@@ -164,7 +186,7 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     let found = false;
-    for (const type of configuration === "two-sets" ? ["two-dorm", "two-window"] as const : ["single-dorm", "single-side", "single-corner"] as const) {
+    for (const type of configuration === "two-sets" ? ["two-dorm", "two-window"] as const : ["single-dorm", "single-side", "single-corner-entry", "single-corner"] as const) {
       for (const mirrored of [configuration === "one-set-mirrored"]) {
         for (const offset of [0, 3, 6, 9, 12, 15, 18, 21, 24]) {
           const items = place(f, template(f, type, offset), mirrored);

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Canvas, useThree } from "@react-three/fiber";
 import type { ThreeEvent } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
@@ -9,14 +9,24 @@ import type { FurniturePlacement, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { RoomModel } from "./RoomModel";
 
+function entranceOutward(room: Room) {
+  const entry = room.openings.find((opening) => opening.id === "door")!;
+  const wall = room.walls.find((wall) => wall.id === entry.wallId)!;
+  const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z;
+  const length = Math.hypot(dx, dz);
+  return new Vector3(dz / length, 0, -dx / length);
+}
+
 function FitCamera({ room, view, resetKey, padding }: { room: Room; view: "perspective" | "top"; resetKey: number; padding: number }) {
   const { camera, size } = useThree();
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const bounds = roomBounds(room);
     const target = new Vector3(bounds.centerX, room.height * 0.4, bounds.centerZ);
-    const direction = view === "top" ? new Vector3(0, 1, 0) : new Vector3(0.85, 0.72, 1.25).normalize();
+    const outward = entranceOutward(room);
+    const direction = view === "top" ? new Vector3(0, 1, 0) : outward.clone().add(new Vector3(0, 0.65, 0)).normalize();
     camera.up.set(0, 1, 0);
+    camera.zoom = 1;
     camera.position.copy(target).add(direction);
     camera.lookAt(target);
     camera.updateMatrixWorld();
@@ -40,6 +50,8 @@ function Daylight({ room }: { room: Room }) {
   const light = useRef<DirectionalLight>(null);
   const bounds = roomBounds(room);
   const span = Math.max(bounds.width, bounds.depth);
+  const outward = entranceOutward(room);
+  const side = new Vector3(outward.z, 0, -outward.x);
   useEffect(() => {
     if (!light.current) return;
     const target = light.current.target;
@@ -47,7 +59,7 @@ function Daylight({ room }: { room: Room }) {
     scene.add(target);
     return () => { scene.remove(target); };
   }, [scene, room.id, bounds.centerX, bounds.centerZ]);
-  return <directionalLight ref={light} position={[bounds.centerX + span, room.height * 3, bounds.centerZ + span]} color="#fff4df" intensity={2.25} castShadow shadow-mapSize={[1024, 1024]} shadow-radius={4} shadow-bias={-0.0002} shadow-normalBias={0.01} shadow-camera-left={-span * 1.5} shadow-camera-right={span * 1.5} shadow-camera-top={span * 1.5} shadow-camera-bottom={-span * 1.5} shadow-camera-near={0.1} shadow-camera-far={span * 8} />;
+  return <directionalLight ref={light} position={[bounds.centerX + (side.x - outward.x) * span, room.height * 3, bounds.centerZ + (side.z - outward.z) * span]} color="#fff4df" intensity={2.25} castShadow shadow-mapSize={[1024, 1024]} shadow-radius={4} shadow-bias={-0.0002} shadow-normalBias={0.01} shadow-camera-left={-span * 1.5} shadow-camera-right={span * 1.5} shadow-camera-top={span * 1.5} shadow-camera-bottom={-span * 1.5} shadow-camera-near={0.1} shadow-camera-far={span * 8} />;
 }
 
 export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", selectedId, invalidId = null, onSelect, onMove, readOnly = false, view = "perspective", resetViewKey = 0 }: { room: Room; showFurniture?: boolean; wallMode?: "adaptive" | "transparent"; selectedId: string | null; invalidId?: string | null; onSelect: (id: string | null) => void; onMove: (item: FurniturePlacement) => boolean | void; readOnly?: boolean; view?: "perspective" | "top"; resetViewKey?: number }) {
@@ -95,7 +107,7 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
       <hemisphereLight args={["#f6f8ff", "#7b8586", 0.85]} />
       <Daylight room={room} />
       <RoomModel room={room} showFurniture={showFurniture} wallMode={wallMode} selectedId={selectedId} invalidId={invalidId} onFurnitureDown={down} onFurnitureMove={move} onFurnitureUp={up} />
-      <OrbitControls key={`${view}-${resetViewKey}`} enabled={!dragging} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
+      <OrbitControls key={`${room.id}-${view}-${resetViewKey}`} enabled={!dragging} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
     </Canvas>
   );
 }

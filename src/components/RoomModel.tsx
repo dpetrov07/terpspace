@@ -6,8 +6,9 @@ import { RoundedBox, useTexture } from "@react-three/drei";
 import { useMemo, useRef } from "react";
 import { BoxGeometry, Mesh, MeshStandardMaterial, Path, RepeatWrapping, Shape, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
+import { closetFront } from "@/lib/furniture-layouts";
 
-function WallModel({ room, wall, wallMode, opaquePaint, transparentPaint, boundary = room.walls }: { room: Room; wall: Wall; wallMode: "adaptive" | "transparent"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; boundary?: Wall[] }) {
+function WallModel({ room, wall, nextWall, nextFilled = false, wallMode, opaquePaint, transparentPaint, boundary = room.walls }: { room: Room; wall: Wall; nextWall: Wall; nextFilled?: boolean; wallMode: "adaptive" | "transparent"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; boundary?: Wall[] }) {
   const body = useRef<Mesh>(null);
   const midpoint = { x: (wall.start.x + wall.end.x) / 2, z: (wall.start.z + wall.end.z) / 2 };
   const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z;
@@ -22,6 +23,9 @@ function WallModel({ room, wall, wallMode, opaquePaint, transparentPaint, bounda
   const height = wall.height ?? room.height;
   const openings = room.openings.filter((opening) => opening.wallId === wall.id);
   const visualThickness = Math.min(wall.thickness, inches(1.25));
+  const nextDx = nextWall.end.x - nextWall.start.x, nextDz = nextWall.end.z - nextWall.start.z;
+  const endExtension = nextWall.kind !== "allocation" && !nextFilled && dx * nextDz - dz * nextDx > 0.0001
+    ? Math.min(nextWall.thickness, inches(1.25)) : 0;
   const doors = openings.filter((opening) => opening.kind === "door" && opening.bottom === 0).sort((a, b) => a.offset - b.offset);
   const surface = new Shape();
   surface.moveTo(0, 0);
@@ -32,8 +36,8 @@ function WallModel({ room, wall, wallMode, opaquePaint, transparentPaint, bounda
     surface.lineTo(right, door.height);
     surface.lineTo(right, 0);
   }
-  surface.lineTo(length, 0);
-  surface.lineTo(length, height);
+  surface.lineTo(length + endExtension, 0);
+  surface.lineTo(length + endExtension, height);
   surface.lineTo(0, height);
   surface.closePath();
   for (const opening of openings.filter((opening) => opening.kind !== "door" || opening.bottom > 0)) {
@@ -52,7 +56,7 @@ function WallModel({ room, wall, wallMode, opaquePaint, transparentPaint, bounda
     if (left > last.left) segments.push({ left: last.left, right: left });
     segments.push({ left: right, right: last.right });
     return segments;
-  }, [{ left: 0, right: length }]).filter(({ left, right }) => right > left);
+  }, [{ left: 0, right: length + endExtension }]).filter(({ left, right }) => right > left);
 
   return (
     <group position={[wall.start.x, 0, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
@@ -72,7 +76,7 @@ function OpeningModel({ opening, wallDepth }: { opening: Opening; wallDepth: num
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
     const leaf = opening.doorLeaf;
-    const direction = leaf?.extendsTowardStart ? -1 : 1;
+    const direction = leaf?.hingeOffset !== undefined && leaf.hingeOffset > opening.offset ? -1 : 1;
     const width = leaf?.width ?? opening.width - inches(2);
     const hinge = leaf?.hingeOffset ?? opening.offset - opening.width / 2;
     const angle = -direction * (leaf?.openAngleDegrees ?? 0) * Math.PI / 180;
@@ -94,7 +98,7 @@ function OpeningModel({ opening, wallDepth }: { opening: Opening; wallDepth: num
     <group position={[opening.offset, y, 0]}>
       <mesh position={[0, 0, -wallDepth * 0.7]}>
         <boxGeometry args={[glassWidth, glassHeight, inches(0.2)]} />
-        <meshPhysicalMaterial color="#b7d3d6" roughness={0.16} metalness={0.05} transparent opacity={0.42} depthWrite={false} />
+        <meshPhysicalMaterial color="#91bbc4" roughness={0.16} metalness={0.05} transparent opacity={0.65} depthWrite={false} />
       </mesh>
       {[-1, 1].map((side) => <mesh key={side} position={[side * (opening.width - jamb) / 2, 0, -wallDepth / 2]}>
         <boxGeometry args={[jamb, opening.height, wallDepth]} />
@@ -242,18 +246,30 @@ function insideRoom(room: Pick<Room, "walls">, x: number, z: number) {
   return inside;
 }
 
-function closetFront(fixture: FixtureFootprint, room: Room) {
-  const offset = inches(2);
-  const candidates = {
-    "x-": [fixture.x - fixture.width / 2 - offset, fixture.z],
-    "x+": [fixture.x + fixture.width / 2 + offset, fixture.z],
-    "z-": [fixture.x, fixture.z - fixture.depth / 2 - offset],
-    "z+": [fixture.x, fixture.z + fixture.depth / 2 + offset],
-  } as const;
-  const open = (Object.keys(candidates) as (keyof typeof candidates)[]).filter((side) => insideRoom(room, ...candidates[side]));
-  if (fixture.front && open.includes(fixture.front)) return fixture.front;
-  if (open.length === 1) return open[0];
-  return fixture.front ?? "z-";
+function closetWallFills(walls: Wall[]) {
+  return walls.flatMap((wall, index) => {
+    if (wall.height === null || wall.kind === "allocation") return [];
+    const partitions: Wall[] = [];
+    let nextIndex = (index + 1) % walls.length;
+    while (walls[nextIndex].height === null && nextIndex !== index) {
+      partitions.push(walls[nextIndex]);
+      nextIndex = (nextIndex + 1) % walls.length;
+    }
+    const next = walls[nextIndex];
+    const dx = next.start.x - wall.end.x, dz = next.start.z - wall.end.z;
+    const length = Math.hypot(dx, dz);
+    const parallel = (edge: Wall) => Math.abs((edge.end.x - edge.start.x) * dz - (edge.end.z - edge.start.z) * dx) < 0.0001;
+    if (partitions.length !== 3 || next.kind === "allocation" || length > inches(8) || !parallel(wall) || !parallel(next)) return [];
+    const thickness = Math.min(wall.thickness, inches(1.25));
+    const points = [partitions[0].start, partitions[0].end, partitions[1].end, partitions[2].end];
+    const xs = points.map((point) => point.x), zs = points.map((point) => point.z);
+    const left = Math.min(...xs) + (dz < 0 ? -thickness : 0);
+    const right = Math.max(...xs) + (dz > 0 ? thickness : 0);
+    const top = Math.min(...zs) + (dx > 0 ? -thickness : 0);
+    const bottom = Math.max(...zs) + (dx < 0 ? thickness : 0);
+    return [{ id: `${wall.id}-closet-fill`, wallIds: partitions.map((part) => part.id), x: (left + right) / 2,
+      z: (top + bottom) / 2, width: right - left, depth: bottom - top }];
+  });
 }
 
 function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room }) {
@@ -338,13 +354,18 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
     };
   }, [plasterNormal, laminateColor, laminateNormal]);
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
+  const closetFills = closetWallFills(room.walls);
+  const filledWallIds = new Set(closetFills.flatMap((fill) => fill.wallIds));
   return (
     <group>
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={surfaces.floor}>
         <extrudeGeometry args={[floor, { depth: 0.02, bevelEnabled: false }]} />
 
       </mesh>
-      {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} />)}
+      {room.walls.map((wall, index) => filledWallIds.has(wall.id) ? null : <WallModel key={wall.id} room={room} wall={wall} nextWall={room.walls[(index + 1) % room.walls.length]} nextFilled={filledWallIds.has(room.walls[(index + 1) % room.walls.length].id)} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} />)}
+      {closetFills.map((fill) => <mesh key={fill.id} position={[fill.x, room.height / 2, fill.z]} material={surfaces.opaqueWall}>
+        <boxGeometry args={[fill.width, room.height, fill.depth]} />
+      </mesh>)}
       {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
       {room.attachedSpaces?.map((space) => (
         <group key={space.roomNumber}>
@@ -352,7 +373,7 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
             <shapeGeometry args={[new Shape(space.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)))]} />
             <meshStandardMaterial color="#c9d8db" />
           </mesh>
-          {space.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} boundary={space.walls} />)}
+          {space.walls.map((wall, index) => <WallModel key={wall.id} room={room} wall={wall} nextWall={space.walls[(index + 1) % space.walls.length]} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} boundary={space.walls} />)}
           {space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
         </group>
       ))}

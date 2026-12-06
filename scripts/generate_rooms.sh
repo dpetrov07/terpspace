@@ -2,7 +2,7 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-if [[ "${1:-}" == "--if-missing" && -f src/data/generated/room-catalog.ts && -f floor_plans/pyon-chen-coverage.json ]]; then
+if [[ "${1:-}" == "--if-missing" && -f src/data/generated/room-catalog.ts && -f floor_plans/pyon-chen-coverage.json && src/data/generated/room-catalog.ts -nt scripts/room_pipeline.py ]]; then
   exit 0
 fi
 

@@ -12,6 +12,42 @@ from types import SimpleNamespace
 INVENTORY = Path('floor_plans/room_inventory.json')
 FACILITIES_AREAS = Path('floor_plans/pyon-chen-facilities-areas.json')
 BLOCKERS = {'kitchen', 'counters-and-sink', 'lounge', 'laundry', 'trash', 'bathroom', 'mechanical', 'specialized-fixtures'}
+_source_pages = {}
+_source_lines = {}
+SHARED_FOOTPRINTS = {
+    '2136': {134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 145},
+    '2103': {103, 105, 107, 109, 111},
+    '2104': {104, 106, 108, 110},
+}
+
+
+def generated_geometry(room):
+    path = Path(f'src/data/generated/pyon-chen-{room}.ts')
+    return json.loads(path.read_text().split(' = ', 1)[1].rsplit(';', 1)[0])
+
+
+def shared_footprint(room):
+    if len(room) != 4 or room[0] not in '23456':
+        return None
+    canonical = next((name for name, suffixes in SHARED_FOOTPRINTS.items() if int(room[1:]) in suffixes), None)
+    if canonical is None or room == canonical:
+        return None
+    source, target = generated_geometry(canonical), generated_geometry(room)
+    if target.get('attachedSpaces') or [wall['id'] for wall in target['walls']] != [wall['id'] for wall in source['walls']]:
+        raise ValueError(f'{room}: shared footprint has different walls or attached spaces')
+    if [(opening['kind'], opening['wallId']) for opening in target['openings']] != [(opening['kind'], opening['wallId']) for opening in source['openings']]:
+        raise ValueError(f'{room}: shared footprint has different openings')
+    if [fixture['id'] for fixture in target['fixtures']] != [fixture['id'] for fixture in source['fixtures']]:
+        raise ValueError(f'{room}: shared footprint has different closets')
+    if max(math.dist(tuple(a['start'].values()), tuple(b['start'].values())) for a, b in zip(source['walls'], target['walls'])) > 0.13:
+        raise ValueError(f'{room}: shared footprint wall offset exceeds 130 mm')
+    if abs(source['areaCheck']['tracedSquareFeet'] - target['areaCheck']['tracedSquareFeet']) > 8:
+        raise ValueError(f'{room}: shared footprint area differs by more than 8 sq. ft.')
+    if any(abs(a['offset'] - b['offset']) > 0.13 or abs(a['width'] - b['width']) > 0.13 for a, b in zip(source['openings'], target['openings'])):
+        raise ValueError(f'{room}: shared footprint opening offset exceeds 130 mm')
+    if any(max(abs(a[key] - b[key]) for key in ('x', 'z', 'width', 'depth')) > 0.13 for a, b in zip(source['fixtures'], target['fixtures'])):
+        raise ValueError(f'{room}: shared footprint closet offset exceeds 130 mm')
+    return canonical
 
 
 def eligible(entry):
@@ -21,29 +57,34 @@ def eligible(entry):
 
 def read_source(pdf, inventory):
     import pymupdf as fitz
+    if pdf in _source_pages:
+        return _source_pages[pdf]
     source = inventory['sources'][pdf]
     if hashlib.sha256(Path(pdf).read_bytes()).hexdigest() != source['sha256']:
         raise ValueError(f'{pdf} changed: review the drawing and update its checksum')
     page = fitz.open(pdf)[source['page'] - 1]
     bars = []
+    rotation = page.rotation_matrix
     for drawing in page.get_drawings():
-        bounds = drawing['rect'] * page.rotation_matrix
+        bounds = drawing['rect'] * rotation
         if drawing['fill'] is not None and 10 < bounds.width and 3 < bounds.height < 6 and 360 < bounds.y0 < 390 and 390 < bounds.x0 < 530:
             bars.append(bounds)
     a, b = source['scale']['start'], source['scale']['end']
     if not bars or abs(min(r.x0 for r in bars) - a[0]) > 0.02 or abs(max(r.x1 for r in bars) - b[0]) > 0.02:
         raise ValueError(f'{pdf}: scale-bar geometry differs; recalibrate before reuse')
+    _source_pages[pdf] = (source, page)
     return source, page
 
 
 def lines(page):
     result = []
+    rotation = page.rotation_matrix
     for path, drawing in enumerate(page.get_drawings()):
         if drawing['width'] is None or drawing['width'] > 0.1:
             continue
         for item, value in enumerate(drawing['items']):
             if value[0] == 'l':
-                points = tuple((round(p.x, 2), round(p.y, 2)) for p in (v * page.rotation_matrix for v in value[1:3]))
+                points = tuple((round(p.x, 2), round(p.y, 2)) for p in (v * rotation for v in value[1:3]))
                 if math.dist(*points) > 0.05:
                     result.append((points, path, item))
     return result
@@ -61,7 +102,11 @@ def derive(entry, inventory, areas):
         raise ValueError(f"{entry['room']}: reported area differs from template {template_room}; review the proposed reuse")
     _, source_page = read_source(template['pdf'], inventory)
     target_source, target_page = read_source(entry['pdf'], inventory)
-    source_lines, target_lines = lines(source_page), lines(target_page)
+    if template['pdf'] not in _source_lines:
+        _source_lines[template['pdf']] = lines(source_page)
+    if entry['pdf'] not in _source_lines:
+        _source_lines[entry['pdf']] = lines(target_page)
+    source_lines, target_lines = _source_lines[template['pdf']], _source_lines[entry['pdf']]
     target_index = {tuple(sorted(p)): (path, item) for p, path, item in target_lines}
     target_points = {p for points, _, _ in target_lines for p in points}
     dx, dy = entry['translationPdfPoints']
@@ -318,8 +363,20 @@ def write_index(inventory):
                  'limitations': trace.get('limitations', 'Ceiling and opening heights are retained visualization placeholders.'),
                  'roomUse': entry['roomUse'], 'geometryReviewedAt': entry['geometryReviewedAt'],
                  'overlayReview': entry.get('overlayReview', 'pending')}
-        records.append('  { geometry: ' + name + ', notes: ' + json.dumps(notes, indent=2) + ' }')
-    Path('src/data/generated/room-catalog.ts').write_text('// Generated by scripts/room_pipeline.py from reviewed room_inventory.json.\n' + '\n'.join(imports) + '\n\nexport const roomCatalog = [\n' + ',\n'.join(records) + '\n] as const;\n')
+        canonical = shared_footprint(entry['room'])
+        if canonical:
+            notes['boundaryNotes'] += f' Planner geometry uses the approximate shared {canonical} room template; this room\'s original traced geometry and area comparison remain in its generated source file.'
+            normalized_area = generated_geometry(canonical)['areaCheck'].copy()
+            reported = generated_geometry(entry['room']).get('reportedArea', {}).get('squareFeet')
+            if reported:
+                normalized_area.update(reportedSquareFeet=reported,
+                                       differenceSquareFeet=round(normalized_area['tracedSquareFeet'] - reported, 4),
+                                       differencePercent=round((normalized_area['tracedSquareFeet'] - reported) / reported * 100, 4))
+            records.append('  { geometry: { ...' + name + f', walls: shared{canonical}.walls, openings: shared{canonical}.openings, fixtures: shared{canonical}.fixtures, areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
+        else:
+            records.append('  { geometry: ' + name + ', notes: ' + json.dumps(notes, indent=2) + ' }')
+    shared_imports = '\n'.join(f'import {{ geometry as shared{name} }} from "./pyon-chen-{name}";' for name in SHARED_FOOTPRINTS)
+    Path('src/data/generated/room-catalog.ts').write_text('// Generated by scripts/room_pipeline.py from reviewed room_inventory.json.\n' + shared_imports + '\n' + '\n'.join(imports) + '\n\nexport const roomCatalog = [\n' + ',\n'.join(records) + '\n] as const;\n')
     print(f'Catalog: {len(records)} reviewed likely-bedroom candidates; excluded/uncertain spaces omitted')
 
 

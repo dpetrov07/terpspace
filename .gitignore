@@ -24,3 +24,5 @@ node_modules
 !/floor_plans/traces/pyon-chen-2140.json
 !/floor_plans/traces/pyon-chen-2144.json
 !/floor_plans/traces/pyon-chen-2234.json
+
+__pycache__/

@@ -1,6 +1,6 @@
-import type { Room, SourceInfo } from "./room";
-import { inches } from "./units";
-import { geometry } from "./generated/pyon-chen-2136";
+import type { Room, SourceInfo } from "../../room";
+import { inches } from "../../units";
+import { geometry } from "../../generated/pyon-chen-2136";
 
 const planReference = "floor_plans/pyonchen2.pdf, page 1, drawing 434_2, room 2136";
 const planSource: SourceInfo = {
@@ -18,8 +18,10 @@ const storageSource: SourceInfo = {
   description: "Two apparent storage/wardrobe footprints traced near the entrance. Purpose, usable dimensions, and height need confirmation; only floor footprints are shown.",
 };
 
-export const pyonChenDouble: Room = {
+export const pyonChenReferenceRoom: Room = {
   id: "pyon-chen-2136-outline",
+  buildingId: "pyon-chen",
+  floor: "2",
   name: "Pyon-Chen · Room 2136 outline",
   height: inches(96),
   walls: geometry.walls,

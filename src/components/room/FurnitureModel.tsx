@@ -1,0 +1,30 @@
+import { MeshStandardMaterial } from "three";
+import { furniture, type FurnitureId } from "@/data/furniture";
+import { BedModel, BunkBedModel } from "./BedModels";
+import { DeskModel } from "./DeskModel";
+import { DresserModel } from "./DresserModel";
+
+export type WoodMaterials = { light: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
+
+export function FurnitureModel({ furnitureId, wood }: { furnitureId: FurnitureId; wood: WoodMaterials }) {
+  const item = furniture[furnitureId];
+  if (item.category === "bunk-bed") return <BunkBedModel item={item} wood={wood} />;
+  if (item.category === "bed" && item.measurements.supportHeight !== undefined) return <BedModel item={item} wood={wood} />;
+  if (item.category === "desk" && item.measurements.worktopHeight !== undefined && item.measurements.hutchHeight !== undefined && item.measurements.hutchDepth !== undefined) return <DeskModel item={item} wood={wood} />;
+  if (item.category === "dresser") return <DresserModel item={item} wood={wood} />;
+  const { length, depth, height } = item.dimensions;
+  if (height === null) {
+    return (
+      <mesh castShadow receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+        <planeGeometry args={[length, depth]} />
+        <meshStandardMaterial color="#ddd9cd" />
+      </mesh>
+    );
+  }
+  return (
+    <mesh castShadow receiveShadow position={[0, height / 2, 0]} material={wood.warm}>
+      <boxGeometry args={[length, height, depth]} />
+
+    </mesh>
+  );
+}

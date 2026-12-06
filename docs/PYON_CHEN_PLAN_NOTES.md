@@ -4,18 +4,7 @@ Reviewed 2026-11-16. **The earlier raster-derived measurements below are superse
 
 ## Current implementation
 
-- `src/data/room.ts`: metric room, ordered wall loop, openings, fixture footprints and provenance types.
-- `src/data/generated/pyon-chen-2136.ts`: generated geometry; edit its source trace instead.
-- `floor_plans/traces/pyon-chen-2136.json`: selected PDF coordinates, calibration, source checksum, inferred fixtures and reported area.
-- `src/data/pyon-chen-double.ts`: sources, placeholder heights and illustrative furniture arrangement; the filename is historical, **not a confirmed occupancy classification**.
-- `src/data/room-geometry.ts`: bounds and polygon area derived from the wall loop.
-- `src/components/RoomModel.tsx`: polygon floor and wall segments with openings; no four-wall assumption. Unknown storage partition heights are not extruded.
-- `src/components/RoomViewer.tsx`: canvas, lighting, orbit/pan/zoom and camera framing from bounds.
-- `src/data/rooms.ts`: consumes the automatically generated, room-use-screened catalog; layouts are empty where furnishings are unknown.
-- `src/app/page.tsx`: room selector, estimates, unknowns, optional illustrative items and reported-area comparison.
-- `scripts/plan_geometry.py`: thin PyMuPDF inspection/conversion utility, not an automatic room recognizer.
-
-The selector now offers 12 screened likely-bedroom candidates, with room-use evidence kept separate from geometry matches. Kitchen-like 1207 and uncertain 1148 are excluded from that catalog. See [the multi-room study](PYON_CHEN_ROOM_STUDY.md) for the four added path-selection traces, area comparisons and remaining manual work. Furniture editing, persistence and catalogs remain unimplemented.
+The current 208-room catalog is assembled from reviewed traces and inventory entries. Pyon-Chen room definitions, furniture sources, and illustrative layouts live in `src/data/buildings/pyon-chen/`; shared room types and placement checks live in `src/data/room.ts` and `src/lib/furniture-placement.ts`. `src/components/RoomViewer.tsx` coordinates the scene, and `src/components/room/` renders geometry, openings, fixtures, and furniture. The editor and version 1 localStorage handling live in `src/components/editor/`. Source PDFs, trace JSON, Facilities measurements, and generated geometry remain separate. See [the bedroom pipeline](PYON_CHEN_BEDROOM_PIPELINE.md) for current coverage and limitations.
 
 ## Documents and area labels
 

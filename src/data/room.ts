@@ -75,6 +75,8 @@ export type AttachedSpace = {
 // Orientation follows the source trace; it is not geographic north.
 export type Room = {
   id: string;
+  buildingId: string;
+  floor: string;
   name: string;
   description?: string;
   plan?: { pdf: string; roomNumber: string };

@@ -30,7 +30,7 @@ Bunk frame heights 49 and 12 are stored as stated, not treated as elevations at 
 
 ## Data and rendering
 
-`src/data/furniture.ts` contains the small definition map, source registry and shared types:
+`src/data/buildings/pyon-chen/furniture.ts` contains the Pyon-Chen definition map and source registry; `src/data/furniture.ts` registers it for the shared renderer:
 
 - Stable building-specific furniture IDs and `buildingId`.
 - Numeric `dimensions` and named `measurements` in meters; unknown heights remain null.

@@ -77,10 +77,10 @@ First-floor labels are manually readable but not extractable as ordinary text. S
 ## 7. Reuse a footprint only with drawing evidence
 
 ```bash
-/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py compare floor_plans/traces/pyon-chen-footprint-group.json
+/tmp/umd-pdf-venv/bin/python scripts/plan_geometry.py compare /tmp/reviewed-footprint-group.json
 ```
 
-The input is a **manually reviewed candidate list** with PDF/page and translations. The tool compares uninterrupted reference boundary segments at 0.01 displayed point precision. It deliberately omits the interrupted opening walls; review their ends and openings visually. It neither finds rooms nor checks occupancy, reflections, fixture equivalence or label placement. Check each sheet's calibration before treating a coordinate match as a size match.
+Create the group JSON from a **manually reviewed candidate list** with PDF/page and translations. The tool compares uninterrupted reference boundary segments at 0.01 displayed point precision. It deliberately omits the interrupted opening walls; review their ends and openings visually. It neither finds rooms nor checks occupancy, reflections, fixture equivalence or label placement. Check each sheet's calibration before treating a coordinate match as a size match.
 
 Fifteen earlier selected repeated outlines pass. The `x123`/`x123A` group now also reuses reviewed main-room and bathroom geometry on floors 2–6 after checking target walls, door leaves and fixture vectors. Its `attachedRooms` mapping is explicit for each target floor; geometry reuse does not inherit room-use review. A reported-area mismatch stops template copying for review; equal reported area still requires target-PDF evidence. Similar outlines with different face spans remain separate; the path-selection study does not automatically map every room number.
 

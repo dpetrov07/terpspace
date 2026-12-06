@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Maryland Room Planner",
-  description: "Explore plan-based Pyon-Chen rooms and save furniture layouts.",
+  description: "Explore modeled UMD residence hall rooms and save furniture layouts.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

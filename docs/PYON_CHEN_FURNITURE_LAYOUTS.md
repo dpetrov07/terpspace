@@ -1,5 +1,7 @@
 # Illustrative furniture layouts
 
+This document records the 16-room November 17 layout stage. The current catalog contains 208 rooms; the layout generator and validation rules are in `src/data/buildings/pyon-chen/layouts.ts` and `src/lib/furniture-placement.ts`.
+
 Updated 2026-11-17. All **16 likely-bedroom candidates** now load with one bed, desk and dresser in the main room, using the existing official UMD furniture definitions. Attached bathrooms contain only schematic fixtures. This is a planning example, not an occupancy classification or an official supplied-furniture list. The kitchen-like and uncertain spaces remain excluded from the catalog.
 
 ## Available arrangements
@@ -17,7 +19,7 @@ Furniture is visible initially. PDF and room selection still work, and an **Exam
 
 ## Small reusable implementation
 
-`src/lib/furniture-layouts.ts` contains three wall-relative templates:
+`src/data/buildings/pyon-chen/layouts.ts` contains three wall-relative templates:
 
 - **Single side:** bed on one side, desk and dresser on the other.
 - **Single corner:** bed on the opposite side, with the dresser near the window corner and desk behind it. This leaves 2123's narrow entry hall clear.
@@ -27,7 +29,7 @@ The primary entry establishes a local width/depth frame. Templates use actual fu
 
 Identical room shapes reuse identical default placements. In particular, 2136/2138/4136/6142 share the reference arrangement; compact 2103/3103/5103 share theirs. Rotation of the room's source axes is handled by the entry-relative frame. New shapes get the same checked templates and a visible fallback note if none fits.
 
-`src/data/rooms.ts` attaches the resulting layout data to each room. `layoutsByRoom` holds the options; the default is always the one-set example in the current catalog. Placements retain stable instance IDs, definition IDs, floor positions and rotations. They are separate from generated wall/opening geometry and can later be copied into editable state. The old hardcoded six-item arrangement was removed from the architectural reference file.
+`src/data/buildings/pyon-chen/rooms.ts` attaches the resulting layout data to each room. `layoutsByRoom` holds the options; the default is always the one-set example in the current catalog. Placements retain stable instance IDs, definition IDs, floor positions and rotations. They are separate from generated wall/opening geometry and can later be copied into editable state. The old hardcoded six-item arrangement was removed from the architectural reference file.
 
 ## Fit and access checks
 

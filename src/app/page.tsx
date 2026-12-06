@@ -3,16 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import { RoomViewer } from "@/components/RoomViewer";
-import { rooms } from "@/data/rooms";
+import { residenceHalls, rooms } from "@/data/rooms";
 
-const initialRoom = rooms.find((room) => room.plan?.roomNumber === "4136") ?? rooms[0];
-const floors = [...new Set(rooms.map((room) => room.plan!.roomNumber[0]))].sort();
+const initialRoom = rooms.find((room) => room.id === residenceHalls[0].featuredRoomId)!;
 
 export default function Home() {
   const [roomId, setRoomId] = useState(initialRoom.id);
   const room = rooms.find((candidate) => candidate.id === roomId)!;
-  const floor = room.plan!.roomNumber[0];
-  const floorRooms = rooms.filter((candidate) => candidate.plan!.roomNumber.startsWith(floor)).sort((a, b) => a.plan!.roomNumber.localeCompare(b.plan!.roomNumber));
+  const hall = residenceHalls.find((candidate) => candidate.id === room.buildingId)!;
+  const floors = [...new Set(hall.rooms.map((candidate) => candidate.floor))].sort();
+  const floor = room.floor;
+  const floorRooms = hall.rooms.filter((candidate) => candidate.floor === floor).sort((a, b) => a.plan!.roomNumber.localeCompare(b.plan!.roomNumber));
   const editorUrl = `/rooms?room=${encodeURIComponent(roomId)}`;
 
   return <main className="home-shell">
@@ -28,12 +29,12 @@ export default function Home() {
           <div className="home-step">
             <span className="step-number">1</span>
             <label htmlFor="home-hall">Residence Hall</label>
-            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 28V6l11-3 11 3v22H5ZM12 28v-7h8v7M10 10v3m6-3v3m6-3v3M10 16v2m12-2v2" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-hall" value="pyon-chen" onChange={() => {}}><option value="pyon-chen">Pyon-Chen Hall</option></select></div>
+            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 28V6l11-3 11 3v22H5ZM12 28v-7h8v7M10 10v3m6-3v3m6-3v3M10 16v2m12-2v2" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-hall" value={hall.id} onChange={(event) => setRoomId(residenceHalls.find((candidate) => candidate.id === event.target.value)!.featuredRoomId)}>{residenceHalls.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.name}</option>)}</select></div>
           </div>
           <div className="home-step">
             <span className="step-number">2</span>
             <label htmlFor="home-floor">Floor</label>
-            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-floor" value={floor} onChange={(event) => setRoomId(rooms.find((candidate) => candidate.plan!.roomNumber.startsWith(event.target.value))!.id)}>{floors.map((value) => <option key={value} value={value}>{value}{value === "1" ? "st" : value === "2" ? "nd" : value === "3" ? "rd" : "th"} Floor</option>)}</select></div>
+            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-floor" value={floor} onChange={(event) => setRoomId(hall.rooms.find((candidate) => candidate.floor === event.target.value)!.id)}>{floors.map((value) => <option key={value} value={value}>{value}{value === "1" ? "st" : value === "2" ? "nd" : value === "3" ? "rd" : "th"} Floor</option>)}</select></div>
           </div>
           <div className="home-step">
             <span className="step-number">3</span>
@@ -46,7 +47,7 @@ export default function Home() {
 
       <section className="home-preview" aria-label={`3D preview of room ${room.plan!.roomNumber}`}>
         <RoomViewer room={room} selectedId={null} onSelect={() => {}} onMove={() => {}} readOnly />
-        <div className="home-preview-badge">Pyon-Chen Hall · Floor {floor} · Room {room.plan!.roomNumber}</div>
+        <div className="home-preview-badge">{hall.name} · Floor {floor} · Room {room.plan!.roomNumber}</div>
       </section>
     </div>
   </main>;

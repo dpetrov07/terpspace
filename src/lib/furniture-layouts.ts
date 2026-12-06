@@ -137,14 +137,18 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
 }
 
 type LocalItem = { id: string; furnitureId: FurnitureId; x: number; z: number; rotation: number };
-function template(f: Frame, type: "single-side" | "single-corner" | "two-window", offset: number): LocalItem[] {
+function template(f: Frame, type: "single-dorm" | "single-side" | "single-corner" | "two-dorm" | "two-window", offset: number): LocalItem[] {
   const W = f.width / inches(1), z = offset;
   const item = (id: string, furnitureId: FurnitureId, x: number, z: number, rotation: number): LocalItem => ({ id, furnitureId, x: inches(x), z: inches(z), rotation });
-  if (type === "single-side") return [item("bed-1", bed, 22.5, 60.5 + z, 90), item("desk-1", desk, W - 16, 39 + z, 270), item("dresser-1", dresser, W - 15, 78 + z, 270)];
+  if (type === "single-dorm") return [item("bed-1", bed, 21.5, 60.5 + z, 90), item("desk-1", desk, W - 15, 84 + z, 270), item("dresser-1", dresser, W - 14, 137 + z, 270)];
+  if (type === "single-side") return [item("bed-1", bed, 21.5, 60.5 + z, 90), item("desk-1", desk, W - 15, 39 + z, 270), item("dresser-1", dresser, W - 14, 78 + z, 270)];
   if (type === "single-corner") return [item("bed-1", bed, W - 22.5, 60.5 + z, 90), item("dresser-1", dresser, 15, 18 + z, 90), item("desk-1", desk, 16, 57 + z, 90)];
-  return [item("desk-1", desk, 24, 16 + z, 0), item("desk-2", desk, W - 24, 16 + z, 0),
-    item("bed-1", bed, 22.5, 101.5 + z, 90), item("bed-2", bed, W - 22.5, 101.5 + z, 90),
-    item("dresser-1", dresser, 18, 159 + z, 0), item("dresser-2", dresser, W - 18, 159 + z, 0)];
+  if (type === "two-dorm") return [item("bed-1", bed, 21.5, 44 + z, 90), item("bed-2", bed, W - 21.5, 44 + z, 90),
+    item("desk-1", desk, 15, 112 + z, 90), item("desk-2", desk, W - 15, 112 + z, 270),
+    item("dresser-1", dresser, 14, 154 + z, 90), item("dresser-2", dresser, W - 14, 154 + z, 270)];
+  return [item("desk-1", desk, 23, 16 + z, 0), item("desk-2", desk, W - 23, 16 + z, 0),
+    item("bed-1", bed, 21.5, 101.5 + z, 90), item("bed-2", bed, W - 21.5, 101.5 + z, 90),
+    item("dresser-1", dresser, 17, 159 + z, 0), item("dresser-2", dresser, W - 17, 159 + z, 0)];
 }
 function place(f: Frame, items: LocalItem[], mirrored: boolean): FurniturePlacement[] {
   return items.map((item) => {
@@ -160,7 +164,7 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     let found = false;
-    for (const type of configuration === "two-sets" ? ["two-window"] as const : ["single-side", "single-corner"] as const) {
+    for (const type of configuration === "two-sets" ? ["two-dorm", "two-window"] as const : ["single-dorm", "single-side", "single-corner"] as const) {
       for (const mirrored of [configuration === "one-set-mirrored"]) {
         for (const offset of [0, 3, 6, 9, 12, 15, 18, 21, 24]) {
           const items = place(f, template(f, type, offset), mirrored);

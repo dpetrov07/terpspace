@@ -1,48 +1,74 @@
 import type { FixtureFootprint, Opening, Room, Wall } from "@/data/room";
 import type { FurniturePlacement } from "@/data/room";
-import type { ThreeEvent } from "@react-three/fiber";
+import { useFrame, type ThreeEvent } from "@react-three/fiber";
 import { furniture, type FurnitureId } from "@/data/furniture";
-import { BoxGeometry, Shape, Vector2 } from "three";
+import { RoundedBox, useTexture } from "@react-three/drei";
+import { useMemo, useRef } from "react";
+import { BoxGeometry, Mesh, MeshStandardMaterial, Path, RepeatWrapping, Shape, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
 
-function WallModel({ room, wall }: { room: Room; wall: Wall }) {
-  if (wall.kind === "allocation") return null;
+function WallModel({ room, wall, wallMode, opaquePaint, transparentPaint, boundary = room.walls }: { room: Room; wall: Wall; wallMode: "adaptive" | "transparent"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; boundary?: Wall[] }) {
+  const body = useRef<Mesh>(null);
+  const midpoint = { x: (wall.start.x + wall.end.x) / 2, z: (wall.start.z + wall.end.z) / 2 };
   const dx = wall.end.x - wall.start.x, dz = wall.end.z - wall.start.z;
   const length = Math.hypot(dx, dz);
-  if (wall.height === null) return (
-    <group position={[wall.start.x, 0, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
-      <mesh position={[length / 2, inches(72) / 2, -wall.thickness / 2]}>
-        <boxGeometry args={[length, inches(72), wall.thickness]} />
-        <meshStandardMaterial color="#d9cfbb" transparent opacity={0.72} />
-      </mesh>
-    </group>
-  );
+  const nx = -dz / length, nz = dx / length;
+  const inward = insideRoom({ walls: boundary }, midpoint.x + nx * inches(2), midpoint.z + nz * inches(2)) ? 1 : -1;
+  useFrame(({ camera }) => {
+    const facing = ((camera.position.x - midpoint.x) * nx + (camera.position.z - midpoint.z) * nz) * inward < -inches(4);
+    if (body.current) body.current.material = wallMode === "transparent" || facing ? transparentPaint : opaquePaint;
+  });
+  if (wall.kind === "allocation") return null;
   const height = wall.height ?? room.height;
   const openings = room.openings.filter((opening) => opening.wallId === wall.id);
-  const xCuts = [...new Set([0, length, ...openings.flatMap((o) => [o.offset - o.width / 2, o.offset + o.width / 2])])].sort((a, b) => a - b);
-  const yCuts = [...new Set([0, height, ...openings.flatMap((o) => [o.bottom, o.bottom + o.height])])].sort((a, b) => a - b);
+  const visualThickness = Math.min(wall.thickness, inches(1.25));
+  const doors = openings.filter((opening) => opening.kind === "door" && opening.bottom === 0).sort((a, b) => a.offset - b.offset);
+  const surface = new Shape();
+  surface.moveTo(0, 0);
+  for (const door of doors) {
+    const left = door.offset - door.width / 2, right = door.offset + door.width / 2;
+    surface.lineTo(left, 0);
+    surface.lineTo(left, door.height);
+    surface.lineTo(right, door.height);
+    surface.lineTo(right, 0);
+  }
+  surface.lineTo(length, 0);
+  surface.lineTo(length, height);
+  surface.lineTo(0, height);
+  surface.closePath();
+  for (const opening of openings.filter((opening) => opening.kind !== "door" || opening.bottom > 0)) {
+    const left = opening.offset - opening.width / 2, right = opening.offset + opening.width / 2;
+    const hole = new Path();
+    hole.moveTo(left, opening.bottom);
+    hole.lineTo(left, opening.bottom + opening.height);
+    hole.lineTo(right, opening.bottom + opening.height);
+    hole.lineTo(right, opening.bottom);
+    hole.closePath();
+    surface.holes.push(hole);
+  }
+  const baseSegments = doors.reduce<{ left: number; right: number }[]>((segments, door) => {
+    const left = door.offset - door.width / 2, right = door.offset + door.width / 2;
+    const last = segments.pop()!;
+    if (left > last.left) segments.push({ left: last.left, right: left });
+    segments.push({ left: right, right: last.right });
+    return segments;
+  }, [{ left: 0, right: length }]).filter(({ left, right }) => right > left);
 
   return (
     <group position={[wall.start.x, 0, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
-      {xCuts.slice(0, -1).flatMap((left, xi) =>
-        yCuts.slice(0, -1).map((bottom, yi) => {
-          const right = xCuts[xi + 1], top = yCuts[yi + 1];
-          const cx = (left + right) / 2, cy = (bottom + top) / 2;
-          if (openings.some((o) => Math.abs(cx - o.offset) < o.width / 2 && cy > o.bottom && cy < o.bottom + o.height)) return null;
-          return (
-            <mesh key={`${xi}-${yi}`} position={[cx, cy, -wall.thickness / 2]}>
-              <boxGeometry args={[right - left, top - bottom, wall.thickness]} />
-              <meshStandardMaterial color="#f3f1e9" roughness={0.92} transparent opacity={wall.id === "exterior" ? 0.85 : 0.52} depthWrite={false} />
-            </mesh>
-          );
-        })
-      )}
-      {openings.map((opening) => <OpeningModel key={opening.id} opening={opening} />)}
+      <mesh ref={body} position={[0, 0, -visualThickness]} material={opaquePaint}>
+        <extrudeGeometry args={[surface, { depth: visualThickness, bevelEnabled: false }]} />
+      </mesh>
+      {openings.map((opening) => <OpeningModel key={opening.id} opening={opening} wallDepth={visualThickness} />)}
+      {baseSegments.map(({ left, right }) => <mesh key={left} position={[(left + right) / 2, inches(1.5), inches(0.15)]}>
+          <boxGeometry args={[right - left, inches(3), inches(0.3)]} />
+          <meshStandardMaterial color="#535657" roughness={0.94} />
+        </mesh>)}
     </group>
   );
 }
 
-function OpeningModel({ opening }: { opening: Opening }) {
+function OpeningModel({ opening, wallDepth }: { opening: Opening; wallDepth: number }) {
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
     const leaf = opening.doorLeaf;
@@ -59,55 +85,80 @@ function OpeningModel({ opening }: { opening: Opening }) {
       </group>
     );
   }
-  const innerWidth = opening.innerWidth ?? opening.width;
+  const jamb = Math.max(inches(0.7), (opening.width - (opening.innerWidth ?? opening.width - inches(2))) / 2);
+  const glassWidth = opening.width - jamb * 2;
+  const rail = Math.min(inches(1.25), opening.height / 12);
+  const glassHeight = opening.height - rail * 2;
+  const slats = Math.max(6, Math.min(18, Math.round(glassHeight / inches(3.5))));
   return (
     <group position={[opening.offset, y, 0]}>
-      <mesh>
-        <boxGeometry args={[opening.width, opening.height, inches(1)]} />
-        <meshStandardMaterial color="#73848b" transparent opacity={0.3} depthWrite={false} />
+      <mesh position={[0, 0, -wallDepth * 0.7]}>
+        <boxGeometry args={[glassWidth, glassHeight, inches(0.2)]} />
+        <meshPhysicalMaterial color="#b7d3d6" roughness={0.16} metalness={0.05} transparent opacity={0.42} depthWrite={false} />
       </mesh>
-      <mesh position={[0, 0, inches(0.6)]}>
-        <boxGeometry args={[innerWidth, opening.height, inches(0.5)]} />
-        <meshStandardMaterial color="#a9d2df" transparent opacity={0.48} depthWrite={false} />
-      </mesh>
+      {[-1, 1].map((side) => <mesh key={side} position={[side * (opening.width - jamb) / 2, 0, -wallDepth / 2]}>
+        <boxGeometry args={[jamb, opening.height, wallDepth]} />
+        <meshStandardMaterial color="#d5d6d2" roughness={0.72} />
+      </mesh>)}
+      {[-1, 1].map((end) => <mesh key={end} position={[0, end * (opening.height - rail) / 2, -wallDepth / 2]}>
+        <boxGeometry args={[glassWidth, rail, wallDepth]} />
+        <meshStandardMaterial color="#d5d6d2" roughness={0.72} />
+      </mesh>)}
+      {Array.from({ length: slats }, (_, index) => <mesh key={index} position={[0, glassHeight / 2 - (index + 0.5) * glassHeight / slats, inches(0.14)]}>
+        <boxGeometry args={[glassWidth - inches(0.3), inches(0.32), inches(0.12)]} />
+        <meshStandardMaterial color="#e3e2dc" roughness={0.9} transparent opacity={0.84} depthWrite={false} />
+      </mesh>)}
     </group>
   );
 }
 
-function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
+type WoodMaterials = { light: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
+
+function FurnitureModel({ furnitureId, wood }: { furnitureId: FurnitureId; wood: WoodMaterials }) {
   const item = furniture[furnitureId];
   const { length, depth, height } = item.dimensions;
   const trim = inches(2); // Schematic timber/panel thickness, not a published measurement.
+  if (item.category === "bunk-bed" && height !== null) {
+    return <group>
+      {[-1, 1].flatMap((end) => [-1, 1].map((side) => <mesh castShadow receiveShadow key={`${end}-${side}`} position={[end * (length / 2 - trim / 2), height / 2, side * (depth / 2 - trim / 2)]} material={wood.upright}>
+        <boxGeometry args={[trim, height, trim]} />
+      </mesh>))}
+      {[height * 0.2, height * 0.7].map((level) => <group key={level}>
+        <mesh castShadow receiveShadow position={[0, level, 0]} material={wood.light}><boxGeometry args={[length - trim * 2, inches(1.5), depth - trim * 2]} /></mesh>
+        {[-1, 1].map((side) => <mesh castShadow receiveShadow key={side} position={[0, level, side * (depth / 2 - trim / 2)]} material={wood.metal}><boxGeometry args={[length - trim * 2, inches(2), inches(1.2)]} /></mesh>)}
+      </group>)}
+      {[-1, 1].map((end) => <mesh castShadow receiveShadow key={end} position={[end * (length / 2 - trim / 2), height - inches(5), 0]} material={wood.metal}><boxGeometry args={[inches(1.2), inches(1.5), depth - trim * 2]} /></mesh>)}
+    </group>;
+  }
   if (item.category === "bed" && height !== null && item.measurements.supportHeight !== undefined) {
     const support = item.measurements.supportHeight;
     const mattress = item.mattressId ? furniture[item.mattressId as FurnitureId] : undefined;
     const mattressThickness = item.measurements.illustratedMattressThickness;
     return (
       <group>
-        <mesh position={[0, support - trim / 2, 0]}>
+        <mesh castShadow receiveShadow position={[0, support - trim / 2, 0]} material={wood.light}>
           <boxGeometry args={[length - trim * 2, trim, depth - trim * 2]} />
-          <meshStandardMaterial color="#92765a" />
+
         </mesh>
         {[-1, 1].flatMap((end) => [-1, 1].map((side) => {
           const postHeight = end === 1 ? height : item.measurements.footboardHeight ?? height;
           return (
-            <mesh key={`${end}-${side}`} position={[end * (length / 2 - trim / 2), postHeight / 2, side * (depth / 2 - trim / 2)]}>
+            <mesh castShadow receiveShadow key={`${end}-${side}`} position={[end * (length / 2 - trim / 2), postHeight / 2, side * (depth / 2 - trim / 2)]} material={wood.upright}>
               <boxGeometry args={[trim, postHeight, trim]} />
-              <meshStandardMaterial color="#917255" />
+
             </mesh>
           );
         }))}
+        {[-1, 1].map((side) => <mesh castShadow receiveShadow key={side} position={[0, support - inches(2), side * (depth / 2 - trim / 2)]} material={wood.metal}>
+          <boxGeometry args={[length - trim * 2, inches(1.5), inches(1.2)]} />
+        </mesh>)}
+        {[-1, 1].map((end) => <mesh castShadow receiveShadow key={end} position={[end * (length / 2 - trim / 2), height - inches(7), 0]} material={wood.metal}>
+          <boxGeometry args={[inches(1.2), inches(1.5), depth - trim * 2]} />
+        </mesh>)}
         {mattress && mattressThickness !== undefined && (
-          <>
-            <mesh position={[0, support + mattressThickness / 2, 0]}>
-              <boxGeometry args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} />
-              <meshStandardMaterial color="#d9e2e8" />
-            </mesh>
-            <mesh position={[-length * 0.32, support + mattressThickness + inches(1), 0]}>
-              <boxGeometry args={[inches(14), inches(2), depth * 0.7]} />
-              <meshStandardMaterial color="#f7f5ef" />
-            </mesh>
-          </>
+          <RoundedBox castShadow receiveShadow args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} radius={inches(0.6)} smoothness={2} position={[0, support + mattressThickness / 2, 0]}>
+            <meshPhysicalMaterial color="#dcd7ce" roughness={1} sheen={0.25} sheenRoughness={0.95} />
+          </RoundedBox>
         )}
       </group>
     );
@@ -116,86 +167,113 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
     const worktop = item.measurements.worktopHeight;
     const hutchHeight = item.measurements.hutchHeight;
     const hutchDepth = item.measurements.hutchDepth;
+    const frame = inches(1.2);
     return (
       <group>
-        <mesh position={[0, worktop - trim / 2, 0]}>
+        <mesh castShadow receiveShadow position={[0, worktop - trim / 2, 0]} material={wood.light}>
           <boxGeometry args={[length, trim, depth]} />
-          <meshStandardMaterial color="#bb9167" />
+
         </mesh>
-        {[-1, 1].flatMap((side) => [-1, 1].map((end) => <mesh key={`${side}-${end}`} position={[side * (length / 2 - trim / 2), (worktop - trim) / 2, end * (depth / 2 - trim / 2)]}>
-          <boxGeometry args={[trim, worktop - trim, trim]} />
-          <meshStandardMaterial color="#a67c57" />
+        {[-1, 1].flatMap((side) => [-1, 1].map((end) => <mesh castShadow receiveShadow key={`${side}-${end}`} position={[side * (length / 2 - frame / 2), (worktop - trim) / 2, end * (depth / 2 - frame / 2)]} material={wood.metal}>
+          <boxGeometry args={[frame, worktop - trim, frame]} />
+
         </mesh>))}
-        <mesh position={[0, worktop - inches(7), -depth / 2 + trim / 2]}>
-          <boxGeometry args={[length - trim * 2, inches(12), trim]} />
-          <meshStandardMaterial color="#a67c57" />
+        <mesh castShadow receiveShadow position={[0, worktop - inches(8), -depth / 2 + frame / 2]} material={wood.metal}>
+          <boxGeometry args={[length - frame * 2, frame, frame]} />
+
         </mesh>
-        {[-1, 1].map((side) => <mesh key={side} position={[side * (length / 2 - trim / 2), worktop + hutchHeight / 2, -depth / 2 + hutchDepth / 2]}>
-          <boxGeometry args={[trim, hutchHeight, hutchDepth]} />
-          <meshStandardMaterial color="#a67c57" />
-        </mesh>)}
-        <mesh position={[0, worktop + hutchHeight / 2, -depth / 2 + trim / 2]}>
-          <boxGeometry args={[length - trim * 2, hutchHeight, trim]} />
-          <meshStandardMaterial color="#a67c57" />
-        </mesh>
-        <mesh position={[0, height - trim / 2, -depth / 2 + hutchDepth / 2]}>
+        {[-1, 1].flatMap((side) => [-1, 1].map((end) => <mesh castShadow receiveShadow key={`${side}-${end}`} position={[side * (length / 2 - frame / 2), worktop + (hutchHeight - trim) / 2, -depth / 2 + (end === -1 ? frame / 2 : hutchDepth - frame / 2)]} material={wood.metal}>
+          <boxGeometry args={[frame, hutchHeight - trim, frame]} />
+
+        </mesh>))}
+        <mesh castShadow receiveShadow position={[0, height - trim / 2, -depth / 2 + hutchDepth / 2]} material={wood.light}>
           <boxGeometry args={[length, trim, hutchDepth]} />
-          <meshStandardMaterial color="#bb9167" />
+
         </mesh>
-        <mesh position={[0, worktop + inches(10), -depth / 2 + hutchDepth / 2]}>
-          <boxGeometry args={[length - trim * 2, inches(1), hutchDepth]} />
-          <meshStandardMaterial color="#a67c57" />
+        <mesh castShadow receiveShadow position={[0, worktop + inches(13), -depth / 2 + hutchDepth / 2]} material={wood.light}>
+          <boxGeometry args={[length - frame * 2, inches(1), hutchDepth - frame * 2]} />
+
         </mesh>
       </group>
     );
   }
   if (item.category === "dresser" && height !== null) return (
     <group>
-      <mesh position={[0, height / 2, 0]}>
-        <boxGeometry args={[length, height, depth]} />
-        <meshStandardMaterial color="#9d7755" />
+      <mesh castShadow receiveShadow position={[0, (height - inches(1)) / 2, -inches(0.25)]} material={wood.warm}>
+        <boxGeometry args={[length, height - inches(1), depth - inches(0.5)]} />
+
       </mesh>
-      <mesh position={[0, height - inches(0.5), 0]}>
+      <mesh castShadow receiveShadow position={[0, height - inches(0.5), 0]} material={wood.light}>
         <boxGeometry args={[length, inches(1), depth]} />
-        <meshStandardMaterial color="#b58d68" />
+
       </mesh>
-      {[0, 1, 2, 3].map((row) => <group key={row} position={[0, height * (row + 0.5) / 4, depth / 2 + 0.003]}>
-        <mesh><boxGeometry args={[length - inches(2), height / 4 - inches(1), inches(0.3)]} /><meshStandardMaterial color="#bd9870" /></mesh>
-        <mesh position={[0, 0, inches(0.2)]}><boxGeometry args={[inches(5), inches(0.5), inches(0.4)]} /><meshStandardMaterial color="#55585a" /></mesh>
-      </group>)}
+      <mesh position={[0, (height - inches(1)) / 2, depth / 2 - inches(0.47)]}>
+        <boxGeometry args={[length - inches(0.75), height - inches(1.25), inches(0.06)]} />
+        <meshStandardMaterial color="#76583d" roughness={0.95} />
+      </mesh>
+      {[0, 1, 2, 3].map((row) => <mesh castShadow receiveShadow key={row} position={[0, (height - inches(1)) * (row + 0.5) / 4, depth / 2 - inches(0.25)]} material={wood.light}>
+        <boxGeometry args={[length - inches(1), (height - inches(1)) / 4 - inches(0.8), inches(0.5)]} />
+
+      </mesh>)}
     </group>
   );
   if (height === null) {
     return (
-      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
+      <mesh castShadow receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, 0.005, 0]}>
         <planeGeometry args={[length, depth]} />
         <meshStandardMaterial color="#ddd9cd" />
       </mesh>
     );
   }
   return (
-    <mesh position={[0, height / 2, 0]}>
+    <mesh castShadow receiveShadow position={[0, height / 2, 0]} material={wood.warm}>
       <boxGeometry args={[length, height, depth]} />
-      <meshStandardMaterial color="#a67c57" wireframe={item.category === "bunk-bed"} />
+
     </mesh>
   );
 }
 
+function insideRoom(room: Pick<Room, "walls">, x: number, z: number) {
+  let inside = false;
+  for (const wall of room.walls) {
+    const a = wall.start, b = wall.end;
+    if ((a.z > z) !== (b.z > z) && x < (b.x - a.x) * (z - a.z) / (b.z - a.z) + a.x) inside = !inside;
+  }
+  return inside;
+}
+
+function closetFront(fixture: FixtureFootprint, room: Room) {
+  const offset = inches(2);
+  const candidates = {
+    "x-": [fixture.x - fixture.width / 2 - offset, fixture.z],
+    "x+": [fixture.x + fixture.width / 2 + offset, fixture.z],
+    "z-": [fixture.x, fixture.z - fixture.depth / 2 - offset],
+    "z+": [fixture.x, fixture.z + fixture.depth / 2 + offset],
+  } as const;
+  const open = (Object.keys(candidates) as (keyof typeof candidates)[]).filter((side) => insideRoom(room, ...candidates[side]));
+  if (fixture.front && open.includes(fixture.front)) return fixture.front;
+  if (open.length === 1) return open[0];
+  return fixture.front ?? "z-";
+}
+
 function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room }) {
   if (!fixture.kind) {
-    const centerZ = (Math.min(...room.walls.map((wall) => wall.start.z)) + Math.max(...room.walls.map((wall) => wall.start.z))) / 2;
-    const front = fixture.front ?? (fixture.z > centerZ ? "z-" : "z+");
+    const front = closetFront(fixture, room);
     const sideways = front.startsWith("x"), width = sideways ? fixture.depth : fixture.width, depth = sideways ? fixture.width : fixture.depth;
     const angle = { "z-": 0, "z+": Math.PI, "x-": Math.PI / 2, "x+": -Math.PI / 2 }[front];
+    const shelfDepth = Math.min(depth - inches(2), inches(16));
+    const shelfBack = depth / 2 - inches(1), shelfFront = shelfBack - shelfDepth;
+    const railZ = shelfBack + inches(0.25);
+    const wires = Math.max(4, Math.floor(width / inches(4)));
     return <group position={[fixture.x, 0, fixture.z]} rotation={[0, angle, 0]}>
-      <mesh position={[0, inches(36), 0]}><boxGeometry args={[width, inches(72), depth]} /><meshStandardMaterial color="#b7a280" /></mesh>
-      <mesh position={[0, inches(70), 0]}><boxGeometry args={[width + inches(1), inches(2), depth + inches(1)]} /><meshStandardMaterial color="#80684d" /></mesh>
-      {[-1, 1].map((side) => <group key={side} position={[side * width / 4, inches(36), -(depth / 2 + inches(0.3))]}>
-        <mesh><boxGeometry args={[width / 2 - inches(0.5), inches(68), inches(0.6)]} /><meshStandardMaterial color="#cdb994" /></mesh>
-        <mesh position={[0, inches(12), -inches(0.35)]}><boxGeometry args={[width / 2 - inches(3), inches(0.6), inches(0.3)]} /><meshStandardMaterial color="#9b815c" /></mesh>
-        <mesh position={[0, -inches(12), -inches(0.35)]}><boxGeometry args={[width / 2 - inches(3), inches(0.6), inches(0.3)]} /><meshStandardMaterial color="#9b815c" /></mesh>
-        <mesh position={[-side * width / 8, 0, -inches(0.5)]}><boxGeometry args={[inches(0.5), inches(5), inches(0.5)]} /><meshStandardMaterial color="#55514a" /></mesh>
+      {[-1, 1].map((side) => <group key={side} position={[side * width * 0.3, 0, railZ]}>
+        <mesh position={[0, inches(35), 0]}><boxGeometry args={[inches(1), inches(70), inches(0.4)]} /><meshStandardMaterial color="#c8cece" metalness={0.35} roughness={0.58} /></mesh>
+        {[0, 1, 2, 3, 4, 5].map((slot) => <mesh key={slot} position={[0, inches(47 + slot * 4), -inches(0.21)]}><boxGeometry args={[inches(0.3), inches(0.8), inches(0.08)]} /><meshStandardMaterial color="#8d999b" /></mesh>)}
+        <mesh position={[0, inches(60), (shelfFront - railZ) / 2]}><boxGeometry args={[inches(0.5), inches(0.5), railZ - shelfFront]} /><meshStandardMaterial color="#c6cccc" /></mesh>
       </group>)}
+      {[shelfFront, shelfBack].map((z) => <mesh key={z} position={[0, inches(64), z]}><boxGeometry args={[width - inches(1), inches(0.35), inches(0.4)]} /><meshStandardMaterial color="#d4d9d8" metalness={0.3} roughness={0.55} /></mesh>)}
+      {Array.from({ length: wires + 1 }, (_, index) => <mesh key={index} position={[-width / 2 + inches(0.5) + index * (width - inches(1)) / wires, inches(64), (shelfFront + shelfBack) / 2]}><boxGeometry args={[inches(0.25), inches(0.25), shelfDepth]} /><meshStandardMaterial color="#d4d9d8" metalness={0.3} roughness={0.55} /></mesh>)}
+      <mesh position={[0, inches(57), shelfFront + inches(1)]} rotation={[0, 0, Math.PI / 2]}><cylinderGeometry args={[inches(0.45), inches(0.45), width - inches(1), 8]} /><meshStandardMaterial color="#b7c0c1" metalness={0.45} roughness={0.45} /></mesh>
     </group>;
   }
   return (
@@ -215,23 +293,66 @@ function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room
   );
 }
 
-export function RoomModel({ room, showFurniture = true, selectedId, invalidId = null, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; selectedId: string | null; invalidId?: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
+export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", selectedId, invalidId = null, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; wallMode?: "adaptive" | "transparent"; selectedId: string | null; invalidId?: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
+  const oak = useTexture("/textures/oak-veneer-03.jpg");
+  const [plasterNormal, laminateColor, laminateNormal] = useTexture([
+    "/textures/white_plaster_02_nor_gl_1k.jpg",
+    "/textures/laminate_floor_03_diff_1k.jpg",
+    "/textures/laminate_floor_03_nor_gl_1k.jpg",
+  ]);
+  const wood = useMemo<WoodMaterials>(() => {
+    const horizontal = oak.clone();
+    horizontal.colorSpace = SRGBColorSpace;
+    horizontal.wrapS = horizontal.wrapT = RepeatWrapping;
+    horizontal.repeat.set(2, 1);
+    horizontal.needsUpdate = true;
+    const vertical = horizontal.clone();
+    vertical.rotation = Math.PI / 2;
+    vertical.needsUpdate = true;
+    return {
+      light: new MeshStandardMaterial({ map: horizontal, color: "#dfba91", roughness: 0.76 }),
+      warm: new MeshStandardMaterial({ map: horizontal, color: "#d8ad7d", roughness: 0.82 }),
+      upright: new MeshStandardMaterial({ map: vertical, color: "#dfb78b", roughness: 0.8 }),
+      metal: new MeshStandardMaterial({ color: "#353734", metalness: 0.58, roughness: 0.57 }),
+    };
+  }, [oak]);
+  const surfaces = useMemo(() => {
+    const wallNormal = plasterNormal.clone();
+    wallNormal.wrapS = wallNormal.wrapT = RepeatWrapping;
+    wallNormal.needsUpdate = true;
+    const floorColor = laminateColor.clone();
+    floorColor.colorSpace = SRGBColorSpace;
+    floorColor.wrapS = floorColor.wrapT = RepeatWrapping;
+    floorColor.repeat.set(1 / 2.1, 1 / 2.1);
+    floorColor.anisotropy = 4;
+    floorColor.needsUpdate = true;
+    const floorNormal = laminateNormal.clone();
+    floorNormal.wrapS = floorNormal.wrapT = RepeatWrapping;
+    floorNormal.repeat.copy(floorColor.repeat);
+    floorNormal.needsUpdate = true;
+    const paint = { color: "#f1eee7", roughness: 0.96, normalMap: wallNormal, normalScale: new Vector2(0.12, 0.12) };
+    return {
+      opaqueWall: new MeshStandardMaterial(paint),
+      transparentWall: new MeshStandardMaterial({ ...paint, transparent: true, opacity: 0.24, depthWrite: false }),
+      floor: new MeshStandardMaterial({ map: floorColor, normalMap: floorNormal, normalScale: new Vector2(0.15, 0.15), color: "#7eaae6", roughness: 0.88 }),
+    };
+  }, [plasterNormal, laminateColor, laminateNormal]);
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   return (
     <group>
-      <mesh rotation={[-Math.PI / 2, 0, 0]}>
-        <shapeGeometry args={[floor]} />
-        <meshStandardMaterial color="#858f94" roughness={0.9} />
+      <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} material={surfaces.floor}>
+        <extrudeGeometry args={[floor, { depth: 0.02, bevelEnabled: false }]} />
+
       </mesh>
-      {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
+      {room.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} />)}
       {room.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
       {room.attachedSpaces?.map((space) => (
         <group key={space.roomNumber}>
-          <mesh rotation={[-Math.PI / 2, 0, 0]}>
+          <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]}>
             <shapeGeometry args={[new Shape(space.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)))]} />
             <meshStandardMaterial color="#c9d8db" />
           </mesh>
-          {space.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} />)}
+          {space.walls.map((wall) => <WallModel key={wall.id} room={room} wall={wall} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} boundary={space.walls} />)}
           {space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
         </group>
       ))}
@@ -241,7 +362,7 @@ export function RoomModel({ room, showFurniture = true, selectedId, invalidId = 
             <planeGeometry args={[furniture[item.furnitureId].dimensions.length + inches(2), furniture[item.furnitureId].dimensions.depth + inches(2)]} />
             <meshBasicMaterial color={invalidId === item.id ? "#e02d3e" : "#9c70db"} transparent opacity={invalidId === item.id ? 0.8 : 0.22} depthWrite={false} />
           </mesh>}
-          <FurnitureModel furnitureId={item.furnitureId} />
+          <FurnitureModel furnitureId={item.furnitureId} wood={wood} />
           {selectedId === item.id && invalidId !== item.id && <lineSegments position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
             <edgesGeometry args={[new BoxGeometry(furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1))]} />
             <lineBasicMaterial color="#9c70db" transparent opacity={0.7} depthTest={false} />

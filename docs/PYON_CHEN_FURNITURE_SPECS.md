@@ -40,12 +40,15 @@ Bunk frame heights 49 and 12 are stored as stated, not treated as elevations at 
 
 `FurniturePlacement` references `furnitureId`; it does not embed dimensions. Instance IDs, positions and rotations now come from separate checked templates across the 12-room catalog; see [layout notes](PYON_CHEN_FURNITURE_LAYOUTS.md). Quantities and configurations remain illustrative. Adding another dorm means adding its sources and definitions with their own IDs/building ID, then referencing them explicitly from a room layout when there is evidence.
 
-The renderer uses the lifted bed's sourced size/base/thickness, the desk's PDF worktop/hutch dimensions, and the dresser's 39-inch height. Timber and panel thicknesses, shelf construction, materials and other internal mesh details are schematic. Unknown mattress heights render as footprints rather than invented volumes. Bunks and items without enough component measurements use a simple bounding envelope rather than inferred mattress/platform locations.
+The renderer uses the lifted bed's sourced size/base/thickness, the desk's PDF worktop/hutch dimensions, and the dresser's 39-inch height. User-provided room photos guide the light-oak panels, dark metal bed/desk frames, open hutch and plain four-drawer fronts; timber and frame thicknesses remain schematic. The bunk shows two illustrative tiers within its published overall envelope, without assigning measured mattress or platform elevations. Unknown standalone mattress heights render as footprints rather than invented volumes.
+
+The apparent closet fixtures retain their traced floor footprints and front directions. Their shared visual now shows an open recess with white mounting rails, wire shelf and hanging rod, based on the user-provided closet photo. Shelf/rod heights and exact closet construction are illustrative, not published measurements. These visuals do not change collision geometry.
 
 ## Still unresolved
 
 - Which desk specification applies to the actual item, and whether the two publications describe different stock.
 - Which bed/configuration and mattress are assigned to room 2136, and at which adjustable height.
 - General mattress thicknesses, detailed bunk/platform elevations, and actual room furniture placement/quantity.
+- No chair dimensions or chair photo were supplied, so no chair model or placement was added.
 
 The next useful evidence is a room-specific furniture confirmation or clarification of the desk discrepancy from Residential Facilities. No editing, persistence, external product catalog or scraping pipeline is part of this update.

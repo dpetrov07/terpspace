@@ -2,7 +2,7 @@ import type { FixtureFootprint, Opening, Room, Wall } from "@/data/room";
 import type { FurniturePlacement } from "@/data/room";
 import type { ThreeEvent } from "@react-three/fiber";
 import { furniture, type FurnitureId } from "@/data/furniture";
-import { Shape, Vector2 } from "three";
+import { BoxGeometry, Shape, Vector2 } from "three";
 import { inches } from "@/data/units";
 
 function WallModel({ room, wall }: { room: Room; wall: Wall }) {
@@ -122,18 +122,22 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
           <boxGeometry args={[length, trim, depth]} />
           <meshStandardMaterial color="#bb9167" />
         </mesh>
-        {[-1, 1].map((side) => (
-          <group key={side}>
-            <mesh position={[side * (length / 2 - trim / 2), (worktop - trim) / 2, 0]}>
-              <boxGeometry args={[trim, worktop - trim, depth]} />
-              <meshStandardMaterial color="#a67c57" />
-            </mesh>
-            <mesh position={[side * (length / 2 - trim / 2), worktop + hutchHeight / 2, -depth / 2 + hutchDepth / 2]}>
-              <boxGeometry args={[trim, hutchHeight, hutchDepth]} />
-              <meshStandardMaterial color="#a67c57" />
-            </mesh>
-          </group>
-        ))}
+        {[-1, 1].flatMap((side) => [-1, 1].map((end) => <mesh key={`${side}-${end}`} position={[side * (length / 2 - trim / 2), (worktop - trim) / 2, end * (depth / 2 - trim / 2)]}>
+          <boxGeometry args={[trim, worktop - trim, trim]} />
+          <meshStandardMaterial color="#a67c57" />
+        </mesh>))}
+        <mesh position={[0, worktop - inches(7), -depth / 2 + trim / 2]}>
+          <boxGeometry args={[length - trim * 2, inches(12), trim]} />
+          <meshStandardMaterial color="#a67c57" />
+        </mesh>
+        {[-1, 1].map((side) => <mesh key={side} position={[side * (length / 2 - trim / 2), worktop + hutchHeight / 2, -depth / 2 + hutchDepth / 2]}>
+          <boxGeometry args={[trim, hutchHeight, hutchDepth]} />
+          <meshStandardMaterial color="#a67c57" />
+        </mesh>)}
+        <mesh position={[0, worktop + hutchHeight / 2, -depth / 2 + trim / 2]}>
+          <boxGeometry args={[length - trim * 2, hutchHeight, trim]} />
+          <meshStandardMaterial color="#a67c57" />
+        </mesh>
         <mesh position={[0, height - trim / 2, -depth / 2 + hutchDepth / 2]}>
           <boxGeometry args={[length, trim, hutchDepth]} />
           <meshStandardMaterial color="#bb9167" />
@@ -150,6 +154,10 @@ function FurnitureModel({ furnitureId }: { furnitureId: FurnitureId }) {
       <mesh position={[0, height / 2, 0]}>
         <boxGeometry args={[length, height, depth]} />
         <meshStandardMaterial color="#9d7755" />
+      </mesh>
+      <mesh position={[0, height - inches(0.5), 0]}>
+        <boxGeometry args={[length, inches(1), depth]} />
+        <meshStandardMaterial color="#b58d68" />
       </mesh>
       {[0, 1, 2, 3].map((row) => <group key={row} position={[0, height * (row + 0.5) / 4, depth / 2 + 0.003]}>
         <mesh><boxGeometry args={[length - inches(2), height / 4 - inches(1), inches(0.3)]} /><meshStandardMaterial color="#bd9870" /></mesh>
@@ -231,9 +239,13 @@ export function RoomModel({ room, showFurniture = true, selectedId, invalidId = 
         <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} onPointerDown={(event) => onFurnitureDown(event, item)} onPointerMove={(event) => onFurnitureMove(event, item)} onPointerUp={onFurnitureUp} onPointerCancel={onFurnitureUp}>
           {selectedId === item.id && <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
             <planeGeometry args={[furniture[item.furnitureId].dimensions.length + inches(2), furniture[item.furnitureId].dimensions.depth + inches(2)]} />
-            <meshBasicMaterial color={invalidId === item.id ? "#e02d3e" : "#a6192e"} transparent opacity={invalidId === item.id ? 0.8 : 0.35} depthWrite={false} />
+            <meshBasicMaterial color={invalidId === item.id ? "#e02d3e" : "#9c70db"} transparent opacity={invalidId === item.id ? 0.8 : 0.22} depthWrite={false} />
           </mesh>}
           <FurnitureModel furnitureId={item.furnitureId} />
+          {selectedId === item.id && invalidId !== item.id && <lineSegments position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
+            <edgesGeometry args={[new BoxGeometry(furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1))]} />
+            <lineBasicMaterial color="#9c70db" transparent opacity={0.7} depthTest={false} />
+          </lineSegments>}
           {invalidId === item.id && <mesh position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
             <boxGeometry args={[furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1)]} />
             <meshBasicMaterial color="#d91f32" wireframe depthTest={false} />

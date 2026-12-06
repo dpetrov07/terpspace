@@ -9,13 +9,14 @@ import type { FurniturePlacement, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { RoomModel } from "./RoomModel";
 
-function FitCamera({ room }: { room: Room }) {
+function FitCamera({ room, view, resetKey, padding }: { room: Room; view: "perspective" | "top"; resetKey: number; padding: number }) {
   const { camera, size } = useThree();
   useEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const bounds = roomBounds(room);
     const target = new Vector3(bounds.centerX, room.height * 0.4, bounds.centerZ);
-    const direction = new Vector3(1, 0.95, 1).normalize();
+    const direction = view === "top" ? new Vector3(0, 1, 0) : new Vector3(1, 0.95, 1).normalize();
+    camera.up.set(0, 1, 0);
     camera.position.copy(target).add(direction);
     camera.lookAt(target);
     camera.updateMatrixWorld();
@@ -28,13 +29,13 @@ function FitCamera({ room }: { room: Room }) {
       const corner = new Vector3(x, y - target.y, z);
       distance = Math.max(distance, Math.abs(corner.dot(right)) / halfHorizontal + corner.dot(direction), Math.abs(corner.dot(up)) / halfVertical + corner.dot(direction));
     }
-    camera.position.copy(target).addScaledVector(direction, distance * 1.13);
+    camera.position.copy(target).addScaledVector(direction, distance * padding);
     camera.updateProjectionMatrix();
-  }, [camera, room.id, size.width, size.height]);
+  }, [camera, room.id, size.width, size.height, view, resetKey, padding]);
   return null;
 }
 
-export function RoomViewer({ room, showFurniture = true, selectedId, invalidId = null, onSelect, onMove, readOnly = false }: { room: Room; showFurniture?: boolean; selectedId: string | null; invalidId?: string | null; onSelect: (id: string | null) => void; onMove: (item: FurniturePlacement) => void; readOnly?: boolean }) {
+export function RoomViewer({ room, showFurniture = true, selectedId, invalidId = null, onSelect, onMove, readOnly = false, view = "perspective", resetViewKey = 0 }: { room: Room; showFurniture?: boolean; selectedId: string | null; invalidId?: string | null; onSelect: (id: string | null) => void; onMove: (item: FurniturePlacement) => void; readOnly?: boolean; view?: "perspective" | "top"; resetViewKey?: number }) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
   const [dragging, setDragging] = useState(false);
@@ -66,13 +67,13 @@ export function RoomViewer({ room, showFurniture = true, selectedId, invalidId =
   }
   return (
     <Canvas style={{ touchAction: "none", cursor: dragging ? "grabbing" : "grab" }} onPointerMissed={() => { if (!readOnly && !invalidId) onSelect(null); }} camera={{ fov: 45, near: 0.025, far: 100 }}>
-      <FitCamera room={room} />
+      <FitCamera room={room} view={view} resetKey={resetViewKey} padding={readOnly ? 1.13 : 1.05} />
       <color attach="background" args={["#dce4e7"]} />
       <ambientLight intensity={1.35} />
       <hemisphereLight args={["#ffffff", "#8b9291", 1.4]} />
       <directionalLight position={[4, 8, 5]} intensity={2.2} />
       <RoomModel room={room} showFurniture={showFurniture} selectedId={selectedId} invalidId={invalidId} onFurnitureDown={down} onFurnitureMove={move} onFurnitureUp={up} />
-      <OrbitControls enabled={!dragging} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} maxPolarAngle={Math.PI / 2 - 0.05} />
+      <OrbitControls key={`${view}-${resetViewKey}`} enabled={!dragging} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
     </Canvas>
   );
 }

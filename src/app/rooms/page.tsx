@@ -3,16 +3,13 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { RoomViewer } from "@/components/RoomViewer";
-import { RoomFootprint } from "@/components/RoomFootprint";
-import { furniture, furnitureSources, type FurnitureId } from "@/data/furniture";
+import { furniture, type FurnitureId } from "@/data/furniture";
 import { layoutsByRoom, rooms } from "@/data/rooms";
-import facilities from "../../../floor_plans/pyon-chen-facilities-areas.json";
-import { displayInches, feetAndInches, inches } from "@/data/units";
-import { roomAreaSquareFeet, roomBounds } from "@/data/room-geometry";
+import { inches } from "@/data/units";
+import { roomBounds } from "@/data/room-geometry";
 import { canPlaceFurniture } from "@/lib/furniture-layouts";
 import type { FurniturePlacement, Room } from "@/data/room";
 
-const areas: Record<string, number> = facilities.squareFeetByRoom;
 const addable = (Object.keys(furniture) as FurnitureId[]).filter((id) => furniture[id].category !== "mattress");
 const storageKey = (roomId: string) => `umd-room-layout:v1:${roomId}`;
 
@@ -41,34 +38,31 @@ export default function RoomsPage() {
   const [showFurniture, setShowFurniture] = useState(true);
   const [layoutId, setLayoutId] = useState<string | null>(null);
   const [addId, setAddId] = useState<FurnitureId>("pyon-chen-desk");
-  const [roomQuery, setRoomQuery] = useState("");
-  const [roomSearchOpen, setRoomSearchOpen] = useState(false);
+  const [view, setView] = useState<"perspective" | "top">("perspective");
+  const [resetViewKey, setResetViewKey] = useState(0);
   const [edit, setEdit] = useState<Edit | null>(null);
   const definition = rooms.find((candidate) => candidate.id === roomId)!;
   const layouts = layoutsByRoom[roomId];
   const layout = layouts.find((candidate) => candidate.id === layoutId) ?? layouts[0];
   const placements = edit?.roomId === roomId ? edit.furniture : layout.furniture;
-  const selected = edit?.roomId === roomId ? edit.selected : null;
+  const selected = edit?.roomId === roomId ? edit.selected : placements[0]?.id ?? null;
   const message = edit?.roomId === roomId ? edit.message : "";
   const dirty = edit?.roomId === roomId && edit.dirty;
   const invalid = edit?.roomId === roomId ? edit.invalid : undefined;
   const room = { ...definition, defaultLayout: { source: layout.source, furniture: placements } };
-  const floor = room.plan!.roomNumber[0];
-  const floorRooms = rooms.filter((candidate) => candidate.plan?.roomNumber.startsWith(floor)).sort((a, b) => a.plan!.roomNumber.localeCompare(b.plan!.roomNumber));
-  const matchingRooms = floorRooms.filter((candidate) => candidate.plan!.roomNumber.includes(roomQuery.trim()));
-  const modeled = new Set(rooms.map((candidate) => candidate.plan?.roomNumber));
-  const unavailable = Object.keys(areas).filter((number) => number.startsWith(floor) && !modeled.has(number));
   const bounds = roomBounds(room);
-  const area = roomAreaSquareFeet(room);
-  const difference = room.reportedArea ? area - room.reportedArea.squareFeet : undefined;
-  const placedFurniture = [...new Set(placements.map((item) => item.furnitureId))].map((id) => furniture[id]);
   const active = placements.find((item) => item.id === selected);
+
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("room");
+    if (requested && rooms.some((candidate) => candidate.id === requested)) setRoomId(requested);
+  }, []);
 
   useEffect(() => {
     const selectedRoom = rooms.find((candidate) => candidate.id === roomId)!;
     const saved = readSaved(selectedRoom);
     setLayoutId(saved?.layoutId ?? null);
-    setEdit(saved ? { roomId, furniture: saved.furniture, selected: null, message: "Saved layout loaded.", dirty: false } : null);
+    setEdit(saved ? { roomId, furniture: saved.furniture, selected: saved.furniture[0]?.id ?? null, message: "Saved layout loaded.", dirty: false } : null);
   }, [roomId]);
 
   useEffect(() => {
@@ -87,13 +81,6 @@ export default function RoomsPage() {
       window.removeEventListener("popstate", blockBack, true);
     };
   }, [Boolean(invalid)]);
-
-  function chooseRoom(id: string) {
-    if (invalid) return;
-    setRoomId(id);
-    setRoomQuery("");
-    setRoomSearchOpen(false);
-  }
 
   function changeLayout(id: string) {
     if (invalid) return;
@@ -153,47 +140,56 @@ export default function RoomsPage() {
   }
 
   return (
-    <main className="planner-page">
-      <header className="app-header">
-        <Link className="brand" href="/" aria-label="Maryland Room Planner home" onClick={(event) => { if (invalid) event.preventDefault(); }}><span className="brand-mark">M</span><span>Maryland <strong>Room Planner</strong></span></Link>
-        <span className="header-context">Pyon-Chen Hall <span>·</span> {rooms.length} room previews</span>
+    <main className="editor-shell">
+      <header className="editor-bar">
+        <Link className="editor-brand" href="/" aria-label="DormPlanner home" onClick={(event) => { if (invalid) event.preventDefault(); }}>
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7v18m0-5h22v5M9 17V12h5a3 3 0 0 1 3 3v2m0 0v-5h7a3 3 0 0 1 3 3v2H5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span>DormPlanner</span>
+        </Link>
+        <span className="editor-room-title">Pyon-Chen Hall · Room {room.plan?.roomNumber}</span>
+        <Link className="change-room" href="/" aria-disabled={Boolean(invalid)} onClick={(event) => { if (invalid) event.preventDefault(); }}><span aria-hidden="true">‹</span> Change Room</Link>
+        <span className={invalid || message === "Could not save on this device." ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{invalid || message === "Could not save on this device." ? "!" : dirty ? "•" : "✓"}</span>{invalid ? "Fix placement" : message === "Could not save on this device." ? "Save failed" : dirty ? "Unsaved" : "Saved"}</span>
       </header>
-      <div className="editor-heading">
-        <div><p className="section-label">Plan your space</p><h1>Room {room.plan?.roomNumber}</h1><p>Floor {floor} · Plan-based model · Room use not officially confirmed</p></div>
-        <div className="room-size"><span>Approximate footprint</span><strong>{feetAndInches(bounds.width)} × {feetAndInches(bounds.depth)}</strong></div>
-      </div>
-      <nav className="room-controls" aria-label="Room selection">
-        <div className="floor-selector" role="group" aria-label="Floor"><span>Floor</span><div>{"123456".split("").map((value) => <button key={value} type="button" aria-pressed={floor === value} disabled={Boolean(invalid)} onClick={() => { if (value !== floor) chooseRoom(rooms.find((candidate) => candidate.plan?.roomNumber.startsWith(value))!.id); }}>{value}</button>)}</div></div>
-        <div className="room-search" onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) { setRoomSearchOpen(false); setRoomQuery(""); } }}>
-          <label htmlFor="room-search">Room</label><input id="room-search" type="search" autoComplete="off" value={roomSearchOpen ? roomQuery : room.plan!.roomNumber} disabled={Boolean(invalid)} placeholder="Search room number" onFocus={() => setRoomSearchOpen(true)} onChange={(event) => { setRoomQuery(event.target.value); setRoomSearchOpen(true); }} onKeyDown={(event) => { if (event.key === "Escape") { setRoomSearchOpen(false); setRoomQuery(""); event.currentTarget.blur(); } else if (event.key === "Enter" && matchingRooms.length === 1) chooseRoom(matchingRooms[0].id); }} aria-expanded={roomSearchOpen} aria-controls="room-search-results" />
-          {roomSearchOpen && <div className="room-search-results" id="room-search-results">{matchingRooms.length ? matchingRooms.map((candidate) => <button key={candidate.id} type="button" className={candidate.id === roomId ? "current" : ""} onClick={() => chooseRoom(candidate.id)}>{candidate.plan!.roomNumber}</button>) : <p>No modeled rooms match.</p>}</div>}
-        </div>
-        <label>Starting layout<select value={layout.id} disabled={Boolean(invalid)} onChange={(event) => changeLayout(event.target.value)}>{layouts.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.name.replace(" · illustrative", "")}</option>)}</select></label>
-        <span className="room-count">{floorRooms.length} modeled on floor {floor}</span>
-      </nav>
-      <section className="workspace" aria-label="Room planner">
-        <div className="viewer">
-          <RoomViewer key={roomId} room={room} showFurniture={showFurniture} selectedId={selected} invalidId={invalid ? selected : null} onSelect={select} onMove={move} />
-          <div className={invalid ? "viewer-hint blocked" : "viewer-hint"}>{invalid ? "Placement blocked — move or rotate the red item, or revert." : <>Drag furniture to move <span>·</span> Drag space to orbit <span>·</span> Right drag to pan <span>·</span> Scroll to zoom</>}</div>
-        </div>
-        <aside className="details" aria-label="Furniture controls">
-          <div className="panel-top"><h2>Furniture</h2><label className="furniture-toggle"><input type="checkbox" checked={showFurniture} disabled={Boolean(invalid)} onChange={(event) => setShowFurniture(event.target.checked)} /> Show</label></div>
-          <div className="furniture-list">{placements.length ? placements.map((item) => <button key={item.id} type="button" disabled={Boolean(invalid && selected !== item.id)} className={selected === item.id ? "furniture-row selected" : "furniture-row"} onClick={() => { setShowFurniture(true); select(item.id); }}><span>{furniture[item.furnitureId].name}</span><small>{item.id.startsWith("added-") ? "Added" : "Starting"}</small></button>) : <p className="empty-note">This layout is empty. Add furniture below.</p>}</div>
-          <div className="panel-section selected-controls"><h3>{active ? furniture[active.furnitureId].name : "Select an item"}</h3>{active && !invalid && <p className="muted">{displayInches(furniture[active.furnitureId].dimensions.length)}″ × {displayInches(furniture[active.furnitureId].dimensions.depth)}″</p>}<div className="button-row"><button type="button" onClick={() => rotate(-90)} disabled={!active} aria-label="Rotate selected furniture left 90 degrees">↶ Turn left</button><button type="button" onClick={() => rotate(90)} disabled={!active} aria-label="Rotate selected furniture right 90 degrees">Turn right ↷</button></div>{invalid ? <button className="cancel-button" type="button" onClick={cancelPlacement}>Revert placement</button> : <button className="remove-button" type="button" onClick={removeFurniture} disabled={!active}>Remove selected</button>}</div>
-          <div className="panel-section add-controls"><h3>Add furniture</h3><label className="visually-hidden" htmlFor="add-furniture">Furniture type</label><select id="add-furniture" value={addId} disabled={Boolean(invalid)} onChange={(event) => setAddId(event.target.value as FurnitureId)}>{addable.map((id) => <option key={id} value={id}>{furniture[id].name}</option>)}</select><button className="add-button" type="button" onClick={addFurniture} disabled={Boolean(invalid)}>Add to room</button></div>
-          <div className="save-section"><button className="primary-button" type="button" onClick={save} disabled={Boolean(invalid)}>Save layout</button><button type="button" onClick={reset} disabled={Boolean(invalid)}>Reset</button></div>
-          <p className={invalid ? "status invalid-status" : "status"} role="status">{message || (dirty ? "Unsaved changes" : "Layouts save on this device only.")}</p>
+      <div className="editor-main">
+        <section className="editor-canvas" aria-label="3D room editor">
+          <RoomViewer key={roomId} room={room} showFurniture={showFurniture} selectedId={selected} invalidId={invalid ? selected : null} onSelect={select} onMove={move} view={view} resetViewKey={resetViewKey} />
+          <div className="camera-controls" role="group" aria-label="Camera controls">
+            <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
+            <button type="button" className={view === "top" ? "active" : ""} onClick={() => setView("top")} title="Top-down view" aria-label="Top-down view" aria-pressed={view === "top"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+            <button type="button" onClick={() => setResetViewKey((key) => key + 1)} title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27 13a11 11 0 1 0 1 6M27 5v8h-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
+          </div>
+          {invalid && <div className="canvas-warning" role="status">Move or rotate the red item until it fits, or revert its placement.</div>}
+        </section>
+        <aside className="editor-sidebar" aria-label="Furniture controls">
+          <h1>Selected Item</h1>
+          <div className="item-picker">
+            <span className="item-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m24 5 17 10v18L24 43 7 33V15L24 5Zm0 19v19m0-19L7 15m17 9 17-9" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></span>
+            <label className="visually-hidden" htmlFor="selected-furniture">Selected furniture</label>
+            <select id="selected-furniture" value={selected ?? ""} disabled={Boolean(invalid)} onChange={(event) => { setShowFurniture(true); select(event.target.value || null); }}>
+              <option value="">Select furniture</option>
+              {placements.map((item) => <option key={item.id} value={item.id}>{furniture[item.furnitureId].name}{item.id.startsWith("added-") ? " · added" : ""}</option>)}
+            </select>
+          </div>
+          <div className="editor-rotate">
+            <button type="button" onClick={() => rotate(-90)} disabled={!active} aria-label="Rotate selected furniture left 90 degrees"><span aria-hidden="true">↶</span> Rotate Left</button>
+            <button type="button" onClick={() => rotate(90)} disabled={!active} aria-label="Rotate selected furniture right 90 degrees"><span aria-hidden="true">↷</span> Rotate Right</button>
+          </div>
+          {invalid && <button className="revert-button" type="button" onClick={cancelPlacement}>Revert placement</button>}
+          <div className="editor-divider" />
+          <details className="editor-add">
+            <summary><span aria-hidden="true">＋</span> Add Furniture <span className="summary-chevron" aria-hidden="true">⌄</span></summary>
+            <div className="editor-add-body"><label className="visually-hidden" htmlFor="add-furniture">Furniture type</label><select id="add-furniture" value={addId} disabled={Boolean(invalid)} onChange={(event) => setAddId(event.target.value as FurnitureId)}>{addable.map((id) => <option key={id} value={id}>{furniture[id].name}</option>)}</select><button type="button" onClick={addFurniture} disabled={Boolean(invalid)}>Add to room</button></div>
+          </details>
+          <div className="editor-divider" />
+          <button className="editor-remove" type="button" onClick={removeFurniture} disabled={!active || Boolean(invalid)}><span aria-hidden="true">♜</span> Remove Item</button>
+          <div className="editor-bottom">
+            <button className="editor-save" type="button" onClick={save} disabled={Boolean(invalid)}><span aria-hidden="true">▣</span> Save Layout</button>
+            <button className="editor-reset" type="button" onClick={reset} disabled={Boolean(invalid)}><span aria-hidden="true">↶</span> Reset Layout</button>
+            <details className="editor-options"><summary>Room options</summary><label>Starting layout<select value={layout.id} disabled={Boolean(invalid)} onChange={(event) => changeLayout(event.target.value)}>{layouts.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.name.replace(" · illustrative", "")}</option>)}</select></label><label className="editor-show"><input type="checkbox" checked={showFurniture} disabled={Boolean(invalid)} onChange={(event) => setShowFurniture(event.target.checked)} /> Show furniture</label></details>
+            <p className={invalid ? "editor-status blocked" : "editor-status"} role="status">{message}</p>
+          </div>
         </aside>
-      </section>
-      <section className="room-information" aria-label="Room information">
-        <div><h2>Floor plan</h2><RoomFootprint room={room} showFurniture={showFurniture} /><p>Traced area: {area.toFixed(0)} sq. ft.{room.reportedArea && ` · Facilities: ${room.reportedArea.squareFeet} sq. ft.`}</p></div>
-        <div className="room-notes"><h2>About this room</h2><p>Dimensions are scaled from a floor plan. Furniture layouts are illustrative; room use and supplied furniture are not officially confirmed.</p>
-          {room.attachedSpaces?.map((space) => <p key={space.roomNumber}>Attached {space.kind} {space.roomNumber} · {space.fixtures.map((fixture) => fixture.kind).join(", ")}</p>)}
-          <details className="source-details"><summary>Room details and measurement notes</summary><p>{room.description}</p>{room.overlayReview === "pending" && <p>Visual source overlay review is pending.</p>}{room.roomUse?.evidence.map((evidence) => <p key={evidence}>{evidence}</p>)}<p>Ceiling and some wall heights are approximate. Closets and cabinet doors are schematic.</p>{difference !== undefined && <p>Main-room area difference: {difference.toFixed(2)} sq. ft. ({(difference / room.reportedArea!.squareFeet * 100).toFixed(2)}%).</p>}{room.attachedSpaces?.map((space) => <p key={space.roomNumber}>{space.roomNumber}: {space.tracedSquareFeet.toFixed(2)} sq. ft. traced, {space.reportedArea?.squareFeet ?? "no"} sq. ft. reported. {space.source.description}</p>)}<p>{room.sources.footprint.reference}</p><p>{room.sources.footprint.description}</p><p>{layout.notes.join(" ")}</p></details>
-          <details className="source-details"><summary>Furniture sizes and sources</summary>{placedFurniture.map((item) => <p key={item.id}>{item.name}: {displayInches(item.dimensions.length)}″ × {displayInches(item.dimensions.depth)}″ × {item.dimensions.height === null ? "unknown" : `${displayInches(item.dimensions.height)}″`}. {item.specifications.map((spec) => <a key={spec.sourceId} href={furnitureSources[spec.sourceId].url}> {spec.sourceId === "hall" ? "UMD hall page" : "UMD diagram"}</a>)}</p>)}<p>Desk sources disagree; the model uses the diagram size.</p></details>
-          <details className="source-details"><summary>{unavailable.length} other Facilities rooms on floor {floor} are not modeled</summary><p>These may be bedrooms, shared rooms, bathrooms, or service spaces. We show a model only after checking its plan.</p><p>{unavailable.join(" · ")}</p></details>
-        </div>
-      </section>
+      </div>
     </main>
   );
 }

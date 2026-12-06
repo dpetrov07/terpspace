@@ -1,16 +1,53 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { RoomViewer } from "@/components/RoomViewer";
 import { rooms } from "@/data/rooms";
 
-const previewRoom = rooms.find((room) => room.plan?.roomNumber === "2136") ?? rooms[0];
+const initialRoom = rooms.find((room) => room.plan?.roomNumber === "4136") ?? rooms[0];
+const floors = [...new Set(rooms.map((room) => room.plan!.roomNumber[0]))].sort();
 
 export default function Home() {
-  return <main className="landing-page">
-    <header className="app-header"><Link className="brand" href="/" aria-label="Maryland Room Planner home"><span className="brand-mark">M</span><span>Maryland <strong>Room Planner</strong></span></Link><span className="header-context">Pyon-Chen Hall</span></header>
-    <section className="landing-intro"><div><p className="section-label">Pyon-Chen Hall</p><h1>See the room before move-in.</h1><p>Explore plan-based 3D rooms, move furniture, and save a layout that works for you.</p><Link className="explore-link" href="/rooms">Explore Rooms <span aria-hidden="true">↗</span></Link></div><p className="landing-count"><strong>{rooms.length}</strong> bedroom candidates<br />ready to explore</p></section>
-    <section className="landing-preview" aria-label="Preview of room 2136"><RoomViewer room={previewRoom} selectedId={null} onSelect={() => {}} onMove={() => {}} readOnly /><div className="preview-caption"><span>Room 2136 preview</span><span>Drag to look around</span></div></section>
-    <p className="landing-note">Models use scaled floor plans. Room use and furniture assignments are not officially confirmed.</p>
+  const [roomId, setRoomId] = useState(initialRoom.id);
+  const room = rooms.find((candidate) => candidate.id === roomId)!;
+  const floor = room.plan!.roomNumber[0];
+  const floorRooms = rooms.filter((candidate) => candidate.plan!.roomNumber.startsWith(floor)).sort((a, b) => a.plan!.roomNumber.localeCompare(b.plan!.roomNumber));
+  const editorUrl = `/rooms?room=${encodeURIComponent(roomId)}`;
+
+  return <main className="home-shell">
+    <header className="home-header">
+      <Link className="home-brand" href="/" aria-label="DormPlanner home"><span className="home-brand-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M5 7v18m0-5h22v5M9 17V12h5a3 3 0 0 1 3 3v2m0 0v-5h7a3 3 0 0 1 3 3v2H5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg></span><span>DormPlanner</span></Link>
+      <nav className="home-nav" aria-label="Main navigation"><span aria-current="page">Home</span><Link href={editorUrl}>Plan</Link></nav>
+    </header>
+
+    <div className="home-content">
+      <section className="home-selection" aria-label="Choose a room">
+        <div className="home-intro"><h1>Plan Your Dorm</h1><p>Select your room details to open your dorm in the planner.</p></div>
+        <div className="home-steps">
+          <div className="home-step">
+            <span className="step-number">1</span>
+            <label htmlFor="home-hall">Residence Hall</label>
+            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 28V6l11-3 11 3v22H5ZM12 28v-7h8v7M10 10v3m6-3v3m6-3v3M10 16v2m12-2v2" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-hall" value="pyon-chen" onChange={() => {}}><option value="pyon-chen">Pyon-Chen Hall</option></select></div>
+          </div>
+          <div className="home-step">
+            <span className="step-number">2</span>
+            <label htmlFor="home-floor">Floor</label>
+            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-floor" value={floor} onChange={(event) => setRoomId(rooms.find((candidate) => candidate.plan!.roomNumber.startsWith(event.target.value))!.id)}>{floors.map((value) => <option key={value} value={value}>{value}{value === "1" ? "st" : value === "2" ? "nd" : value === "3" ? "rd" : "th"} Floor</option>)}</select></div>
+          </div>
+          <div className="home-step">
+            <span className="step-number">3</span>
+            <label htmlFor="home-room">Room Number</label>
+            <div className="home-select-wrap"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M8 3h16v26H8V3Zm12 13h.01" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" /></svg><select id="home-room" value={roomId} onChange={(event) => setRoomId(event.target.value)}>{floorRooms.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.plan!.roomNumber}</option>)}</select></div>
+          </div>
+        </div>
+        <Link className="home-start" href={editorUrl}>Start Planning <span aria-hidden="true">→</span></Link>
+      </section>
+
+      <section className="home-preview" aria-label={`3D preview of room ${room.plan!.roomNumber}`}>
+        <RoomViewer key={roomId} room={room} selectedId={null} onSelect={() => {}} onMove={() => {}} readOnly />
+        <div className="home-preview-badge">Pyon-Chen Hall · Floor {floor} · Room {room.plan!.roomNumber}</div>
+      </section>
+    </div>
   </main>;
 }

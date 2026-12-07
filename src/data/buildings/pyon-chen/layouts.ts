@@ -83,8 +83,9 @@ export function validateFurnitureLayout(room: Room, items: FurniturePlacement[])
   const w = room.walls.find((w) => w.id === entry.wallId)!;
   const length = Math.hypot(w.end.x - w.start.x, w.end.z - w.start.z);
   const entrance = local(f, { x: w.start.x + (w.end.x - w.start.x) * entry.offset / length, z: w.start.z + (w.end.z - w.start.z) * entry.offset / length });
-  const aisle = worldRect(f, { x: entrance.x, z: (inches(80) + f.depth) / 2, width: inches(30), depth: Math.max(0, f.depth - inches(80)) });
-  if (!footprintInside(room, { ...aisle, depth: aisle.depth - inches(2) })) errors.push("Main aisle leaves the usable floor");
+  const aisleLocal = { x: entrance.x, z: (inches(80) + f.depth) / 2, width: inches(30), depth: Math.max(0, f.depth - inches(80)) };
+  const aisle = worldRect(f, aisleLocal);
+  if (!footprintInside(room, worldRect(f, { ...aisleLocal, depth: Math.max(0, aisleLocal.depth - inches(2)) }))) errors.push("Main aisle leaves the usable floor");
   if (footprints.some((r) => overlaps(r, aisle))) errors.push("Main 30-inch aisle is obstructed");
   // Check usable desk fronts and drawer fronts, rather than just their solid footprints.
   items.forEach((item, i) => {

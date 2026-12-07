@@ -1,24 +1,25 @@
 # Pyon-Chen geometry consistency — 2026-12-06
 
-Run `python3 scripts/room_consistency.py` for the complete JSON report. It compares all 208 generated catalog rooms under translation, quarter turns, and reflection. An exact family requires the same wall vertices, opening centers and widths, and fixture centers and sizes. Near pairs are review leads, not permission to replace target PDF coordinates.
+Run `python3 scripts/room_consistency.py` for the raw-trace comparison. The current 252-room run finds 48 exact raw families; near pairs remain review leads. The planner makes a separate, approximate normalization choice without rewriting generated raw traces or Facilities areas.
 
-| Finding | Result |
-| --- | --- |
-| Exact repeated families | 40 families containing 205 rooms; wall and area differences are 0 before and after this audit under the appropriate transform. The existing extraction pipeline has already normalized them. |
-| First-floor exceptions | 1109 and 1111 differ from their upper-floor suffixes by 1.68 and 2.59 sq. ft.; 1142 differs by 15.06 sq. ft. and has a distinct stepped window bay. Do not use suffix alone as a template key. |
-| 2136 versus 2140 | 4.3 mm maximum wall-vertex difference, 0.275 sq. ft. area difference, both reported as 221 sq. ft. The reviewed 2140 trace identifies a 47.76-point width versus 2136's 47.82 points. Preserve the target-native wall face. |
-| 2103 versus 2105 | 4.3 mm maximum wall-vertex difference, 0.199 sq. ft. area difference, both reported as 147 sq. ft. The translated trace allows up to 0.5 PDF point and retains matching target-native wall coordinates. Source overlay review is still needed before treating this as drawing noise. |
-| 2234 versus 2238 | Similar envelope, but reported areas differ (146 versus 145 sq. ft.) and their opening/fixture evidence is independently mapped. Keep separate. |
-| `x101` corner join | All five modeled `x101` rooms retain the same short 45° drafted corner closure. Its source-overlay review remains pending; straightening it would replace source geometry with a guess. |
+## Planner templates: earlier 208-room baseline
 
-The extraction pipeline matches each reused wall and opening against the target PDF. Exact matches already reuse the canonical trace geometry; bounded near matches retain the target's own wall faces and opening points. The PDF scale bar and source checksum are checked separately for each floor. No geometry was resized to match Facilities area. The report intentionally leaves near matches unresolved until the source overlays can distinguish line selection from real architectural offsets.
+`scripts/geometry_templates.py` groups generated rooms by the same ordered wall roles, opening/wall roles, hinge side and swing, fixture roles and fronts, with no attached space. It accepts at most 130 mm difference in wall vertices, opening offset/size, or fixture position/size, and at most 8 sq. ft. difference in traced area. `room_pipeline.py` keeps the three previously chosen representatives, then uses a room near each remaining group's median area. The matcher uses geometry and structure, not room-number suffix lists. Each matched room receives the canonical walls, openings and fixtures in the catalog; its raw source file, room identity, reported area and area comparison stay available.
 
-The report above compares **raw PDF-derived traces**. The planner now uses three approximate shared templates for compatible rooms while retaining those raw traces in `src/data/generated/pyon-chen-ROOM.ts`:
+| Canonical room | Rooms sharing modeled geometry | Raw geometries changed by this template |
+| --- | ---: | ---: |
+| 2136, two closets | 100 | 90 |
+| 2103, compact one closet | 25 | 20 |
+| 2104, opposite compact layout | 20 | 15 |
+| 2119, two closets with different wall structure | 25 | 20 |
+| 2146, compact one closet | 10 | 5 |
+| 2101, 2102, 2234, 2238 (already exact copies) | 20 | 0 |
+| **Total** | **200 in nine families** | **150** |
 
-| Planner template | Compatible suffixes on floors 2–6 | Rooms in family | Newly standardized |
-| --- | --- | ---: | ---: |
-| 2136, two closets | 134–143, 145 | 55 | 40 |
-| 2103, one closet | 103, 105, 107, 109, 111 | 25 | 20 |
-| 2104, mirrored compact layout | 104, 106, 108, 110 | 20 | 15 |
+The subsequent central-row and room-discovery passes added 44 rooms in nine further matched families. The current catalog has **244 of 252 rooms in 18 shared planner families**. New source families include `x112/x114/x118`, `x147`, `x206/x208`, `x207`, `x210`, and the first-floor `1134/1138` and `1136/1140` pairs. `x207` remains distinct from the narrower `x209` family; `x210` retains its own wall returns. Native source traces, Facilities values and room IDs remain separate from planner normalization.
 
-These three families cover 100 rooms; 75 previously used a different raw footprint. The catalog generator checks matching wall IDs, opening roles, closet IDs, no attached bathroom, at most 130 mm deviation of source wall/fixture points, and at most 8 sq. ft. difference in traced area before using a template. After normalization, each family's modeled wall geometry and opening/closet positions match its canonical room exactly. The room's own reported Facilities area and raw trace remain available. First-floor 1109, 1111 and 1142, attached-bathroom `x123` rooms, and rooms with different wall or closet structures remain separate. Existing saved layouts are not rewritten; a saved placement that no longer fits the shared footprint falls back to the checked default under the current loader.
+The prior rules grouped 100 rooms and changed 75 raw geometries. This pass changes 75 more raw geometries and adds 100 rooms to shared families, including 20 that were already exact copies. `2136` now also covers the compatible `x226–x233` and `x235` rooms on floors 2–6. `4231` and `4232`, plus `4226–4230` and `4233`, now share the same 3.442498 × 6.034090 m modeled bounds, wall loop, window, door and two closet footprints. Their original raw areas range from 216.59 to 221.97 sq. ft.; the modeled template is 221.81 sq. ft. This is an approximate modeling choice, not a correction to Facilities' room-area records. `2119` groups the compatible `x119/x121/x209/x211/x213` rooms; `2146` groups the `x144/x146` rooms.
+
+The generated Pyon-Chen traces already put the paired hallway rooms into the same entrance-relative orientation and use matching wall/fixture IDs, so opposite-side rooms receive the same template directly. The generic matcher requires that aligned role structure; it does not yet rotate or reflect arbitrary hall data with different wall IDs. The compact `2103` and `2104` mirror-like patterns therefore remain distinct, as do attached-bathroom `x123`, first-floor exceptions, and the end-of-hall `x234/x238` shapes. The latter have a door offset difference slightly above the tolerance and retain their separate plan evidence. `1142` retains its stepped window bay. These cases need explicit architectural review before further merging.
+
+The 252 modeled wall loops and openings pass catalog-wide continuity/span checks after grouping. The entrance-relative camera bounds are identical within each canonical family; 4231/4232 have the same 2136 bounds. The matcher preserves closet front tags and door hinge/swing roles. TypeScript and the production build pass, and the layout fitter checks each illustrative furniture arrangement against the modeled geometry when the catalog loads. Existing saved layouts keep their keys and use the current checked-default fallback if an older placement no longer fits. No browser or visual application testing was performed for this update.

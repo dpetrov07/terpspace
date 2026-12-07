@@ -6072,6 +6072,1214 @@
       },
       "geometryReviewedAt": "2026-11-24",
       "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2112",
+      "trace": "floor_plans/traces/pyon-chen-2112.json",
+      "description": "Plan-screened corridor bedroom candidate with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 2112 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2114",
+      "trace": "floor_plans/traces/pyon-chen-2114.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 2114 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2118",
+      "trace": "floor_plans/traces/pyon-chen-2118.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 2118 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3112",
+      "trace": "floor_plans/traces/pyon-chen-3112.json",
+      "description": "Plan-screened corridor bedroom candidate with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 3112 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2112.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3114",
+      "trace": "floor_plans/traces/pyon-chen-3114.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 3114 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2114.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3118",
+      "trace": "floor_plans/traces/pyon-chen-3118.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 3118 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2118.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4112",
+      "trace": "floor_plans/traces/pyon-chen-4112.json",
+      "description": "Plan-screened corridor bedroom candidate with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 4112 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2112.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4114",
+      "trace": "floor_plans/traces/pyon-chen-4114.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 4114 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2114.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4118",
+      "trace": "floor_plans/traces/pyon-chen-4118.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 4118 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2118.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5112",
+      "trace": "floor_plans/traces/pyon-chen-5112.json",
+      "description": "Plan-screened corridor bedroom candidate with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 5112 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2112.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5114",
+      "trace": "floor_plans/traces/pyon-chen-5114.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 5114 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2114.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5118",
+      "trace": "floor_plans/traces/pyon-chen-5118.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 5118 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2118.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6112",
+      "trace": "floor_plans/traces/pyon-chen-6112.json",
+      "description": "Plan-screened corridor bedroom candidate with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 6112 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2112.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6114",
+      "trace": "floor_plans/traces/pyon-chen-6114.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 6114 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2114.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6118",
+      "trace": "floor_plans/traces/pyon-chen-6118.json",
+      "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Labeled 6118 in a repeated enclosed residential row; floor-2 native vectors locate one corridor door, exterior window, and ordinary wardrobe recesses.",
+          "Matching wall and opening vectors checked on this floor; no service fixtures in the selected room. Official bedroom assignment is unavailable."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending",
+      "template": "floor_plans/traces/pyon-chen-2118.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "vectorTolerancePdfPoints": 1
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2147",
+      "trace": "floor_plans/traces/pyon-chen-2147.json",
+      "description": "Repeated end bedroom candidate with corridor door, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Enclosed numbered room in the repeated residential wing with one corridor door, exterior window and ordinary wardrobe recesses.",
+          "Native floor-plan wall and opening vectors checked on each floor; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3147",
+      "trace": "floor_plans/traces/pyon-chen-3147.json",
+      "template": "floor_plans/traces/pyon-chen-2147.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Repeated end bedroom candidate with corridor door, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Enclosed numbered room in the repeated residential wing with one corridor door, exterior window and ordinary wardrobe recesses.",
+          "Native floor-plan wall and opening vectors checked on each floor; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4147",
+      "trace": "floor_plans/traces/pyon-chen-4147.json",
+      "template": "floor_plans/traces/pyon-chen-2147.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Repeated end bedroom candidate with corridor door, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Enclosed numbered room in the repeated residential wing with one corridor door, exterior window and ordinary wardrobe recesses.",
+          "Native floor-plan wall and opening vectors checked on each floor; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5147",
+      "trace": "floor_plans/traces/pyon-chen-5147.json",
+      "template": "floor_plans/traces/pyon-chen-2147.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Repeated end bedroom candidate with corridor door, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Enclosed numbered room in the repeated residential wing with one corridor door, exterior window and ordinary wardrobe recesses.",
+          "Native floor-plan wall and opening vectors checked on each floor; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6147",
+      "trace": "floor_plans/traces/pyon-chen-6147.json",
+      "template": "floor_plans/traces/pyon-chen-2147.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Repeated end bedroom candidate with corridor door, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "Enclosed numbered room in the repeated residential wing with one corridor door, exterior window and ordinary wardrobe recesses.",
+          "Native floor-plan wall and opening vectors checked on each floor; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed",
+          "area-basis-review"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2206",
+      "trace": "floor_plans/traces/pyon-chen-2206.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2207",
+      "trace": "floor_plans/traces/pyon-chen-2207.json",
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2208",
+      "trace": "floor_plans/traces/pyon-chen-2208.json",
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2210",
+      "trace": "floor_plans/traces/pyon-chen-2210.json",
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3206",
+      "trace": "floor_plans/traces/pyon-chen-3206.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3207",
+      "trace": "floor_plans/traces/pyon-chen-3207.json",
+      "template": "floor_plans/traces/pyon-chen-2207.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3208",
+      "trace": "floor_plans/traces/pyon-chen-3208.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3210",
+      "trace": "floor_plans/traces/pyon-chen-3210.json",
+      "template": "floor_plans/traces/pyon-chen-2210.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4206",
+      "trace": "floor_plans/traces/pyon-chen-4206.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4207",
+      "trace": "floor_plans/traces/pyon-chen-4207.json",
+      "template": "floor_plans/traces/pyon-chen-2207.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4208",
+      "trace": "floor_plans/traces/pyon-chen-4208.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4210",
+      "trace": "floor_plans/traces/pyon-chen-4210.json",
+      "template": "floor_plans/traces/pyon-chen-2210.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5206",
+      "trace": "floor_plans/traces/pyon-chen-5206.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5207",
+      "trace": "floor_plans/traces/pyon-chen-5207.json",
+      "template": "floor_plans/traces/pyon-chen-2207.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5208",
+      "trace": "floor_plans/traces/pyon-chen-5208.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5210",
+      "trace": "floor_plans/traces/pyon-chen-5210.json",
+      "template": "floor_plans/traces/pyon-chen-2210.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6206",
+      "trace": "floor_plans/traces/pyon-chen-6206.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        50.82,
+        0
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6207",
+      "trace": "floor_plans/traces/pyon-chen-6207.json",
+      "template": "floor_plans/traces/pyon-chen-2207.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6208",
+      "trace": "floor_plans/traces/pyon-chen-6208.json",
+      "template": "floor_plans/traces/pyon-chen-2208.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6210",
+      "trace": "floor_plans/traces/pyon-chen-6210.json",
+      "template": "floor_plans/traces/pyon-chen-2210.json",
+      "translationPdfPoints": [
+        0,
+        0
+      ],
+      "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered enclosed room in the repeated corridor row has its own entry, exterior window and ordinary closet recesses.",
+          "Native floor-plan wall, door, window and closet vectors were checked; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows sink and service/storage fixtures beside the corridor, rather than a windowed bedroom closet layout.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows sink and service/storage fixtures beside the corridor, rather than a windowed bedroom closet layout.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3204",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows a bank of specialized appliances and service fixtures along the wall.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows sink and service/storage fixtures beside the corridor, rather than a windowed bedroom closet layout.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4204",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows a bank of specialized appliances and service fixtures along the wall.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows sink and service/storage fixtures beside the corridor, rather than a windowed bedroom closet layout.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5204",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows a bank of specialized appliances and service fixtures along the wall.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows sink and service/storage fixtures beside the corridor, rather than a windowed bedroom closet layout.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6204",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered plan space shows a bank of specialized appliances and service fixtures along the wall.",
+          "The enclosing wall and fixture vectors in this service zone match the corresponding floor-2 vectors on floors 2\u20136; exact official use is unconfirmed."
+        ],
+        "warnings": [
+          "specialized-fixtures"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1134",
+      "trace": "floor_plans/traces/pyon-chen-1134.json",
+      "template": "floor_plans/traces/pyon-chen-1138.json",
+      "translationPdfPoints": [
+        0,
+        -96
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "First-floor side-wing bedroom candidate with native walls, corridor entry, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered first-floor side-wing space has a corridor entrance, exterior window and two ordinary wardrobe recesses.",
+          "Native first-floor wall and opening vectors were selected or matched from a reviewed first-floor source trace; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1136",
+      "trace": "floor_plans/traces/pyon-chen-1136.json",
+      "description": "First-floor side-wing bedroom candidate with native walls, corridor entry, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered first-floor side-wing space has a corridor entrance, exterior window and two ordinary wardrobe recesses.",
+          "Native first-floor wall and opening vectors were selected or matched from a reviewed first-floor source trace; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1138",
+      "trace": "floor_plans/traces/pyon-chen-1138.json",
+      "description": "First-floor side-wing bedroom candidate with native walls, corridor entry, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered first-floor side-wing space has a corridor entrance, exterior window and two ordinary wardrobe recesses.",
+          "Native first-floor wall and opening vectors were selected or matched from a reviewed first-floor source trace; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1140",
+      "trace": "floor_plans/traces/pyon-chen-1140.json",
+      "template": "floor_plans/traces/pyon-chen-1136.json",
+      "translationPdfPoints": [
+        0,
+        96
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "description": "First-floor side-wing bedroom candidate with native walls, corridor entry, exterior window and apparent wardrobes",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-06",
+        "evidence": [
+          "The numbered first-floor side-wing space has a corridor entrance, exterior window and two ordinary wardrobe recesses.",
+          "Native first-floor wall and opening vectors were selected or matched from a reviewed first-floor source trace; official bedroom use remains unconfirmed."
+        ],
+        "warnings": [
+          "ordinary-closets",
+          "plan-use-unconfirmed"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-06",
+      "overlayReview": "pending"
     }
   ]
 }

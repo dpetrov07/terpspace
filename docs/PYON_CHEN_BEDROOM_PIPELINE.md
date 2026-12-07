@@ -1,8 +1,8 @@
 # Pyon-Chen bedroom candidate pipeline
 
-Updated 2026-11-24. **Room use is screened before catalog admission.** A close area match, RES/DRF-RR label, room number or matching footprint does not establish that a space is a student bedroom.
+Updated 2026-12-06. **Room use is screened before catalog admission.** A close area match, RES/DRF-RR label, room number or matching footprint does not establish that a space is a student bedroom.
 
-The current catalog has **208 plan-screened bedroom candidates**. The [complete Facilities coverage ledger](PYON_CHEN_COVERAGE.md) records all 446 spaces, including attached, excluded and unresolved cases. The 2026-11-17 counts below describe the earlier pipeline stages.
+The current catalog has **252 plan-screened bedroom candidates**. The [complete Facilities coverage ledger](PYON_CHEN_COVERAGE.md) records all 446 spaces, including attached, excluded and unresolved cases, with each remaining record's likely use and review reason. Counts in the historical pipeline sections below describe earlier stages.
 
 Generated TypeScript room modules, the room catalog, template-derived traces, and the detailed coverage JSON are ignored by Git. Run `npm run generate:rooms` from a clean checkout to recreate them from the tracked PDFs, Facilities data, inventory, and hand-selected source traces. The command installs the pinned PyMuPDF requirement into `/tmp/umd-pdf-venv` if needed and produces no preview images. `npm run dev`, `npm run build`, and `npm run typecheck` generate the files automatically when the catalog or coverage JSON is missing. After changing an inventory entry or a source trace, run `npm run generate:rooms` explicitly. New hand-selected source traces need an exception in `.gitignore` so they remain tracked.
 

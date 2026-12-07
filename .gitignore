@@ -9,12 +9,17 @@ node_modules
 !/floor_plans/traces/pyon-chen-1109.json
 !/floor_plans/traces/pyon-chen-1111.json
 !/floor_plans/traces/pyon-chen-1142.json
+!/floor_plans/traces/pyon-chen-1136.json
+!/floor_plans/traces/pyon-chen-1138.json
 !/floor_plans/traces/pyon-chen-1148.json
 !/floor_plans/traces/pyon-chen-1207.json
 !/floor_plans/traces/pyon-chen-2101.json
 !/floor_plans/traces/pyon-chen-2102.json
 !/floor_plans/traces/pyon-chen-2103.json
 !/floor_plans/traces/pyon-chen-2104.json
+!/floor_plans/traces/pyon-chen-2112.json
+!/floor_plans/traces/pyon-chen-2114.json
+!/floor_plans/traces/pyon-chen-2118.json
 !/floor_plans/traces/pyon-chen-2119.json
 !/floor_plans/traces/pyon-chen-2123.json
 !/floor_plans/traces/pyon-chen-2134.json
@@ -23,6 +28,10 @@ node_modules
 !/floor_plans/traces/pyon-chen-2139.json
 !/floor_plans/traces/pyon-chen-2140.json
 !/floor_plans/traces/pyon-chen-2144.json
+!/floor_plans/traces/pyon-chen-2147.json
 !/floor_plans/traces/pyon-chen-2234.json
+!/floor_plans/traces/pyon-chen-2207.json
+!/floor_plans/traces/pyon-chen-2208.json
+!/floor_plans/traces/pyon-chen-2210.json
 
 __pycache__/

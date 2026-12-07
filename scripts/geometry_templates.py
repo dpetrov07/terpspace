@@ -2,6 +2,18 @@
 import math
 
 
+def centered_opening(opening, wall, tolerance=0.065):
+    """Remove small drafting offsets without changing the leaf's handedness."""
+    result = {**opening}
+    length = math.dist((wall['start']['x'], wall['start']['z']), (wall['end']['x'], wall['end']['z']))
+    shift = length / 2 - opening['offset']
+    if abs(shift) <= tolerance:
+        result['offset'] = round(length / 2, 6)
+        if opening.get('doorLeaf'):
+            result['doorLeaf'] = {**opening['doorLeaf'], 'hingeOffset': round(opening['doorLeaf']['hingeOffset'] + shift, 6)}
+    return result
+
+
 def compatible(source, target, point_tolerance=0.13, area_tolerance=8):
     if source.get('attachedSpaces') or target.get('attachedSpaces'):
         return False

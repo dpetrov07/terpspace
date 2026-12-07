@@ -7,10 +7,34 @@ from pathlib import Path
 import math
 
 import pymupdf as fitz
+from geometry_templates import centered_opening
 
 
 def area(points):
     return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1])) / 2
+
+
+def inferred_door_leaf(opening_span, drawings, page):
+    """Find the open leaf line anchored at either end of a PDF doorway."""
+    a, b = opening_span
+    width = math.dist(a, b)
+    ux, uy = (b[0] - a[0]) / width, (b[1] - a[1]) / width
+    candidates = []
+    for drawing in drawings:
+        for item in drawing['items']:
+            if item[0] != 'l':
+                continue
+            ends = [[p.x, p.y] for p in (value * page.rotation_matrix for value in item[1:3])]
+            length = math.dist(*ends)
+            if not 0.65 * width <= length <= 1.15 * width:
+                continue
+            if abs((ends[1][0] - ends[0][0]) * ux + (ends[1][1] - ends[0][1]) * uy) > 0.12 * length:
+                continue
+            for hinge, tip in (ends, ends[::-1]):
+                edge_distance = min(math.dist(hinge, a), math.dist(hinge, b))
+                if edge_distance <= 0.12 * width and abs((tip[0] - a[0]) * uy - (tip[1] - a[1]) * ux) >= 0.6 * width:
+                    candidates.append((edge_distance, abs(length - width), {'hinge': hinge, 'span': ends}))
+    return min(candidates, key=lambda candidate: (candidate[1], -candidate[0]))[2] if candidates else None
 
 
 def selected_boundary(trace, scale, page, drawings):
@@ -187,15 +211,21 @@ def convert(args):
         opening = {'id': o['id'], 'kind': o['kind'], 'wallId': o['wallId'],
                    'offset': round(sum(offsets) / 2, 6), 'width': round(offsets[1] - offsets[0], 6),
                    'bottom': o['bottomInches'] * 0.0254, 'height': o['heightInches'] * 0.0254}
-        if 'leaf' in o:
-            leaf = o['leaf']
-            opening['doorLeaf'] = {'width': round(math.dist(*span(leaf)) * scale, 6),
+        leaf = o.get('leaf') or (inferred_door_leaf(span(o), drawings, page) if o['kind'] == 'door' else None)
+        if o['kind'] == 'door' and not leaf:
+            raise ValueError(f"Door {o['id']} has no identifiable PDF leaf; record its hinge and span in the trace")
+        if leaf:
+            leaf_span = span(leaf)
+            hinge = point(leaf['hinge'])
+            tip = point(max(leaf_span, key=lambda p: math.dist(p, leaf['hinge'])))
+            swing = (tip['x'] - hinge['x']) * -(end['z'] - start['z']) / length + (tip['z'] - hinge['z']) * (end['x'] - start['x']) / length
+            opening['doorLeaf'] = {'width': round(math.dist(*leaf_span) * scale, 6),
                                    'hingeOffset': round(along(leaf['hinge']), 6),
                                    'extendsTowardStart': along(leaf['hinge']) > sum(offsets) / 2,
-                                   'openAngleDegrees': leaf.get('openAngleDegrees', 90)}
+                                   'openAngleDegrees': 90 if swing > 0 else -90}
         if 'innerSpan' in o:
             opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)
-        openings.append(opening)
+        openings.append(centered_opening(opening, wall))
     def convert_fixture(f):
         lo, hi = point(f['corners'][0]), point(f['corners'][1])
         return {'id': f['id'], 'name': f['name'], **({'kind': f['kind']} if 'kind' in f else {}),

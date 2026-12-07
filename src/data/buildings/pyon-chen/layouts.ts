@@ -29,9 +29,10 @@ function worldRect(f: Frame, r: Rect): Rect {
   return { ...p, width: swap ? r.depth : r.width, depth: swap ? r.width : r.depth };
 }
 function storage(room: Room, f: Frame) {
+  const closetBuffer = inches(12);
   const bodies: Rect[] = room.fixtures.map((fixture) => ({ ...local(f, fixture), width: Math.abs(f.u.x) < 0.5 ? fixture.depth : fixture.width, depth: Math.abs(f.u.x) < 0.5 ? fixture.width : fixture.depth }));
   const fixtureClearance: Rect[] = room.fixtures.map((fixture) => {
-    const front = closetFront(fixture, room), extra = inches(24);
+    const front = closetFront(fixture, room), extra = closetBuffer;
     return { x: fixture.x + (front === "x-" ? -extra / 2 : front === "x+" ? extra / 2 : 0),
       z: fixture.z + (front === "z-" ? -extra / 2 : front === "z+" ? extra / 2 : 0),
       width: fixture.width + (front.startsWith("x") ? extra : 0), depth: fixture.depth + (front.startsWith("z") ? extra : 0) };
@@ -60,7 +61,7 @@ function storage(room: Room, f: Frame) {
     sideBodies.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, width: x1 - x0, depth: z1 - z0 });
     sideAccess.push({ x: (x0 + x1 - inches(24)) / 2, z: (z0 + z1) / 2, width: x1 - x0 + inches(24), depth: z1 - z0 });
   }
-  const inferredClearance = bodies.slice(room.fixtures.length).map((r) => ({ ...r, z: r.z - inches(12), depth: r.depth + inches(24) }));
+  const inferredClearance = bodies.slice(room.fixtures.length).map((r) => ({ ...r, z: r.z - closetBuffer / 2, depth: r.depth + closetBuffer }));
   return { reserved: [...fixtureClearance, ...[...inferredClearance, ...sideAccess].map((r) => worldRect(f, r))], bodies: [...bodies, ...sideBodies].map((r) => worldRect(f, r)) };
 }
 
@@ -73,7 +74,7 @@ export function validateFurnitureLayout(room: Room, items: FurniturePlacement[])
   footprints.forEach((r, i) => {
     if (!footprintInside(room, { ...r, width: r.width + inches(1), depth: r.depth + inches(1) })) errors.push(`${items[i].id}: outside floor or too close to a notch`);
     if (reserved.some((zone) => overlaps(r, zone))) errors.push(`${items[i].id}: door or storage clearance`);
-    if (footprints.slice(0, i).some((other) => overlaps(r, other, inches(2)))) errors.push(`${items[i].id}: furniture overlap`);
+    if (footprints.slice(0, i).some((other) => overlaps(r, other))) errors.push(`${items[i].id}: furniture overlap`);
     for (const o of room.openings.filter((o) => o.kind === "window")) {
       if (overlaps(r, openingRect(room, o.id, inches(18), inches(1)))) errors.push(`${items[i].id}: window clearance`);
     }
@@ -126,7 +127,7 @@ function place(f: Frame, items: LocalItem[], mirrored: boolean): FurniturePlacem
 
 function compactSingle(room: Room, f: Frame, initial: FurniturePlacement[]): FurniturePlacement[] {
   const items = [...initial];
-  const order = [0, ...[1, 2].sort((a, b) => local(f, items[a]).z - local(f, items[b]).z)];
+  const order = [bed, desk, dresser].map((id) => items.findIndex((item) => item.furnitureId === id));
   for (const index of order) {
     const current = items[index], position = local(f, current);
     const footprint = furnitureFootprint(current), swap = Math.abs(f.u.x) < 0.5;
@@ -136,18 +137,71 @@ function compactSingle(room: Room, f: Frame, initial: FurniturePlacement[]): Fur
     const edge = left ? width / 2 + inches(1) : f.width - width / 2 - inches(1);
     const step = inches(3);
     let placed = false;
-    for (let z = depth / 2 + inches(1); z <= position.z + step && !placed; z += step) {
+    const tryPosition = (x: number, z: number) => {
+      const candidate = { ...current, ...world(f, { x, z }) };
+      const next = [...items]; next[index] = candidate;
+      if (validateFurnitureLayout(room, current.furnitureId === desk ? next.filter((item) => item.furnitureId !== dresser) : next).length) return false;
+      items[index] = candidate;
+      return true;
+    };
+    if (current.furnitureId === dresser) {
       for (let x = edge; left ? x <= f.width / 2 : x >= f.width / 2; x += left ? step : -step) {
-        const candidate = { ...current, ...world(f, { x, z }) };
-        const next = [...items]; next[index] = candidate;
-        if (validateFurnitureLayout(room, next).length) continue;
-        items[index] = candidate;
-        placed = true;
-        break;
+        for (let z = depth / 2 + inches(1); z <= f.depth - depth / 2; z += step) {
+          if (tryPosition(x, z)) { placed = true; break; }
+        }
+        if (placed) break;
+      }
+    } else {
+      for (let z = depth / 2 + inches(1); z <= position.z + step && !placed; z += step) {
+        for (let x = edge; left ? x <= f.width / 2 : x >= f.width / 2; x += left ? step : -step) {
+          if (tryPosition(x, z)) { placed = true; break; }
+        }
       }
     }
   }
-  return items;
+  return validateFurnitureLayout(room, items).length ? initial : items;
+}
+
+function alongWalls(room: Room, f: Frame, sets: 1 | 2): FurniturePlacement[] | null {
+  const entry = room.openings.find((opening) => opening.id === "door")!;
+  const entryWall = room.walls.find((wall) => wall.id === entry.wallId)!;
+  const backAtZero = local(f, entryWall.start).z > f.depth / 2;
+  const groups: { side: number; kinds: ("bed" | "desk" | "dresser")[] }[] = sets === 2
+    ? [{ side: 0, kinds: ["bed", "desk", "dresser"] }, { side: 1, kinds: ["bed", "desk", "dresser"] }]
+    : [{ side: 1, kinds: ["bed"] }, { side: 0, kinds: ["desk", "dresser"] }];
+  for (const [step, margin, gap] of [[inches(3), inches(1), inches(2)], [inches(2), inches(0.5), 0]]) {
+    for (let bedOffset = 0; bedOffset <= inches(24); bedOffset += inches(6)) {
+      const items: FurniturePlacement[] = [];
+      for (const { side, kinds } of groups) {
+        let after = kinds[0] === "bed" ? bedOffset : 0;
+        for (const kind of kinds) {
+          const furnitureId = { bed, desk, dresser }[kind];
+          const dimensions = furniture[furnitureId].dimensions;
+          const width = dimensions.depth, depth = dimensions.length;
+          const rotation = (f.angle + (kind === "bed" ? backAtZero ? 90 : 270 : side === 0 ? 90 : 270) + 360) % 360;
+          let placed = false;
+          const minInset = width / 2 + margin, minDistance = after + depth / 2 + margin;
+          const maxDistance = f.depth - depth / 2 - margin;
+          for (let first = kind === "bed" ? minDistance : minInset; first <= (kind === "bed" ? maxDistance : f.width / 2) && !placed; first += step) {
+            for (let second = kind === "bed" ? minInset : minDistance; second <= (kind === "bed" ? f.width / 2 : maxDistance); second += step) {
+              const inset = kind === "bed" ? second : first, distance = kind === "bed" ? first : second;
+              const x = side === 0 ? inset : f.width - inset;
+              const z = backAtZero ? distance : f.depth - distance;
+              const candidate = { id: `${kind}-${sets === 2 ? side + 1 : 1}`, furnitureId, ...world(f, { x, z }), rotation };
+              if (validateFurnitureLayout(room, [...items, candidate]).length) continue;
+              items.push(candidate);
+              after = distance + depth / 2 + gap;
+              placed = true;
+              break;
+            }
+          }
+          if (!placed) break;
+        }
+      }
+      if (items.length === sets * 3) return items;
+    }
+  }
+  return null;
 }
 
 function completeFallback(room: Room, sets: number): FurniturePlacement[] | null {
@@ -199,6 +253,14 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const sets = wardrobes >= 2 ? 2 : 1;
   const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
+    if ((configuration === "two-sets" && sets === 2) || (configuration === "one-set" && sets === 1 && room.attachedSpaces?.length)) {
+      const items = alongWalls(room, f, sets);
+      if (items) {
+        layouts.push({ id: configuration, name: sets === 2 ? "Two furniture sets · illustrative" : "One furniture set · illustrative", source, furniture: items,
+          notes: ["Furniture arranged along opposite side walls; checked against floor, opening, storage and furniture clearances."] });
+        continue;
+      }
+    }
     let found = false;
     for (const type of configuration === "two-sets" ? ["two-dorm", "two-window"] as const : ["single-dorm", "single-side", "single-corner-entry", "single-corner"] as const) {
       for (const mirrored of [configuration === "one-set-mirrored"]) {
@@ -206,7 +268,7 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
           const items = place(f, template(f, type, offset), mirrored);
           if (validateFurnitureLayout(room, items).length) continue;
           layouts.push({ id: configuration, name: configuration === "two-sets" ? "Two furniture sets · illustrative" : configuration === "one-set-mirrored" ? "One set · mirrored · illustrative" : "One furniture set · illustrative", source, furniture: sets === 1 ? compactSingle(room, f, items) : items,
-            notes: [`${type}${mirrored ? " (mirrored)" : ""}; room-relative template, not an occupancy assignment.`, "Planning allowances: 30-inch main aisle/desk access and 24-inch drawer/inferred-storage access. Actual usable clearances need confirmation against real room measurements."] });
+            notes: [`${type}${mirrored ? " (mirrored)" : ""}; room-relative template, not an occupancy assignment.`, "Planning allowances: 30-inch main aisle/desk access, 24-inch drawer access, and a 12-inch closet buffer. Actual usable clearances need confirmation against real room measurements."] });
           found = true; break;
         }
         if (found) break;
@@ -236,6 +298,17 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
     else layouts.push({ id: "unfurnished", name: "No checked template fits", source, furniture: [], notes: ["No complete furniture set met the conservative template checks; manual placement is needed."] });
   }
   if (wardrobes >= 2 && !layouts.some((l) => l.id === "two-sets")) layouts[0].notes.push("Two apparent wardrobes suggest two furniture sets, but no checked two-set arrangement fits this traced floor. Room occupancy needs confirmation.");
+  const entry = room.openings.find((opening) => opening.id === "door")!;
+  const wall = room.walls.find((candidate) => candidate.id === entry.wallId)!;
+  const length = Math.hypot(wall.end.x - wall.start.x, wall.end.z - wall.start.z);
+  const doorway = { x: wall.start.x + (wall.end.x - wall.start.x) * entry.offset / length,
+    z: wall.start.z + (wall.end.z - wall.start.z) * entry.offset / length };
+  for (const layout of layouts) layout.furniture = layout.furniture.map((item) => {
+    if (item.furnitureId !== bed) return item;
+    const angle = item.rotation * Math.PI / 180;
+    return Math.cos(angle) * (item.x - doorway.x) - Math.sin(angle) * (item.z - doorway.z) < 0
+      ? { ...item, rotation: (item.rotation + 180) % 360 } : item;
+  });
   layouts.sort((a, b) => Number(b.id === (wardrobes >= 2 ? "two-sets" : "one-set")) - Number(a.id === (wardrobes >= 2 ? "two-sets" : "one-set")));
   return layouts;
 }

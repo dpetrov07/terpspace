@@ -138,7 +138,7 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
           </mesh>}
         </group>;
       })}
-      {openings.map((opening) => <OpeningModel key={opening.id} opening={opening} wallDepth={visualThickness} doorPaint={doorPaint} />)}
+      {openings.map((opening) => <OpeningModel key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
       {withBaseboard && baseSegments.map(({ left, right }, index) => <mesh key={left} ref={(mesh) => { if (mesh) baseboards.current[index] = mesh; }} position={[(left + right) / 2, inches(1.5), inches(0.15)]} material={baseboardPaint}>
           <boxGeometry args={[right - left, inches(3), inches(0.3)]} />
         </mesh>)}
@@ -146,16 +146,16 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
   );
 }
 
-function OpeningModel({ opening, wallDepth, doorPaint }: { opening: Opening; wallDepth: number; doorPaint: MeshStandardMaterial }) {
+function OpeningModel({ opening, wallDepth, inward, doorPaint }: { opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
     const leaf = opening.doorLeaf;
-    const direction = leaf?.hingeOffset !== undefined && leaf.hingeOffset > opening.offset ? -1 : 1;
-    const width = leaf?.width ?? opening.width - inches(2);
     const hinge = doorHinge(opening);
-    const angle = -direction * (leaf?.openAngleDegrees ?? 0) * Math.PI / 180;
+    const direction = hinge > opening.offset ? -1 : 1;
+    const width = leaf?.width ?? opening.width - inches(2);
+    const angle = -direction * (leaf?.openAngleDegrees || 90 * inward) * Math.PI / 180;
     return (
-      <group position={[hinge, 0, inches(0.75)]} rotation={[0, angle, 0]}>
+      <group position={[hinge, 0, -wallDepth / 2]} rotation={[0, angle, 0]}>
         <mesh position={[direction * width / 2, y, 0]} material={[doorEdge, doorEdge, doorEdge, doorEdge, doorPaint, doorPaint]}>
           <boxGeometry args={[width, opening.height - inches(1), inches(1.5)]} />
         </mesh>

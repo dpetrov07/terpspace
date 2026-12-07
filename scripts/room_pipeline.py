@@ -7,7 +7,7 @@ import math
 from pathlib import Path
 from types import SimpleNamespace
 from room_template import derive, read_source
-from geometry_templates import template_groups
+from geometry_templates import centered_opening, template_groups
 
 INVENTORY = Path('floor_plans/room_inventory.json')
 FACILITIES_AREAS = Path('floor_plans/pyon-chen-facilities-areas.json')
@@ -55,12 +55,14 @@ def write_index(inventory):
         if canonical:
             notes['boundaryNotes'] += f' Planner geometry uses the approximate shared {canonical} room template; this room\'s original traced geometry and area comparison remain in its generated source file.'
             normalized_area = generated_geometry(canonical)['areaCheck'].copy()
+            canonical_walls = {wall['id']: wall for wall in models[canonical]['walls']}
+            openings = [centered_opening(opening, canonical_walls[opening['wallId']]) for opening in models[entry['room']]['openings']]
             reported = generated_geometry(entry['room']).get('reportedArea', {}).get('squareFeet')
             if reported:
                 normalized_area.update(reportedSquareFeet=reported,
                                        differenceSquareFeet=round(normalized_area['tracedSquareFeet'] - reported, 4),
                                        differencePercent=round((normalized_area['tracedSquareFeet'] - reported) / reported * 100, 4))
-            records.append('  { geometry: { ...' + name + f', walls: shared{canonical}.walls, openings: shared{canonical}.openings, fixtures: shared{canonical}.fixtures, areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
+            records.append('  { geometry: { ...' + name + f', walls: shared{canonical}.walls, openings: ' + json.dumps(openings) + f', fixtures: shared{canonical}.fixtures, areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
         else:
             records.append('  { geometry: ' + name + ', notes: ' + json.dumps(notes, indent=2) + ' }')
     shared_imports = '\n'.join(f'import {{ geometry as shared{name} }} from "./pyon-chen-{name}";' for name, _ in groups)

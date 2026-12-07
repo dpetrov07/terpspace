@@ -32,6 +32,11 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
     };
   }, [oak]);
   const surfaces = useMemo(() => {
+    const doorGrain = oak.clone();
+    doorGrain.colorSpace = SRGBColorSpace;
+    doorGrain.wrapS = doorGrain.wrapT = RepeatWrapping;
+    doorGrain.rotation = Math.PI / 2;
+    doorGrain.needsUpdate = true;
     const wallNormal = plasterNormal.clone();
     wallNormal.wrapS = wallNormal.wrapT = RepeatWrapping;
     wallNormal.needsUpdate = true;
@@ -50,8 +55,9 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
       opaqueWall: new MeshStandardMaterial(paint),
       transparentWall: new MeshStandardMaterial({ ...paint, transparent: true, opacity: 0.24, depthWrite: false }),
       floor: new MeshStandardMaterial({ map: floorColor, normalMap: floorNormal, normalScale: new Vector2(0.15, 0.15), color: "#7eaae6", roughness: 0.88 }),
+      door: new MeshStandardMaterial({ map: doorGrain, color: "#d3c3ac", roughness: 0.82, transparent: true, opacity: 0.84, depthWrite: false }),
     };
-  }, [plasterNormal, laminateColor, laminateNormal]);
+  }, [oak, plasterNormal, laminateColor, laminateNormal]);
   return (
     <group>
       <RoomArchitecture room={room} wallMode={wallMode} surfaces={surfaces} />

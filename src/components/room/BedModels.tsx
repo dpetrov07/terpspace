@@ -46,11 +46,18 @@ export function BedModel({ item, wood }: { item: FurnitureDefinition; wood: Wood
       {[-1, 1].map((end) => <mesh castShadow receiveShadow key={end} position={[end * (length / 2 - trim / 2), height - inches(7), 0]} material={wood.metal}>
         <boxGeometry args={[inches(1.2), inches(1.5), depth - trim * 2]} />
       </mesh>)}
-      {mattress && mattressThickness !== undefined && (
-        <RoundedBox castShadow receiveShadow args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} radius={inches(0.6)} smoothness={2} position={[0, support + mattressThickness / 2, 0]}>
-          <meshPhysicalMaterial color="#dcd7ce" roughness={1} sheen={0.25} sheenRoughness={0.95} />
+      {mattress && mattressThickness !== undefined && <>
+        <RoundedBox castShadow receiveShadow args={[mattress.dimensions.length, mattressThickness, mattress.dimensions.depth]} radius={inches(0.6)} smoothness={2} position={[0, support + mattressThickness / 2 - inches(0.75), 0]}>
+          <meshPhysicalMaterial color="#e9e6df" roughness={0.95} sheen={0.2} />
         </RoundedBox>
-      )}
+        {[-1, 1].map((side) => <mesh key={side} position={[0, support + inches(0.45), side * (mattress.dimensions.depth / 2 - inches(0.12))]}>
+          <boxGeometry args={[mattress.dimensions.length - inches(1), inches(0.35), inches(0.18)]} />
+          <meshStandardMaterial color="#c9c3b9" roughness={0.95} />
+        </mesh>)}
+        <RoundedBox castShadow args={[inches(12), inches(2), Math.min(inches(22), mattress.dimensions.depth - inches(4))]} radius={inches(0.8)} smoothness={2} position={[mattress.dimensions.length / 2 - inches(8), support + mattressThickness - inches(1), 0]}>
+          <meshStandardMaterial color="#f8f8f4" roughness={0.95} />
+        </RoundedBox>
+      </>}
     </group>
   );
 }

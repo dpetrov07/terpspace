@@ -32,7 +32,7 @@ export type Wall = {
   start: Point;
   end: Point;
   thickness: number;
-  kind?: "physical" | "allocation";
+  kind?: "physical" | "interior" | "allocation";
   // Omitted: use room height placeholder. Null: height unknown, no vertical extrusion.
   height?: number | null;
 };

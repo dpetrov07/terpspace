@@ -124,9 +124,79 @@ function place(f: Frame, items: LocalItem[], mirrored: boolean): FurniturePlacem
   });
 }
 
+function compactSingle(room: Room, f: Frame, initial: FurniturePlacement[]): FurniturePlacement[] {
+  const items = [...initial];
+  const order = [0, ...[1, 2].sort((a, b) => local(f, items[a]).z - local(f, items[b]).z)];
+  for (const index of order) {
+    const current = items[index], position = local(f, current);
+    const footprint = furnitureFootprint(current), swap = Math.abs(f.u.x) < 0.5;
+    const width = swap ? footprint.depth : footprint.width;
+    const depth = swap ? footprint.width : footprint.depth;
+    const left = position.x < f.width / 2;
+    const edge = left ? width / 2 + inches(1) : f.width - width / 2 - inches(1);
+    const step = inches(3);
+    let placed = false;
+    for (let z = depth / 2 + inches(1); z <= position.z + step && !placed; z += step) {
+      for (let x = edge; left ? x <= f.width / 2 : x >= f.width / 2; x += left ? step : -step) {
+        const candidate = { ...current, ...world(f, { x, z }) };
+        const next = [...items]; next[index] = candidate;
+        if (validateFurnitureLayout(room, next).length) continue;
+        items[index] = candidate;
+        placed = true;
+        break;
+      }
+    }
+  }
+  return items;
+}
+
+function completeFallback(room: Room, sets: number): FurniturePlacement[] | null {
+  const xs = room.walls.map((wall) => wall.start.x), zs = room.walls.map((wall) => wall.start.z);
+  const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
+  const ids = { bed, desk, dresser };
+  type Kind = keyof typeof ids;
+  const candidates = {} as Record<Kind, FurniturePlacement[]>;
+  for (const kind of Object.keys(ids) as Kind[]) {
+    const choices: FurniturePlacement[] = [];
+    for (let x = minX + 0.2; x < maxX - 0.2; x += inches(6)) for (let z = minZ + 0.2; z < maxZ - 0.2; z += inches(6)) for (const rotation of [0, 90, 180, 270]) {
+      const item = { id: `${kind}-1`, furnitureId: ids[kind], x, z, rotation };
+      if (!validateFurnitureLayout(room, [item]).length) choices.push(item);
+    }
+    choices.sort((a, b) => Math.min(a.x - minX, maxX - a.x, a.z - minZ, maxZ - a.z) - Math.min(b.x - minX, maxX - b.x, b.z - minZ, maxZ - b.z));
+    candidates[kind] = choices;
+  }
+  const bedFirst: Kind[] = sets === 2 ? ["bed", "bed", "desk", "desk", "dresser", "dresser"] : ["bed", "desk", "dresser"];
+  const attempts: { order: Kind[]; limit: number; budget: number }[] = sets === 2
+    ? [{ order: bedFirst, limit: 80, budget: 1000 }, { order: bedFirst, limit: 200, budget: 100000 },
+       { order: ["desk", "desk", "bed", "bed", "dresser", "dresser"], limit: 160, budget: 220000 }]
+    : [{ order: bedFirst, limit: 80, budget: 1000 }, { order: bedFirst, limit: 200, budget: 100000 }];
+  for (const { order, limit, budget } of attempts) {
+    let checks = 0;
+    const search = (items: FurniturePlacement[], indices: Partial<Record<Kind, number>>): FurniturePlacement[] | null => {
+      if (items.length === order.length) return items;
+      if (checks > budget) return null;
+      const kind = order[items.length];
+      for (let index = (indices[kind] ?? -1) + 1; index < Math.min(candidates[kind].length, limit); index++) {
+        const number = items.filter((item) => item.furnitureId === ids[kind]).length + 1;
+        const next = [...items, { ...candidates[kind][index], id: `${kind}-${number}` }];
+        checks++;
+        if (!validateFurnitureLayout(room, next).length) {
+          const result = search(next, { ...indices, [kind]: index });
+          if (result) return result;
+        }
+      }
+      return null;
+    };
+    const result = search([], {});
+    if (result) return result;
+  }
+  return null;
+}
+
 export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const f = frameFor(room), layouts: FurnitureLayout[] = [];
   const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
+  const sets = wardrobes >= 2 ? 2 : 1;
   const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     let found = false;
@@ -135,7 +205,7 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
         for (const offset of [0, 3, 6, 9, 12, 15, 18, 21, 24]) {
           const items = place(f, template(f, type, offset), mirrored);
           if (validateFurnitureLayout(room, items).length) continue;
-          layouts.push({ id: configuration, name: configuration === "two-sets" ? "Two furniture sets · illustrative" : configuration === "one-set-mirrored" ? "One set · mirrored · illustrative" : "One furniture set · illustrative", source, furniture: items,
+          layouts.push({ id: configuration, name: configuration === "two-sets" ? "Two furniture sets · illustrative" : configuration === "one-set-mirrored" ? "One set · mirrored · illustrative" : "One furniture set · illustrative", source, furniture: sets === 1 ? compactSingle(room, f, items) : items,
             notes: [`${type}${mirrored ? " (mirrored)" : ""}; room-relative template, not an occupancy assignment.`, "Planning allowances: 30-inch main aisle/desk access and 24-inch drawer/inferred-storage access. Actual usable clearances need confirmation against real room measurements."] });
           found = true; break;
         }
@@ -143,6 +213,12 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
       }
       if (found) break;
     }
+  }
+  const wanted = sets === 2 ? "two-sets" : "one-set";
+  if (!layouts.some((layout) => layout.id === wanted)) {
+    const items = completeFallback(room, sets);
+    if (items) layouts.push({ id: wanted, name: sets === 2 ? "Two furniture sets · illustrative" : "One furniture set · illustrative", source, furniture: sets === 2 ? items : compactSingle(room, f, items),
+      notes: ["Automatically arranged using the same floor, opening, storage and furniture clearance checks as the room templates."] });
   }
   if (!layouts.length) {
     const xs = room.walls.flatMap((wall) => [wall.start.x, wall.end.x]);

@@ -1,10 +1,10 @@
 import type { FixtureFootprint, Room } from "@/data/room";
 import { inches } from "@/data/units";
-import { closetFront } from "@/lib/furniture-placement";
+import { closetRackFront } from "@/lib/furniture-placement";
 
 export function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; room: Room }) {
   if (!fixture.kind) {
-    const front = closetFront(fixture, room);
+    const front = closetRackFront(fixture, room);
     const sideways = front.startsWith("x"), width = sideways ? fixture.depth : fixture.width, depth = sideways ? fixture.width : fixture.depth;
     const angle = { "z-": 0, "z+": Math.PI, "x-": Math.PI / 2, "x+": -Math.PI / 2 }[front];
     const shelfDepth = Math.min(depth - inches(2), inches(16));

@@ -19,7 +19,7 @@ function readSaved(room: Room) {
     const data: unknown = JSON.parse(raw);
     if (!data || typeof data !== "object") return null;
     const saved = data as { version?: unknown; layoutId?: unknown; furniture?: unknown };
-    if (saved.version !== 1 || typeof saved.layoutId !== "string" || !layoutsByRoom[room.id].some((layout) => layout.id === saved.layoutId) || !Array.isArray(saved.furniture)) return null;
+    if (saved.version !== 1 || typeof saved.layoutId !== "string" || !Array.isArray(saved.furniture)) return null;
     const items = saved.furniture as FurniturePlacement[];
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&

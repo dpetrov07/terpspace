@@ -93,7 +93,7 @@ def selected_boundary(trace, scale, page, drawings):
         boundary.append({'wallId': wall_id, 'point': list(start),
                          'thicknessPoints': spec.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale),
                          **({'heightUnknown': True} if spec.get('heightUnknown') else {}),
-                         **({'kind': 'allocation'} if spec.get('kind') == 'allocation' else {})})
+                         **({'kind': spec['kind']} if spec.get('kind') in ('interior', 'allocation') else {})})
     print(f'Joined {len(segments)} selected segments into {len(boundary)} edges; pruned {total - len(edges)} overrun pieces')
     return boundary
 
@@ -169,7 +169,7 @@ def convert(args):
         walls.append({'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
                       'thickness': round(v['thicknessPoints'] * scale, 6),
                       **({'height': None} if v.get('heightUnknown') else {}),
-                      **({'kind': 'allocation'} if v.get('kind') == 'allocation' else {})})
+                      **({'kind': v['kind']} if v.get('kind') in ('interior', 'allocation') else {})})
     by_id = {w['id']: w for w in walls}
     openings = []
     for o in trace['openings']:

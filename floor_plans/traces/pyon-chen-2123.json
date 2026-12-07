@@ -50,7 +50,10 @@
       "path": 9595,
       "heightUnknown": true
     },
-    7289,
+    {
+      "path": 7289,
+      "kind": "interior"
+    },
     {
       "path": 9605,
       "heightUnknown": true
@@ -63,8 +66,14 @@
       "path": 9603,
       "heightUnknown": true
     },
-    12364,
-    12370,
+    {
+      "path": 12364,
+      "kind": "interior"
+    },
+    {
+      "path": 12370,
+      "kind": "interior"
+    },
     5039,
     5043,
     6988
@@ -107,7 +116,8 @@
           1076.58,
           158.16
         ]
-      ]
+      ],
+      "kind": "interior"
     }
   ],
   "openings": [

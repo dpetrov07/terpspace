@@ -19,7 +19,18 @@ export function containsPoint(room: Pick<Room, "walls">, p: Point) {
   }
   return inside;
 }
-export function closetFront(fixture: FixtureFootprint, room: Room) {
+function crossesWall(a: Point, b: Point, wall: Room["walls"][number]) {
+  if (wall.kind === "allocation") return false;
+  const dx = b.x - a.x, dz = b.z - a.z;
+  const wx = wall.end.x - wall.start.x, wz = wall.end.z - wall.start.z;
+  const cross = dx * wz - dz * wx;
+  if (Math.abs(cross) < eps) return false;
+  const sx = wall.start.x - a.x, sz = wall.start.z - a.z;
+  const along = (sx * wz - sz * wx) / cross;
+  const onWall = (sx * dz - sz * dx) / cross;
+  return along > eps && along < 1 - eps && onWall > eps && onWall < 1 - eps;
+}
+function resolvedClosetFront(fixture: FixtureFootprint, room: Room, respectWalls: boolean) {
   const offset = inches(2);
   const candidates = {
     "x-": { x: fixture.x - fixture.width / 2 - offset, z: fixture.z },
@@ -27,12 +38,19 @@ export function closetFront(fixture: FixtureFootprint, room: Room) {
     "z-": { x: fixture.x, z: fixture.z - fixture.depth / 2 - offset },
     "z+": { x: fixture.x, z: fixture.z + fixture.depth / 2 + offset },
   } as const;
-  const open = (Object.keys(candidates) as (keyof typeof candidates)[]).filter((side) => containsPoint(room, candidates[side]));
+  const open = (Object.keys(candidates) as (keyof typeof candidates)[]).filter((side) =>
+    containsPoint(room, candidates[side]) && (!respectWalls || !room.walls.some((wall) => crossesWall(fixture, candidates[side], wall))));
   if (fixture.width >= fixture.depth && fixture.front && open.includes(fixture.front)) return fixture.front;
   const longSide = open.filter((side) => fixture.width < fixture.depth ? side.startsWith("x") : side.startsWith("z"));
   if (longSide.length === 1) return longSide[0];
   if (fixture.front && open.includes(fixture.front)) return fixture.front;
   return open[0] ?? fixture.front ?? "z-";
+}
+export function closetFront(fixture: FixtureFootprint, room: Room) {
+  return resolvedClosetFront(fixture, room, false);
+}
+export function closetRackFront(fixture: FixtureFootprint, room: Room) {
+  return resolvedClosetFront(fixture, room, true);
 }
 export function footprintInside(room: Room, r: Rect) {
   const left = r.x - r.width / 2, right = r.x + r.width / 2, top = r.z - r.depth / 2, bottom = r.z + r.depth / 2;

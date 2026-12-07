@@ -28,11 +28,12 @@ Render and read the full page first: identify room labels, title/drawing date, s
 
 Four study rooms now use `boundaryPaths`, which references native PDF path IDs rather than manually entered wall coordinates. Inspect an exported crop, select the finished wall-face paths, then run the same converter. See `floor_plans/traces/pyon-chen-2103.json` for a compact case and `pyon-chen-1148.json` for the harder end/corner case.
 
-- An integer selects a straight path. An object can specify `path`, selected `items`, a stable `id`, `heightUnknown`, or `kind: "allocation"`.
+- An integer selects a straight path. An object can specify `path`, selected `items`, a stable `id`, `heightUnknown`, or `kind: "interior"`/`"allocation"`.
 - `boundaryBridges` explicitly close reviewed door/window gaps, hidden wall spans or small finish-line joins. They are not automatically guessed.
 - The tool splits intersections, trims dangling overruns, requires a single simple closed loop and orders it consistently. It does not recognize rooms or decide which line represents a wall.
 - Opening `spanPath` reads a single native line directly; explicit `span` coordinates remain supported. `leaf.openAngleDegrees: -90` represents an outward swing. Review hinge direction against the source symbol.
-- Allocation boundaries contribute to area but render without a physical wall. Unknown partition heights are not extruded.
+- Allocation boundaries contribute to area but render without a physical wall. Unknown partition heights use the room-height visualization placeholder.
+- Interior walls render as opaque, capped 5-inch solids by default; paired closet faces are filled into one solid partition. Shared attached-space walls and closet returns are detected automatically. Mark any ambiguous interior path `kind: "interior"` so it stays thick when regenerated; reserve thin construction for an explicitly intended fixture such as shower glass.
 - If `origin` is omitted, the converter centers the envelope. `wallThicknessInches` is a visualization fallback, not an extracted measurement; mark it as a placeholder.
 - Source SHA-256, page rotation, scale bar, reported-area provenance and interpretation notes remain required. Path IDs/items are meaningful only for that checksummed PDF.
 

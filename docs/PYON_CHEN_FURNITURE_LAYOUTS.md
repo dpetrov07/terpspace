@@ -1,6 +1,8 @@
 # Illustrative furniture layouts
 
-This document records the 16-room November 17 layout stage. The current catalog contains 208 rooms; the layout generator and validation rules are in `src/data/buildings/pyon-chen/layouts.ts` and `src/lib/furniture-placement.ts`.
+This document records the 16-room November 17 layout stage. The current catalog contains 271 rooms; the layout generator and validation rules are in `src/data/buildings/pyon-chen/layouts.ts` and `src/lib/furniture-placement.ts`.
+
+Current defaults use the existing templates when they fit and a bounded placement search otherwise. All 271 rooms receive a checked complete set: one bed, desk and dresser, or two of each where two apparent closets suggest two sets. Exact occupancy is unverified. Saved custom layouts retain their room keys and continue to load even when an older starting-layout option has been replaced.
 
 Updated 2026-11-17. All **16 likely-bedroom candidates** now load with one bed, desk and dresser in the main room, using the existing official UMD furniture definitions. Attached bathrooms contain only schematic fixtures. This is a planning example, not an occupancy classification or an official supplied-furniture list. The kitchen-like and uncertain spaces remain excluded from the catalog.
 

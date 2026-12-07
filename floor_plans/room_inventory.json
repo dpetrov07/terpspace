@@ -8121,81 +8121,96 @@
       "pdf": "floor_plans/pyonchen2.pdf",
       "room": "2217",
       "trace": "floor_plans/traces/pyon-chen-2217.json",
-      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "description": "Upper-floor lounge/common space; source trace retained",
       "roomUse": {
-        "status": "likely-bedroom",
+        "status": "excluded",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms x217 residential family; native source shows stepped windowed end room with corridor entry."
+          "User confirms 2217 is a lounge/common space, not a bedroom. Architectural source trace retained for provenance."
         ],
-        "warnings": []
+        "warnings": [
+          "lounge"
+        ]
       },
       "geometryReviewedAt": "2026-12-07",
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "spaceKind": "lounge/common"
     },
     {
       "pdf": "floor_plans/pyonchen3.pdf",
       "room": "3217",
       "trace": "floor_plans/traces/pyon-chen-3217.json",
-      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "description": "Upper-floor lounge/common space; source trace retained",
       "roomUse": {
-        "status": "likely-bedroom",
+        "status": "excluded",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+          "User confirms 3217 is a lounge/common space, not a bedroom. Architectural source trace retained for provenance."
         ],
-        "warnings": []
+        "warnings": [
+          "lounge"
+        ]
       },
       "geometryReviewedAt": "2026-12-07",
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "spaceKind": "lounge/common"
     },
     {
       "pdf": "floor_plans/pyonchen4.pdf",
       "room": "4217",
       "trace": "floor_plans/traces/pyon-chen-4217.json",
-      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "description": "Upper-floor lounge/common space; source trace retained",
       "roomUse": {
-        "status": "likely-bedroom",
+        "status": "excluded",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+          "User confirms 4217 is a lounge/common space, not a bedroom. Architectural source trace retained for provenance."
         ],
-        "warnings": []
+        "warnings": [
+          "lounge"
+        ]
       },
       "geometryReviewedAt": "2026-12-07",
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "spaceKind": "lounge/common"
     },
     {
       "pdf": "floor_plans/pyonchen5.pdf",
       "room": "5217",
       "trace": "floor_plans/traces/pyon-chen-5217.json",
-      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "description": "Upper-floor lounge/common space; source trace retained",
       "roomUse": {
-        "status": "likely-bedroom",
+        "status": "excluded",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+          "User confirms 5217 is a lounge/common space, not a bedroom. Architectural source trace retained for provenance."
         ],
-        "warnings": []
+        "warnings": [
+          "lounge"
+        ]
       },
       "geometryReviewedAt": "2026-12-07",
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "spaceKind": "lounge/common"
     },
     {
       "pdf": "floor_plans/pyonchen6.pdf",
       "room": "6217",
       "trace": "floor_plans/traces/pyon-chen-6217.json",
-      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "description": "Upper-floor lounge/common space; source trace retained",
       "roomUse": {
-        "status": "likely-bedroom",
+        "status": "excluded",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+          "User confirms 6217 is a lounge/common space, not a bedroom. Architectural source trace retained for provenance."
         ],
-        "warnings": []
+        "warnings": [
+          "lounge"
+        ]
       },
       "geometryReviewedAt": "2026-12-07",
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "spaceKind": "lounge/common"
     },
     {
       "pdf": "floor_plans/pyonchen1.pdf",
@@ -8206,7 +8221,8 @@
         "status": "likely-bedroom",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms bedroom; native first-floor wall, corridor entry, window and closet vectors reviewed."
+          "User confirms bedroom; native first-floor wall, corridor entry, window and closet vectors reviewed.",
+          "Corrected prior one-bay source-coordinate offset; 1119 now lies between 1115 and 1121."
         ],
         "warnings": [
           "ordinary-closets"
@@ -8242,7 +8258,8 @@
         "status": "likely-bedroom",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms bedroom; native first-floor wall, entrance, window, wardrobe and offset vectors reviewed."
+          "User confirms bedroom; native first-floor wall, entrance, window, wardrobe and offset vectors reviewed.",
+          "Two small exterior-wall rectangles are of uncertain purpose; their room-facing edges define the usable footprint, without fixture models."
         ],
         "warnings": [
           "ordinary-closets"
@@ -8287,32 +8304,57 @@
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1121",
       "roomUse": {
-        "status": "geometry-pending-bedroom",
+        "status": "likely-bedroom",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms 1121 is a residential bedroom.",
-          "The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted."
+          "User confirms 1121 is a bedroom; first-floor drawing 434_1 shows a corridor entrance, exterior window and closet.",
+          "Native finished-face trace matches the room labeled 1121."
         ],
         "warnings": [
-          "bathroom-adjacency-needs-trace"
+          "ordinary-closets"
         ]
       },
-      "overlayReview": "pending"
+      "overlayReview": "pending",
+      "trace": "floor_plans/traces/pyon-chen-1121.json",
+      "description": "First-floor windowed bedroom with corridor entrance and two closet recesses",
+      "geometryReviewedAt": "2026-12-07"
     },
     {
       "pdf": "floor_plans/pyonchen1.pdf",
       "room": "1123",
       "roomUse": {
-        "status": "geometry-pending-bedroom",
+        "status": "likely-bedroom",
         "reviewedAt": "2026-12-07",
         "evidence": [
-          "User confirms 1123 is a residential bedroom.",
-          "The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted."
+          "User confirms 1123 is a bedroom; first-floor drawing 434_1 shows a corridor entrance, exterior window and closet.",
+          "1123A connects directly to 1123 by a drawn interior door."
         ],
         "warnings": [
-          "bathroom-adjacency-needs-trace"
+          "attached-bathroom"
         ]
       },
+      "overlayReview": "pending",
+      "trace": "floor_plans/traces/pyon-chen-1123.json",
+      "description": "First-floor L-shaped bedroom with attached bathroom 1123A",
+      "geometryReviewedAt": "2026-12-07"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1115",
+      "trace": "floor_plans/traces/pyon-chen-1115.json",
+      "description": "First-floor windowed bedroom with corridor entrance and two closet recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms 1115 is a bedroom; first-floor drawing 434_1 shows an enclosed room with corridor entry, exterior window and two ordinary closets.",
+          "Innermost wall faces traced directly from the first-floor PDF."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
       "overlayReview": "pending"
     }
   ]

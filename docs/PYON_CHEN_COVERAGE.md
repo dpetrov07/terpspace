@@ -7,17 +7,17 @@ This audit reconciles all 446 supplied Facilities records with plan-screened roo
 | Floor | Modeled bedrooms | Added this pass | Attached | Excluded | Newly excluded | Remaining |
 |---|---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
-| 1 | 23 | 16 | 1 | 28 | 21 | 12 |
-| 2 | 50 | 1 | 1 | 7 | 3 | 17 |
-| 3 | 50 | 1 | 1 | 8 | 3 | 17 |
-| 4 | 50 | 1 | 1 | 8 | 3 | 17 |
-| 5 | 50 | 1 | 1 | 8 | 3 | 17 |
-| 6 | 50 | 1 | 1 | 8 | 3 | 17 |
-| **Total** | **273** | **21** | **6** | **67** | **36** | **100** |
+| 1 | 26 | 19 | 1 | 28 | 21 | 9 |
+| 2 | 49 | 0 | 1 | 8 | 4 | 17 |
+| 3 | 49 | 0 | 1 | 9 | 4 | 17 |
+| 4 | 49 | 0 | 1 | 9 | 4 | 17 |
+| 5 | 49 | 0 | 1 | 9 | 4 | 17 |
+| 6 | 49 | 0 | 1 | 9 | 4 | 17 |
+| **Total** | **271** | **19** | **6** | **72** | **41** | **97** |
 
-The catalog retains all 252 previously modeled rooms and adds 21 plan-screened bedrooms. 260 source overlays still await manual review. No official occupancy assignment was supplied.
+The catalog retains all 252 previously modeled rooms and adds 19 first-floor bedrooms. 258 source overlays still await manual review. No official occupancy assignment was supplied.
 
-The 36 new exclusions comprise 15 repeated `x125/x148/x215` study or common rooms, `1108` (non-bedroom, exact support use pending), and 20 previously unresolved first-floor 1200-wing spaces (confirmed non-bedroom wing, exact individual uses pending). Existing exclusions remain in place.
+The 41 new exclusions comprise 15 repeated `x125/x148/x215` study or common rooms, five `x217` lounges/common spaces, `1108` (non-bedroom, exact support use pending), and 20 previously unresolved first-floor 1200-wing spaces (confirmed non-bedroom wing, exact individual uses pending). Source traces for the lounges remain in the inventory.
 
 ## How discovery reaches the catalog
 
@@ -29,7 +29,7 @@ The 36 new exclusions comprise 15 repeated `x125/x148/x215` study or common room
 ## Why bedrooms were missing
 
 1. **Room labels are vector outlines.** The text extractor sees almost none of the numbered plan spaces. Facilities supplied all 446 IDs, but no map from each ID to an enclosed drawing region. This is the largest discovery bottleneck.
-2. **A reviewed native trace is required for catalog admission.** First-floor rooms and `x217` remained visible in the coverage ledger but absent from the selector because no trace had passed geometry review. The current template copier verifies translation only; first-floor calibration, end returns and attached-space topology often need a separate trace.
+2. **A reviewed native trace is required for catalog admission.** The confirmed first-floor bedrooms 1115, 1121 and 1123 now have native traces; 1123 includes its attached bathroom. The current template copier verifies translation only; first-floor calibration, end returns and attached-space topology can need a separate trace.
 3. **Facilities use codes are too broad.** `900 RESIDENTIAL` did not distinguish bedrooms from study/common, bathroom or support spaces. The `x125/x148/x215` false bedroom candidates required architectural interpretation; the user has now classified those as study/common.
 4. **Catalog filtering was a consequence, not the first failure.** The catalog intentionally admits only reviewed likely bedrooms with generated geometry. Its coverage check exposes pending candidates, but does not discover or trace them automatically.
 
@@ -42,13 +42,13 @@ The floor-2 through floor-6 thin-line vector sets are identical at 0.01 PDF-poin
 | Floor | Bedroom candidates | Bathroom/support | Other support | Common/suite | Unknown |
 |---|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 0 | 0 | 3 |
-| 1 | 2 | 7 | 0 | 0 | 3 |
+| 1 | 0 | 7 | 0 | 0 | 2 |
 | 2 | 0 | 14 | 0 | 2 | 1 |
 | 3 | 0 | 14 | 0 | 2 | 1 |
 | 4 | 0 | 14 | 0 | 2 | 1 |
 | 5 | 0 | 14 | 0 | 2 | 1 |
 | 6 | 0 | 14 | 0 | 2 | 1 |
-| **Total** | **2** | **77** | **0** | **10** | **11** |
+| **Total** | **0** | **77** | **0** | **10** | **10** |
 
 These are architectural triage assessments, not official room-use classifications. A bedroom candidate stays out of the selector until its native walls, openings and closet geometry are reviewed. Small-room categories do not assign an attached parent without a drawn connecting door.
 
@@ -67,8 +67,7 @@ Every remaining Facilities record appears below. Records sharing the same archit
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 1101 (305), 1115 (258) | unknown | low | Larger first-floor corner or unusual room; the ordinary bedroom door-window-closet pattern has not been established. Review its native walls, fixtures and use label. |
-| 1121 (221), 1123 (211) | bedroom-candidate | high | The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted. |
+| 1101 (305) | unknown | low | Larger first-floor corner or unusual room; the ordinary bedroom door-window-closet pattern has not been established. Review its native walls, fixtures and use label. |
 | 1126 (81), 1127 (80), 1129 (76), 1130 (69), 1131 (68), 1132 (69), 1133 (69) | bathroom-or-support | medium | Small partitioned cluster beside the residential wing, corresponding to plumbing and support clusters on the repeated upper plans. Exact restroom use and parent-door connection need review. |
 | 1148 (252) | unknown | medium | Reviewed open allocation boundary, extensive glazing and unusual exterior egress. Existing study trace is withheld until room use and corridor separation are resolved. |
 
@@ -122,8 +121,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 The five `x147` end bedrooms use a floor-2 native vector selection with exact matching wall and opening paths on floors 3–6. Their traced 216.99 sq. ft. is 1.81% below Facilities 221 sq. ft.; the recorded discrepancy was not fitted away.
 The `x206/x207/x208/x210` additions have native corridor doors, exterior windows and two apparent wardrobes. `x207` traces 248.10 versus 247 Facilities sq. ft. and is wider than `x209`; `x208` traces 221.81 versus 221; `x210` traces 222.47 versus 221, with two small source drafting gaps explicitly bridged. All corresponding floor vectors were checked.
 The `x203` service spaces show a sink/storage arrangement, while `x204` has an appliance bank. Their aligned plan vectors repeat on floors 2–6; they are excluded from the bedroom selector, though exact official use is unverified.
-This pass modeled 16 first-floor bedrooms and the five `x217` bedrooms. The x217 room-crop vectors are identical on floors 2–6 (353 straight segments per floor), so its stepped footprint and window openings repeat. Its lower interior finish is inferred from the drawn outer wall and thickness. First-floor rooms retain their own geometry; 1114 traces 214.73 versus 207 Facilities sq. ft. and warrants source review.
-User review classifies `x125`, `x148` and `x215` as study/common rooms, `1108` as non-bedroom support, and the first-floor 1200 wing as non-bedroom with exact individual uses pending. `1121` and `1123` are confirmed bedrooms but need a reviewed boundary around the 1123A bathroom connection before modeling; none was substituted from an upper floor.
-A complete bed/desk/dresser template did not fit every new compact or windowed room. A checked bed-only starting arrangement now appears where it passes the existing floor, opening, aisle and collision rules; other furniture can be placed manually.
-Of the 6 reviewed attached spaces, 5 are included in modeled parents. 1123A remains linked to unmodeled 1123. The `x123A` bathroom traced-versus-Facilities area discrepancy also remains open.
+This pass modeled 19 first-floor bedrooms, including native first-floor traces for 1115, 1121 and 1123. Room 1119 was corrected to its own bay after its previous source coordinates overlapped 1121. Rooms 1114 and 1115 use the innermost finished faces for their exterior walls. The 1114 usable footprint follows the room-facing edges of two unidentified minor exterior-wall rectangles and the recessed window bay, without modeling the rectangles as fixtures; it traces 207.99 versus 207 Facilities sq. ft.
+User review classifies `x125`, `x148` and `x215` as study/common rooms, the five `x217` rooms as lounges/common spaces, `1108` as non-bedroom support, and the first-floor 1200 wing as non-bedroom with exact individual uses pending. The `x217` source records and traces remain available outside the bedroom catalog.
+All modeled bedrooms now receive complete checked default furniture sets. The shared generator uses templates first, then bounded placement search; apparent closet count selects one or two sets because exact occupancy assignments remain unavailable.
+All 6 reviewed attached spaces are included in modeled parents. Bathroom 1123A traces 100.62 versus 77 Facilities sq. ft.; the `x123A` bathroom area-basis discrepancy remains open. Neither boundary was fitted to the Facilities values.
 No website, browser, screenshot or visual application testing was performed; source overlays and room use still need manual confirmation.

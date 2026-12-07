@@ -1,0 +1,243 @@
+{
+  "pdf": "floor_plans/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "wallThicknessInches": 3,
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "roomLabel": "1115",
+  "description": "First-floor windowed bedroom with corridor entrance and two closet recesses",
+  "crop": [
+    867,
+    86,
+    933,
+    179
+  ],
+  "reportedArea": {
+    "squareFeet": 258,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  },
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          894.48,
+          93.54
+        ],
+        [
+          906.48,
+          93.54
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          906.66,
+          172.74
+        ],
+        [
+          893.34,
+          172.74
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-left",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          873.96,
+          159.12
+        ],
+        [
+          883.38,
+          172.74
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "wardrobe-right",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          917.4,
+          159.12
+        ],
+        [
+          926.58,
+          172.74
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "boundary": [
+    {
+      "wallId": "top-left",
+      "point": [
+        873.96,
+        93.54
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "window",
+      "point": [
+        894.48,
+        93.54
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "window-right",
+      "point": [
+        906.48,
+        93.54
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "top-right",
+      "point": [
+        926.58,
+        93.54
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-side",
+      "point": [
+        926.58,
+        159.12
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-in",
+      "point": [
+        917.4,
+        159.12
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-end",
+      "point": [
+        917.4,
+        160.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-out",
+      "point": [
+        926.58,
+        160.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "bottom-right",
+      "point": [
+        926.58,
+        172.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        906.66,
+        172.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        893.34,
+        172.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "bottom-left",
+      "point": [
+        873.96,
+        172.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-in",
+      "point": [
+        873.96,
+        160.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-end",
+      "point": [
+        883.38,
+        160.74
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-out",
+      "point": [
+        883.38,
+        159.12
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-side",
+      "point": [
+        873.96,
+        159.12
+      ],
+      "thicknessPoints": 0.9995
+    }
+  ],
+  "boundaryNotes": "Native first-floor innermost finished faces form one usable room outline with an exterior window, corridor door and two ordinary closet recesses; no outer wall layer is modeled."
+}

@@ -1,20 +1,26 @@
 # UMD Room Planner — Product, Architecture & Implementation Roadmap
 
 > **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
-> **Status:** 273 plan-screened Pyon-Chen bedrooms in the room catalog, with a working browser-based furniture editor. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
+> **Status:** 271 plan-screened Pyon-Chen bedrooms in the room catalog, with a working browser-based furniture editor. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
 > **Last updated:** 2026-12-07
 >
 > **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
 
 ---
 
-### Confirmed-room coverage pass — 2026-12-07
+### First-floor completion and lounge correction — 2026-12-07
+
+The catalog now contains **271 bedrooms**: the previous 273 minus the five `x217` rooms, which the user confirmed are lounges/common spaces, plus first-floor bedrooms 1115, 1121 and 1123. The lounge records and source traces remain in the discovery inventory and coverage ledger as exclusions. Room 1123 includes its separately numbered bathroom 1123A through the existing attached-bathroom geometry and fixtures.
+
+Rooms 1114 and 1115 use the innermost PDF wall faces for their exterior walls, following the single-outline approach used for 1142. Room 1114 remains a bedroom. Its two unidentified rectangles beside the exterior window are omitted as fixtures; the usable footprint follows their room-facing edges and the recessed window bay. The revised trace is 207.99 versus 207 Facilities sq. ft. The prior 1119 trace lay one bay over 1121, so its native first-floor coordinates were corrected before 1121 was added. The remaining 1123A bathroom area difference (100.62 traced versus 77 Facilities sq. ft.) reflects an unresolved Facilities area convention; the source boundary was not adjusted to match it. Source overlays and unreviewed Facilities spaces remain open as described in the [coverage report](docs/PYON_CHEN_COVERAGE.md). No browser or screenshot validation was performed.
+
+### Prior confirmed-room coverage pass — 2026-12-07
 
 The catalog retains its previous 252 bedrooms and adds 21: 16 on floor 1 (`1105`, `1107`, `1110`, `1112`, `1114`, `1118`, `1119`, `1135`, `1137`, `1139`, `1141`, `1143`–`1147`) and `x217` on floors 2–6. The repeated `x217` room crop contains the same 353 straight PDF vectors on all five floors; its traced area is 294.90 versus 294 Facilities sq. ft. First-floor offsets and end returns use distinct source traces. `1114` has a 214.73-versus-207-sq.-ft. plan/Facilities difference requiring manual source review; no dimensions were changed to fit the area.
 
 User-reviewed `x125`, `x148` and `x215` are study/common rooms, not bedrooms. `1108` is non-bedroom support, and the first-floor 1200 wing is excluded from the bedroom selector; most exact support subtypes remain unverified. The two confirmed first-floor bedrooms `1121` and `1123` are **not yet modeled**. Their shared wall and the `1123A` bathroom door/boundary differ from the upper-floor shape, and a copied trace would misrepresent the bathroom connection. Their identities remain in the coverage ledger as geometry-pending bedrooms. The catalog is therefore 273, not the 275 requested.
 
-The existing complete-set furniture templates do not fit every new compact or windowed room. A generic, checked bed-only fallback supplies a valid starting arrangement for those rooms while leaving other furniture for manual placement. Existing room dimensions, old traces, templates and saved-layout keys were not changed. The root discovery problem is vector-drawn room labels without an ID-to-space map, followed by a reviewed-native-trace admission gate; broad Facilities use codes and translation-only template reuse compound it. A future hall should map numbered architectural spaces to their doors, windows and fixtures, rank repeated shapes across transforms, and surface confirmed bedrooms without geometry as generation gaps. This pass did not redesign the discovery pipeline. See [coverage details](docs/PYON_CHEN_COVERAGE.md).
+The shared layout generator now supplies every catalog bedroom with a complete checked default: one bed, desk and dresser for one-set rooms, and two of each for two-set rooms inferred from two apparent closets. It uses existing templates first, then a bounded placement search with the same floor, door, storage and collision checks. Exact room occupancy remains unverified; saved custom furniture and storage keys remain intact. The root discovery problem is vector-drawn room labels without an ID-to-space map, followed by a reviewed-native-trace admission gate; broad Facilities use codes and translation-only template reuse compound it. A future hall should map numbered architectural spaces to their doors, windows and fixtures, rank repeated shapes across transforms, and surface confirmed bedrooms without geometry as generation gaps. This pass did not redesign the discovery pipeline. See [coverage details](docs/PYON_CHEN_COVERAGE.md).
 
 ---
 
@@ -295,6 +301,14 @@ Interior partitions use one illustrative 5-inch visual thickness: closet returns
 The 4123 closet junction looked open because adaptive camera fading made its connecting interior wall transparent while the solid partition fills stayed opaque. Adaptive fading now applies only to exterior walls; interior walls and fills remain visually continuous. The explicit transparent-wall mode fades both interior walls and fills together. The existing closet entrance, bathroom door, footprint, and wall thicknesses are unchanged.
 
 The later side view showed a second cause: the two full-height closet-side wall sections had no header across the open closet entrance. The shared fill rule now adds a 5-inch-thick wall header from 80 inches above the floor to the ceiling where that paired-return geometry occurs. It joins the wall tops while leaving the closet opening below accessible. The pattern appears in the five modeled `x123` rooms; a geometry check found no overlap with their doors. No traced wall or floor points changed. Manual visual confirmation remains pending.
+
+### Closet rack direction and thick-wall junction correction — 2026-12-07
+
+The closet header was removed. It crossed an intentional open closet entrance and did not address the actual wall-surface mismatch. The shared solid-fill geometry now extends each short partition to the visual thickness of its adjacent walls: 5 inches at the `x123` bathroom divider and the existing exterior depth where a closet meets an exterior wall. The fill keeps the traced room-facing edge fixed, so collinear faces line up without the earlier centered overhang. The long `x123` fill also reaches the neighboring exterior wall's outer face. No door, closet opening, floor polygon, or source trace changed.
+
+First-floor closet racks were facing a solid partition because the rack's accessible-side test checked the room polygon but not walls between the wardrobe footprint and the candidate opening. Rack rendering now rejects any side blocked by a physical wall, then positions the rack's back against the opposite footprint edge. This changes 26 generated first-floor racks, including both in 1141, to the bedroom-facing side; other generated rack directions remain unchanged. Furniture clearance and default-layout selection retain their existing behavior: a focused comparison found no default or available-layout changes across 273 modeled rooms. Geometry checks confirmed 416 exterior-depth closet fills, five 5-inch bathroom-adjacent fills, flush outer faces in 3123/4123, and no mixed-thickness fill joins. TypeScript passed. Browser and visual checks remain with the user.
+
+Room 1123's manually reviewed boundary had run down the bedroom side of its wardrobe footprint, leaving the rack in the gap against bathroom 1123A. The 1123 trace now follows two shallow closet returns around the existing wardrobe, using the same open-bedroom-side pattern as the upper-floor `x123` rooms. Its wardrobe center and accessible `x-` opening are inside the bedroom polygon; the bathroom boundary, fixtures, connecting door coordinates, and other room edges are unchanged. A targeted conversion gives 211.84 sq. ft. for the main room versus 211 reported (+0.40%); the attached bathroom remains 100.62 traced sq. ft. The 1123 default furniture layout still validates. No full catalog regeneration or visual check was run.
 
 ### Implementation update — 2026-11-16
 

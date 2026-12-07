@@ -51,15 +51,21 @@ for room, square_feet in areas.items():
     elif status == 'excluded':
         category = 'excluded'
         reason = 'Plan-reviewed non-bedroom use.'
+    elif status == 'geometry-pending-bedroom':
+        category = 'unresolved'
+        reason = 'User-confirmed bedroom; reviewed source geometry is still missing.'
     else:
         category = 'unresolved'
         reason = 'Use or geometry remains uncertain.' if entry else 'No room-use review and traced geometry yet.'
     assessment = assess_unreviewed(room, square_feet, discovery['rules']) if category == 'unresolved' else None
+    if status == 'geometry-pending-bedroom':
+        assessment = {'likelyUse': 'bedroom-candidate', 'confidence': 'high', 'reason': review['evidence'][-1]}
     parent = entry.get('parentRoom') if entry else None
     parent_model = geometry(parent) if parent else None
     records.append({
         'room': room, 'floor': room[0], 'squareFeet': square_feet,
         'category': category, 'planUseStatus': status or 'unreviewed',
+        'reviewedKind': entry.get('spaceKind') if entry else None,
         'reason': reason, 'parentRoom': parent,
         'includedInParentModel': bool(parent_model and room in {space['roomNumber'] for space in parent_model.get('attachedSpaces', [])}),
         'tracedSquareFeet': model['areaCheck']['tracedSquareFeet'] if model else None,
@@ -92,12 +98,8 @@ assessed = defaultdict(Counter)
 for record in records:
     if record['assessment']:
         assessed[record['floor']][record['assessment']['likelyUse']] += 1
-batch_rooms = {f'{floor}{suffix}' for floor in range(2, 7) for suffix in ('147', '206', '207', '208', '210')}
-batch_rooms.update(('1134', '1136', '1138', '1140'))
-batch_exclusions = {f'{floor}{suffix}' for floor in range(2, 7) for suffix in ('203', '204')}
-batch_exclusions.remove('2204')  # Already reviewed before this pass.
-new_models = Counter(r['floor'] for r in records if r['room'] in batch_rooms and r['category'] == 'modeled-bedroom')
-new_exclusions = Counter(r['floor'] for r in records if r['room'] in batch_exclusions and r['category'] == 'excluded')
+new_models = Counter(r['floor'] for r in records if r['category'] == 'modeled-bedroom' and indexed[r['room']]['roomUse'].get('reviewedAt') == '2026-12-07')
+new_exclusions = Counter(r['floor'] for r in records if r['category'] == 'excluded' and indexed[r['room']]['roomUse'].get('reviewedAt') == '2026-12-07')
 
 lines = ['# Pyon-Chen Facilities coverage', '',
          'This audit reconciles all 446 supplied Facilities records with plan-screened room-use decisions and generated catalog entries. Facilities `900 RESIDENTIAL` is an administrative code, not a bedroom assignment. Run `/tmp/umd-pdf-venv/bin/python scripts/coverage_report.py` to rebuild this report and `floor_plans/pyon-chen-coverage.json`.', '',
@@ -108,17 +110,19 @@ for floor in sorted(by_floor):
     c = by_floor[floor]
     lines.append(f"| {floor} | {c['modeled-bedroom']} | {new_models[floor]} | {c['attached-space']} | {c['excluded']} | {new_exclusions[floor]} | {c['unresolved']} |")
 lines += [f"| **Total** | **{totals['modeled-bedroom']}** | **{sum(new_models.values())}** | **{totals['attached-space']}** | **{totals['excluded']}** | **{sum(new_exclusions.values())}** | **{totals['unresolved']}** |", '',
-          f"The catalog retains all 223 previously modeled rooms and adds {sum(new_models.values())} plan-screened candidates. {pending_overlays} source overlays still await manual review. No official bedroom-use or occupancy assignment was supplied.", '',
+          f"The catalog retains all 252 previously modeled rooms and adds {sum(new_models.values())} plan-screened bedrooms. {pending_overlays} source overlays still await manual review. No official occupancy assignment was supplied.", '',
+          'The 36 new exclusions comprise 15 repeated `x125/x148/x215` study or common rooms, `1108` (non-bedroom, exact support use pending), and 20 previously unresolved first-floor 1200-wing spaces (confirmed non-bedroom wing, exact individual uses pending). Existing exclusions remain in place.', '',
           '## How discovery reaches the catalog', '',
           '1. Facilities contributes exact room IDs and areas for reconciliation, but its common RES code does not assign bedroom use.',
           '2. Searchable PDF labels are collected where available. Pyon-Chen labels are mostly vector outlines; source-plan walls, doors, windows, closets and specialized fixtures therefore need an architectural review tied to the room number. Aligned floor-plan vectors are compared for repeated patterns.',
           '3. A reviewed `room_inventory.json` entry records likely bedroom, attached, excluded or uncertain use, plus source evidence. Building-specific triage rules assign a likely purpose and missing-review reason to each still-unreviewed Facilities row without admitting it as a bedroom.',
           '4. A likely bedroom receives a native or target-vector-checked trace. The converter builds walls, openings and fixtures; the catalog includes only eligible reviewed entries with generated geometry. Coverage validation compares inventory, catalog, Facilities and any searchable labels so gaps remain visible.', '',
           '## Why bedrooms were missing', '',
-          '1. **Reviewed inventory was the admission gate.** Facilities rows without `room_inventory.json` entries and reviewed traces never reached catalog generation. This was the immediate cause for `4207`, `4208`, `4210`, their equivalent rooms, and `x147`. The catalog now fails if a reviewed likely bedroom lacks geometry; the coverage report flags unreviewed candidates.',
-          '2. **Plan labels are vector outlines.** Searchable PDF text does not recover most room numbers, so the generic text-label pass cannot discover all spaces. The repeatable audit now also compares native thin-line vectors across aligned floor plans and records explicit architectural assessments.',
-          '3. **Distinct traces still require source review.** `4207` is wider than modeled `4209`/`4213`; `4208` and `4210` sit across the corridor and have different closet/entry geometry. A room-number or area-only template copy would erase these differences. Their own source paths are now traced and checked on every target floor.',
-          '4. **Facilities matching was complete, but use classification was not.** All 446 area records were known. The common RES code cannot distinguish bedrooms from bathroom, laundry, service or common space. Clear fixture evidence excludes the repeated `x203/x204` service spaces; ambiguous spaces remain visible for review.', '',
+          '1. **Room labels are vector outlines.** The text extractor sees almost none of the numbered plan spaces. Facilities supplied all 446 IDs, but no map from each ID to an enclosed drawing region. This is the largest discovery bottleneck.',
+          '2. **A reviewed native trace is required for catalog admission.** First-floor rooms and `x217` remained visible in the coverage ledger but absent from the selector because no trace had passed geometry review. The current template copier verifies translation only; first-floor calibration, end returns and attached-space topology often need a separate trace.',
+          '3. **Facilities use codes are too broad.** `900 RESIDENTIAL` did not distinguish bedrooms from study/common, bathroom or support spaces. The `x125/x148/x215` false bedroom candidates required architectural interpretation; the user has now classified those as study/common.',
+          '4. **Catalog filtering was a consequence, not the first failure.** The catalog intentionally admits only reviewed likely bedrooms with generated geometry. Its coverage check exposes pending candidates, but does not discover or trace them automatically.', '',
+          'For a future hall, add a source-plan space map that links vector or OCR room numbers to enclosed regions and records corridor doors, exterior windows, closet recesses and plumbing/service symbols. Rank repeated shapes using rotations, reflections and small PDF-coordinate tolerances, then require native opening checks before reuse. Keep use decisions in building-specific review data and make strong unmodeled bedroom candidates a visible generation gate. This is a recommendation; this pass did not redesign discovery.', '',
           'The floor-2 through floor-6 thin-line vector sets are identical at 0.01 PDF-point precision: ' + ', '.join(f"{floor}: {score:.0%}" for floor, score in vector_overlap.items()) + '. Matching vectors support repeated floor patterns; room labels and official use still require interpretation.', '',
           '## Remaining likely uses', '',
           '| Floor | Bedroom candidates | Bathroom/support | Other support | Common/suite | Unknown |',
@@ -148,8 +152,9 @@ lines += ['## Source and modeling limits', '',
           'The five `x147` end bedrooms use a floor-2 native vector selection with exact matching wall and opening paths on floors 3–6. Their traced 216.99 sq. ft. is 1.81% below Facilities 221 sq. ft.; the recorded discrepancy was not fitted away.',
           'The `x206/x207/x208/x210` additions have native corridor doors, exterior windows and two apparent wardrobes. `x207` traces 248.10 versus 247 Facilities sq. ft. and is wider than `x209`; `x208` traces 221.81 versus 221; `x210` traces 222.47 versus 221, with two small source drafting gaps explicitly bridged. All corresponding floor vectors were checked.',
           'The `x203` service spaces show a sink/storage arrangement, while `x204` has an appliance bank. Their aligned plan vectors repeat on floors 2–6; they are excluded from the bedroom selector, though exact official use is unverified.',
-          'The first floor has a different calibration and local wall projections. Upper-floor templates did not pass the native vector check for 1136, so 1134/1136/1138/1140 now use two native first-floor source shapes. Their areas differ from Facilities by +0.39% to +0.53%. The remaining probable first-floor bedroom row still needs distinct source traces. The `x125/x148/x215/x217` rooms have windowed residential-wing context but distinct end/corner geometry; the remaining small clusters need fixture and parent-door review.',
-          'The four new first-floor rooms have checked one-set default furniture layouts and mirrored options. A two-set template did not fit. The aisle check now applies its floor-edge allowance in room-local coordinates; full aisle obstruction and furniture collision checks remain in force.',
+          'This pass modeled 16 first-floor bedrooms and the five `x217` bedrooms. The x217 room-crop vectors are identical on floors 2–6 (353 straight segments per floor), so its stepped footprint and window openings repeat. Its lower interior finish is inferred from the drawn outer wall and thickness. First-floor rooms retain their own geometry; 1114 traces 214.73 versus 207 Facilities sq. ft. and warrants source review.',
+          'User review classifies `x125`, `x148` and `x215` as study/common rooms, `1108` as non-bedroom support, and the first-floor 1200 wing as non-bedroom with exact individual uses pending. `1121` and `1123` are confirmed bedrooms but need a reviewed boundary around the 1123A bathroom connection before modeling; none was substituted from an upper floor.',
+          'A complete bed/desk/dresser template did not fit every new compact or windowed room. A checked bed-only starting arrangement now appears where it passes the existing floor, opening, aisle and collision rules; other furniture can be placed manually.',
           f"Of the {totals['attached-space']} reviewed attached spaces, {sum(r['includedInParentModel'] for r in records if r['category'] == 'attached-space')} are included in modeled parents. 1123A remains linked to unmodeled 1123. The `x123A` bathroom traced-versus-Facilities area discrepancy also remains open.",
           'No website, browser, screenshot or visual application testing was performed; source overlays and room use still need manual confirmation.', '']
 Path('docs/PYON_CHEN_COVERAGE.md').write_text('\n'.join(lines))

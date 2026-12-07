@@ -7280,6 +7280,1040 @@
       },
       "geometryReviewedAt": "2026-12-06",
       "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2125",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2148",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2215",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3125",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3148",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3215",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4125",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4148",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4215",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5125",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5148",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5215",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6125",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6148",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6215",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed architectural plan identifies this room as a study/common space, not a student bedroom.",
+          "The floor-2 through floor-6 architectural vectors repeat; exact common-room subtype and furniture remain unmodeled."
+        ],
+        "warnings": [
+          "study-or-common"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "study-or-common"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1108",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor plan identifies 1108 as non-bedroom; its drawn symbols differ from ordinary bedroom closet/window fixtures.",
+          "Specific bathroom versus other support use is not yet verified from the vector plan."
+        ],
+        "warnings": [
+          "bathroom-or-support"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "bathroom-or-support"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1201",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1202",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1203",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1205",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1208",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1209",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1211",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1216",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1217",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1217A",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1222",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1226",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1228",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1230",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1232",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1234",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235A",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1235B",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1236",
+      "roomUse": {
+        "status": "excluded",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User-reviewed first-floor architectural plan identifies the 1200-series wing as non-bedroom space.",
+          "Exact study, lounge, bathroom, service or auxiliary subtype remains unverified for this numbered space."
+        ],
+        "warnings": [
+          "non-bedroom-wing"
+        ]
+      },
+      "overlayReview": "pending",
+      "spaceKind": "non-bedroom-wing"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1135",
+      "trace": "floor_plans/traces/pyon-chen-1135.json",
+      "template": "floor_plans/traces/pyon-chen-1139.json",
+      "translationPdfPoints": [
+        0,
+        -96
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "allowAreaDifference": true,
+      "description": "Reviewed first-floor corridor bedroom with exterior window and two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User identifies this numbered first-floor space as a residential bedroom.",
+          "Native plan vectors confirm enclosed walls, corridor entry, exterior window and ordinary closet recesses."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1137",
+      "trace": "floor_plans/traces/pyon-chen-1137.json",
+      "description": "Reviewed first-floor corridor bedroom with exterior window and two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User identifies this numbered first-floor space as a residential bedroom.",
+          "Native plan vectors confirm enclosed walls, corridor entry, exterior window and ordinary closet recesses."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1139",
+      "trace": "floor_plans/traces/pyon-chen-1139.json",
+      "description": "Reviewed first-floor corridor bedroom with exterior window and two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User identifies this numbered first-floor space as a residential bedroom.",
+          "Native plan vectors confirm enclosed walls, corridor entry, exterior window and ordinary closet recesses."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1141",
+      "trace": "floor_plans/traces/pyon-chen-1141.json",
+      "template": "floor_plans/traces/pyon-chen-1137.json",
+      "translationPdfPoints": [
+        0,
+        96
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "allowAreaDifference": true,
+      "description": "Reviewed first-floor corridor bedroom with exterior window and two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User identifies this numbered first-floor space as a residential bedroom.",
+          "Native plan vectors confirm enclosed walls, corridor entry, exterior window and ordinary closet recesses."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1145",
+      "trace": "floor_plans/traces/pyon-chen-1145.json",
+      "template": "floor_plans/traces/pyon-chen-1139.json",
+      "translationPdfPoints": [
+        0,
+        144
+      ],
+      "vectorTolerancePdfPoints": 0.5,
+      "allowAreaDifference": true,
+      "description": "Reviewed first-floor corridor bedroom with exterior window and two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User identifies this numbered first-floor space as a residential bedroom.",
+          "Native plan vectors confirm enclosed walls, corridor entry, exterior window and ordinary closet recesses."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1110",
+      "trace": "floor_plans/traces/pyon-chen-1110.json",
+      "description": "Reviewed first-floor bedroom with corridor entry, exterior window and closet storage",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source walls, corridor door, exterior window and closet verified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1112",
+      "trace": "floor_plans/traces/pyon-chen-1112.json",
+      "description": "Reviewed first-floor bedroom with corridor entry, exterior window and closet storage",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source walls, corridor door, exterior window and closet verified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1143",
+      "trace": "floor_plans/traces/pyon-chen-1143.json",
+      "description": "Reviewed first-floor bedroom with corridor entry, exterior window and closet storage",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source walls, corridor door, exterior window and closet verified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1144",
+      "trace": "floor_plans/traces/pyon-chen-1144.json",
+      "description": "Compact first-floor corridor bedroom with one wardrobe recess",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source walls, corridor door, exterior window and wardrobe verified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1146",
+      "trace": "floor_plans/traces/pyon-chen-1146.json",
+      "description": "Compact first-floor end bedroom with wardrobe and structural corner return",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source wall, entrance, window, wardrobe and corner-return vectors verified."
+        ],
+        "warnings": [
+          "ordinary-closet"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1147",
+      "trace": "floor_plans/traces/pyon-chen-1147.json",
+      "description": "First-floor end bedroom with recessed exterior window and two wardrobe returns",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms residential bedroom; native source wall, entry, recessed window and wardrobe vectors verified."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen2.pdf",
+      "room": "2217",
+      "trace": "floor_plans/traces/pyon-chen-2217.json",
+      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms x217 residential family; native source shows stepped windowed end room with corridor entry."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen3.pdf",
+      "room": "3217",
+      "trace": "floor_plans/traces/pyon-chen-3217.json",
+      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen4.pdf",
+      "room": "4217",
+      "trace": "floor_plans/traces/pyon-chen-4217.json",
+      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen5.pdf",
+      "room": "5217",
+      "trace": "floor_plans/traces/pyon-chen-5217.json",
+      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen6.pdf",
+      "room": "6217",
+      "trace": "floor_plans/traces/pyon-chen-6217.json",
+      "description": "Windowed upper-floor end bedroom with side-wall corridor entrance",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms x217 residential family; floor-2 through floor-6 plan vectors match exactly in the room crop."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1119",
+      "trace": "floor_plans/traces/pyon-chen-1119.json",
+      "description": "First-floor windowed corridor bedroom with two wardrobe recesses",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms bedroom; native first-floor wall, corridor entry, window and closet vectors reviewed."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1118",
+      "trace": "floor_plans/traces/pyon-chen-1118.json",
+      "description": "First-floor windowed corridor bedroom with two wardrobe recesses and corner return",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms bedroom; native first-floor wall, corridor entry, window, wardrobe and structural-return vectors reviewed."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1114",
+      "trace": "floor_plans/traces/pyon-chen-1114.json",
+      "description": "First-floor bedroom with corridor entrance, exterior window and structural returns",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms bedroom; native first-floor wall, entrance, window, wardrobe and offset vectors reviewed."
+        ],
+        "warnings": [
+          "ordinary-closets"
+        ]
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1107",
+      "trace": "floor_plans/traces/pyon-chen-1107.json",
+      "description": "Compact first-floor corridor bedroom with exterior window",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms bedroom; native first-floor walls, corridor entry and exterior window reviewed."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1105",
+      "trace": "floor_plans/traces/pyon-chen-1105.json",
+      "description": "Narrow first-floor corridor bedroom with exterior window",
+      "roomUse": {
+        "status": "likely-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms bedroom; first-floor inner wall face, corridor door and exterior window verified."
+        ],
+        "warnings": []
+      },
+      "geometryReviewedAt": "2026-12-07",
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1121",
+      "roomUse": {
+        "status": "geometry-pending-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms 1121 is a residential bedroom.",
+          "The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted."
+        ],
+        "warnings": [
+          "bathroom-adjacency-needs-trace"
+        ]
+      },
+      "overlayReview": "pending"
+    },
+    {
+      "pdf": "floor_plans/pyonchen1.pdf",
+      "room": "1123",
+      "roomUse": {
+        "status": "geometry-pending-bedroom",
+        "reviewedAt": "2026-12-07",
+        "evidence": [
+          "User confirms 1123 is a residential bedroom.",
+          "The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted."
+        ],
+        "warnings": [
+          "bathroom-adjacency-needs-trace"
+        ]
+      },
+      "overlayReview": "pending"
     }
   ]
 }

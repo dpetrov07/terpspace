@@ -1,0 +1,215 @@
+{
+  "pdf": "floor_plans/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1112",
+  "description": "Reviewed first-floor bedroom with corridor entry, exterior window and closet storage",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      -1
+    ]
+  },
+  "crop": [
+    818,
+    193,
+    873,
+    265
+  ],
+  "wallThicknessInches": 3,
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          838.44,
+          256.26
+        ],
+        [
+          850.44,
+          256.26
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          838.08,
+          198.36
+        ],
+        [
+          851.4,
+          198.36
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          850.74,
+          198.54
+        ],
+        "span": [
+          [
+            850.74,
+            198.54
+          ],
+          [
+            850.74,
+            210.54
+          ]
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          856.38,
+          211.98
+        ],
+        [
+          865.02,
+          198.36
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "boundaryNotes": "Target-native floor-plan wall and opening vectors verified against the numbered space; distinct first-floor footprint retained.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "boundary": [
+    {
+      "wallId": "window",
+      "point": [
+        838.44,
+        256.26
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-9174",
+      "point": [
+        850.44,
+        256.26
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-7538",
+      "point": [
+        865.02,
+        256.26
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-10292",
+      "point": [
+        865.02,
+        211.98
+      ],
+      "thicknessPoints": 0.9994999999999999,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "path-10294",
+      "point": [
+        856.38,
+        211.98
+      ],
+      "thicknessPoints": 0.9994999999999999,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "path-10296",
+      "point": [
+        856.38,
+        210.36
+      ],
+      "thicknessPoints": 0.9994999999999999,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "path-7540",
+      "point": [
+        865.02,
+        210.36
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-13557",
+      "point": [
+        865.02,
+        198.36
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        851.4,
+        198.36
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-13565",
+      "point": [
+        838.08,
+        198.36
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-7568",
+      "point": [
+        823.86,
+        198.36
+      ],
+      "thicknessPoints": 0.9994999999999999
+    },
+    {
+      "wallId": "path-9170",
+      "point": [
+        823.86,
+        256.26
+      ],
+      "thicknessPoints": 0.9994999999999999
+    }
+  ],
+  "reportedArea": {
+    "squareFeet": 147,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

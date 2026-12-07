@@ -7,15 +7,17 @@ This audit reconciles all 446 supplied Facilities records with plan-screened roo
 | Floor | Modeled bedrooms | Added this pass | Attached | Excluded | Newly excluded | Remaining |
 |---|---:|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 0 | 0 | 0 | 3 |
-| 1 | 7 | 4 | 1 | 7 | 0 | 49 |
-| 2 | 49 | 5 | 1 | 4 | 1 | 21 |
-| 3 | 49 | 5 | 1 | 5 | 2 | 21 |
-| 4 | 49 | 5 | 1 | 5 | 2 | 21 |
-| 5 | 49 | 5 | 1 | 5 | 2 | 21 |
-| 6 | 49 | 5 | 1 | 5 | 2 | 21 |
-| **Total** | **252** | **29** | **6** | **31** | **9** | **157** |
+| 1 | 23 | 16 | 1 | 28 | 21 | 12 |
+| 2 | 50 | 1 | 1 | 7 | 3 | 17 |
+| 3 | 50 | 1 | 1 | 8 | 3 | 17 |
+| 4 | 50 | 1 | 1 | 8 | 3 | 17 |
+| 5 | 50 | 1 | 1 | 8 | 3 | 17 |
+| 6 | 50 | 1 | 1 | 8 | 3 | 17 |
+| **Total** | **273** | **21** | **6** | **67** | **36** | **100** |
 
-The catalog retains all 223 previously modeled rooms and adds 29 plan-screened candidates. 239 source overlays still await manual review. No official bedroom-use or occupancy assignment was supplied.
+The catalog retains all 252 previously modeled rooms and adds 21 plan-screened bedrooms. 260 source overlays still await manual review. No official occupancy assignment was supplied.
+
+The 36 new exclusions comprise 15 repeated `x125/x148/x215` study or common rooms, `1108` (non-bedroom, exact support use pending), and 20 previously unresolved first-floor 1200-wing spaces (confirmed non-bedroom wing, exact individual uses pending). Existing exclusions remain in place.
 
 ## How discovery reaches the catalog
 
@@ -26,10 +28,12 @@ The catalog retains all 223 previously modeled rooms and adds 29 plan-screened c
 
 ## Why bedrooms were missing
 
-1. **Reviewed inventory was the admission gate.** Facilities rows without `room_inventory.json` entries and reviewed traces never reached catalog generation. This was the immediate cause for `4207`, `4208`, `4210`, their equivalent rooms, and `x147`. The catalog now fails if a reviewed likely bedroom lacks geometry; the coverage report flags unreviewed candidates.
-2. **Plan labels are vector outlines.** Searchable PDF text does not recover most room numbers, so the generic text-label pass cannot discover all spaces. The repeatable audit now also compares native thin-line vectors across aligned floor plans and records explicit architectural assessments.
-3. **Distinct traces still require source review.** `4207` is wider than modeled `4209`/`4213`; `4208` and `4210` sit across the corridor and have different closet/entry geometry. A room-number or area-only template copy would erase these differences. Their own source paths are now traced and checked on every target floor.
-4. **Facilities matching was complete, but use classification was not.** All 446 area records were known. The common RES code cannot distinguish bedrooms from bathroom, laundry, service or common space. Clear fixture evidence excludes the repeated `x203/x204` service spaces; ambiguous spaces remain visible for review.
+1. **Room labels are vector outlines.** The text extractor sees almost none of the numbered plan spaces. Facilities supplied all 446 IDs, but no map from each ID to an enclosed drawing region. This is the largest discovery bottleneck.
+2. **A reviewed native trace is required for catalog admission.** First-floor rooms and `x217` remained visible in the coverage ledger but absent from the selector because no trace had passed geometry review. The current template copier verifies translation only; first-floor calibration, end returns and attached-space topology often need a separate trace.
+3. **Facilities use codes are too broad.** `900 RESIDENTIAL` did not distinguish bedrooms from study/common, bathroom or support spaces. The `x125/x148/x215` false bedroom candidates required architectural interpretation; the user has now classified those as study/common.
+4. **Catalog filtering was a consequence, not the first failure.** The catalog intentionally admits only reviewed likely bedrooms with generated geometry. Its coverage check exposes pending candidates, but does not discover or trace them automatically.
+
+For a future hall, add a source-plan space map that links vector or OCR room numbers to enclosed regions and records corridor doors, exterior windows, closet recesses and plumbing/service symbols. Rank repeated shapes using rotations, reflections and small PDF-coordinate tolerances, then require native opening checks before reuse. Keep use decisions in building-specific review data and make strong unmodeled bedroom candidates a visible generation gate. This is a recommendation; this pass did not redesign discovery.
 
 The floor-2 through floor-6 thin-line vector sets are identical at 0.01 PDF-point precision: 3: 100%, 4: 100%, 5: 100%, 6: 100%. Matching vectors support repeated floor patterns; room labels and official use still require interpretation.
 
@@ -38,13 +42,13 @@ The floor-2 through floor-6 thin-line vector sets are identical at 0.01 PDF-poin
 | Floor | Bedroom candidates | Bathroom/support | Other support | Common/suite | Unknown |
 |---|---:|---:|---:|---:|---:|
 | 0 | 0 | 0 | 0 | 0 | 3 |
-| 1 | 19 | 7 | 5 | 5 | 13 |
-| 2 | 4 | 14 | 0 | 2 | 1 |
-| 3 | 4 | 14 | 0 | 2 | 1 |
-| 4 | 4 | 14 | 0 | 2 | 1 |
-| 5 | 4 | 14 | 0 | 2 | 1 |
-| 6 | 4 | 14 | 0 | 2 | 1 |
-| **Total** | **39** | **77** | **5** | **15** | **21** |
+| 1 | 2 | 7 | 0 | 0 | 3 |
+| 2 | 0 | 14 | 0 | 2 | 1 |
+| 3 | 0 | 14 | 0 | 2 | 1 |
+| 4 | 0 | 14 | 0 | 2 | 1 |
+| 5 | 0 | 14 | 0 | 2 | 1 |
+| 6 | 0 | 14 | 0 | 2 | 1 |
+| **Total** | **2** | **77** | **0** | **10** | **11** |
 
 These are architectural triage assessments, not official room-use classifications. A bedroom candidate stays out of the selector until its native walls, openings and closet geometry are reviewed. Small-room categories do not assign an attached parent without a drawn connecting door.
 
@@ -64,23 +68,16 @@ Every remaining Facilities record appears below. Records sharing the same archit
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
 | 1101 (305), 1115 (258) | unknown | low | Larger first-floor corner or unusual room; the ordinary bedroom door-window-closet pattern has not been established. Review its native walls, fixtures and use label. |
-| 1105 (111), 1107 (132), 1108 (168), 1110 (146), 1112 (147), 1114 (207) | bedroom-candidate | medium | Compact first-floor corridor row resembling the reviewed 1109/1111 bedrooms. Its own door, window, closet and finished faces still need a native first-floor trace. |
-| 1118 (220), 1119 (220), 1121 (221), 1123 (211) | bedroom-candidate | high | Repeated first-floor residential-wing rooms with corridor access and exterior exposure; 1123 also has the separately numbered, plan-connected 1123A bathroom. Native first-floor walls and openings remain untraced. |
+| 1121 (221), 1123 (211) | bedroom-candidate | high | The first-floor wall topology beside 1123A differs from the upper-floor template; native boundary and door connectivity still need review before a valid model can be admitted. |
 | 1126 (81), 1127 (80), 1129 (76), 1130 (69), 1131 (68), 1132 (69), 1133 (69) | bathroom-or-support | medium | Small partitioned cluster beside the residential wing, corresponding to plumbing and support clusters on the repeated upper plans. Exact restroom use and parent-door connection need review. |
-| 1135 (219), 1137 (219), 1139 (219), 1141 (220), 1143 (218), 1144 (147), 1145 (219), 1146 (146), 1147 (208) | bedroom-candidate | high | Repeated first-floor side-wing bedroom row with corridor doors, exterior windows and ordinary storage recesses; several areas are also printed on the plan. First-floor offsets and columns prevent copying upper-floor geometry without a native trace. |
 | 1148 (252) | unknown | medium | Reviewed open allocation boundary, extensive glazing and unusual exterior egress. Existing study trace is withheld until room use and corridor separation are resolved. |
-| 1201 (62), 1226 (68), 1228 (68), 1230 (54), 1232 (64) | support-or-auxiliary | low | Small first-floor core or suite compartment, without a reviewed independent bedroom window and corridor door. Inspect fixtures and door connectivity before assigning a narrower use. |
-| 1202 (445), 1208 (504), 1217 (1462), 1235 (552), 1236 (482) | common-or-suite | low | Large first-floor common/core or suite-scale space rather than the repeated bedroom footprint. Room-use label, internal partitions and entrances need source review. |
-| 1203 (128), 1205 (104), 1209 (117), 1211 (145), 1216 (232), 1217A (166), 1222 (109), 1234 (138), 1235A (168), 1235B (187) | unknown | low | First-floor core or suite compartment with no reviewed door-window-closet evidence; area alone cannot distinguish a bedroom, attached space or support room. Trace its walls and connection to neighboring numbered spaces. |
 
 ### Floor 2
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 2125 (327), 2148 (253) | bedroom-candidate | medium | Windowed end/corner room with corridor access in the residential wing. Its structural jogs differ from the simple repeated template, so native boundary, opening and closet review is needed before modeling. |
 | 2126 (81), 2127 (80), 2129 (76), 2130 (67), 2131 (66), 2132 (71), 2133 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster on the upper-floor plans. These are not independent windowed bedroom footprints; check individual fixture and parent-door connections. |
 | 2201 (478), 2202 (653) | common-or-suite | medium | Large open/common-area scale space adjoining the core, unlike the repeated door-window-closet bedrooms. Review the exact lounge, study or other use label and any internal allocation. |
-| 2215 (228), 2217 (294) | bedroom-candidate | high | Windowed corridor room beside the modeled x209/x211/x213 bedroom row; x217 is an end room. Native wall and opening vectors do not yet have a reviewed trace. |
 | 2218 (81), 2219 (80), 2221 (80), 2222 (75), 2223 (69), 2224 (67), 2225 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster next to side-wing bedrooms. Plan symbols indicate bathroom or utility use, but individual shared versus attached access still needs checking. |
 | 2240 (255) | unknown | low | Distinct end/core room with a bedroom-sized Facilities area but no reviewed independent corridor door, window and closet trace. Inspect the native room outline and use before catalog admission. |
 
@@ -88,10 +85,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 3125 (327), 3148 (253) | bedroom-candidate | medium | Windowed end/corner room with corridor access in the residential wing. Its structural jogs differ from the simple repeated template, so native boundary, opening and closet review is needed before modeling. |
 | 3126 (81), 3127 (80), 3129 (76), 3130 (67), 3131 (66), 3132 (71), 3133 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster on the upper-floor plans. These are not independent windowed bedroom footprints; check individual fixture and parent-door connections. |
 | 3201 (478), 3202 (653) | common-or-suite | medium | Large open/common-area scale space adjoining the core, unlike the repeated door-window-closet bedrooms. Review the exact lounge, study or other use label and any internal allocation. |
-| 3215 (228), 3217 (294) | bedroom-candidate | high | Windowed corridor room beside the modeled x209/x211/x213 bedroom row; x217 is an end room. Native wall and opening vectors do not yet have a reviewed trace. |
 | 3218 (81), 3219 (80), 3221 (80), 3222 (75), 3223 (69), 3224 (67), 3225 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster next to side-wing bedrooms. Plan symbols indicate bathroom or utility use, but individual shared versus attached access still needs checking. |
 | 3240 (255) | unknown | low | Distinct end/core room with a bedroom-sized Facilities area but no reviewed independent corridor door, window and closet trace. Inspect the native room outline and use before catalog admission. |
 
@@ -99,10 +94,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 4125 (327), 4148 (253) | bedroom-candidate | medium | Windowed end/corner room with corridor access in the residential wing. Its structural jogs differ from the simple repeated template, so native boundary, opening and closet review is needed before modeling. |
 | 4126 (81), 4127 (80), 4129 (76), 4130 (67), 4131 (66), 4132 (71), 4133 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster on the upper-floor plans. These are not independent windowed bedroom footprints; check individual fixture and parent-door connections. |
 | 4201 (478), 4202 (653) | common-or-suite | medium | Large open/common-area scale space adjoining the core, unlike the repeated door-window-closet bedrooms. Review the exact lounge, study or other use label and any internal allocation. |
-| 4215 (228), 4217 (294) | bedroom-candidate | high | Windowed corridor room beside the modeled x209/x211/x213 bedroom row; x217 is an end room. Native wall and opening vectors do not yet have a reviewed trace. |
 | 4218 (81), 4219 (80), 4221 (80), 4222 (75), 4223 (69), 4224 (67), 4225 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster next to side-wing bedrooms. Plan symbols indicate bathroom or utility use, but individual shared versus attached access still needs checking. |
 | 4240 (255) | unknown | low | Distinct end/core room with a bedroom-sized Facilities area but no reviewed independent corridor door, window and closet trace. Inspect the native room outline and use before catalog admission. |
 
@@ -110,10 +103,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 5125 (327), 5148 (253) | bedroom-candidate | medium | Windowed end/corner room with corridor access in the residential wing. Its structural jogs differ from the simple repeated template, so native boundary, opening and closet review is needed before modeling. |
 | 5126 (81), 5127 (80), 5129 (76), 5130 (67), 5131 (66), 5132 (71), 5133 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster on the upper-floor plans. These are not independent windowed bedroom footprints; check individual fixture and parent-door connections. |
 | 5201 (478), 5202 (653) | common-or-suite | medium | Large open/common-area scale space adjoining the core, unlike the repeated door-window-closet bedrooms. Review the exact lounge, study or other use label and any internal allocation. |
-| 5215 (228), 5217 (294) | bedroom-candidate | high | Windowed corridor room beside the modeled x209/x211/x213 bedroom row; x217 is an end room. Native wall and opening vectors do not yet have a reviewed trace. |
 | 5218 (81), 5219 (80), 5221 (80), 5222 (75), 5223 (69), 5224 (67), 5225 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster next to side-wing bedrooms. Plan symbols indicate bathroom or utility use, but individual shared versus attached access still needs checking. |
 | 5240 (255) | unknown | low | Distinct end/core room with a bedroom-sized Facilities area but no reviewed independent corridor door, window and closet trace. Inspect the native room outline and use before catalog admission. |
 
@@ -121,10 +112,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 
 | Rooms (Facilities sq. ft.) | Likely use | Confidence | Why still unmodeled |
 |---|---|---|---|
-| 6125 (327), 6148 (253) | bedroom-candidate | medium | Windowed end/corner room with corridor access in the residential wing. Its structural jogs differ from the simple repeated template, so native boundary, opening and closet review is needed before modeling. |
 | 6126 (81), 6127 (80), 6129 (76), 6130 (67), 6131 (66), 6132 (71), 6133 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster on the upper-floor plans. These are not independent windowed bedroom footprints; check individual fixture and parent-door connections. |
 | 6201 (478), 6202 (653) | common-or-suite | medium | Large open/common-area scale space adjoining the core, unlike the repeated door-window-closet bedrooms. Review the exact lounge, study or other use label and any internal allocation. |
-| 6215 (228), 6217 (294) | bedroom-candidate | high | Windowed corridor room beside the modeled x209/x211/x213 bedroom row; x217 is an end room. Native wall and opening vectors do not yet have a reviewed trace. |
 | 6218 (81), 6219 (80), 6221 (80), 6222 (75), 6223 (69), 6224 (67), 6225 (69) | bathroom-or-support | medium | Repeated small plumbing/service cluster next to side-wing bedrooms. Plan symbols indicate bathroom or utility use, but individual shared versus attached access still needs checking. |
 | 6240 (255) | unknown | low | Distinct end/core room with a bedroom-sized Facilities area but no reviewed independent corridor door, window and closet trace. Inspect the native room outline and use before catalog admission. |
 
@@ -133,7 +122,8 @@ Every remaining Facilities record appears below. Records sharing the same archit
 The five `x147` end bedrooms use a floor-2 native vector selection with exact matching wall and opening paths on floors 3–6. Their traced 216.99 sq. ft. is 1.81% below Facilities 221 sq. ft.; the recorded discrepancy was not fitted away.
 The `x206/x207/x208/x210` additions have native corridor doors, exterior windows and two apparent wardrobes. `x207` traces 248.10 versus 247 Facilities sq. ft. and is wider than `x209`; `x208` traces 221.81 versus 221; `x210` traces 222.47 versus 221, with two small source drafting gaps explicitly bridged. All corresponding floor vectors were checked.
 The `x203` service spaces show a sink/storage arrangement, while `x204` has an appliance bank. Their aligned plan vectors repeat on floors 2–6; they are excluded from the bedroom selector, though exact official use is unverified.
-The first floor has a different calibration and local wall projections. Upper-floor templates did not pass the native vector check for 1136, so 1134/1136/1138/1140 now use two native first-floor source shapes. Their areas differ from Facilities by +0.39% to +0.53%. The remaining probable first-floor bedroom row still needs distinct source traces. The `x125/x148/x215/x217` rooms have windowed residential-wing context but distinct end/corner geometry; the remaining small clusters need fixture and parent-door review.
-The four new first-floor rooms have checked one-set default furniture layouts and mirrored options. A two-set template did not fit. The aisle check now applies its floor-edge allowance in room-local coordinates; full aisle obstruction and furniture collision checks remain in force.
+This pass modeled 16 first-floor bedrooms and the five `x217` bedrooms. The x217 room-crop vectors are identical on floors 2–6 (353 straight segments per floor), so its stepped footprint and window openings repeat. Its lower interior finish is inferred from the drawn outer wall and thickness. First-floor rooms retain their own geometry; 1114 traces 214.73 versus 207 Facilities sq. ft. and warrants source review.
+User review classifies `x125`, `x148` and `x215` as study/common rooms, `1108` as non-bedroom support, and the first-floor 1200 wing as non-bedroom with exact individual uses pending. `1121` and `1123` are confirmed bedrooms but need a reviewed boundary around the 1123A bathroom connection before modeling; none was substituted from an upper floor.
+A complete bed/desk/dresser template did not fit every new compact or windowed room. A checked bed-only starting arrangement now appears where it passes the existing floor, opening, aisle and collision rules; other furniture can be placed manually.
 Of the 6 reviewed attached spaces, 5 are included in modeled parents. 1123A remains linked to unmodeled 1123. The `x123A` bathroom traced-versus-Facilities area discrepancy also remains open.
 No website, browser, screenshot or visual application testing was performed; source overlays and room use still need manual confirmation.

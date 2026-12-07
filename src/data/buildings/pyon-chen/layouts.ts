@@ -144,7 +144,21 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
       if (found) break;
     }
   }
-  if (!layouts.length) layouts.push({ id: "unfurnished", name: "No checked template fits", source, furniture: [], notes: ["No complete furniture set met the conservative template checks; manual placement is needed."] });
+  if (!layouts.length) {
+    const xs = room.walls.flatMap((wall) => [wall.start.x, wall.end.x]);
+    const zs = room.walls.flatMap((wall) => [wall.start.z, wall.end.z]);
+    let checkedBed: FurniturePlacement | undefined;
+    for (let x = Math.min(...xs) + 0.2; x < Math.max(...xs) - 0.2 && !checkedBed; x += 0.15) {
+      for (let z = Math.min(...zs) + 0.2; z < Math.max(...zs) - 0.2 && !checkedBed; z += 0.15) {
+        for (const rotation of [0, 90, 180, 270]) {
+          const candidate = { id: "bed-1", furnitureId: bed, x, z, rotation };
+          if (!validateFurnitureLayout(room, [candidate]).length) { checkedBed = candidate; break; }
+        }
+      }
+    }
+    if (checkedBed) layouts.push({ id: "bed-only", name: "Bed only · illustrative", source, furniture: [checkedBed], notes: ["A complete furniture set did not fit a checked template; place other items manually."] });
+    else layouts.push({ id: "unfurnished", name: "No checked template fits", source, furniture: [], notes: ["No complete furniture set met the conservative template checks; manual placement is needed."] });
+  }
   if (wardrobes >= 2 && !layouts.some((l) => l.id === "two-sets")) layouts[0].notes.push("Two apparent wardrobes suggest two furniture sets, but no checked two-set arrangement fits this traced floor. Room occupancy needs confirmation.");
   layouts.sort((a, b) => Number(b.id === (wardrobes >= 2 ? "two-sets" : "one-set")) - Number(a.id === (wardrobes >= 2 ? "two-sets" : "one-set")));
   return layouts;

@@ -1,10 +1,20 @@
 # UMD Room Planner — Product, Architecture & Implementation Roadmap
 
 > **Purpose:** A living, agent-readable specification for the UMD dorm/apartment room visualizer.
-> **Status:** 208 room candidates with a working browser-based furniture editor. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
-> **Last updated:** 2026-12-06
+> **Status:** 273 plan-screened Pyon-Chen bedrooms in the room catalog, with a working browser-based furniture editor. Treat this document as an implementation guide, **not** proof that any feature exists in the repository.
+> **Last updated:** 2026-12-07
 >
 > **Instructions to coding agents:** Read this document, then inspect the actual codebase before proposing changes. Repo code is the source of truth for current implementation; this file is the source of truth for intended scope and priorities. If they disagree, report the discrepancy instead of silently assuming either is correct.
+
+---
+
+### Confirmed-room coverage pass — 2026-12-07
+
+The catalog retains its previous 252 bedrooms and adds 21: 16 on floor 1 (`1105`, `1107`, `1110`, `1112`, `1114`, `1118`, `1119`, `1135`, `1137`, `1139`, `1141`, `1143`–`1147`) and `x217` on floors 2–6. The repeated `x217` room crop contains the same 353 straight PDF vectors on all five floors; its traced area is 294.90 versus 294 Facilities sq. ft. First-floor offsets and end returns use distinct source traces. `1114` has a 214.73-versus-207-sq.-ft. plan/Facilities difference requiring manual source review; no dimensions were changed to fit the area.
+
+User-reviewed `x125`, `x148` and `x215` are study/common rooms, not bedrooms. `1108` is non-bedroom support, and the first-floor 1200 wing is excluded from the bedroom selector; most exact support subtypes remain unverified. The two confirmed first-floor bedrooms `1121` and `1123` are **not yet modeled**. Their shared wall and the `1123A` bathroom door/boundary differ from the upper-floor shape, and a copied trace would misrepresent the bathroom connection. Their identities remain in the coverage ledger as geometry-pending bedrooms. The catalog is therefore 273, not the 275 requested.
+
+The existing complete-set furniture templates do not fit every new compact or windowed room. A generic, checked bed-only fallback supplies a valid starting arrangement for those rooms while leaving other furniture for manual placement. Existing room dimensions, old traces, templates and saved-layout keys were not changed. The root discovery problem is vector-drawn room labels without an ID-to-space map, followed by a reviewed-native-trace admission gate; broad Facilities use codes and translation-only template reuse compound it. A future hall should map numbered architectural spaces to their doors, windows and fixtures, rank repeated shapes across transforms, and surface confirmed bedrooms without geometry as generation gaps. This pass did not redesign the discovery pipeline. See [coverage details](docs/PYON_CHEN_COVERAGE.md).
 
 ---
 
@@ -267,6 +277,24 @@ The catalog now contains **252 plan-screened bedroom candidates**, up from 223: 
 The missing-room bottleneck was the reviewed inventory/trace admission gate: Facilities records existed for `4207/4208/4210` and equivalent floors, but no review entry or geometry trace reached the catalog. PDF labels are vector outlines, so searchable text cannot supply complete room discovery. The reusable discovery helper now compares aligned source-plan vectors and applies building-specific architectural triage rules from `floor_plans/pyon-chen-discovery-rules.json`; the coverage ledger records a likely use and concrete review reason for every remaining record. Upper-floor thin-line vector sets match exactly, supporting repeated architectural assessments. Nine repeated `x203/x204` sink/appliance service spaces were newly excluded (2204 was already reviewed). **157 Facilities records remain unmodeled**, including 39 bedroom candidates needing distinct source traces, 77 small bathroom/support candidates needing fixture or parent-door review, and 41 common, support or genuinely unknown spaces. See [the coverage audit](docs/PYON_CHEN_COVERAGE.md) for floor-by-floor counts and each room's reason. All room-use assignments remain plan-screened, not official.
 
 The four new first-floor rooms initially failed the illustrative furniture check because the existing rotated-room aisle validation subtracted its 2-inch boundary allowance along world z rather than the room-relative aisle length. The geometry was retained; the allowance now uses room-local coordinates, while furniture obstruction still checks the full aisle. Each new first-floor room has a valid one-set default and mirrored option. A checked two-set arrangement did not fit, so wardrobe count remains an occupancy clue rather than a forced furniture assignment.
+
+### Shared wall cutouts and attached partitions — 2026-12-07
+
+The renderer's floor-touching door outline doubled back on itself when a door filled its short wall segment, producing unreliable triangulation and stray entrance fragments. Full-width windows were similarly represented as holes touching the wall boundary. Door outlines now trace only the remaining wall, and full-width windows use separate solid sill and lintel surfaces. Attached `x123A` bathrooms also drew a second, uncut wall over the main room's bathroom doorway; the shared renderer now omits attached wall runs already represented by the main boundary, including short closet returns. This preserves the main room's solid partition and its actual door cutout without changing traced coordinates, furniture, or saved layouts.
+
+A geometry-only check covered 262 generated room definitions and 3,474 wall segments: all wall loops joined, openings stayed within assigned walls, and triangulated wall area matched the expected solid area after door and window cuts. The five attached bathrooms each had two redundant shared wall runs identified. TypeScript and the production build passed. Camera-facing wall fading is separate from these solid geometry checks; manual visual inspection remains with the user.
+
+The follow-up 4123 image exposed a separate solid-wall gap: the wider three-edge return between the bedroom and attached bathroom was left as thin surfaces, with an open band between the traced faces. The shared partition-fill rule now also turns that shallow return into one full-height solid block. The same geometry pattern occurs in all five `x123` rooms; its fill does not cross either door. This closes the dent without moving floor-plan edges or the bathroom doorway. Visual confirmation remains pending.
+
+### Entrance frames, thresholds, and interior wall thickness — 2026-12-07
+
+Door leaves already had hinge offsets inside their openings, but the cut wall left no visible support between the opening edge and the hinge. Each door now has a hinge-side jamb joining that edge to the pivot, and the leaf sits on the room side of the wall face. The primary entrance gets a floor-slab threshold only across its existing opening and outward wall thickness, closing the exposed floor strip without changing the traced floor polygon or door width. Attached-bathroom doors keep their adjoining bedroom and bathroom floors.
+
+Interior partitions use one illustrative 5-inch visual thickness: closet returns, their solid fills, and main-room walls shared with attached spaces, including the `x123A` doorway walls. The existing exterior wall thickness remains 1.25 inches. Corner extensions use the neighboring visual thickness to meet it, while skipped duplicate attached walls no longer cause an exterior wall to extend past them. Room coordinates, source traces, furniture, collisions, and saved layouts are unchanged. The nominal interior thickness is a visualization choice, not a field measurement. Geometry-only checks covered the generated door openings and both entrance orientations; manual visual review remains pending.
+
+The 4123 closet junction looked open because adaptive camera fading made its connecting interior wall transparent while the solid partition fills stayed opaque. Adaptive fading now applies only to exterior walls; interior walls and fills remain visually continuous. The explicit transparent-wall mode fades both interior walls and fills together. The existing closet entrance, bathroom door, footprint, and wall thicknesses are unchanged.
+
+The later side view showed a second cause: the two full-height closet-side wall sections had no header across the open closet entrance. The shared fill rule now adds a 5-inch-thick wall header from 80 inches above the floor to the ceiling where that paired-return geometry occurs. It joins the wall tops while leaving the closet opening below accessible. The pattern appears in the five modeled `x123` rooms; a geometry check found no overlap with their doors. No traced wall or floor points changed. Manual visual confirmation remains pending.
 
 ### Implementation update — 2026-11-16
 

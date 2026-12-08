@@ -1,0 +1,261 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen3.pdf",
+  "sha256": "68d3a9191e358a56cd29fee11cfc563429a01c764c4e2ce28315b524e575f16e",
+  "page": 1,
+  "drawing": "434_3, plotted 2021-07-14",
+  "roomLabel": "3226",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down; page rotation already applied.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "origin": [
+    192.81,
+    318.93
+  ],
+  "axes": {
+    "x": [
+      0,
+      1
+    ],
+    "z": [
+      -1,
+      0
+    ]
+  },
+  "crop": [
+    144.7,
+    290.5,
+    240.7,
+    348.5
+  ],
+  "boundary": [
+    {
+      "wallId": "exterior",
+      "point": [
+        234.24,
+        294.72
+      ],
+      "thicknessPoints": 3.66
+    },
+    {
+      "wallId": "side-right",
+      "point": [
+        234.24,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-right-inner",
+      "point": [
+        164.82,
+        342.06
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-tip",
+      "point": [
+        164.82,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-right-outer",
+      "point": [
+        163.08,
+        332.88
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "entry-right",
+      "point": [
+        163.08,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        150.36,
+        342.06
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        150.36,
+        294.72
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-left-outer",
+      "point": [
+        163.08,
+        294.72
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-tip",
+      "point": [
+        163.08,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-left-inner",
+      "point": [
+        164.82,
+        303.42
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "side-left",
+      "point": [
+        164.82,
+        294.72
+      ],
+      "thicknessPoints": 3
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors match exactly: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 2.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 1.0 PDF point and target coordinates retained: 10 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. 3226 is across the corridor from the 2136 pattern. Its own finished faces, door and window vectors define a mirrored 47.10-point-width outline; storage height and exact bedroom use remain unverified.",
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "exterior",
+      "span": [
+        [
+          233.7,
+          312.54
+        ],
+        [
+          234.42,
+          324.54
+        ]
+      ],
+      "innerSpan": [
+        [
+          235.26,
+          311.82
+        ],
+        [
+          235.26,
+          324.54
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48,
+      "notes": "Gap between wall returns; inner span is a drawn window symbol, not a verified glass or clear opening dimension. Vertical dimensions are legacy placeholders."
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          150.54,
+          312.42
+        ],
+        [
+          150.54,
+          325.26
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "span": [
+          [
+            163.26,
+            312.42
+          ],
+          [
+            150.54,
+            312.42
+          ]
+        ],
+        "hinge": [
+          150.54,
+          312.42
+        ],
+        "extendsTowardStart": true
+      },
+      "notes": "40-inch wall gap versus approximately 36-inch drawn leaf. Hinge is at smaller displayed y, i.e. model negative x. Height remains a legacy placeholder."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "storage-left",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          163.08,
+          294.72
+        ],
+        [
+          150.36,
+          303.42
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "storage-right",
+      "name": "Apparent storage",
+      "corners": [
+        [
+          163.08,
+          332.88
+        ],
+        [
+          150.36,
+          342.06
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "description": "Upper-floor vector match to 2226 bedroom candidate",
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "derivation": {
+    "template": "floor_plans/pyonchen/traces/pyon-chen-2226.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      0
+    ],
+    "boundarySegmentsMatched": 10,
+    "openingFeatureSegmentsMatched": 4,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 0
+  },
+  "reportedArea": {
+    "squareFeet": 219,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

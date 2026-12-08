@@ -1,0 +1,313 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1134",
+  "description": "First-floor side-wing bedroom candidate with native walls, corridor entry, exterior window and apparent wardrobes",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    965,
+    295,
+    1060,
+    350
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    {
+      "path": 7918,
+      "items": [
+        0
+      ],
+      "id": "path-6512"
+    },
+    {
+      "path": 7936,
+      "items": [
+        0
+      ],
+      "id": "path-6514"
+    },
+    {
+      "path": 14063,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14111"
+    },
+    {
+      "path": 14065,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14113"
+    },
+    {
+      "path": 14067,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14115"
+    },
+    {
+      "path": 10986,
+      "items": [
+        0
+      ],
+      "id": "path-11090"
+    },
+    {
+      "path": 10980,
+      "items": [
+        0
+      ],
+      "id": "path-11082"
+    },
+    {
+      "path": 12295,
+      "items": [
+        0
+      ],
+      "id": "path-13673"
+    },
+    {
+      "path": 12301,
+      "items": [
+        0
+      ],
+      "id": "path-13679"
+    },
+    {
+      "path": 7410,
+      "items": [
+        0
+      ],
+      "id": "path-7168"
+    },
+    {
+      "path": 7412,
+      "items": [
+        0
+      ],
+      "id": "path-7170"
+    },
+    {
+      "path": 14075,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14123"
+    },
+    {
+      "path": 14077,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14125"
+    },
+    {
+      "path": 14079,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-14127"
+    },
+    {
+      "path": 8456,
+      "items": [
+        0
+      ],
+      "id": "path-8442"
+    },
+    {
+      "path": 8460,
+      "items": [
+        0
+      ],
+      "id": "path-8446"
+    },
+    {
+      "path": 11022,
+      "items": [
+        0
+      ],
+      "id": "path-11134"
+    },
+    {
+      "path": 11016,
+      "items": [
+        0
+      ],
+      "id": "path-11128"
+    }
+  ],
+  "boundaryBridges": [
+    {
+      "id": "entry",
+      "span": [
+        [
+          1052.34,
+          316.5
+        ],
+        [
+          1052.34,
+          329.82
+        ]
+      ]
+    },
+    {
+      "id": "window",
+      "span": [
+        [
+          973.2,
+          316.5
+        ],
+        [
+          973.2,
+          328.5
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "bottomInches": 0,
+      "heightInches": 80,
+      "span": [
+        [
+          1052.34,
+          316.5
+        ],
+        [
+          1052.34,
+          329.82
+        ]
+      ],
+      "leaf": {
+        "hinge": [
+          1052.16,
+          317.16
+        ],
+        "span": [
+          [
+            1040.16,
+            317.16
+          ],
+          [
+            1052.16,
+            317.16
+          ]
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "bottomInches": 34,
+      "heightInches": 48,
+      "span": [
+        [
+          973.2,
+          316.5
+        ],
+        [
+          973.2,
+          328.5
+        ]
+      ],
+      "innerSpan": [
+        [
+          972.66,
+          317.16
+        ],
+        [
+          972.66,
+          327.84
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-top",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          299.94
+        ],
+        [
+          1050.6,
+          308.58
+        ]
+      ],
+      "front": "x-"
+    },
+    {
+      "id": "wardrobe-bottom",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          336.36
+        ],
+        [
+          1052.34,
+          345.06
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors checked within 0.5 PDF point and target coordinates retained: 18 selected boundary segments, opening jamb endpoints and 6 leaf/window segments. Room label/use still require separate review. Native first-floor finished wall faces, door, window, column returns and apparent wardrobe recesses for room 1134. Distinct top/bottom wall structure from 1136.",
+  "limitations": "Ceiling, sill, opening heights, storage use and furniture assignment remain unverified.",
+  "derivation": {
+    "template": "floor_plans/pyonchen/traces/pyon-chen-1138.json",
+    "sourceSha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+    "translationPdfPoints": [
+      0,
+      -96
+    ],
+    "boundarySegmentsMatched": 18,
+    "openingFeatureSegmentsMatched": 6,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 0.5
+  },
+  "reportedArea": {
+    "squareFeet": 220,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

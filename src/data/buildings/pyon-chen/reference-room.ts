@@ -1,8 +1,7 @@
-import type { Room, SourceInfo } from "../../room";
+import type { Room, SourceInfo, PlanGeometry } from "../../room";
 import { inches } from "../../units";
-import { geometry } from "../../generated/pyon-chen-2136";
 
-const planReference = "floor_plans/pyonchen2.pdf, page 1, drawing 434_2, room 2136";
+const planReference = "floor_plans/pyonchen/pyonchen2.pdf, page 1, drawing 434_2, room 2136";
 const planSource: SourceInfo = {
   status: "estimated",
   reference: planReference,
@@ -18,7 +17,7 @@ const storageSource: SourceInfo = {
   description: "Two apparent storage/wardrobe footprints traced near the entrance. Purpose, usable dimensions, and height need confirmation; only floor footprints are shown.",
 };
 
-export const pyonChenReferenceRoom: Room = {
+export function pyonChenReferenceRoom(geometry: PlanGeometry): Room { return {
   id: "pyon-chen-2136-outline",
   buildingId: "pyon-chen",
   floor: "2",
@@ -40,4 +39,4 @@ export const pyonChenReferenceRoom: Room = {
     source: { status: "placeholder", description: "Illustrative layouts are attached separately by the room catalog; no official arrangement is known." },
     furniture: [],
   },
-};
+}; }

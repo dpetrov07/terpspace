@@ -10,6 +10,7 @@ export function RoomEditor() {
   const { room, layout, layouts, placements, selected, message, dirty, invalid, active, availableFurniture, selectedAddId,
     showFurniture, setShowFurniture, setAddId, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, move, rotate, cancelPlacement, addFurniture, removeFurniture, save, reset } = useRoomEditor();
+  if (!room) return <main className="editor-shell">Loading room…</main>;
   const hall = residenceHalls.find((candidate) => candidate.id === room.buildingId)!;
   return (
     <main className="editor-shell">
@@ -51,7 +52,7 @@ export function RoomEditor() {
           <div className="editor-divider" />
           <details className="editor-add">
             <summary><span aria-hidden="true">＋</span> Add Furniture <span className="summary-chevron" aria-hidden="true">⌄</span></summary>
-            <div className="editor-add-body"><label className="visually-hidden" htmlFor="add-furniture">Furniture type</label><select id="add-furniture" value={selectedAddId} disabled={Boolean(invalid)} onChange={(event) => setAddId(event.target.value as FurnitureId)}>{availableFurniture.map((id) => <option key={id} value={id}>{furniture[id].name}</option>)}</select><button type="button" onClick={addFurniture} disabled={Boolean(invalid)}>Add to room</button></div>
+            <div className="editor-add-body"><label className="visually-hidden" htmlFor="add-furniture">Furniture type</label><select id="add-furniture" value={selectedAddId ?? ""} disabled={Boolean(invalid) || !availableFurniture.length} onChange={(event) => setAddId(event.target.value as FurnitureId)}>{availableFurniture.map((id) => <option key={id} value={id}>{furniture[id].name}</option>)}</select><button type="button" onClick={addFurniture} disabled={Boolean(invalid) || !availableFurniture.length}>Add to room</button></div>
           </details>
           <div className="editor-divider" />
           <button className="editor-remove" type="button" onClick={removeFurniture} disabled={!active || Boolean(invalid)}><span aria-hidden="true">♜</span> Remove Item</button>

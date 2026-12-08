@@ -1,15 +1,12 @@
-import type { Room, SourceInfo } from "../../room";
+import type { Room, SourceInfo, PlanGeometry } from "../../room";
 import { inches } from "../../units";
 import { pyonChenReferenceRoom } from "./reference-room";
-import { roomCatalog } from "../../generated/room-catalog";
-import { createIllustrativeLayouts, type FurnitureLayout } from "./layouts";
-import { normalizeRoomGeometry } from "../../normalize-room-geometry";
 
-function fromCatalog(entry: typeof roomCatalog[number]): Room {
+export function fromPyonChenCatalog(entry: { geometry: PlanGeometry; notes: any }): Room {
   const { geometry, notes: trace } = entry;
   const plan = { pdf: trace.pdf, roomNumber: trace.roomLabel };
-  if (trace.roomLabel === "2136" && trace.pdf === "floor_plans/pyonchen2.pdf") {
-    return { ...pyonChenReferenceRoom, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
+  if (trace.roomLabel === "2136" && trace.pdf === "floor_plans/pyonchen/pyonchen2.pdf") {
+    return { ...pyonChenReferenceRoom(geometry), description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
       intendedOccupancy: "intendedOccupancy" in trace ? trace.intendedOccupancy as 1 | 2 : undefined };
   }
   const planSource: SourceInfo = {
@@ -41,10 +38,3 @@ function fromCatalog(entry: typeof roomCatalog[number]): Room {
     } : undefined,
   };
 }
-
-export const layoutsByRoom: Record<string, FurnitureLayout[]> = {};
-export const rooms: Room[] = roomCatalog.map(fromCatalog).map(normalizeRoomGeometry).map((room) => {
-  const layouts = createIllustrativeLayouts(room);
-  layoutsByRoom[room.id] = layouts;
-  return { ...room, defaultLayout: { source: layouts[0].source, furniture: layouts[0].furniture } };
-});

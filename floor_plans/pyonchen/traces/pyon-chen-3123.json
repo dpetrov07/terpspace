@@ -1,0 +1,421 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen3.pdf",
+  "sha256": "68d3a9191e358a56cd29fee11cfc563429a01c764c4e2ce28315b524e575f16e",
+  "page": 1,
+  "drawing": "434_3, plotted 2021-07-14",
+  "roomLabel": "3123",
+  "description": "Windowed bedroom candidate with attached bathroom 3123A",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    1046,
+    68,
+    1125,
+    165
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    {
+      "path": 6462,
+      "items": [
+        0
+      ],
+      "id": "path-6900"
+    },
+    {
+      "path": 6470,
+      "items": [
+        0
+      ],
+      "id": "path-6908"
+    },
+    {
+      "path": 11378,
+      "items": [
+        0
+      ],
+      "id": "path-11816"
+    },
+    {
+      "path": 6843,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-7281"
+    },
+    {
+      "path": 9159,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9597"
+    },
+    {
+      "path": 9157,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9595"
+    },
+    {
+      "path": 6851,
+      "kind": "interior",
+      "items": [
+        0
+      ],
+      "id": "path-7289"
+    },
+    {
+      "path": 9167,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9605"
+    },
+    {
+      "path": 9169,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9607"
+    },
+    {
+      "path": 9165,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-9603"
+    },
+    {
+      "path": 11926,
+      "kind": "interior",
+      "items": [
+        0
+      ],
+      "id": "path-12364"
+    },
+    {
+      "path": 11932,
+      "kind": "interior",
+      "items": [
+        0
+      ],
+      "id": "path-12370"
+    },
+    {
+      "path": 4601,
+      "items": [
+        0
+      ],
+      "id": "path-5039"
+    },
+    {
+      "path": 4605,
+      "items": [
+        0
+      ],
+      "id": "path-5043"
+    },
+    {
+      "path": 6550,
+      "items": [
+        0
+      ],
+      "id": "path-6988"
+    }
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ]
+    },
+    {
+      "id": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ],
+      "kind": "interior"
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          1068.24,
+          75.78
+        ],
+        [
+          1080.96,
+          75.78
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          1051.08,
+          159.6
+        ],
+        [
+          1065.18,
+          159.6
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          1051.8,
+          159.42
+        ],
+        "span": [
+          [
+            1051.8,
+            146.7
+          ],
+          [
+            1051.8,
+            159.42
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bathroom-door",
+      "kind": "door",
+      "wallId": "bathroom-door",
+      "span": [
+        [
+          1076.58,
+          144.06
+        ],
+        [
+          1076.58,
+          158.16
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          1078.92,
+          156.84
+        ],
+        "openAngleDegrees": -90,
+        "span": [
+          [
+            1078.92,
+            156.84
+          ],
+          [
+            1091.58,
+            156.84
+          ]
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1067.4,
+          116.34
+        ],
+        [
+          1076.58,
+          130.38
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
+  "attachedSpaces": [
+    {
+      "roomNumber": "3123A",
+      "kind": "bathroom",
+      "vectorPaths": [
+        6845,
+        6568,
+        6570,
+        4599,
+        11926,
+        18102,
+        9111,
+        12126,
+        1586,
+        1588
+      ],
+      "boundary": [
+        {
+          "wallId": "3123A-top",
+          "point": [
+            1076.58,
+            116.1
+          ]
+        },
+        {
+          "wallId": "3123A-right",
+          "point": [
+            1118.22,
+            116.1
+          ]
+        },
+        {
+          "wallId": "3123A-bottom",
+          "point": [
+            1118.22,
+            159.6
+          ]
+        },
+        {
+          "wallId": "3123A-shared",
+          "point": [
+            1076.58,
+            159.6
+          ],
+          "kind": "allocation"
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "3123A-vanity",
+          "name": "Sink / vanity symbol",
+          "kind": "sink",
+          "corners": [
+            [
+              1079.4,
+              124.5
+            ],
+            [
+              1092.48,
+              138.12
+            ]
+          ]
+        },
+        {
+          "id": "3123A-shower",
+          "name": "Shower enclosure symbol",
+          "kind": "shower",
+          "corners": [
+            [
+              1102.62,
+              121.68
+            ],
+            [
+              1115.76,
+              134.46
+            ]
+          ]
+        },
+        {
+          "id": "3123A-toilet",
+          "name": "Toilet symbol",
+          "kind": "toilet",
+          "corners": [
+            [
+              1109.4,
+              148.98
+            ],
+            [
+              1118.22,
+              156.06
+            ]
+          ]
+        }
+      ],
+      "boundaryNotes": "Bathroom 3123A has a drawn door from 2123. Top, right and bottom finished faces follow drawing 434_3 vectors 7283, 7006/7008 and 5037; short corner/door closures are explicit. The shared wall and door are already in 2123. Fixture rectangles bound plan symbols, not measured equipment sizes or heights.",
+      "reportedArea": {
+        "squareFeet": 78,
+        "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+        "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+        "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+      }
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors match exactly: 15 selected boundary segments, opening jamb endpoints and 3 leaf/window segments. Room label/use still require separate review. Main room 3123 and its separately numbered bathroom 3123A are distinct area records. The bathroom door connects them; the bathroom is rendered as an attached space with sink, shower and toilet symbols. The wardrobe recess remains part of the main-room floor; no occupancy or accessibility subtype is asserted. Door hinges are projected onto the selected wall plane.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "derivation": {
+    "template": "floor_plans/pyonchen/traces/pyon-chen-2123.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      0
+    ],
+    "boundarySegmentsMatched": 15,
+    "openingFeatureSegmentsMatched": 3,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 0
+  },
+  "reportedArea": {
+    "squareFeet": 214,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

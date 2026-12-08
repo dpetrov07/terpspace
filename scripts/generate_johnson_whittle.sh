@@ -1,9 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ "${1:-}" == "--if-missing" && -f src/data/generated/johnson-whittle-room-catalog.ts ]]; then
-  exit 0
-fi
 venv=/tmp/umd-pdf-venv
 if [[ ! -x "$venv/bin/python" ]]; then
   python3 -m venv "$venv"

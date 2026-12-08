@@ -5,13 +5,14 @@ import csv
 import html
 import json
 import math
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 from room_template import derive, read_source
 from geometry_templates import centered_opening, template_groups, transformed_template_groups, transformed_geometry
 
-INVENTORY = Path('floor_plans/room_inventory.json')
-FACILITIES_AREAS = Path('floor_plans/pyon-chen-facilities-areas.json')
+INVENTORY = Path('floor_plans/pyonchen/room_inventory.json')
+FACILITIES_AREAS = Path('floor_plans/pyonchen/pyon-chen-facilities-areas.json')
 BLOCKERS = {'kitchen', 'counters-and-sink', 'lounge', 'laundry', 'trash', 'bathroom', 'mechanical', 'specialized-fixtures'}
 PREFERRED_TEMPLATES = ('2136', '2103', '2104')
 GEOMETRY_PREFIX = 'pyon-chen'
@@ -219,7 +220,9 @@ def main():
         cards.append(f'<article><h2>{html.escape(text)}</h2><img src="{row["room"]}.png" alt="Source overlay for {row["room"]}"><p>{html.escape(" ".join(row["roomUse"]["evidence"]))}</p></article>')
     if not args.no_preview:
         (review_dir / 'index.html').write_text('<!doctype html><meta charset="utf-8"><title>Bedroom geometry review</title><style>body{font:15px system-ui;max-width:1100px;margin:30px auto}img{max-width:100%;max-height:700px}article{border-top:1px solid #aaa;padding:20px 0}</style><h1>Source geometry review</h1><p>Green: boundary. Orange: door span. Blue: window span. Gray dashed: allocation edge. These crops are local review artifacts. Area agreement does not establish room use.</p>' + ''.join(cards))
-    write_index(inventory)
+    if args.command == "build":
+        write_index(inventory)
+        subprocess.run(['node', 'scripts/publish_room_catalog.cjs', GEOMETRY_PREFIX, '--clean-intermediates'], check=True)
     print(f'{"Report" if args.no_preview else "Review"}: {review_dir / ("report.json" if args.no_preview else "index.html")}')
 
 

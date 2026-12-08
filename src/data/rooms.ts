@@ -1,11 +1,45 @@
-import { rooms as pyonChenRooms, layoutsByRoom as pyonChenLayouts } from "./buildings/pyon-chen/rooms";
-import { rooms as johnsonWhittleRooms, layoutsByRoom as johnsonWhittleLayouts } from "./buildings/johnson-whittle/rooms";
+import index from "../../public/room-data/index.json";
+import type { Room } from "./room";
+import { createIllustrativeLayouts, type FurnitureLayout } from "./buildings/pyon-chen/layouts";
+import { fromPyonChenCatalog } from "./buildings/pyon-chen/rooms";
+import { fromGeneratedCatalog } from "./buildings/johnson-whittle/rooms";
+import { normalizeRoomGeometry } from "./normalize-room-geometry";
 
-export const residenceHalls = [
-  { id: "pyon-chen", name: "Pyon-Chen Hall", rooms: pyonChenRooms,
-    featuredRoomId: pyonChenRooms.find((room) => room.plan?.roomNumber === "4136")?.id ?? pyonChenRooms[0].id },
-  { id: "johnson-whittle", name: "Johnson-Whittle Hall", rooms: johnsonWhittleRooms,
-    featuredRoomId: johnsonWhittleRooms.find((room) => room.plan?.roomNumber === "2235")?.id ?? johnsonWhittleRooms[0].id },
-];
-export const rooms = residenceHalls.flatMap((hall) => hall.rooms);
-export const layoutsByRoom = { ...pyonChenLayouts, ...johnsonWhittleLayouts };
+export const residenceHalls = index.buildings;
+export const roomIndex = residenceHalls.flatMap((hall) => hall.rooms);
+type Catalog = { families: Record<string, any>; rooms: Array<{ id: string; family: string; openings: any[]; reportedArea?: any; notes: any }> };
+const catalogs = new Map<string, Promise<Catalog>>();
+const resolved = new Map<string, { room: Room; layouts: FurnitureLayout[] }>();
+
+export async function loadRoom(roomId: string) {
+  const item = roomIndex.find((candidate) => candidate.id === roomId);
+  if (!item) throw new Error(`Unknown room: ${roomId}`);
+  const hall = residenceHalls.find((hall) => hall.rooms.some((candidate) => candidate.id === roomId))!;
+  const buildingId = hall.id;
+  let catalog = catalogs.get(buildingId);
+  if (!catalog) {
+    catalog = fetch(`/room-data/${buildingId}.json`).then((response) => {
+      if (!response.ok) throw new Error(`Could not load ${buildingId} rooms`);
+      return response.json() as Promise<Catalog>;
+    });
+    catalogs.set(buildingId, catalog);
+  }
+  if (resolved.has(roomId)) return resolved.get(roomId)!;
+  const data = await catalog;
+  const entry = data.rooms.find((room) => room.id === roomId)!;
+  const geometry = { ...data.families[entry.family], openings: entry.openings, reportedArea: entry.reportedArea };
+  const room = normalizeRoomGeometry(buildingId === "pyon-chen"
+    ? fromPyonChenCatalog({ geometry, notes: entry.notes })
+    : fromGeneratedCatalog({ geometry, notes: entry.notes }, buildingId, hall.name));
+  const illustrative = buildingId === "johnson-whittle" ? { ...room, buildingId: "pyon-chen" } : room;
+  const requestedSets: 1 | 2 = (room.reportedArea?.squareFeet ?? 0) >= 190 ? 2 : 1;
+  const fitted = buildingId === "pyon-chen" ? createIllustrativeLayouts(room)
+    : buildingId === "johnson-whittle" ? createIllustrativeLayouts(illustrative, requestedSets) : [];
+  const options = fitted.length || buildingId !== "johnson-whittle" ? fitted : createIllustrativeLayouts(illustrative, 1);
+  const layouts = buildingId === "johnson-whittle" ? options.map((layout) => ({ ...layout,
+    furniture: layout.furniture.map((item) => ({ ...item, furnitureId: item.furnitureId.replace("pyon-chen-", "johnson-whittle-") as typeof item.furnitureId })) }))
+    : buildingId === "pyon-chen" ? options : [{ id: "empty", name: "Unfurnished", source: room.defaultLayout.source, furniture: [], notes: [] }];
+  const result = { room: { ...room, defaultLayout: layouts[0] ? { source: layouts[0].source, furniture: layouts[0].furniture } : room.defaultLayout }, layouts };
+  resolved.set(roomId, result);
+  return result;
+}

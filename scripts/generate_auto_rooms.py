@@ -4,6 +4,7 @@ import argparse
 import contextlib
 import io
 import json
+import subprocess
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -116,6 +117,7 @@ def main():
                                  'possibleBedroomsWithoutEnclosure': possible_bedrooms,
                                  'facilitiesWithoutEnclosure': missing,
                                  'families': {seed: sorted(members) for seed, members in groups}}, indent=2) + '\n')
+    subprocess.run(['node', 'scripts/publish_room_catalog.cjs', building, '--clean-intermediates'], check=True)
     print(f'{len(models)} rooms on floors {", ".join(args.floors)}, {len(groups)} shared families, {len(rejected)} closed-room rejections; {queue}')
 
 

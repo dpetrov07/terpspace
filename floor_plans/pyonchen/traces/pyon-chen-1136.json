@@ -1,0 +1,205 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1136",
+  "description": "First-floor side-wing bedroom candidate with column returns and two wardrobes",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    965,
+    342,
+    1060,
+    399
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    7406,
+    7408,
+    {
+      "path": 14087,
+      "heightUnknown": true
+    },
+    {
+      "path": 14089,
+      "heightUnknown": true
+    },
+    {
+      "path": 14091,
+      "heightUnknown": true
+    },
+    12303,
+    12311,
+    11072,
+    11088,
+    6516,
+    6518,
+    {
+      "path": 14099,
+      "heightUnknown": true
+    },
+    {
+      "path": 14101,
+      "heightUnknown": true
+    },
+    {
+      "path": 14103,
+      "heightUnknown": true
+    },
+    11130,
+    11120,
+    8450,
+    8454
+  ],
+  "boundaryBridges": [
+    {
+      "id": "entry",
+      "span": [
+        [
+          1052.34,
+          364.5
+        ],
+        [
+          1052.34,
+          377.82
+        ]
+      ]
+    },
+    {
+      "id": "window",
+      "span": [
+        [
+          973.2,
+          364.5
+        ],
+        [
+          973.2,
+          376.5
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "bottomInches": 0,
+      "heightInches": 80,
+      "span": [
+        [
+          1052.34,
+          364.5
+        ],
+        [
+          1052.34,
+          377.82
+        ]
+      ],
+      "leaf": {
+        "hinge": [
+          1052.16,
+          365.16
+        ],
+        "span": [
+          [
+            1040.16,
+            365.16
+          ],
+          [
+            1052.16,
+            365.16
+          ]
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "bottomInches": 34,
+      "heightInches": 48,
+      "span": [
+        [
+          973.2,
+          364.5
+        ],
+        [
+          973.2,
+          376.5
+        ]
+      ],
+      "innerSpan": [
+        [
+          972.66,
+          365.16
+        ],
+        [
+          972.66,
+          375.78
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-top",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          347.88
+        ],
+        [
+          1052.34,
+          356.58
+        ]
+      ],
+      "front": "x-"
+    },
+    {
+      "id": "wardrobe-bottom",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          1038.72,
+          384.36
+        ],
+        [
+          1050.6,
+          393.06
+        ]
+      ],
+      "front": "x-"
+    }
+  ],
+  "boundaryNotes": "Native first-floor finished wall faces, corridor door, exterior window, column returns and two wardrobe recesses for the space labeled 1136. No upper-floor geometry was copied.",
+  "limitations": "Ceiling, sill, opening heights, storage use and furniture assignment remain unverified.",
+  "reportedArea": {
+    "squareFeet": 220,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

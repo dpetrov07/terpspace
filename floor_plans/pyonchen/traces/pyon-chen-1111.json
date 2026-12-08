@@ -1,0 +1,154 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1111",
+  "description": "Compact bedroom candidate with closet notch",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    818,
+    109,
+    873,
+    177
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    7568,
+    9170,
+    9174,
+    7538,
+    {
+      "path": 10292,
+      "heightUnknown": true
+    },
+    {
+      "path": 10294,
+      "heightUnknown": true
+    },
+    {
+      "path": 10296,
+      "heightUnknown": true
+    },
+    7540,
+    13557,
+    13565
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          838.44,
+          114.9
+        ],
+        [
+          850.44,
+          114.9
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          839.16,
+          172.74
+        ],
+        [
+          852.48,
+          172.74
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          838.44,
+          114.9
+        ],
+        [
+          850.44,
+          114.9
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          839.16,
+          172.74
+        ],
+        [
+          852.48,
+          172.74
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "spanPath": 20272,
+        "hinge": [
+          851.22,
+          172.56
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          856.38,
+          159.12
+        ],
+        [
+          865.02,
+          172.74
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "boundaryNotes": "Enclosed room in the first-floor residential wing. One ordinary closet partition; no specialized service fixtures inside the outline. Published area is a cross-check, not evidence of bedroom use by itself.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "reportedArea": {
+    "squareFeet": 147,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

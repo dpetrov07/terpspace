@@ -1,0 +1,282 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen6.pdf",
+  "sha256": "293f47fcc396bfe882dd99ea4242dab2ba4731e0c3ee84afdc61f27237ad35f6",
+  "page": 1,
+  "drawing": "434_6, plotted 2021-07-14",
+  "roomLabel": "6114",
+  "description": "Plan-screened corridor bedroom candidate with two wardrobe recesses",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    878.62,
+    181,
+    935.72,
+    276
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    {
+      "path": 6095,
+      "items": [
+        0
+      ],
+      "id": "path-6535"
+    },
+    {
+      "path": 6103,
+      "items": [
+        0
+      ],
+      "id": "path-6543"
+    },
+    {
+      "path": 6063,
+      "items": [
+        0
+      ],
+      "id": "path-6503"
+    },
+    {
+      "path": 10444,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10884"
+    },
+    {
+      "path": 10442,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10882"
+    },
+    {
+      "path": 10440,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10880"
+    },
+    {
+      "path": 6061,
+      "items": [
+        0
+      ],
+      "id": "path-6501"
+    },
+    {
+      "path": 11780,
+      "items": [
+        0
+      ],
+      "id": "path-12220"
+    },
+    {
+      "path": 5837,
+      "items": [
+        0
+      ],
+      "id": "path-6277"
+    },
+    {
+      "path": 5761,
+      "items": [
+        0
+      ],
+      "id": "path-6201"
+    },
+    {
+      "path": 10432,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10872"
+    },
+    {
+      "path": 10430,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10870"
+    },
+    {
+      "path": 10428,
+      "heightUnknown": true,
+      "items": [
+        0
+      ],
+      "id": "path-10868"
+    },
+    {
+      "path": 5759,
+      "items": [
+        0
+      ],
+      "id": "path-6199"
+    },
+    {
+      "path": 12138,
+      "items": [
+        0
+      ],
+      "id": "path-12578"
+    }
+  ],
+  "boundaryBridges": [
+    {
+      "id": "window",
+      "span": [
+        [
+          900.42,
+          270.6
+        ],
+        [
+          913.14,
+          270.6
+        ]
+      ]
+    },
+    {
+      "id": "entry",
+      "span": [
+        [
+          899.76,
+          186.78
+        ],
+        [
+          913.86,
+          186.78
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          900.42,
+          270.6
+        ],
+        [
+          913.14,
+          270.6
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          899.76,
+          186.78
+        ],
+        [
+          913.86,
+          186.78
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "span": [
+          [
+            913.14,
+            199.62
+          ],
+          [
+            913.14,
+            186.96
+          ]
+        ],
+        "hinge": [
+          913.14,
+          186.96
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          883.62,
+          186.78
+        ],
+        [
+          892.08,
+          201.18
+        ]
+      ],
+      "front": "z+"
+    },
+    {
+      "id": "wardrobe-2",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          921.54,
+          186.78
+        ],
+        [
+          930.72,
+          201.18
+        ]
+      ],
+      "front": "z+"
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors checked within 1 PDF point and target coordinates retained: 15 selected boundary segments, opening jamb endpoints and 2 leaf/window segments. Room label/use still require separate review. Native finished-face vectors enclose labeled 6114, with corridor door, exterior window and two apparent wardrobe recesses.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "derivation": {
+    "template": "floor_plans/pyonchen/traces/pyon-chen-2114.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      0
+    ],
+    "boundarySegmentsMatched": 15,
+    "openingFeatureSegmentsMatched": 2,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 1
+  },
+  "reportedArea": {
+    "squareFeet": 221,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

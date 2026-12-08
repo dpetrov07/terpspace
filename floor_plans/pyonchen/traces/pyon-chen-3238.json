@@ -1,0 +1,211 @@
+{
+  "pdf": "floor_plans/pyonchen/pyonchen3.pdf",
+  "sha256": "68d3a9191e358a56cd29fee11cfc563429a01c764c4e2ce28315b524e575f16e",
+  "page": 1,
+  "drawing": "434_3, plotted 2021-07-14",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down; page rotation already applied.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      0,
+      1
+    ],
+    "z": [
+      1,
+      0
+    ]
+  },
+  "roomLabel": "3238",
+  "description": "Plan-vector bedroom candidate with drawn entry, exterior window and apparent wardrobe recess",
+  "crop": [
+    142,
+    537.92,
+    220,
+    593.92
+  ],
+  "origin": [
+    180.99,
+    566.01
+  ],
+  "boundary": [
+    {
+      "wallId": "entry",
+      "point": [
+        150.36,
+        544.38
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "side-right",
+      "point": [
+        150.36,
+        587.64
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "exterior",
+      "point": [
+        211.62,
+        587.64
+      ],
+      "thicknessPoints": 3.66
+    },
+    {
+      "wallId": "side-left",
+      "point": [
+        211.62,
+        544.38
+      ],
+      "thicknessPoints": 3
+    },
+    {
+      "wallId": "storage-inner",
+      "point": [
+        164.82,
+        544.38
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-tip",
+      "point": [
+        164.82,
+        553.2
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "storage-outer",
+      "point": [
+        163.08,
+        553.2
+      ],
+      "thicknessPoints": 1.74,
+      "heightUnknown": true
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        163.08,
+        544.38
+      ],
+      "thicknessPoints": 3
+    }
+  ],
+  "boundaryNotes": "Target PDF vectors match exactly: 6 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Target PDF vectors checked within 3 PDF point and target coordinates retained: 6 selected boundary segments, opening jamb endpoints and 4 leaf/window segments. Room label/use still require separate review. Room 3238 native finished-face vectors on drawing 434_2: enclosed opposite-wing space with one entry, exterior window and apparent wardrobe recess. Use and cabinet construction unconfirmed.",
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "exterior",
+      "span": [
+        [
+          211.62,
+          559.5
+        ],
+        [
+          211.62,
+          572.16
+        ]
+      ],
+      "innerSpan": [
+        [
+          212.16,
+          560.16
+        ],
+        [
+          212.16,
+          571.5
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48,
+      "notes": "Window jamb and inner symbol from native vectors; heights remain visualization placeholders."
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          150.54,
+          560.1
+        ],
+        [
+          150.36,
+          572.88
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "span": [
+          [
+            163.26,
+            560.1
+          ],
+          [
+            150.54,
+            560.1
+          ]
+        ],
+        "hinge": [
+          150.54,
+          560.1
+        ],
+        "extendsTowardStart": true
+      },
+      "notes": "Door jamb and leaf from native vectors; height remains a visualization placeholder."
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-1",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          163.08,
+          544.38
+        ],
+        [
+          150.36,
+          553.2
+        ]
+      ],
+      "front": "z-"
+    }
+  ],
+  "limitations": "Scale-derived plan geometry; ceiling, opening heights, sill and furniture assignment remain unverified. Height defaults are visualization placeholders.",
+  "derivation": {
+    "template": "floor_plans/pyonchen/traces/pyon-chen-2238.json",
+    "sourceSha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+    "translationPdfPoints": [
+      0,
+      0
+    ],
+    "boundarySegmentsMatched": 6,
+    "openingFeatureSegmentsMatched": 4,
+    "reviewedOpeningOverrides": [],
+    "vectorTolerancePdfPoints": 0
+  },
+  "reportedArea": {
+    "squareFeet": 145,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyonchen/pyon-chen-facilities-areas.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

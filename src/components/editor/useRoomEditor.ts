@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
-import { layoutsByRoom, rooms } from "@/data/rooms";
+import { loadRoom, roomIndex } from "@/data/rooms";
+import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
 import { canPlaceFurniture } from "@/lib/furniture-placement";
@@ -25,13 +26,13 @@ function readSaved(room: Room) {
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&
       furniture[item.furnitureId].category !== "mattress" && furniture[item.furnitureId].buildingId === room.buildingId && Number.isFinite(item.x) && Number.isFinite(item.z) &&
       Number.isInteger(item.rotation) && item.rotation >= 0 && item.rotation < 360 && item.rotation % 90 === 0)) return null;
-    if (!items.every((item) => canPlaceFurniture(room, items, item))) return null;
+    if (!items.every((item) => canPlaceFurniture(room!, items, item))) return null;
     return { layoutId: saved.layoutId, furniture: items };
   } catch { return null; }
 }
 
 export function useRoomEditor() {
-  const [roomId, setRoomId] = useState(rooms[0].id);
+  const [roomId, setRoomId] = useState(roomIndex[0].id);
   const [showFurniture, setShowFurniture] = useState(true);
   const [layoutId, setLayoutId] = useState<string | null>(null);
   const [addId, setAddId] = useState<FurnitureId>("pyon-chen-desk");
@@ -39,31 +40,32 @@ export function useRoomEditor() {
   const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
   const [edit, setEdit] = useState<Edit | null>(null);
-  const definition = rooms.find((candidate) => candidate.id === roomId)!;
-  const layouts = layoutsByRoom[roomId];
+  const [loaded, setLoaded] = useState<{ room: Room; layouts: FurnitureLayout[] } | null>(null);
+  const definition = loaded?.room.id === roomId ? loaded.room : undefined;
+  const layouts = loaded?.layouts ?? [];
   const layout = layouts.find((candidate) => candidate.id === layoutId) ?? layouts[0];
-  const placements = edit?.roomId === roomId ? edit.furniture : layout.furniture;
+  const placements = edit?.roomId === roomId ? edit.furniture : layout?.furniture ?? [];
   const selected = edit?.roomId === roomId ? edit.selected : placements[0]?.id ?? null;
   const message = edit?.roomId === roomId ? edit.message : "";
   const dirty = edit?.roomId === roomId && edit.dirty;
   const invalid = edit?.roomId === roomId ? edit.invalid : undefined;
-  const room = { ...definition, defaultLayout: { source: layout.source, furniture: placements } };
-  const bounds = roomBounds(room);
+  const room = definition ? { ...definition, defaultLayout: { source: layout.source, furniture: placements } } : null;
+  const bounds = room ? roomBounds(room) : { centerX: 0, centerZ: 0, width: 0, depth: 0 };
   const active = placements.find((item) => item.id === selected);
-  const availableFurniture = (Object.keys(furniture) as FurnitureId[]).filter((id) => furniture[id].buildingId === room.buildingId && furniture[id].category !== "mattress");
+  const availableFurniture = (Object.keys(furniture) as FurnitureId[]).filter((id) => furniture[id].buildingId === room?.buildingId && furniture[id].category !== "mattress");
   const selectedAddId = availableFurniture.includes(addId) ? addId : availableFurniture[0];
 
   useEffect(() => {
     const requested = new URLSearchParams(window.location.search).get("room");
-    if (requested && rooms.some((candidate) => candidate.id === requested)) setRoomId(requested);
+    if (requested && roomIndex.some((candidate) => candidate.id === requested)) setRoomId(requested);
   }, []);
 
   useEffect(() => {
-    const selectedRoom = rooms.find((candidate) => candidate.id === roomId)!;
-    const saved = readSaved(selectedRoom);
+    if (!definition) return;
+    const saved = readSaved(definition);
     setLayoutId(saved?.layoutId ?? null);
     setEdit(saved ? { roomId, furniture: saved.furniture, selected: saved.furniture[0]?.id ?? null, message: "Saved layout loaded.", dirty: false } : null);
-  }, [roomId]);
+  }, [roomId, definition]);
 
   useEffect(() => {
     if (!invalid) return;
@@ -82,6 +84,8 @@ export function useRoomEditor() {
     };
   }, [Boolean(invalid)]);
 
+  useEffect(() => { let active = true; setLoaded(null); loadRoom(roomId).then((result) => { if (active) setLoaded(result); }); return () => { active = false; }; }, [roomId]);
+
   function changeLayout(id: string) {
     if (invalid) return;
     const next = layouts.find((candidate) => candidate.id === id)!;
@@ -94,7 +98,7 @@ export function useRoomEditor() {
   }
   function place(item: FurniturePlacement) {
     if (invalid && selected !== item.id) return;
-    const fits = canPlaceFurniture(room, placements, item);
+    const fits = canPlaceFurniture(room!, placements, item);
     const original = invalid ?? { original: placements.find((current) => current.id === item.id)!, dirty: Boolean(dirty) };
     setEdit({ roomId, furniture: placements.map((current) => current.id === item.id ? item : current), selected: item.id,
       message: fits ? "" : "Placement blocked. Move or rotate this item until it fits, or revert its placement.", dirty: fits ? true : original.dirty,
@@ -105,7 +109,7 @@ export function useRoomEditor() {
       place(item);
       return true;
     }
-    if (!canPlaceFurniture(room, placements, item)) return false;
+    if (!canPlaceFurniture(room!, placements, item)) return false;
     setEdit({ roomId, furniture: placements.map((current) => current.id === item.id ? item : current), selected: item.id, message: "", dirty: true });
     return true;
   }
@@ -118,14 +122,14 @@ export function useRoomEditor() {
     setEdit({ roomId, furniture: placements.map((item) => item.id === invalid.original.id ? invalid.original : item), selected: invalid.original.id, message: "Placement canceled.", dirty: invalid.dirty });
   }
   function addFurniture() {
-    if (invalid) return;
+    if (invalid || !selectedAddId) return;
     const candidates: FurniturePlacement[] = [];
     const id = `added-${crypto.randomUUID()}`;
     for (const rotation of [0, 90]) for (let x = bounds.centerX - bounds.width / 2; x <= bounds.centerX + bounds.width / 2; x += inches(6)) for (let z = bounds.centerZ - bounds.depth / 2; z <= bounds.centerZ + bounds.depth / 2; z += inches(6)) {
       candidates.push({ id, furnitureId: selectedAddId, x, z, rotation });
     }
     candidates.sort((a, b) => (a.x - bounds.centerX) ** 2 + (a.z - bounds.centerZ) ** 2 - (b.x - bounds.centerX) ** 2 - (b.z - bounds.centerZ) ** 2);
-    const item = candidates.find((candidate) => canPlaceFurniture(room, placements, candidate));
+    const item = candidates.find((candidate) => canPlaceFurniture(room!, placements, candidate));
     if (!item) { setEdit({ roomId, furniture: placements, selected, message: `No clear spot for ${furniture[selectedAddId].name.toLowerCase()}.`, dirty: Boolean(dirty) }); return; }
     setShowFurniture(true);
     setEdit({ roomId, furniture: [...placements, item], selected: item.id, message: `${furniture[selectedAddId].name} added. Drag to position it.`, dirty: true });

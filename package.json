@@ -4,12 +4,9 @@
   "private": true,
   "scripts": {
     "generate:rooms": "bash scripts/generate_rooms.sh",
-    "predev": "bash scripts/generate_rooms.sh --if-missing && bash scripts/generate_johnson_whittle.sh --if-missing",
     "dev": "next dev",
-    "prebuild": "bash scripts/generate_rooms.sh --if-missing && bash scripts/generate_johnson_whittle.sh --if-missing",
     "build": "next build",
     "start": "next start",
-    "pretypecheck": "bash scripts/generate_rooms.sh --if-missing && bash scripts/generate_johnson_whittle.sh --if-missing",
     "typecheck": "tsc --noEmit",
     "generate:johnson": "bash scripts/generate_johnson_whittle.sh"
   },

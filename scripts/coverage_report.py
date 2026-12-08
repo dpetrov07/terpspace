@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Account for every Facilities space without treating residential as bedroom use."""
 import json
-import re
 from collections import Counter, defaultdict
 from pathlib import Path
 from room_discovery import assess_unreviewed, coverage_gaps, plan_text_labels, plan_vector_overlap
@@ -10,14 +9,16 @@ try:
 except ImportError:
     pymupdf = None
 
-areas = json.loads(Path('floor_plans/pyon-chen-facilities-areas.json').read_text())['squareFeetByRoom']
-inventory = json.loads(Path('floor_plans/room_inventory.json').read_text())['rooms']
+areas = json.loads(Path('floor_plans/pyonchen/pyon-chen-facilities-areas.json').read_text())['squareFeetByRoom']
+inventory = json.loads(Path('floor_plans/pyonchen/room_inventory.json').read_text())['rooms']
 indexed = {entry['room']: entry for entry in inventory}
 assert len(indexed) == len(inventory)
 assert set(indexed) <= set(areas)
-catalog = set(re.findall(r'"roomLabel": "(\d{4})"', Path('src/data/generated/room-catalog.ts').read_text()))
-sources = json.loads(Path('floor_plans/room_inventory.json').read_text())['sources']
-discovery = json.loads(Path('floor_plans/pyon-chen-discovery-rules.json').read_text())
+production = json.loads(Path("public/room-data/pyon-chen.json").read_text())
+production_rooms = {room["number"]: room for room in production["rooms"]}
+catalog = set(production_rooms)
+sources = json.loads(Path('floor_plans/pyonchen/room_inventory.json').read_text())['sources']
+discovery = json.loads(Path('floor_plans/pyonchen/pyon-chen-discovery-rules.json').read_text())
 pages = {Path(pdf).stem[-1]: pymupdf.open(pdf)[source['page'] - 1]
          for pdf, source in sources.items()} if pymupdf else {}
 plan_labels = {floor: plan_text_labels(page, areas) for floor, page in pages.items()}
@@ -31,10 +32,16 @@ if gaps['reviewedMissingCatalog'] or gaps['catalogWithoutReview']:
     raise ValueError(f'Catalog coverage mismatch: {gaps}')
 
 def geometry(room):
-    path = Path(f'src/data/generated/pyon-chen-{room}.ts')
-    if not path.exists():
+    entry = production_rooms.get(room)
+    if not entry:
         return None
-    return json.loads(path.read_text().partition('export const geometry: PlanGeometry = ')[2].rstrip(';\n'))
+    walls = production['families'][entry['family']]['walls']
+    points = [wall['start'] for wall in walls]
+    square_feet = abs(sum(point['x'] * points[(i + 1) % len(points)]['z'] - points[(i + 1) % len(points)]['x'] * point['z']
+                          for i, point in enumerate(points))) / 2 / 0.09290304
+    reported = entry.get('reportedArea', {}).get('squareFeet')
+    return {'areaCheck': {'tracedSquareFeet': round(square_feet, 2),
+                          'differencePercent': round((square_feet - reported) / reported * 100, 2) if reported else None}}
 
 records = []
 for room, square_feet in areas.items():
@@ -85,14 +92,14 @@ by_floor = defaultdict(Counter)
 for record in records:
     by_floor[record['floor']][record['category']] += 1
 
-output = {'source': 'floor_plans/pyon-chen-facilities-areas.json',
+output = {'source': 'floor_plans/pyonchen/pyon-chen-facilities-areas.json',
           'note': 'Facilities 900 RESIDENTIAL is not a bedroom designation. All models are plan-screened candidates, not official assignments.',
           'totals': dict(totals), 'unresolvedByReviewStatus': dict(unresolved_status),
           'pendingSourceOverlays': pending_overlays, 'searchablePlanLabelsByFloor': {floor: sorted(labels) for floor, labels in plan_labels.items()},
           'repeatedFloorVectorOverlap': vector_overlap, 'discoveryGaps': gaps,
           'bedroomCandidatesWithoutGeometry': [r['room'] for r in records if r['assessment'] and r['assessment']['likelyUse'] == 'bedroom-candidate'],
           'records': records}
-Path('floor_plans/pyon-chen-coverage.json').write_text(json.dumps(output, indent=2) + '\n')
+Path('floor_plans/pyonchen/pyon-chen-coverage.json').write_text(json.dumps(output, indent=2) + '\n')
 
 assessed = defaultdict(Counter)
 for record in records:
@@ -102,7 +109,7 @@ new_models = Counter(r['floor'] for r in records if r['category'] == 'modeled-be
 new_exclusions = Counter(r['floor'] for r in records if r['category'] == 'excluded' and indexed[r['room']]['roomUse'].get('reviewedAt') == '2026-12-07')
 
 lines = ['# Pyon-Chen Facilities coverage', '',
-         'This audit reconciles all 446 supplied Facilities records with plan-screened room-use decisions and generated catalog entries. Facilities `900 RESIDENTIAL` is an administrative code, not a bedroom assignment. Run `/tmp/umd-pdf-venv/bin/python scripts/coverage_report.py` to rebuild this report and `floor_plans/pyon-chen-coverage.json`.', '',
+         'This audit reconciles all 446 supplied Facilities records with plan-screened room-use decisions and generated catalog entries. Facilities `900 RESIDENTIAL` is an administrative code, not a bedroom assignment. Run `/tmp/umd-pdf-venv/bin/python scripts/coverage_report.py` to rebuild this report and `floor_plans/pyonchen/pyon-chen-coverage.json`.', '',
          '## Coverage and this pass', '',
          '| Floor | Modeled bedrooms | Added this pass | Attached | Excluded | Newly excluded | Remaining |',
          '|---|---:|---:|---:|---:|---:|---:|']

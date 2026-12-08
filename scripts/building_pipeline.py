@@ -18,7 +18,9 @@ def main():
     config = json.loads(path.read_text())
     ledger = discover(config)
     output = Path(config.get('ledger', str(path.with_name('space-ledger.json'))))
-    output.write_text(json.dumps(ledger, indent=2) + '\n')
+    content = json.dumps(ledger, indent=2) + '\n'
+    if not output.exists() or output.read_text() != content:
+        output.write_text(content)
     enclosed = sum(space['boundary'] is not None for floor in ledger['floors'] for space in floor['spaces'])
     candidates = [space for floor in ledger['floors'] for space in floor['spaces'] if space.get('suggestedUse') == 'bedroom-candidate']
     print(f"{config['buildingId']}: {enclosed} enclosures, {len(candidates)} bedroom leads, "

@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Turn strong PDF room proposals into an illustrative building catalog."""
+import argparse
+import contextlib
+import io
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+import pymupdf
+
+from draft_trace import draft
+from geometry_templates import transformed_geometry, transformed_template_groups
+from plan_geometry import convert
+from space_discovery import drawing_lines
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('config')
+    parser.add_argument('--floors', nargs='+', required=True)
+    args = parser.parse_args()
+    root = Path(args.config).parent
+    generated = Path('src/data/generated')
+    config = json.loads(Path(args.config).read_text())
+    building = config['buildingId']
+    ledger = json.loads((root / 'space-ledger.json').read_text())
+    overrides = root / 'auto-room-overrides.json'
+    decisions = json.loads(overrides.read_text()) if overrides.exists() else {}
+    models, traces, rejected = {}, {}, {}
+    trace_dir = generated / f'{building}-traces'
+    trace_dir.mkdir(parents=True, exist_ok=True)
+    for floor in ledger['floors']:
+        if floor['floor'] not in args.floors:
+            continue
+        page = pymupdf.open(floor['pdf'])[floor['page'] - 1]
+        horizontal, vertical = drawing_lines(page, 3)
+        drawings = page.get_drawings()
+        for space in floor['spaces']:
+            room = space['room']
+            reviewed = root / 'reviewed' / f'{room}.json' if room else None
+            if not room or room in decisions.get('exclude', []) or (not space['boundary'] and not reviewed.exists()):
+                continue
+            if space['facilitiesUse'] != '900 RESIDENTIAL' or not 120 <= (space['facilitiesSquareFeet'] or 0) <= 350:
+                continue
+            try:
+                trace_path = trace_dir / f'{room}.json'
+                sources = [root / 'space-ledger.json', Path(floor['pdf']), Path('scripts/draft_trace.py')]
+                if reviewed.exists():
+                    sources.append(reviewed)
+                if trace_path.exists() and trace_path.stat().st_mtime >= max(source.stat().st_mtime for source in sources):
+                    trace = json.loads(trace_path.read_text())
+                elif reviewed.exists():
+                    trace = json.loads(reviewed.read_text())
+                else:
+                    trace = draft(config, floor, space, page, horizontal, vertical, drawings)
+                kinds = sorted(opening['kind'] for opening in trace['openings'])
+                if kinds != ['door', 'window']:
+                    rejected[room] = 'needs one clear door and exterior window'
+                    continue
+                content = json.dumps(trace, indent=2) + '\n'
+                if not trace_path.exists() or trace_path.read_text() != content:
+                    trace_path.write_text(content)
+                output = generated / f'{building}-{room}.ts'
+                if output.exists() and output.stat().st_mtime >= trace_path.stat().st_mtime:
+                    model = json.loads(output.read_text().split(' = ', 1)[1].rsplit(';', 1)[0])
+                else:
+                    with contextlib.redirect_stdout(io.StringIO()):
+                        model = convert(SimpleNamespace(trace=str(trace_path), out=str(output), preview=None))
+                difference = abs(model['areaCheck'].get('differencePercent', 0))
+                if difference > 12:
+                    rejected[room] = f'area differs by {difference:.1f}%'
+                    continue
+                models[room], traces[room] = model, trace
+            except (ValueError, KeyError, IndexError) as error:
+                rejected[room] = str(error)
+    groups = transformed_template_groups(models)
+    shared = {room: (seed, match) for seed, members in groups for room, match in members.items() if room != seed}
+    imports, rows = [], []
+    for room in sorted(models):
+        geometry = models[room]
+        if room in shared:
+            seed, match = shared[room]
+            geometry = transformed_geometry(models[seed], geometry, match)
+            area = models[seed]['areaCheck'].copy()
+            reported = models[room].get('reportedArea', {}).get('squareFeet')
+            if reported:
+                area.update(reportedSquareFeet=reported,
+                            differenceSquareFeet=round(area['tracedSquareFeet'] - reported, 4),
+                            differencePercent=round((area['tracedSquareFeet'] - reported) / reported * 100, 4))
+            geometry['areaCheck'] = area
+        imports.append(f'import {{ geometry as room{room} }} from "./{building}-{room}";')
+        if room in shared:
+            # The raw module remains available; the app receives the canonical family shape.
+            row_geometry = json.dumps({key: geometry[key] for key in ('walls', 'openings', 'fixtures', 'areaCheck')})
+            expression = f'{{ ...room{room}, ...{row_geometry} }}'
+        else:
+            expression = f'room{room}'
+        trace = traces[room]
+        notes = {'room': room, 'pdf': trace['pdf'], 'drawing': trace['drawing'],
+                 'family': shared[room][0] if room in shared else room,
+                 'description': trace['description'], 'boundaryNotes': trace['boundaryNotes'],
+                 'limitations': trace['limitations']}
+        rows.append(f'  {{ geometry: {expression}, notes: {json.dumps(notes)} }}')
+    catalog = generated / f'{building}-room-catalog.ts'
+    content = '// Generated by scripts/generate_auto_rooms.py; do not edit.\n' + '\n'.join(imports) + '\nexport const roomCatalog = [\n' + ',\n'.join(rows) + '\n] as const;\n'
+    if not catalog.exists() or catalog.read_text() != content:
+        catalog.write_text(content)
+    queue = root / 'auto-room-review.json'
+    facilities = json.loads(Path(config['facilities']).read_text())['rooms']
+    missing = [room for room in ledger['facilitiesWithoutEnclosure'] if room[0] in args.floors]
+    possible_bedrooms = [room for room in missing if facilities[room]['roomUse'] == '900 RESIDENTIAL'
+                         and 120 <= facilities[room]['squareFeet'] <= 350]
+    queue.write_text(json.dumps({'included': sorted(models), 'rejectedClosedRooms': rejected,
+                                 'possibleBedroomsWithoutEnclosure': possible_bedrooms,
+                                 'facilitiesWithoutEnclosure': missing,
+                                 'families': {seed: sorted(members) for seed, members in groups}}, indent=2) + '\n')
+    print(f'{len(models)} rooms on floors {", ".join(args.floors)}, {len(groups)} shared families, {len(rejected)} closed-room rejections; {queue}')
+
+
+if __name__ == '__main__':
+    main()

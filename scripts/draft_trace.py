@@ -52,6 +52,47 @@ def gaps(start, end, horizontal, vertical, minimum=6, maximum=20):
     return result
 
 
+def draft(config, floor, space, page, horizontal=None, vertical=None, drawings=None):
+    pdf = Path(floor['pdf'])
+    text = page.get_text()
+    scale = re.search(r'SCALE:\s*([\d.]+)"\s*=\s*([\d.]+)\x27', text)
+    if not scale:
+        raise ValueError(f'{pdf}: no printed scale found')
+    boundary = clean(space['boundary'])
+    if horizontal is None or vertical is None:
+        horizontal, vertical = drawing_lines(page, 3)
+    if drawings is None:
+        drawings = page.get_drawings()
+    openings = []
+    for index, (start, end) in enumerate(zip(boundary, boundary[1:] + boundary[:1])):
+        for span in gaps(start, end, horizontal, vertical):
+            leaf = inferred_door_leaf(span, drawings, page)
+            kind = 'door' if leaf else 'window'
+            count = sum(opening['kind'] == kind for opening in openings)
+            openings.append({'id': kind if not count else f'{kind}-{count + 1}', 'kind': kind,
+                             'wallId': f'wall-{index + 1}', 'span': span,
+                             'bottomInches': 0 if leaf else 34, 'heightInches': 80 if leaf else 48,
+                             **({'leaf': leaf} if leaf else {})})
+    x0, y0, x1, y1 = space['bounds']
+    facilities = json.loads(Path(config['facilities']).read_text())
+    record = facilities['rooms'].get(space['room'])
+    trace = {'pdf': str(pdf), 'sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(), 'page': floor['page'],
+             'drawing': re.search(r'DRAWING:\s*([^\s]+)', text).group(1),
+             'coordinateSystem': 'Displayed PDF points; top-left origin; x right, y down.',
+             'scale': {'pointsPerFoot': 72 * float(scale.group(1)) / float(scale.group(2)), 'label': scale.group(0)},
+             'axes': {'x': [1, 0], 'z': [0, 1]}, 'wallThicknessInches': 3,
+             'roomLabel': space['room'], 'description': 'Automatically generated likely bedroom; source details need review',
+             'crop': [x0 - 12, y0 - 12, x1 + 12, y1 + 12],
+             'boundary': [{'wallId': f'wall-{index + 1}', 'point': point} for index, point in enumerate(boundary)],
+             'openings': openings, 'fixtures': [],
+             'boundaryNotes': 'CAD enclosure proposal; usable faces, closet features, and room use need manual review.',
+             'limitations': 'Floor face and openings are automated estimates. Heights and wall thickness are visualization placeholders.'}
+    if record:
+        trace['reportedArea'] = {'squareFeet': record['squareFeet'], 'provenance': facilities['source'],
+                                 'reference': config['facilities'], 'areaBasis': facilities['areaBasis']}
+    return trace
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('config')
@@ -66,49 +107,15 @@ def main():
     if len(matches) != 1:
         parser.error(f'{args.room}: expected one closed labeled enclosure; found {len(matches)}')
     floor, space = matches[0]
-    pdf = Path(floor['pdf'])
-    page = pymupdf.open(pdf)[floor['page'] - 1]
-    text = page.get_text()
-    scale = re.search(r'SCALE:\s*([\d.]+)"\s*=\s*([\d.]+)\x27', text)
-    if not scale:
-        parser.error(f'{pdf}: no printed scale found; record a graphic scale manually')
-    boundary = clean(space['boundary'])
-    horizontal, vertical = drawing_lines(page, 3)
-    openings = []
-    drawings = page.get_drawings()
-    for index, (start, end) in enumerate(zip(boundary, boundary[1:] + boundary[:1])):
-        for span in gaps(start, end, horizontal, vertical):
-            leaf = inferred_door_leaf(span, drawings, page)
-            kind = 'door' if leaf else 'window'
-            count = sum(opening['kind'] == kind for opening in openings)
-            openings.append({'id': kind if not count else f'{kind}-{count + 1}', 'kind': kind,
-                             'wallId': f'wall-{index + 1}', 'span': span,
-                             'bottomInches': 0 if leaf else 34, 'heightInches': 80 if leaf else 48,
-                             **({'leaf': leaf} if leaf else {})})
-    x0, y0, x1, y1 = space['bounds']
-    facilities = json.loads(Path(config['facilities']).read_text())
-    record = facilities['rooms'].get(args.room)
-    trace = {'pdf': str(pdf), 'sha256': hashlib.sha256(pdf.read_bytes()).hexdigest(), 'page': floor['page'],
-             'drawing': re.search(r'DRAWING:\s*([^\s]+)', text).group(1),
-             'coordinateSystem': 'Displayed PDF points; top-left origin; x right, y down.',
-             'scale': {'pointsPerFoot': 72 * float(scale.group(1)) / float(scale.group(2)), 'label': scale.group(0)},
-             'axes': {'x': [1, 0], 'z': [0, 1]}, 'wallThicknessInches': 3,
-             'roomLabel': args.room, 'description': 'Unreviewed source-backed enclosure draft',
-             'crop': [x0 - 12, y0 - 12, x1 + 12, y1 + 12],
-             'boundary': [{'wallId': f'wall-{index + 1}', 'point': point} for index, point in enumerate(boundary)],
-             'openings': openings, 'fixtures': [],
-             'boundaryNotes': 'Draft from CAD enclosure linework; confirm innermost face, door/window type and span, closet, and room use before catalog admission.',
-             'limitations': 'Unreviewed footprint and openings. Heights and 3-inch wall thickness are visualization placeholders.'}
-    if record:
-        trace['reportedArea'] = {'squareFeet': record['squareFeet'], 'provenance': facilities['source'],
-                                 'reference': config['facilities'], 'areaBasis': facilities['areaBasis']}
+    page = pymupdf.open(floor['pdf'])[floor['page'] - 1]
+    trace = draft(config, floor, space, page)
     destination = Path(args.out) if args.out else config_path.parent / 'drafts' / f"{config['buildingId']}-{args.room}.json"
     if destination.exists() and not args.force:
         parser.error(f'{destination} exists; edit it directly or pass --force to replace this draft')
     destination.parent.mkdir(parents=True, exist_ok=True)
     destination.write_text(json.dumps(trace, indent=2) + '\n')
-    print(f'{args.room}: {len(boundary)} boundary vertices, {sum(o["kind"] == "door" for o in openings)} door leads, '
-          f'{sum(o["kind"] == "window" for o in openings)} window leads -> {destination}')
+    print(f'{args.room}: {len(trace["boundary"])} boundary vertices, {sum(o["kind"] == "door" for o in trace["openings"])} door leads, '
+          f'{sum(o["kind"] == "window" for o in trace["openings"])} window leads -> {destination}')
 
 
 if __name__ == '__main__':

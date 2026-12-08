@@ -1,4 +1,4 @@
-import { furniture, type FurnitureId } from "./furniture";
+import { furniture, type FurnitureId } from "@/data/furniture";
 import type { FurniturePlacement, Point, Room, SourceInfo } from "@/data/room";
 import { inches } from "@/data/units";
 import { closetFront, footprintInside, furnitureFootprint, openingRect, overlaps, type Rect } from "@/lib/furniture-placement";
@@ -247,12 +247,13 @@ function completeFallback(room: Room, sets: number): FurniturePlacement[] | null
   return null;
 }
 
-export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
+export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2): FurnitureLayout[] {
   const f = frameFor(room), layouts: FurnitureLayout[] = [];
   const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
-  const sets = room.intendedOccupancy ?? (wardrobes >= 2 ? 2 : 1);
+  const sets = room.intendedOccupancy ?? illustrativeSets ?? (wardrobes >= 2 ? 2 : 1);
   const source: SourceInfo = { status: "placeholder", description: room.intendedOccupancy
     ? "Illustrative furniture arrangement uses the reviewed room occupancy and published UMD sizes; supplied furniture is unverified."
+    : illustrativeSets ? "Illustrative furniture quantities use a building planning assumption and published UMD sizes; occupancy and supplied furniture are unverified."
     : "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     if ((configuration === "two-sets" && sets === 2) || (configuration === "one-set" && sets === 1 && room.attachedSpaces?.length)) {
@@ -311,6 +312,6 @@ export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
     return Math.cos(angle) * (item.x - doorway.x) - Math.sin(angle) * (item.z - doorway.z) < 0
       ? { ...item, rotation: (item.rotation + 180) % 360 } : item;
   });
-  layouts.sort((a, b) => Number(b.id === (wardrobes >= 2 ? "two-sets" : "one-set")) - Number(a.id === (wardrobes >= 2 ? "two-sets" : "one-set")));
+  layouts.sort((a, b) => Number(b.id === (sets === 2 ? "two-sets" : "one-set")) - Number(a.id === (sets === 2 ? "two-sets" : "one-set")));
   return layouts;
 }

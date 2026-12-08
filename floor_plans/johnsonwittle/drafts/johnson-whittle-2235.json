@@ -1,0 +1,149 @@
+{
+  "pdf": "floor_plans/johnsonwittle/johnsonwittle2.pdf",
+  "sha256": "2a2ef61245633b65cface37964066775c89a2d8fce53fb2002509464ff446787",
+  "page": 1,
+  "drawing": "435_2.vfm",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "pointsPerFoot": 3.272727272727273,
+    "label": "SCALE: 1.0\" = 22.0'"
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "wallThicknessInches": 3,
+  "roomLabel": "2235",
+  "description": "Unreviewed source-backed enclosure draft",
+  "crop": [
+    97.56,
+    512.88,
+    186.3,
+    573.84
+  ],
+  "boundary": [
+    {
+      "wallId": "wall-1",
+      "point": [
+        119.34,
+        561.84
+      ]
+    },
+    {
+      "wallId": "wall-2",
+      "point": [
+        119.34,
+        558.54
+      ]
+    },
+    {
+      "wallId": "wall-3",
+      "point": [
+        109.56,
+        558.54
+      ]
+    },
+    {
+      "wallId": "wall-4",
+      "point": [
+        109.56,
+        528.18
+      ]
+    },
+    {
+      "wallId": "wall-5",
+      "point": [
+        119.34,
+        528.18
+      ]
+    },
+    {
+      "wallId": "wall-6",
+      "point": [
+        119.34,
+        524.88
+      ]
+    },
+    {
+      "wallId": "wall-7",
+      "point": [
+        174.3,
+        524.88
+      ]
+    },
+    {
+      "wallId": "wall-8",
+      "point": [
+        174.3,
+        561.84
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "wall-3",
+      "span": [
+        [
+          109.56,
+          537.9
+        ],
+        [
+          109.56,
+          548.82
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          109.68000030517578,
+          538.9199829101562
+        ],
+        "span": [
+          [
+            109.68000030517578,
+            538.9199829101562
+          ],
+          [
+            119.52000427246094,
+            538.9199829101562
+          ]
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "wall-7",
+      "span": [
+        [
+          174.3,
+          538.44
+        ],
+        [
+          174.3,
+          548.28
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    }
+  ],
+  "fixtures": [],
+  "boundaryNotes": "Draft from CAD enclosure linework; confirm innermost face, door/window type and span, closet, and room use before catalog admission.",
+  "limitations": "Unreviewed footprint and openings. Heights and 3-inch wall thickness are visualization placeholders.",
+  "reportedArea": {
+    "squareFeet": 221,
+    "provenance": "User-provided UMD Facilities website room list, 2026-12-07; original page not independently inspected",
+    "reference": "floor_plans/johnsonwittle/facilities.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; do not fit plan geometry to these values."
+  }
+}

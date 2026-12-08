@@ -14,6 +14,48 @@ def area(points):
     return sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1])) / 2
 
 
+def validate_floor(points, label):
+    """Reject a crossed or repeated floor edge before it reaches Three.js."""
+    edges = list(zip(points, points[1:] + points[:1]))
+    if len(set(map(tuple, points))) != len(points) or any(math.dist(a, b) < 1e-5 for a, b in edges):
+        raise ValueError(f'{label}: repeated or zero-length floor edge')
+
+    def cross(a, b, c):
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    for i, (a, b) in enumerate(edges):
+        for j, (c, d) in enumerate(edges[i + 2:], i + 2):
+            if i == 0 and j == len(edges) - 1:
+                continue
+            if cross(a, b, c) * cross(a, b, d) < -1e-8 and cross(c, d, a) * cross(c, d, b) < -1e-8:
+                raise ValueError(f'{label}: floor edges cross')
+
+
+def covered_by_main_wall(wall, main_walls):
+    """Attached space keeps this wall for its floor loop but the parent draws it."""
+    dx = wall['end']['x'] - wall['start']['x']
+    dz = wall['end']['z'] - wall['start']['z']
+    length = math.hypot(dx, dz)
+    ux, uz = dx / length, dz / length
+    spans = []
+    for main in main_walls:
+        if main.get('kind') == 'allocation' or main.get('height', 'default') is None:
+            continue
+        projected = []
+        for point in (main['start'], main['end']):
+            x, z = point['x'] - wall['start']['x'], point['z'] - wall['start']['z']
+            projected.append((x * ux + z * uz, abs(x * uz - z * ux)))
+        if max(value[1] for value in projected) <= max(main['thickness'], wall['thickness']) * 2:
+            spans.append((max(0, min(projected[0][0], projected[1][0])),
+                          min(length, max(projected[0][0], projected[1][0]))))
+    covered = 0
+    for start, end in sorted(spans):
+        if start > covered + wall['thickness'] * 2:
+            return False
+        covered = max(covered, end)
+    return bool(spans) and covered >= length - wall['thickness'] * 2
+
+
 def inferred_door_leaf(opening_span, drawings, page):
     """Find the open leaf line anchored at either end of a PDF doorway."""
     a, b = opening_span
@@ -160,9 +202,15 @@ def convert(args):
     digest = hashlib.sha256(pdf.read_bytes()).hexdigest()
     if digest != trace['sha256']:
         raise ValueError('PDF has changed: review the trace before regenerating')
-    a, b = trace['scale']['start'], trace['scale']['end']
-    scale = trace['scale']['feet'] * 0.3048 / math.dist(a, b)
     page = fitz.open(pdf)[trace['page'] - 1]
+    calibration = trace['scale']
+    if 'pointsPerFoot' in calibration:
+        if calibration['pointsPerFoot'] <= 0 or calibration['label'] not in page.get_text():
+            raise ValueError('Printed scale differs; review the calibration')
+        scale = 0.3048 / calibration['pointsPerFoot']
+    else:
+        a, b = calibration['start'], calibration['end']
+        scale = calibration['feet'] * 0.3048 / math.dist(a, b)
     drawings = page.get_drawings()
     if 'boundaryPaths' in trace:
         trace['boundary'] = selected_boundary(trace, scale, page, drawings)
@@ -188,10 +236,11 @@ def convert(args):
     polygon = [[p['x'], p['z']] for p in vertices]
     if area(polygon) <= 0:
         raise ValueError('Boundary must have positive signed area in model x/z coordinates')
+    validate_floor(polygon, trace['roomLabel'])
     walls = []
     for i, v in enumerate(trace['boundary']):
         walls.append({'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
-                      'thickness': round(v['thicknessPoints'] * scale, 6),
+                      'thickness': round(v.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale) * scale, 6),
                       **({'height': None} if v.get('heightUnknown') else {}),
                       **({'kind': v['kind']} if v.get('kind') in ('interior', 'allocation') else {})})
     by_id = {w['id']: w for w in walls}
@@ -241,10 +290,14 @@ def convert(args):
         space_polygon = [[p['x'], p['z']] for p in vertices]
         if area(space_polygon) <= 0:
             raise ValueError(f"Attached space {space['roomNumber']} boundary must have positive area")
+        validate_floor(space_polygon, space['roomNumber'])
         space_walls = [{'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
                         'thickness': round(v.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale) * scale, 6),
                         **({'kind': v['kind']} if 'kind' in v else {})}
                        for i, v in enumerate(boundary)]
+        for wall in space_walls:
+            if covered_by_main_wall(wall, walls):
+                wall['render'] = False
         result = {'roomNumber': space['roomNumber'], 'kind': space['kind'], 'notes': space.get('boundaryNotes', ''), 'walls': space_walls,
                   'fixtures': [convert_fixture(f) for f in space.get('fixtures', [])],
                   'tracedSquareFeet': round(area(space_polygon) / 0.3048 ** 2, 4)}

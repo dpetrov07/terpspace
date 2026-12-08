@@ -16,14 +16,25 @@ def read_source(pdf, inventory):
     if hashlib.sha256(Path(pdf).read_bytes()).hexdigest() != source['sha256']:
         raise ValueError(f'{pdf} changed: review the drawing and update its checksum')
     page = fitz.open(pdf)[source['page'] - 1]
-    bars = []
+    if 'pointsPerFoot' in source['scale']:
+        if source['scale']['pointsPerFoot'] <= 0 or source['scale']['label'] not in page.get_text():
+            raise ValueError(f'{pdf}: printed scale differs; recalibrate before reuse')
+        _source_pages[pdf] = (source, page)
+        return source, page
+    a, b = source['scale']['start'], source['scale']['end']
+    if source['scale']['feet'] <= 0 or math.dist(a, b) < 10:
+        raise ValueError(f'{pdf}: invalid scale-bar calibration')
     rotation = page.rotation_matrix
+    endpoints = [False, False]
     for drawing in page.get_drawings():
         bounds = drawing['rect'] * rotation
-        if drawing['fill'] is not None and 10 < bounds.width and 3 < bounds.height < 6 and 360 < bounds.y0 < 390 and 390 < bounds.x0 < 530:
-            bars.append(bounds)
-    a, b = source['scale']['start'], source['scale']['end']
-    if not bars or abs(min(r.x0 for r in bars) - a[0]) > 0.02 or abs(max(r.x1 for r in bars) - b[0]) > 0.02:
+        for index, point in enumerate((a, b)):
+            if abs(bounds.x0 - point[0]) < 0.1 or abs(bounds.x1 - point[0]) < 0.1:
+                if abs(bounds.y0 - point[1]) < 0.1 or abs(bounds.y1 - point[1]) < 0.1:
+                    endpoints[index] = True
+        if all(endpoints):
+            break
+    if not all(endpoints):
         raise ValueError(f'{pdf}: scale-bar geometry differs; recalibrate before reuse')
     _source_pages[pdf] = (source, page)
     return source, page
@@ -296,6 +307,14 @@ def derive(entry, inventory, areas):
     trace.pop('observedVectorPaths', None)
     if 'reportedArea' in entry:
         trace['reportedArea'] = entry['reportedArea']
-    Path(entry['trace']).write_text(json.dumps(trace, indent=2) + '\n')
+    destination = Path(entry['trace'])
+    if destination.exists():
+        previous = json.loads(destination.read_text())
+        previous.pop('reportedArea', None)
+        for space in previous.get('attachedSpaces', []):
+            space.pop('reportedArea', None)
+        if previous == trace:
+            return
+    destination.write_text(json.dumps(trace, indent=2) + '\n')
 
 

@@ -8,7 +8,8 @@ function fromCatalog(entry: typeof roomCatalog[number]): Room {
   const { geometry, notes: trace } = entry;
   const plan = { pdf: trace.pdf, roomNumber: trace.roomLabel };
   if (trace.roomLabel === "2136" && trace.pdf === "floor_plans/pyonchen2.pdf") {
-    return { ...pyonChenReferenceRoom, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview };
+    return { ...pyonChenReferenceRoom, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
+      intendedOccupancy: "intendedOccupancy" in trace ? trace.intendedOccupancy as 1 | 2 : undefined };
   }
   const planSource: SourceInfo = {
     status: "estimated", reference: `${trace.pdf}, page 1, drawing ${trace.drawing}, room ${trace.roomLabel}`,
@@ -17,6 +18,7 @@ function fromCatalog(entry: typeof roomCatalog[number]): Room {
   const verticalSource: SourceInfo = { status: "placeholder", description: trace.limitations };
   return {
     buildingId: "pyon-chen", floor: trace.roomLabel[0], id: `pyon-chen-${trace.roomLabel}-outline`, name: `Pyon-Chen · Room ${trace.roomLabel}`, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
+    intendedOccupancy: "intendedOccupancy" in trace ? trace.intendedOccupancy as 1 | 2 : undefined,
     height: inches(96), walls: geometry.walls,
     sources: {
       footprint: planSource, height: verticalSource,

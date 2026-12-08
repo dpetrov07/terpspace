@@ -1,0 +1,2847 @@
+{
+  "source": "User-provided UMD Facilities website room list, 2026-12-07; original page not independently inspected",
+  "areaBasis": "Facilities area convention and rounding not confirmed; do not fit plan geometry to these values.",
+  "printedTotalSquareFeet": 116282,
+  "rooms": {
+    "0103": {
+      "squareFeet": 568,
+      "roomUse": "720 SHOP",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "0104": {
+      "squareFeet": 56,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0106": {
+      "squareFeet": 317,
+      "roomUse": "720 SHOP",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "0106A": {
+      "squareFeet": 65,
+      "roomUse": "030N PRVT ALL GENDR RESTRM",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "0107": {
+      "squareFeet": 368,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0108": {
+      "squareFeet": 216,
+      "roomUse": "010D HSEKP STG",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0111": {
+      "squareFeet": 175,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0113": {
+      "squareFeet": 204,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0117": {
+      "squareFeet": 475,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0118": {
+      "squareFeet": 945,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0131": {
+      "squareFeet": 1747,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132": {
+      "squareFeet": 611,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132A": {
+      "squareFeet": 205,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132B": {
+      "squareFeet": 212,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132C": {
+      "squareFeet": 83,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132D": {
+      "squareFeet": 16,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132E": {
+      "squareFeet": 28,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0132F": {
+      "squareFeet": 15,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "0190": {
+      "squareFeet": 186,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0193": {
+      "squareFeet": 158,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0194": {
+      "squareFeet": 485,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0195": {
+      "squareFeet": 172,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0197": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0202": {
+      "squareFeet": 121,
+      "roomUse": "310T STAFF OFF",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "0203": {
+      "squareFeet": 259,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0203A": {
+      "squareFeet": 57,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0204": {
+      "squareFeet": 124,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0205": {
+      "squareFeet": 130,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0206": {
+      "squareFeet": 123,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0207": {
+      "squareFeet": 87,
+      "roomUse": "725 SHOP SVC",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "0208": {
+      "squareFeet": 129,
+      "roomUse": "010C HSEKP RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0209": {
+      "squareFeet": 232,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0211": {
+      "squareFeet": 101,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0212": {
+      "squareFeet": 443,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0213": {
+      "squareFeet": 376,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0214": {
+      "squareFeet": 167,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0218": {
+      "squareFeet": 287,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "0294": {
+      "squareFeet": 481,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1101": {
+      "squareFeet": 374,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1110": {
+      "squareFeet": 350,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1111": {
+      "squareFeet": 519,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1112": {
+      "squareFeet": 174,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1114": {
+      "squareFeet": 104,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1116": {
+      "squareFeet": 57,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1117": {
+      "squareFeet": 1803,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1117A": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1119": {
+      "squareFeet": 62,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1121": {
+      "squareFeet": 58,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1125": {
+      "squareFeet": 62,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1126": {
+      "squareFeet": 76,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1127": {
+      "squareFeet": 391,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1128": {
+      "squareFeet": 56,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1131": {
+      "squareFeet": 114,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1132": {
+      "squareFeet": 118,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1133": {
+      "squareFeet": 117,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1134": {
+      "squareFeet": 136,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1135": {
+      "squareFeet": 117,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1137": {
+      "squareFeet": 110,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1190": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1191": {
+      "squareFeet": 180,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1192": {
+      "squareFeet": 249,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1193": {
+      "squareFeet": 361,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1195": {
+      "squareFeet": 1183,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1199": {
+      "squareFeet": 165,
+      "roomUse": "020L FOYER/VESTB",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1201": {
+      "squareFeet": 117,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1203": {
+      "squareFeet": 110,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1204": {
+      "squareFeet": 132,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1205": {
+      "squareFeet": 134,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1206": {
+      "squareFeet": 426,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1206A": {
+      "squareFeet": 15,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1207": {
+      "squareFeet": 140,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214": {
+      "squareFeet": 501,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214A": {
+      "squareFeet": 125,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214B": {
+      "squareFeet": 154,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214C": {
+      "squareFeet": 78,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214D": {
+      "squareFeet": 14,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214E": {
+      "squareFeet": 22,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1214F": {
+      "squareFeet": 9,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1218": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1220": {
+      "squareFeet": 290,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1222": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1224": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1225": {
+      "squareFeet": 17,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1226": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1228": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1231": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1232": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1233": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1234": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1235": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1236": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1237": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1238": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1239": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1240": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1241": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1242": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1243": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1244": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1245": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1246": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1249": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1250": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1253": {
+      "squareFeet": 173,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1255": {
+      "squareFeet": 255,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "1290": {
+      "squareFeet": 183,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1293": {
+      "squareFeet": 1124,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "1294": {
+      "squareFeet": 439,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2101": {
+      "squareFeet": 742,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2101A": {
+      "squareFeet": 15,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2105": {
+      "squareFeet": 157,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2106": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2108": {
+      "squareFeet": 267,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2109": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2110": {
+      "squareFeet": 165,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2111": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2112": {
+      "squareFeet": 89,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2113": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2115": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2117": {
+      "squareFeet": 286,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2118": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2119": {
+      "squareFeet": 70,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2121": {
+      "squareFeet": 71,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2122": {
+      "squareFeet": 108,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2123": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2124": {
+      "squareFeet": 77,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2125": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2126": {
+      "squareFeet": 217,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2127": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2128": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2129": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2130": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2131": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2132": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2133": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2134": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2135": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2137": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2190": {
+      "squareFeet": 233,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2193": {
+      "squareFeet": 662,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2194": {
+      "squareFeet": 245,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2195": {
+      "squareFeet": 561,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2201": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2202": {
+      "squareFeet": 145,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2203": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2204": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2205": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2206": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2207": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2208": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2210": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2212": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2214": {
+      "squareFeet": 222,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2216": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2218": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2220": {
+      "squareFeet": 289,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2222": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2224": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2225": {
+      "squareFeet": 17,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2226": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2228": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2231": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2232": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2233": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2234": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2235": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2236": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2237": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2238": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2239": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2240": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2241": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2242": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2243": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2244": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2245": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2246": {
+      "squareFeet": 271,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2249": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2250": {
+      "squareFeet": 143,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2253": {
+      "squareFeet": 175,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2255": {
+      "squareFeet": 254,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "2290": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2293": {
+      "squareFeet": 1136,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "2294": {
+      "squareFeet": 523,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3101": {
+      "squareFeet": 742,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3101A": {
+      "squareFeet": 15,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3105": {
+      "squareFeet": 157,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-DIRECTOR'S"
+    },
+    "3106": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3108": {
+      "squareFeet": 267,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3109": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3110": {
+      "squareFeet": 165,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3111": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3112": {
+      "squareFeet": 89,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3113": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3115": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3117": {
+      "squareFeet": 286,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3118": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3119": {
+      "squareFeet": 70,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3121": {
+      "squareFeet": 71,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3122": {
+      "squareFeet": 108,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3123": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3124": {
+      "squareFeet": 77,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3125": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3126": {
+      "squareFeet": 217,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3127": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3128": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3129": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3130": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3131": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3132": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3133": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3134": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3135": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3137": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3190": {
+      "squareFeet": 233,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3193": {
+      "squareFeet": 662,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3194": {
+      "squareFeet": 245,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3195": {
+      "squareFeet": 561,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3201": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3202": {
+      "squareFeet": 145,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3203": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3204": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3205": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3206": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3207": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3208": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3210": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3212": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3214": {
+      "squareFeet": 222,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3216": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3218": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3220": {
+      "squareFeet": 289,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3222": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3224": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3225": {
+      "squareFeet": 17,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3226": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3228": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3231": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3232": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3233": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3234": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3235": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3236": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3237": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3238": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3239": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3240": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3241": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3242": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3243": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3244": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3245": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3246": {
+      "squareFeet": 271,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3249": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3250": {
+      "squareFeet": 143,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3253": {
+      "squareFeet": 175,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3255": {
+      "squareFeet": 254,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "3290": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3293": {
+      "squareFeet": 1136,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "3294": {
+      "squareFeet": 523,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4101": {
+      "squareFeet": 742,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4101A": {
+      "squareFeet": 15,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4105": {
+      "squareFeet": 157,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4106": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4108": {
+      "squareFeet": 267,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4109": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4110": {
+      "squareFeet": 165,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4111": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4112": {
+      "squareFeet": 89,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4113": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4115": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4117": {
+      "squareFeet": 286,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4118": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4119": {
+      "squareFeet": 70,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4121": {
+      "squareFeet": 71,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4122": {
+      "squareFeet": 108,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4123": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4124": {
+      "squareFeet": 77,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4125": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4126": {
+      "squareFeet": 217,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4127": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4128": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4129": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4130": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4131": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4132": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4133": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4134": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4135": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4137": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4190": {
+      "squareFeet": 233,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4193": {
+      "squareFeet": 662,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4194": {
+      "squareFeet": 245,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4195": {
+      "squareFeet": 561,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4201": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4202": {
+      "squareFeet": 145,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4203": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4204": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4205": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4206": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4207": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4208": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4210": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4212": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4214": {
+      "squareFeet": 222,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4216": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4218": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4220": {
+      "squareFeet": 289,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4222": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4224": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4225": {
+      "squareFeet": 17,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4226": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4228": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4231": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4232": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4233": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4234": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4235": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4236": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4237": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4238": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4239": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4240": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4241": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4242": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4243": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4244": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4245": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4246": {
+      "squareFeet": 271,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4249": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4250": {
+      "squareFeet": 143,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4253": {
+      "squareFeet": 175,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4255": {
+      "squareFeet": 254,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "4290": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4293": {
+      "squareFeet": 1136,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "4294": {
+      "squareFeet": 523,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5101": {
+      "squareFeet": 742,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5101A": {
+      "squareFeet": 15,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5105": {
+      "squareFeet": 157,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5106": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5108": {
+      "squareFeet": 267,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5109": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5110": {
+      "squareFeet": 165,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5111": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5112": {
+      "squareFeet": 89,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5113": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5115": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5117": {
+      "squareFeet": 286,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5118": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5119": {
+      "squareFeet": 70,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5121": {
+      "squareFeet": 71,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5122": {
+      "squareFeet": 108,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5123": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5124": {
+      "squareFeet": 77,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5125": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5126": {
+      "squareFeet": 217,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5127": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5128": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5129": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5130": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5131": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5132": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5133": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5134": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5135": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5137": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5190": {
+      "squareFeet": 233,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5193": {
+      "squareFeet": 662,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5194": {
+      "squareFeet": 245,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5195": {
+      "squareFeet": 561,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5201": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5202": {
+      "squareFeet": 145,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5203": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5204": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5205": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5206": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5207": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5208": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5210": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5212": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5214": {
+      "squareFeet": 222,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5216": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5218": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5220": {
+      "squareFeet": 289,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5222": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5224": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5225": {
+      "squareFeet": 17,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5226": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5228": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5231": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5232": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5233": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5234": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5235": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5236": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5237": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5238": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5239": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5240": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5241": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5242": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5243": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5244": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5245": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5246": {
+      "squareFeet": 271,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5249": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5250": {
+      "squareFeet": 143,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5253": {
+      "squareFeet": 175,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5255": {
+      "squareFeet": 254,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "5290": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5293": {
+      "squareFeet": 1136,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "5294": {
+      "squareFeet": 523,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6101": {
+      "squareFeet": 742,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6101A": {
+      "squareFeet": 15,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6105": {
+      "squareFeet": 157,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6106": {
+      "squareFeet": 198,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6108": {
+      "squareFeet": 267,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6109": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6110": {
+      "squareFeet": 165,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6111": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6112": {
+      "squareFeet": 89,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6113": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6115": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6117": {
+      "squareFeet": 286,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6118": {
+      "squareFeet": 68,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6119": {
+      "squareFeet": 70,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6121": {
+      "squareFeet": 71,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6122": {
+      "squareFeet": 108,
+      "roomUse": "010A HSEKP CLST",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6123": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6124": {
+      "squareFeet": 77,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6125": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6126": {
+      "squareFeet": 217,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6127": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6128": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6129": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6130": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6131": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6132": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6133": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6134": {
+      "squareFeet": 142,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6135": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6137": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6139": {
+      "squareFeet": 253,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6190": {
+      "squareFeet": 233,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6193": {
+      "squareFeet": 662,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6194": {
+      "squareFeet": 245,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6195": {
+      "squareFeet": 561,
+      "roomUse": "020J LOBBY",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6196": {
+      "squareFeet": 65,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6197": {
+      "squareFeet": 66,
+      "roomUse": "020B ELEVATOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6201": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6202": {
+      "squareFeet": 145,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6203": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6204": {
+      "squareFeet": 144,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6205": {
+      "squareFeet": 147,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6206": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6207": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6208": {
+      "squareFeet": 146,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6210": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6211": {
+      "squareFeet": 194,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6211A": {
+      "squareFeet": 75,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6212": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6213": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6214": {
+      "squareFeet": 222,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6216": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6218": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6220": {
+      "squareFeet": 289,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6221": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6222": {
+      "squareFeet": 74,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6223": {
+      "squareFeet": 54,
+      "roomUse": "030C ME ELE EQPT",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6224": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6225": {
+      "squareFeet": 17,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6226": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6227": {
+      "squareFeet": 74,
+      "roomUse": "030F TELECOMM RM",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6228": {
+      "squareFeet": 69,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6229": {
+      "squareFeet": 67,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6230": {
+      "squareFeet": 218,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6231": {
+      "squareFeet": 219,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6232": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6233": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6234": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6235": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6236": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6237": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6238": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6239": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6240": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6241": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6242": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6243": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6244": {
+      "squareFeet": 220,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6245": {
+      "squareFeet": 221,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6246": {
+      "squareFeet": 271,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6247": {
+      "squareFeet": 66,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6249": {
+      "squareFeet": 65,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6250": {
+      "squareFeet": 143,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6251": {
+      "squareFeet": 148,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6253": {
+      "squareFeet": 175,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6255": {
+      "squareFeet": 254,
+      "roomUse": "900 RESIDENTIAL",
+      "organization": "VPSA-RES FACILITIES-RESIDENT R"
+    },
+    "6290": {
+      "squareFeet": 234,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6293": {
+      "squareFeet": 1136,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "6294": {
+      "squareFeet": 523,
+      "roomUse": "020A CORRIDOR",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    },
+    "7290": {
+      "squareFeet": 85,
+      "roomUse": "020P STAIRWELL",
+      "organization": "GENU-BUDGET-AUXILIARY ENTERPRI"
+    }
+  }
+}

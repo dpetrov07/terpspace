@@ -1,47 +1,56 @@
 #!/usr/bin/env python3
 """Build reviewed bedroom candidates by PDF/room number; never infer room use from area."""
 import argparse
+import csv
 import html
 import json
 import math
 from pathlib import Path
 from types import SimpleNamespace
 from room_template import derive, read_source
-from geometry_templates import centered_opening, template_groups
+from geometry_templates import centered_opening, template_groups, transformed_template_groups, transformed_geometry
 
 INVENTORY = Path('floor_plans/room_inventory.json')
 FACILITIES_AREAS = Path('floor_plans/pyon-chen-facilities-areas.json')
 BLOCKERS = {'kitchen', 'counters-and-sink', 'lounge', 'laundry', 'trash', 'bathroom', 'mechanical', 'specialized-fixtures'}
 PREFERRED_TEMPLATES = ('2136', '2103', '2104')
+GEOMETRY_PREFIX = 'pyon-chen'
+CATALOG = Path('src/data/generated/room-catalog.ts')
+ALLOW_TRANSFORMS = False
+
+
+def geometry_path(room):
+    return Path(f'src/data/generated/{GEOMETRY_PREFIX}-{room}.ts')
 
 
 def generated_geometry(room):
-    path = Path(f'src/data/generated/pyon-chen-{room}.ts')
+    path = geometry_path(room)
     return json.loads(path.read_text().split(' = ', 1)[1].rsplit(';', 1)[0])
 
 
 def eligible(entry):
     review = entry['roomUse']
-    return review['status'] == 'likely-bedroom' and not BLOCKERS.intersection(review['warnings'])
+    return review['status'] == 'likely-bedroom' and not BLOCKERS.intersection(review.get('warnings', []))
 
 
 def write_index(inventory):
     imports, records = [], []
     missing = [entry['room'] for entry in inventory['rooms'] if eligible(entry) and
                (not entry.get('geometryReviewedAt') or not entry.get('trace') or
-                not Path(entry['trace']).exists() or not Path(f"src/data/generated/pyon-chen-{entry['room']}.ts").exists())]
+                not Path(entry['trace']).exists() or not geometry_path(entry['room']).exists())]
     if missing:
         raise ValueError(f'Likely bedrooms missing reviewed geometry: {", ".join(missing)}')
     models = {entry['room']: generated_geometry(entry['room']) for entry in inventory['rooms']
               if eligible(entry)}
-    groups = template_groups(models, PREFERRED_TEMPLATES)
-    shared = {room: canonical for canonical, members in groups for room in members if room != canonical}
+    groups = transformed_template_groups(models, PREFERRED_TEMPLATES) if ALLOW_TRANSFORMS else template_groups(models, PREFERRED_TEMPLATES)
+    shared = {room: (canonical, members[room] if ALLOW_TRANSFORMS else None)
+              for canonical, members in groups for room in members if room != canonical}
     for entry in inventory['rooms']:
         if not eligible(entry) or not entry.get('geometryReviewedAt') or 'trace' not in entry:
             continue
         trace = json.loads(Path(entry['trace']).read_text())
-        stem = Path(entry['trace']).stem
-        if not Path(f'src/data/generated/{stem}.ts').exists():
+        stem = geometry_path(entry['room']).stem
+        if not geometry_path(entry['room']).exists():
             continue
         name = f'geometry{len(records)}'
         imports.append(f'import {{ geometry as {name} }} from "./{stem}";')
@@ -51,22 +60,38 @@ def write_index(inventory):
                  'limitations': trace.get('limitations', 'Ceiling and opening heights are retained visualization placeholders.'),
                  'roomUse': entry['roomUse'], 'geometryReviewedAt': entry['geometryReviewedAt'],
                  'overlayReview': entry.get('overlayReview', 'pending')}
-        canonical = shared.get(entry['room'])
-        if canonical:
+        if entry.get('intendedOccupancy') in (1, 2):
+            notes['intendedOccupancy'] = entry['intendedOccupancy']
+        family = shared.get(entry['room'])
+        if family:
+            canonical, match = family
             notes['boundaryNotes'] += f' Planner geometry uses the approximate shared {canonical} room template; this room\'s original traced geometry and area comparison remain in its generated source file.'
             normalized_area = generated_geometry(canonical)['areaCheck'].copy()
-            canonical_walls = {wall['id']: wall for wall in models[canonical]['walls']}
-            openings = [centered_opening(opening, canonical_walls[opening['wallId']]) for opening in models[entry['room']]['openings']]
+            if ALLOW_TRANSFORMS:
+                normalized = transformed_geometry(models[canonical], models[entry['room']], match)
+                walls, openings, fixtures = (normalized[key] for key in ('walls', 'openings', 'fixtures'))
+                notes['familyCanonical'] = canonical
+                notes['familyTransform'] = {'mirror': match['mirror'], 'quarterTurns': match['turns']}
+            else:
+                canonical_walls = {wall['id']: wall for wall in models[canonical]['walls']}
+                walls, fixtures = None, None
+                openings = [centered_opening(opening, canonical_walls[opening['wallId']]) for opening in models[entry['room']]['openings']]
             reported = generated_geometry(entry['room']).get('reportedArea', {}).get('squareFeet')
             if reported:
                 normalized_area.update(reportedSquareFeet=reported,
                                        differenceSquareFeet=round(normalized_area['tracedSquareFeet'] - reported, 4),
                                        differencePercent=round((normalized_area['tracedSquareFeet'] - reported) / reported * 100, 4))
-            records.append('  { geometry: { ...' + name + f', walls: shared{canonical}.walls, openings: ' + json.dumps(openings) + f', fixtures: shared{canonical}.fixtures, areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
+            if ALLOW_TRANSFORMS:
+                records.append('  { geometry: { ...' + name + ', walls: ' + json.dumps(walls) + ', openings: ' + json.dumps(openings) + ', fixtures: ' + json.dumps(fixtures) + ', areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
+            else:
+                records.append('  { geometry: { ...' + name + f', walls: shared{canonical}.walls, openings: ' + json.dumps(openings) + f', fixtures: shared{canonical}.fixtures, areaCheck: ' + json.dumps(normalized_area) + ' }, notes: ' + json.dumps(notes, indent=2) + ' }')
         else:
             records.append('  { geometry: ' + name + ', notes: ' + json.dumps(notes, indent=2) + ' }')
-    shared_imports = '\n'.join(f'import {{ geometry as shared{name} }} from "./pyon-chen-{name}";' for name, _ in groups)
-    Path('src/data/generated/room-catalog.ts').write_text('// Generated by scripts/room_pipeline.py from reviewed room_inventory.json.\n' + shared_imports + '\n' + '\n'.join(imports) + '\n\nexport const roomCatalog = [\n' + ',\n'.join(records) + '\n] as const;\n')
+    shared_imports = '' if ALLOW_TRANSFORMS else '\n'.join(f'import {{ geometry as shared{name} }} from "./{GEOMETRY_PREFIX}-{name}";' for name, _ in groups)
+    catalog = CATALOG
+    content = '// Generated by scripts/room_pipeline.py from reviewed room_inventory.json.\n' + shared_imports + '\n' + '\n'.join(imports) + '\n\nexport const roomCatalog = [\n' + ',\n'.join(records) + '\n] as const;\n'
+    if not catalog.exists() or catalog.read_text() != content:
+        catalog.write_text(content)
     print(f'Catalog: {len(records)} reviewed likely-bedroom candidates; {sum(len(members) for _, members in groups)} in {len(groups)} shared families; excluded/uncertain spaces omitted')
 
 
@@ -92,11 +117,16 @@ def extract(entry, inventory, areas, area_source, review_dir, preview=True):
                 changed = True
         if changed:
             trace_path.write_text(json.dumps(trace, indent=2) + '\n')
-    stem = Path(entry['trace']).stem
     review_dir.mkdir(parents=True, exist_ok=True)
-    geometry = convert(SimpleNamespace(trace=entry['trace'], out=f'src/data/generated/{stem}.ts', preview=str(review_dir / f"{entry['room']}.png") if preview else None))
+    output = geometry_path(entry['room'])
+    dependencies = [trace_path if entry['room'] in areas else Path(entry['trace']), Path(entry['pdf']),
+                    Path('scripts/plan_geometry.py'), Path('scripts/geometry_templates.py')]
+    if not preview and output.exists() and output.stat().st_mtime >= max(path.stat().st_mtime for path in dependencies):
+        geometry = generated_geometry(entry['room'])
+    else:
+        geometry = convert(SimpleNamespace(trace=entry['trace'], out=str(output), preview=str(review_dir / f"{entry['room']}.png") if preview else None))
     if entry.get('allowAreaDifference') and abs(geometry['areaCheck'].get('differencePercent', math.inf)) > 2:
-        Path(f'src/data/generated/{stem}.ts').unlink(missing_ok=True)
+        output.unlink(missing_ok=True)
         raise ValueError(f"{entry['room']}: target trace differs from its Facilities area by more than 2%; review before catalog inclusion")
     attached = []
     for space in geometry.get('attachedSpaces', []):
@@ -111,6 +141,7 @@ def extract(entry, inventory, areas, area_source, review_dir, preview=True):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--config', help='Building config; omit for the existing Pyon-Chen catalog')
     sub = parser.add_subparsers(dest='command', required=True)
     p = sub.add_parser('extract', help='Generate a reviewed candidate by source PDF and room number')
     p.add_argument('pdf'); p.add_argument('room')
@@ -124,9 +155,24 @@ def main():
     p = sub.add_parser('areas', help='Inspect Facilities area and possible repeated room numbers; size flags request review only')
     p.add_argument('room', nargs='?')
     args = parser.parse_args()
+    global INVENTORY, FACILITIES_AREAS, PREFERRED_TEMPLATES, GEOMETRY_PREFIX, CATALOG, ALLOW_TRANSFORMS
+    if args.config:
+        config = json.loads(Path(args.config).read_text())
+        INVENTORY = Path(config['inventory'])
+        FACILITIES_AREAS = Path(config['facilities']) if config.get('facilities') else None
+        GEOMETRY_PREFIX = config['buildingId']
+        CATALOG = Path(config.get('catalog', f'src/data/generated/{GEOMETRY_PREFIX}-room-catalog.ts'))
+        PREFERRED_TEMPLATES = tuple(config.get('preferredTemplates', ()))
+        ALLOW_TRANSFORMS = config.get('allowTransforms', True)
     inventory = json.loads(INVENTORY.read_text())
-    area_source = json.loads(FACILITIES_AREAS.read_text())
-    areas = area_source['squareFeetByRoom']
+    if FACILITIES_AREAS and FACILITIES_AREAS.suffix == '.csv':
+        with FACILITIES_AREAS.open(newline='') as stream:
+            values = {row['room']: float(row['squareFeet']) for row in csv.DictReader(stream)}
+        area_source = {'squareFeetByRoom': values, 'source': str(FACILITIES_AREAS),
+                       'areaBasis': 'Facilities area basis not supplied; never fit geometry to these values.'}
+    else:
+        area_source = json.loads(FACILITIES_AREAS.read_text()) if FACILITIES_AREAS else {'squareFeetByRoom': {}}
+    areas = area_source.get('squareFeetByRoom') or {room: record['squareFeet'] for room, record in area_source.get('rooms', {}).items()}
     if args.command == 'areas':
         if args.room:
             if args.room not in areas:

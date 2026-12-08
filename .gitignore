@@ -5,6 +5,7 @@ node_modules
 # Recreated from the tracked PDFs, source traces, and room inventory.
 /src/data/generated/
 /floor_plans/pyon-chen-coverage.json
+/floor_plans/johnsonwittle/space-ledger.json
 /floor_plans/traces/pyon-chen-*.json
 !/floor_plans/traces/pyon-chen-1109.json
 !/floor_plans/traces/pyon-chen-1111.json

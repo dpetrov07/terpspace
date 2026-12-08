@@ -33,6 +33,7 @@ export type Wall = {
   end: Point;
   thickness: number;
   kind?: "physical" | "interior" | "allocation";
+  render?: false;
   // Omitted: use room height placeholder. Null: height unknown, no vertical extrusion.
   height?: number | null;
 };
@@ -76,6 +77,7 @@ export type AttachedSpace = {
 export type Room = {
   id: string;
   buildingId: string;
+  intendedOccupancy?: 1 | 2;
   floor: string;
   name: string;
   description?: string;

@@ -250,8 +250,10 @@ function completeFallback(room: Room, sets: number): FurniturePlacement[] | null
 export function createIllustrativeLayouts(room: Room): FurnitureLayout[] {
   const f = frameFor(room), layouts: FurnitureLayout[] = [];
   const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
-  const sets = wardrobes >= 2 ? 2 : 1;
-  const source: SourceInfo = { status: "placeholder", description: "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
+  const sets = room.intendedOccupancy ?? (wardrobes >= 2 ? 2 : 1);
+  const source: SourceInfo = { status: "placeholder", description: room.intendedOccupancy
+    ? "Illustrative furniture arrangement uses the reviewed room occupancy and published UMD sizes; supplied furniture is unverified."
+    : "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {
     if ((configuration === "two-sets" && sets === 2) || (configuration === "one-set" && sets === 1 && room.attachedSpaces?.length)) {
       const items = alongWalls(room, f, sets);

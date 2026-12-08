@@ -52,6 +52,68 @@ def gaps(start, end, horizontal, vertical, minimum=6, maximum=20):
     return result
 
 
+def entry_closets(trace, horizontal, vertical):
+    """Recover entry-side closet pockets omitted by a CAD enclosure loop."""
+    door = next((opening for opening in trace['openings'] if opening['kind'] == 'door'), None)
+    if not door:
+        return
+    points = [item['point'] for item in trace['boundary']]
+    left, top = min(p[0] for p in points), min(p[1] for p in points)
+    right, bottom = max(p[0] for p in points), max(p[1] for p in points)
+    vertical_entry = abs(door['span'][0][0] - door['span'][1][0]) < 0.1
+    entry = door['span'][0][0 if vertical_entry else 1]
+    outer = (left, right) if vertical_entry else (top, bottom)
+    if min(abs(entry - side) for side in outer) > 0.2:
+        return
+    low, high = (top, bottom) if vertical_entry else (left, right)
+    door_low, door_high = sorted(point[1 if vertical_entry else 0] for point in door['span'])
+    lines = vertical if vertical_entry else horizontal
+    pockets = {}
+    for coordinate, spans in lines.items():
+        inward = (coordinate - entry) * (1 if abs(entry - outer[0]) < 0.2 else -1)
+        if not 6 <= inward <= 14:
+            continue
+        for start, end in spans:
+            length = end - start
+            if not 3 <= length <= 12:
+                continue
+            side = ('low' if low - 3 <= start <= low + 0.25 and 3 <= end - low <= 12 and end < door_low - 1
+                    else 'high' if high - 0.25 <= end <= high + 3 and 3 <= high - start <= 12 and start > door_high + 1 else None)
+            if side and (side not in pockets or inward < pockets[side][0]):
+                pockets[side] = (inward, coordinate, start, end)
+    if not pockets:
+        return
+    original_area = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(points, points[1:] + points[:1]))) / 2
+    envelope = (right - left) * (bottom - top)
+    points_per_foot = trace['scale']['pointsPerFoot']
+    if len(points) > 10 or (envelope - original_area) / points_per_foot ** 2 > 10:
+        return
+    rectangle = [[left, bottom], [left, top], [right, top], [right, bottom]]
+    trace['boundary'] = [{'wallId': f'wall-{index + 1}', 'point': point} for index, point in enumerate(rectangle)]
+    for opening in trace['openings']:
+        a, b = opening['span']
+        if abs(a[0] - b[0]) < 0.1:
+            opening['wallId'] = 'wall-1' if abs(a[0] - left) < 0.25 else 'wall-3'
+        else:
+            opening['wallId'] = 'wall-2' if abs(a[1] - top) < 0.25 else 'wall-4'
+    for side, (_, coordinate, start, end) in sorted(pockets.items()):
+        corner = low if side == 'low' else high
+        extent = end if side == 'low' else start
+        start, end = (max(start, low), min(end, high))
+        if vertical_entry:
+            corners = [[entry, corner], [coordinate, extent]]
+            partition = [[coordinate, start], [coordinate, end]]
+            front = 'z+' if side == 'low' else 'z-'
+        else:
+            corners = [[corner, entry], [extent, coordinate]]
+            partition = [[start, coordinate], [end, coordinate]]
+            front = 'x+' if side == 'low' else 'x-'
+        number = len(trace['fixtures']) + 1
+        trace['fixtures'].append({'id': f'closet-{number}', 'name': 'Apparent wardrobe', 'corners': corners, 'front': front})
+        trace.setdefault('interiorWalls', []).append({'id': f'closet-partition-{number}', 'span': partition})
+    trace['boundaryNotes'] = 'Entry-side closet pockets restored inside the continuous PDF room envelope; rack footprints and partitions follow nearby plan lines. ' + trace['boundaryNotes']
+
+
 def draft(config, floor, space, page, horizontal=None, vertical=None, drawings=None):
     pdf = Path(floor['pdf'])
     text = page.get_text()
@@ -90,6 +152,8 @@ def draft(config, floor, space, page, horizontal=None, vertical=None, drawings=N
     if record:
         trace['reportedArea'] = {'squareFeet': record['squareFeet'], 'provenance': facilities['source'],
                                  'reference': config['facilities'], 'areaBasis': facilities['areaBasis']}
+    if config.get('inferEntryClosets'):
+        entry_closets(trace, horizontal, vertical)
     return trace
 
 

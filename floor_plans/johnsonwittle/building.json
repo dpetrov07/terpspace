@@ -1,5 +1,6 @@
 {
   "buildingId": "johnson-whittle",
+  "inferEntryClosets": true,
   "facilities": "floor_plans/johnsonwittle/facilities.json",
   "vectorFontSamples": "floor_plans/vector-label-samples.json",
   "floors": [
@@ -44,5 +45,12 @@
       "sha256": "2c3effb72af37df3bdd478478d5ead429ba999adddd1786e278d16702574f29d"
     }
   ],
-  "reviewedSpaces": {}
+  "reviewedSpaces": {
+    "3105": {
+      "floor": "3",
+      "point": [554.13, 688.26],
+      "use": "support",
+      "evidence": ["User-reviewed non-bedroom: no closets and abnormal shape unlike surrounding bedrooms; merged region has multiple doors and windows."]
+    }
+  }
 }

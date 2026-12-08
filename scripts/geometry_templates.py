@@ -9,7 +9,9 @@ def transformed_match(source, target, point_tolerance=0.05, area_tolerance=3):
     handedness is deliberately room-specific and is checked by the source trace.
     """
     a, b = source['walls'], target['walls']
-    if len(a) != len(b) or len(source['openings']) != len(target['openings']) or len(source['fixtures']) != len(target['fixtures']):
+    if (len(a) != len(b) or len(source['openings']) != len(target['openings']) or
+            len(source['fixtures']) != len(target['fixtures']) or
+            len(source.get('interiorWalls', [])) != len(target.get('interiorWalls', []))):
         return None
     if source.get('attachedSpaces') or target.get('attachedSpaces'):
         return None
@@ -144,7 +146,16 @@ def transformed_geometry(source, target, match):
         fixtures.append({**canonical, 'id': original['id'], 'name': original['name'],
                          **({'front': original['front']} if 'front' in original else {}),
                          'x': center['x'], 'z': center['z'], 'width': width, 'depth': depth})
-    return {**target, 'walls': walls, 'openings': openings, 'fixtures': fixtures}
+    result = {**target, 'walls': walls, 'openings': openings, 'fixtures': fixtures}
+    if (source.get('interiorWalls') and len(source['interiorWalls']) == len(source['fixtures'])
+            and len(target.get('interiorWalls', [])) == len(target['fixtures'])):
+        source_parts = {fixture['id']: wall for fixture, wall in zip(source['fixtures'], source['interiorWalls'])}
+        target_parts = {fixture['id']: wall for fixture, wall in zip(target['fixtures'], target['interiorWalls'])}
+        result['interiorWalls'] = [{**source_parts[canonical['id']], 'id': target_parts[original['id']]['id'],
+                                    'start': moved(source_parts[canonical['id']]['start']),
+                                    'end': moved(source_parts[canonical['id']]['end'])}
+                                   for canonical, original in match['fixturePairs']]
+    return result
 
 
 def centered_opening(opening, wall, tolerance=0.065):

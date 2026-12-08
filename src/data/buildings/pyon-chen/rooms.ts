@@ -3,6 +3,7 @@ import { inches } from "../../units";
 import { pyonChenReferenceRoom } from "./reference-room";
 import { roomCatalog } from "../../generated/room-catalog";
 import { createIllustrativeLayouts, type FurnitureLayout } from "./layouts";
+import { normalizeRoomGeometry } from "../../normalize-room-geometry";
 
 function fromCatalog(entry: typeof roomCatalog[number]): Room {
   const { geometry, notes: trace } = entry;
@@ -42,7 +43,7 @@ function fromCatalog(entry: typeof roomCatalog[number]): Room {
 }
 
 export const layoutsByRoom: Record<string, FurnitureLayout[]> = {};
-export const rooms: Room[] = roomCatalog.map(fromCatalog).map((room) => {
+export const rooms: Room[] = roomCatalog.map(fromCatalog).map(normalizeRoomGeometry).map((room) => {
   const layouts = createIllustrativeLayouts(room);
   layoutsByRoom[room.id] = layouts;
   return { ...room, defaultLayout: { source: layouts[0].source, furniture: layouts[0].furniture } };

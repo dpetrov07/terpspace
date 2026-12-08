@@ -15,6 +15,9 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
     "/textures/laminate_floor_03_diff_1k.jpg",
     "/textures/laminate_floor_03_nor_gl_1k.jpg",
   ]);
+  const entrance = room.openings.find((opening) => opening.id === "door") ?? room.openings.find((opening) => opening.kind === "door");
+  const entranceWall = room.walls.find((wall) => wall.id === entrance?.wallId);
+  const floorRotation = entranceWall ? Math.atan2(entranceWall.end.z - entranceWall.start.z, entranceWall.end.x - entranceWall.start.x) : 0;
   const wood = useMemo<WoodMaterials>(() => {
     const horizontal = oak.clone();
     horizontal.colorSpace = SRGBColorSpace;
@@ -44,11 +47,13 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
     floorColor.colorSpace = SRGBColorSpace;
     floorColor.wrapS = floorColor.wrapT = RepeatWrapping;
     floorColor.repeat.set(1 / 2.1, 1 / 2.1);
+    floorColor.rotation = floorRotation;
     floorColor.anisotropy = 4;
     floorColor.needsUpdate = true;
     const floorNormal = laminateNormal.clone();
     floorNormal.wrapS = floorNormal.wrapT = RepeatWrapping;
     floorNormal.repeat.copy(floorColor.repeat);
+    floorNormal.rotation = floorRotation;
     floorNormal.needsUpdate = true;
     const paint = { color: "#f1eee7", roughness: 0.96, normalMap: wallNormal, normalScale: new Vector2(0.12, 0.12) };
     return {
@@ -57,7 +62,7 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
       floor: new MeshStandardMaterial({ map: floorColor, normalMap: floorNormal, normalScale: new Vector2(0.15, 0.15), color: "#7eaae6", roughness: 0.88 }),
       door: new MeshStandardMaterial({ map: doorGrain, color: "#d3c3ac", roughness: 0.82, transparent: true, opacity: 0.84, depthWrite: false }),
     };
-  }, [oak, plasterNormal, laminateColor, laminateNormal]);
+  }, [oak, plasterNormal, laminateColor, laminateNormal, floorRotation]);
   return (
     <group>
       <RoomArchitecture room={room} wallMode={wallMode} surfaces={surfaces} />

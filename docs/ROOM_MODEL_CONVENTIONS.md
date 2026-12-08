@@ -10,9 +10,10 @@ These conventions capture choices made while correcting Pyon-Chen. Use them when
 
 ## Openings, closets, bathrooms
 
-- Record doors and windows against the wall ID with measured plan spans. Separate a wall gap from an inner window symbol or door leaf where the drawing shows both. Normalize small drafting offsets and center an opening along its supported wall section, while preserving intentional offset differences between room families.
+- Record doors and windows against the wall ID with measured plan spans. Separate a wall gap from an inner window symbol or door leaf where the drawing shows both. For Pyon-Chen and Johnson-Whittle planner models, the shared room-data pass places each entrance door and window at the exact midpoint of its wall, rounds window widths to whole inches, and sets the leaf hinge on the doorway edge. The source traces retain their PDF coordinates for comparison.
 - Keep the entrance leaf attached to the drawn hinge and open by default, with the PDF's left/right handing and swing. Mirroring a family may change the transform, but each target keeps its own door ID and handedness. Check that opening cuts leave continuous wall sections and no floating leaves.
 - Give an apparent wardrobe a plan-bounded footprint and a `front` facing the bedroom; place its rack against the back wall. Repeated rooms should share closet dimensions and orientation after transformation. Leave the closet entrance open, without an invented overhead header. Exact cabinet construction and height remain schematic.
+- Johnson-Whittle family normalization transforms canonical closet footprints and their 5-inch interior partitions together, retaining each target room's ID and orientation. Keep distinct one- and two-closet families separate.
 - Include a bathroom in a parent bedroom only when a drawn door supports the connection. Keep its numbered area, boundary, solid partition, opening, and sink/shower/toilet symbol footprints distinct. Fixture appearance and vertical dimensions are schematic. A bathroom area disagreement with Facilities is a review item, not a reason to distort the walls.
 
 ## Furniture defaults

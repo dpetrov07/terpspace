@@ -291,6 +291,7 @@ export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wal
 
       </mesh>
       {room.walls.map((wall, index) => filledWallIds.has(wall.id) ? null : <WallModel key={wall.id} room={room} wall={wall} nextWall={room.walls[(index + 1) % room.walls.length]} nextFilled={filledWallIds.has(room.walls[(index + 1) % room.walls.length].id)} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={surfaces.floor} />)}
+      {room.interiorWalls?.map((wall) => <WallModel key={wall.id} room={room} wall={wall} nextWall={wall} withBaseboard={false} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={surfaces.floor} />)}
       {closetFills.map((fill) => <mesh key={fill.id} position={[fill.x, room.height / 2, fill.z]} material={wallMode === "transparent" ? surfaces.transparentWall : surfaces.opaqueWall}>
         <boxGeometry args={[fill.width, room.height, fill.depth]} />
       </mesh>)}

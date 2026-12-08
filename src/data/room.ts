@@ -86,6 +86,7 @@ export type Room = {
   overlayReview?: "reviewed" | "pending";
   height: number;
   walls: Wall[];
+  interiorWalls?: Wall[];
   sources: { footprint: SourceInfo; height: SourceInfo; wallThickness: SourceInfo };
   openings: Opening[];
   fixtures: FixtureFootprint[];
@@ -96,6 +97,7 @@ export type Room = {
 
 export type PlanGeometry = {
   walls: Wall[];
+  interiorWalls?: Wall[];
   openings: Omit<Opening, "planSource" | "verticalSource">[];
   fixtures: Omit<FixtureFootprint, "source">[];
   attachedSpaces?: {

@@ -243,6 +243,8 @@ def convert(args):
                       'thickness': round(v.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale) * scale, 6),
                       **({'height': None} if v.get('heightUnknown') else {}),
                       **({'kind': v['kind']} if v.get('kind') in ('interior', 'allocation') else {})})
+    interior_walls = [{'id': wall['id'], 'start': point(wall['span'][0]), 'end': point(wall['span'][1]),
+                       'thickness': 5 * 0.0254, 'kind': 'interior'} for wall in trace.get('interiorWalls', [])]
     by_id = {w['id']: w for w in walls}
     openings = []
     for o in trace['openings']:
@@ -314,6 +316,8 @@ def convert(args):
                        'differencePercent': round((sqft - reported) / reported * 100, 4)})
     geometry = {'walls': walls, 'openings': openings, 'fixtures': fixtures, 'areaCheck': report.copy(),
                 'pdfSha256': digest, 'metersPerPoint': scale}
+    if interior_walls:
+        geometry['interiorWalls'] = interior_walls
     if attached:
         geometry['attachedSpaces'] = attached
         report['attachedSpaces'] = [{'room': space['roomNumber'], 'tracedSquareFeet': space['tracedSquareFeet'],

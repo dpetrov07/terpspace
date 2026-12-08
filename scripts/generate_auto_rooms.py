@@ -62,7 +62,7 @@ def main():
                 if not trace_path.exists() or trace_path.read_text() != content:
                     trace_path.write_text(content)
                 output = generated / f'{building}-{room}.ts'
-                if output.exists() and output.stat().st_mtime >= trace_path.stat().st_mtime:
+                if output.exists() and output.stat().st_mtime >= max(trace_path.stat().st_mtime, Path('scripts/plan_geometry.py').stat().st_mtime):
                     model = json.loads(output.read_text().split(' = ', 1)[1].rsplit(';', 1)[0])
                 else:
                     with contextlib.redirect_stdout(io.StringIO()):
@@ -92,7 +92,8 @@ def main():
         imports.append(f'import {{ geometry as room{room} }} from "./{building}-{room}";')
         if room in shared:
             # The raw module remains available; the app receives the canonical family shape.
-            row_geometry = json.dumps({key: geometry[key] for key in ('walls', 'openings', 'fixtures', 'areaCheck')})
+            row_geometry = json.dumps({key: geometry[key] for key in ('walls', 'openings', 'fixtures', 'areaCheck')
+                                       if key in geometry} | ({'interiorWalls': geometry['interiorWalls']} if 'interiorWalls' in geometry else {}))
             expression = f'{{ ...room{room}, ...{row_geometry} }}'
         else:
             expression = f'room{room}'

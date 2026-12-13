@@ -5,7 +5,7 @@ import { pyonChenReferenceRoom } from "./reference-room";
 export function fromPyonChenCatalog(entry: { geometry: PlanGeometry; notes: any }): Room {
   const { geometry, notes: trace } = entry;
   const plan = { pdf: trace.pdf, roomNumber: trace.roomLabel };
-  if (trace.roomLabel === "2136" && trace.pdf === "floor_plans/pyonchen/pyonchen2.pdf") {
+  if (trace.roomLabel === "2136" && (trace.pdf === "floor_plans/pyonchen/pyonchen2.pdf" || trace.pdf === "floor_plans/pyon-chen/pdfs/pyonchen2.pdf")) {
     return { ...pyonChenReferenceRoom(geometry), description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
       intendedOccupancy: "intendedOccupancy" in trace ? trace.intendedOccupancy as 1 | 2 : undefined };
   }

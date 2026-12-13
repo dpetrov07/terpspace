@@ -1,0 +1,191 @@
+{
+  "pdf": "floor_plans/pyon-chen/pdfs/pyonchen2.pdf",
+  "sha256": "5ae37381d0a4e216a926441847511bb7ed99223958b135ba8b8cfe5b6c6a198c",
+  "page": 1,
+  "drawing": "434_2, plotted 2021-07-14",
+  "roomLabel": "2208",
+  "description": "Plan-vector bedroom candidate with corridor entry, exterior window and two apparent wardrobes",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      394.02,
+      365.22
+    ],
+    "end": [
+      521.04,
+      365.22
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    290,
+    180,
+    350,
+    279
+  ],
+  "wallThicknessInches": 3,
+  "boundaryPaths": [
+    7437,
+    7445,
+    6009,
+    {
+      "path": 10824,
+      "heightUnknown": true
+    },
+    {
+      "path": 10822,
+      "heightUnknown": true
+    },
+    {
+      "path": 10820,
+      "heightUnknown": true
+    },
+    6007,
+    6023,
+    {
+      "path": 10832,
+      "heightUnknown": true
+    },
+    {
+      "path": 10834,
+      "heightUnknown": true
+    },
+    {
+      "path": 10836,
+      "heightUnknown": true
+    },
+    6025,
+    8011,
+    8003
+  ],
+  "boundaryBridges": [
+    {
+      "id": "entry",
+      "span": [
+        [
+          313.14,
+          186.78
+        ],
+        [
+          327.24,
+          186.78
+        ]
+      ]
+    },
+    {
+      "id": "window",
+      "span": [
+        [
+          313.86,
+          270.6
+        ],
+        [
+          326.58,
+          270.6
+        ]
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window",
+      "span": [
+        [
+          313.86,
+          270.6
+        ],
+        [
+          326.58,
+          270.6
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry",
+      "span": [
+        [
+          313.14,
+          186.78
+        ],
+        [
+          327.24,
+          186.78
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          326.58,
+          186.96
+        ],
+        "span": [
+          [
+            326.58,
+            186.96
+          ],
+          [
+            326.58,
+            199.62
+          ]
+        ]
+      }
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-left",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          296.28,
+          186.78
+        ],
+        [
+          305.46,
+          201.18
+        ]
+      ],
+      "front": "z+"
+    },
+    {
+      "id": "wardrobe-right",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          334.92,
+          186.78
+        ],
+        [
+          344.1,
+          201.18
+        ]
+      ],
+      "front": "z+"
+    }
+  ],
+  "boundaryNotes": "Native floor-2 wall, closet, corridor door and exterior window vectors selected for the room labeled 2208.",
+  "limitations": "Ceiling, sill, opening heights, storage use and furniture assignment remain unverified.",
+  "reportedArea": {
+    "squareFeet": 221,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen/facilities.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  }
+}

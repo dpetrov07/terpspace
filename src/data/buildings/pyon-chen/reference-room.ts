@@ -1,7 +1,7 @@
 import type { Room, SourceInfo, PlanGeometry } from "../../room";
 import { inches } from "../../units";
 
-const planReference = "floor_plans/pyonchen/pyonchen2.pdf, page 1, drawing 434_2, room 2136";
+const planReference = "floor_plans/pyon-chen/pdfs/pyonchen2.pdf, page 1, drawing 434_2, room 2136";
 const planSource: SourceInfo = {
   status: "estimated",
   reference: planReference,

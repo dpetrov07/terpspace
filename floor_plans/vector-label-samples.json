@@ -1,5 +1,5 @@
 {
-  "pdf": "floor_plans/pyonchen/pyonchen2.pdf",
+  "pdf": "floor_plans/pyon-chen/pdfs/pyonchen2.pdf",
   "page": 1,
   "glyphs": {
     "0": [
@@ -37,7 +37,7 @@
   },
   "additional": [
     {
-      "pdf": "floor_plans/johnsonwittle/johnsonwittle5.pdf",
+      "pdf": "floor_plans/johnson-whittle/pdfs/johnsonwittle5.pdf",
       "page": 1,
       "glyphs": {
         "5": [
@@ -47,7 +47,7 @@
       "sha256": "db51ed0f7746d31f346710cff34767f026e574690f344f6e4b4e3f838b3e4a05"
     },
     {
-      "pdf": "floor_plans/johnsonwittle/johnsonwittle2.pdf",
+      "pdf": "floor_plans/johnson-whittle/pdfs/johnsonwittle2.pdf",
       "page": 1,
       "glyphs": {
         "A": [

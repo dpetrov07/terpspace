@@ -1,0 +1,291 @@
+{
+  "pdf": "floor_plans/pyon-chen/pdfs/pyonchen1.pdf",
+  "sha256": "22dbf6a56bc293018a6477ebe000bc80e25f79992bd449f6e4f477e6102d834c",
+  "page": 1,
+  "drawing": "434_1, plotted 2023-03-06",
+  "roomLabel": "1114",
+  "description": "First-floor bedroom with corridor entrance, exterior window and structural returns",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "start": [
+      406.14,
+      366.9
+    ],
+    "end": [
+      526.08,
+      366.9
+    ],
+    "feet": 30
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "crop": [
+    858,
+    193,
+    921,
+    285
+  ],
+  "wallThicknessInches": 3,
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "entry-left",
+      "bottomInches": 0,
+      "heightInches": 80,
+      "span": [
+        [
+          883.74,
+          198.36
+        ],
+        [
+          897.06,
+          198.36
+        ]
+      ],
+      "leaf": {
+        "hinge": [
+          895.8,
+          198.54
+        ],
+        "span": [
+          [
+            895.8,
+            198.54
+          ],
+          [
+            895.8,
+            210.54
+          ]
+        ]
+      }
+    },
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "window-right",
+      "bottomInches": 34,
+      "heightInches": 48,
+      "span": [
+        [
+          896.4,
+          277.56
+        ],
+        [
+          884.4,
+          277.56
+        ]
+      ]
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "wardrobe-left",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          867.84,
+          198.36
+        ],
+        [
+          876.54,
+          211.98
+        ]
+      ],
+      "front": "z+"
+    },
+    {
+      "id": "wardrobe-right",
+      "name": "Apparent built-in wardrobe",
+      "corners": [
+        [
+          904.32,
+          198.36
+        ],
+        [
+          913.02,
+          211.98
+        ]
+      ],
+      "front": "z+"
+    }
+  ],
+  "boundaryNotes": "Native first-floor walls, corridor entrance, exterior window and upper closets. The two small rectangles flanking the exterior window are omitted as fixtures; the floor outline follows their room-facing edges and the recessed window bay.",
+  "limitations": "Scale-based vector estimate. Occupancy and furniture assignment unknown. Ceiling 8 ft, door height 80 in, window sill 34 in and height 48 in are visualization placeholders. New sample wall thicknesses are uniform 3-inch placeholders; only face positions are extracted.",
+  "reportedArea": {
+    "squareFeet": 207,
+    "provenance": "User-provided UMD Facilities room-level data, 2026-11-17; original Facilities source not independently inspected",
+    "reference": "floor_plans/pyon-chen/facilities.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; never fit extracted geometry to these values."
+  },
+  "boundary": [
+    {
+      "wallId": "top-left",
+      "point": [
+        873.66,
+        198.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "entry-left",
+      "point": [
+        883.74,
+        198.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "entry",
+      "point": [
+        897.06,
+        198.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "top-right",
+      "point": [
+        913.02,
+        198.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-in",
+      "point": [
+        913.02,
+        210.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-end",
+      "point": [
+        904.32,
+        210.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-closet-out",
+      "point": [
+        904.32,
+        211.98
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-side",
+      "point": [
+        913.02,
+        211.98
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "bottom-right",
+      "point": [
+        913.02,
+        271.08
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "right-window-return",
+      "point": [
+        896.4,
+        271.08
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "window-right",
+      "point": [
+        896.4,
+        277.56
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "window",
+      "point": [
+        884.4,
+        277.56
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "bottom-left-return",
+      "point": [
+        884.4,
+        271.08
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-bottom",
+      "point": [
+        867.84,
+        271.08
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-side",
+      "point": [
+        867.84,
+        211.98
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-in",
+      "point": [
+        876.54,
+        211.98
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-end",
+      "point": [
+        876.54,
+        210.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-closet-out",
+      "point": [
+        867.84,
+        210.36
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "left-top-jog",
+      "point": [
+        867.84,
+        200.16
+      ],
+      "thicknessPoints": 0.9995
+    },
+    {
+      "wallId": "column-end",
+      "point": [
+        873.66,
+        200.16
+      ],
+      "thicknessPoints": 0.9995
+    }
+  ]
+}

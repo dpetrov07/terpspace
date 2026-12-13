@@ -1,6 +1,6 @@
 # Pyon-Chen coverage
 
-The authoritative room-by-room diagnostic is `floor_plans/pyonchen/pyon-chen-coverage.json`, generated from `floor_plans/pyonchen/room_inventory.json` and the 446 supplied Facilities records by `scripts/coverage_report.py`. Facilities `900 RESIDENTIAL` does not establish bedroom use. Regenerate this report only when Pyon-Chen coverage work is requested.
+The authoritative room-by-room diagnostic is `floor_plans/pyon-chen/generated/coverage.json`, generated from `floor_plans/pyon-chen/inventory.json` and the 446 supplied Facilities records by `scripts/coverage_report.py`. Facilities `900 RESIDENTIAL` does not establish bedroom use. Regenerate this report only when Pyon-Chen coverage work is requested.
 
 | Status | Rooms |
 | --- | ---: |

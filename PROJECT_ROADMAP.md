@@ -25,6 +25,6 @@ The technical rationale lives in [Pyon-Chen lessons](docs/PYON_CHEN_LESSONS.md),
 
 ## Next steps
 
-1. Review one representative of the large Johnson-Whittle family (2235), focusing on finished faces, closet features, and door handedness. Save corrections under `floor_plans/johnsonwittle/reviewed/` so regeneration retains them.
+1. Review one representative of the large Johnson-Whittle family (2235), focusing on finished faces, closet features, and door handedness. Save corrections under `floor_plans/johnson-whittle/reviewed/` so regeneration retains them.
 2. Recover the nine repeated unclosed bedroom positions from floor 2 source vectors, then apply corrected families to matching floors. Keep suite suffixes and other unusual spaces in the review queue until their use and boundary are clear.
 3. Add sourced occupancy when available, and refine single/double assignments and closet footprints without changing Pyon-Chen. Use targeted geometry and TypeScript checks; reserve broader validation for a major milestone.

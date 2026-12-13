@@ -165,15 +165,16 @@ def main():
     parser.add_argument('--force', action='store_true')
     args = parser.parse_args()
     config_path = Path(args.config)
-    config = json.loads(config_path.read_text())
-    ledger = json.loads(Path(config.get('ledger', str(config_path.with_name('space-ledger.json')))).read_text())
+    from building_config import load
+    config = load(config_path)
+    ledger = json.loads(Path(config.get('ledger', config_path.parent / 'generated/space-ledger.json')).read_text())
     matches = [(floor, space) for floor in ledger['floors'] for space in floor['spaces'] if space['room'] == args.room and space['boundary']]
     if len(matches) != 1:
         parser.error(f'{args.room}: expected one closed labeled enclosure; found {len(matches)}')
     floor, space = matches[0]
     page = pymupdf.open(floor['pdf'])[floor['page'] - 1]
     trace = draft(config, floor, space, page)
-    destination = Path(args.out) if args.out else config_path.parent / 'drafts' / f"{config['buildingId']}-{args.room}.json"
+    destination = Path(args.out) if args.out else config_path.parent / 'generated/drafts' / f"{config['buildingId']}-{args.room}.json"
     if destination.exists() and not args.force:
         parser.error(f'{destination} exists; edit it directly or pass --force to replace this draft')
     destination.parent.mkdir(parents=True, exist_ok=True)

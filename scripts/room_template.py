@@ -308,6 +308,7 @@ def derive(entry, inventory, areas):
     if 'reportedArea' in entry:
         trace['reportedArea'] = entry['reportedArea']
     destination = Path(entry['trace'])
+    destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
         previous = json.loads(destination.read_text())
         previous.pop('reportedArea', None)

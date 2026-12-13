@@ -235,11 +235,14 @@ def discover(config):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('config', help='Building JSON with floors, optional Facilities data and reviewed label coordinates')
-    parser.add_argument('--out', help='Ledger path (default: next to config)')
+    parser.add_argument('--out', help='Ledger path (default: building generated directory)')
     args = parser.parse_args()
     path = Path(args.config)
-    result = discover(json.loads(path.read_text()))
-    out = Path(args.out) if args.out else path.with_name('space-ledger.json')
+    from building_config import load
+    config = load(path)
+    result = discover(config)
+    out = Path(args.out) if args.out else Path(config.get('ledger', path.parent / 'generated/space-ledger.json'))
+    out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(result, indent=2) + '\n')
     enclosed = sum(space['boundary'] is not None for floor in result['floors'] for space in floor['spaces'])
     print(f"{result['buildingId']}: {enclosed} enclosure candidates, "

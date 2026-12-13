@@ -58,7 +58,7 @@ def lengths(data):
 
 
 def main():
-    inventory = json.loads(Path('floor_plans/pyonchen/room_inventory.json').read_text())['rooms']
+    inventory = json.loads(Path('floor_plans/pyon-chen/inventory.json').read_text())['rooms']
     entries = [entry for entry in inventory if entry['roomUse']['status'] == 'likely-bedroom' and entry.get('geometryReviewedAt')]
     data = {entry['room']: geometry(entry['room']) for entry in entries}
     exact = defaultdict(list)

@@ -8,5 +8,4 @@ if [[ ! -x "$venv/bin/python" ]] || ! "$venv/bin/python" -c 'import pymupdf' >/d
   "$venv/bin/python" -m pip install -r scripts/requirements-plans.txt
 fi
 
-"$venv/bin/python" scripts/room_pipeline.py build --no-preview
-"$venv/bin/python" scripts/coverage_report.py
+"$venv/bin/python" scripts/building_pipeline.py floor_plans/pyon-chen/building.json --publish

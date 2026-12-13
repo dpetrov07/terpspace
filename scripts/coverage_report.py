@@ -9,16 +9,16 @@ try:
 except ImportError:
     pymupdf = None
 
-areas = json.loads(Path('floor_plans/pyonchen/pyon-chen-facilities-areas.json').read_text())['squareFeetByRoom']
-inventory = json.loads(Path('floor_plans/pyonchen/room_inventory.json').read_text())['rooms']
+areas = json.loads(Path('floor_plans/pyon-chen/facilities.json').read_text())['squareFeetByRoom']
+inventory = json.loads(Path('floor_plans/pyon-chen/inventory.json').read_text())['rooms']
 indexed = {entry['room']: entry for entry in inventory}
 assert len(indexed) == len(inventory)
 assert set(indexed) <= set(areas)
 production = json.loads(Path("public/room-data/pyon-chen.json").read_text())
 production_rooms = {room["number"]: room for room in production["rooms"]}
 catalog = set(production_rooms)
-sources = json.loads(Path('floor_plans/pyonchen/room_inventory.json').read_text())['sources']
-discovery = json.loads(Path('floor_plans/pyonchen/pyon-chen-discovery-rules.json').read_text())
+sources = json.loads(Path('floor_plans/pyon-chen/inventory.json').read_text())['sources']
+discovery = json.loads(Path('floor_plans/pyon-chen/discovery-rules.json').read_text())
 pages = {Path(pdf).stem[-1]: pymupdf.open(pdf)[source['page'] - 1]
          for pdf, source in sources.items()} if pymupdf else {}
 plan_labels = {floor: plan_text_labels(page, areas) for floor, page in pages.items()}
@@ -92,14 +92,15 @@ by_floor = defaultdict(Counter)
 for record in records:
     by_floor[record['floor']][record['category']] += 1
 
-output = {'source': 'floor_plans/pyonchen/pyon-chen-facilities-areas.json',
+output = {'source': 'floor_plans/pyon-chen/facilities.json',
           'note': 'Facilities 900 RESIDENTIAL is not a bedroom designation. All models are plan-screened candidates, not official assignments.',
           'totals': dict(totals), 'unresolvedByReviewStatus': dict(unresolved_status),
           'pendingSourceOverlays': pending_overlays, 'searchablePlanLabelsByFloor': {floor: sorted(labels) for floor, labels in plan_labels.items()},
           'repeatedFloorVectorOverlap': vector_overlap, 'discoveryGaps': gaps,
           'bedroomCandidatesWithoutGeometry': [r['room'] for r in records if r['assessment'] and r['assessment']['likelyUse'] == 'bedroom-candidate'],
           'records': records}
-Path('floor_plans/pyonchen/pyon-chen-coverage.json').write_text(json.dumps(output, indent=2) + '\n')
+Path('floor_plans/pyon-chen/generated').mkdir(exist_ok=True)
+Path('floor_plans/pyon-chen/generated/coverage.json').write_text(json.dumps(output, indent=2) + '\n')
 
 assessed = defaultdict(Counter)
 for record in records:
@@ -109,7 +110,7 @@ new_models = Counter(r['floor'] for r in records if r['category'] == 'modeled-be
 new_exclusions = Counter(r['floor'] for r in records if r['category'] == 'excluded' and indexed[r['room']]['roomUse'].get('reviewedAt') == '2026-12-07')
 
 lines = ['# Pyon-Chen Facilities coverage', '',
-         'This audit reconciles all 446 supplied Facilities records with plan-screened room-use decisions and generated catalog entries. Facilities `900 RESIDENTIAL` is an administrative code, not a bedroom assignment. Run `/tmp/umd-pdf-venv/bin/python scripts/coverage_report.py` to rebuild this report and `floor_plans/pyonchen/pyon-chen-coverage.json`.', '',
+         'This audit reconciles all 446 supplied Facilities records with plan-screened room-use decisions and generated catalog entries. Facilities `900 RESIDENTIAL` is an administrative code, not a bedroom assignment. Run `/tmp/umd-pdf-venv/bin/python scripts/coverage_report.py` to rebuild this report and `floor_plans/pyon-chen/generated/coverage.json`.', '',
          '## Coverage and this pass', '',
          '| Floor | Modeled bedrooms | Added this pass | Attached | Excluded | Newly excluded | Remaining |',
          '|---|---:|---:|---:|---:|---:|---:|']
@@ -122,7 +123,7 @@ lines += [f"| **Total** | **{totals['modeled-bedroom']}** | **{sum(new_models.va
           '## How discovery reaches the catalog', '',
           '1. Facilities contributes exact room IDs and areas for reconciliation, but its common RES code does not assign bedroom use.',
           '2. Searchable PDF labels are collected where available. Pyon-Chen labels are mostly vector outlines; source-plan walls, doors, windows, closets and specialized fixtures therefore need an architectural review tied to the room number. Aligned floor-plan vectors are compared for repeated patterns.',
-          '3. A reviewed `room_inventory.json` entry records likely bedroom, attached, excluded or uncertain use, plus source evidence. Building-specific triage rules assign a likely purpose and missing-review reason to each still-unreviewed Facilities row without admitting it as a bedroom.',
+          '3. A reviewed `inventory.json` entry records likely bedroom, attached, excluded or uncertain use, plus source evidence. Building-specific triage rules assign a likely purpose and missing-review reason to each still-unreviewed Facilities row without admitting it as a bedroom.',
           '4. A likely bedroom receives a native or target-vector-checked trace. The converter builds walls, openings and fixtures; the catalog includes only eligible reviewed entries with generated geometry. Coverage validation compares inventory, catalog, Facilities and any searchable labels so gaps remain visible.', '',
           '## Why bedrooms were missing', '',
           '1. **Room labels are vector outlines.** The text extractor sees almost none of the numbered plan spaces. Facilities supplied all 446 IDs, but no map from each ID to an enclosed drawing region. This is the largest discovery bottleneck.',

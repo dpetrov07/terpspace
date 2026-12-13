@@ -12,8 +12,9 @@ import pymupdf
 
 from draft_trace import draft
 from geometry_templates import transformed_geometry, transformed_template_groups
-from plan_geometry import convert
+from plan_geometry import convert, write_geometry
 from space_discovery import drawing_lines
+from building_config import load
 
 
 def main():
@@ -23,38 +24,45 @@ def main():
     args = parser.parse_args()
     root = Path(args.config).parent
     generated = Path('src/data/generated')
-    config = json.loads(Path(args.config).read_text())
+    config = load(args.config)
     building = config['buildingId']
-    ledger = json.loads((root / 'space-ledger.json').read_text())
-    overrides = root / 'auto-room-overrides.json'
-    decisions = json.loads(overrides.read_text()) if overrides.exists() else {}
+    ledger_path = Path(config.get('ledger', root / 'generated/space-ledger.json'))
+    ledger = json.loads(ledger_path.read_text())
+    decisions = config.get('reviewedSpaces', {})
     models, traces, rejected = {}, {}, {}
-    trace_dir = generated / f'{building}-traces'
+    trace_dir = root / 'generated/traces'
     trace_dir.mkdir(parents=True, exist_ok=True)
+    model_dir = root / 'generated/models'
+    model_dir.mkdir(parents=True, exist_ok=True)
+    drafted = converted = 0
     for floor in ledger['floors']:
         if floor['floor'] not in args.floors:
             continue
-        page = pymupdf.open(floor['pdf'])[floor['page'] - 1]
-        horizontal, vertical = drawing_lines(page, 3)
-        drawings = page.get_drawings()
+        page = None
         for space in floor['spaces']:
             room = space['room']
             reviewed = root / 'reviewed' / f'{room}.json' if room else None
-            if not room or room in decisions.get('exclude', []) or (not space['boundary'] and not reviewed.exists()):
+            use = decisions.get(room, {}).get('use') if room else None
+            if not room or (use and use != 'bedroom') or (not space['boundary'] and not reviewed.exists()):
                 continue
             if space['facilitiesUse'] != '900 RESIDENTIAL' or not 120 <= (space['facilitiesSquareFeet'] or 0) <= 350:
                 continue
             try:
                 trace_path = trace_dir / f'{room}.json'
-                sources = [root / 'space-ledger.json', Path(floor['pdf']), Path('scripts/draft_trace.py')]
+                sources = [ledger_path, Path(floor['pdf']), Path('scripts/draft_trace.py')]
                 if reviewed.exists():
                     sources.append(reviewed)
-                if trace_path.exists() and trace_path.stat().st_mtime >= max(source.stat().st_mtime for source in sources):
-                    trace = json.loads(trace_path.read_text())
-                elif reviewed.exists():
+                if reviewed.exists():
                     trace = json.loads(reviewed.read_text())
+                elif trace_path.exists() and trace_path.stat().st_mtime >= max(source.stat().st_mtime for source in sources):
+                    trace = json.loads(trace_path.read_text())
                 else:
+                    if page is None:
+                        page = pymupdf.open(floor['pdf'])[floor['page'] - 1]
+                        horizontal, vertical = drawing_lines(page, 3)
+                        drawings = page.get_drawings()
                     trace = draft(config, floor, space, page, horizontal, vertical, drawings)
+                    drafted += 1
                 kinds = sorted(opening['kind'] for opening in trace['openings'])
                 if kinds != ['door', 'window']:
                     rejected[room] = 'needs one clear door and exterior window'
@@ -63,11 +71,16 @@ def main():
                 if not trace_path.exists() or trace_path.read_text() != content:
                     trace_path.write_text(content)
                 output = generated / f'{building}-{room}.ts'
-                if output.exists() and output.stat().st_mtime >= max(trace_path.stat().st_mtime, Path('scripts/plan_geometry.py').stat().st_mtime):
-                    model = json.loads(output.read_text().split(' = ', 1)[1].rsplit(';', 1)[0])
+                model_path = model_dir / f'{room}.json'
+                dependencies = [trace_path, Path(floor['pdf']), Path('scripts/plan_geometry.py')]
+                if model_path.exists() and model_path.stat().st_mtime >= max(source.stat().st_mtime for source in dependencies):
+                    model = json.loads(model_path.read_text())
+                    write_geometry(output, model)
                 else:
                     with contextlib.redirect_stdout(io.StringIO()):
                         model = convert(SimpleNamespace(trace=str(trace_path), out=str(output), preview=None))
+                    model_path.write_text(json.dumps(model) + '\n')
+                    converted += 1
                 difference = abs(model['areaCheck'].get('differencePercent', 0))
                 if difference > 12:
                     rejected[room] = f'area differs by {difference:.1f}%'
@@ -108,7 +121,7 @@ def main():
     content = '// Generated by scripts/generate_auto_rooms.py; do not edit.\n' + '\n'.join(imports) + '\nexport const roomCatalog = [\n' + ',\n'.join(rows) + '\n] as const;\n'
     if not catalog.exists() or catalog.read_text() != content:
         catalog.write_text(content)
-    queue = root / 'auto-room-review.json'
+    queue = root / 'generated/room-review.json'
     facilities = json.loads(Path(config['facilities']).read_text())['rooms']
     missing = [room for room in ledger['facilitiesWithoutEnclosure'] if room[0] in args.floors]
     possible_bedrooms = [room for room in missing if facilities[room]['roomUse'] == '900 RESIDENTIAL'
@@ -118,7 +131,8 @@ def main():
                                  'facilitiesWithoutEnclosure': missing,
                                  'families': {seed: sorted(members) for seed, members in groups}}, indent=2) + '\n')
     subprocess.run(['node', 'scripts/publish_room_catalog.cjs', building, '--clean-intermediates'], check=True)
-    print(f'{len(models)} rooms on floors {", ".join(args.floors)}, {len(groups)} shared families, {len(rejected)} closed-room rejections; {queue}')
+    print(f'{len(models)} rooms on floors {", ".join(args.floors)}, {len(groups)} shared families, {len(rejected)} closed-room rejections; '
+          f'{drafted} traces drafted, {converted} geometries converted; review: {queue}')
 
 
 if __name__ == '__main__':

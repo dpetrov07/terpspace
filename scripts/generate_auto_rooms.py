@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Turn strong PDF room proposals into an illustrative building catalog."""
 import argparse
+import copy
 import contextlib
+import hashlib
 import io
 import json
 import subprocess
@@ -29,6 +31,10 @@ def main():
     ledger_path = Path(config.get('ledger', root / 'generated/space-ledger.json'))
     ledger = json.loads(ledger_path.read_text())
     decisions = config.get('reviewedSpaces', {})
+    repeated = config.get('reviewedFamilies', {})
+    recovered = set(config.get('recoveredRooms', []))
+    floor_boundaries = {floor['floor']: {item['room'][1:]: item for item in floor['spaces'] if item['room'] and item['boundary']}
+                        for floor in ledger['floors']}
     models, traces, rejected = {}, {}, {}
     trace_dir = root / 'generated/traces'
     trace_dir.mkdir(parents=True, exist_ok=True)
@@ -41,9 +47,23 @@ def main():
         page = None
         for space in floor['spaces']:
             room = space['room']
+            source_floor = config.get('recoverFromFloor', {}).get(floor['floor'])
+            source = floor_boundaries.get(source_floor, {}).get(room[1:]) if room else None
+            nearby = (source and abs(space['center'][0] - source['center'][0]) <= 8 and
+                      abs(space['center'][1] - source['center'][1]) <= 8 and
+                      abs((space['facilitiesSquareFeet'] or 0) - (source['facilitiesSquareFeet'] or 0)) <= 25)
+            recovery = bool(source and (room in recovered or (not space['boundary'] and nearby)))
+            if recovery:
+                boundary = source['boundary']
+                if len(boundary) > 4:
+                    x0, y0, x1, y1 = source['bounds']
+                    boundary = [[x0, y1], [x0, y0], [x1, y0], [x1, y1]]
+                space = {**space, 'boundary': boundary, 'bounds': source['bounds']}
             reviewed = root / 'reviewed' / f'{room}.json' if room else None
+            seed = repeated.get(room[1:]) if room and floor['floor'] in config.get('reviewedFamilyFloors', args.floors) else None
+            family_trace = root / 'reviewed' / f'{seed}.json' if seed and room != seed else None
             use = decisions.get(room, {}).get('use') if room else None
-            if not room or (use and use != 'bedroom') or (not space['boundary'] and not reviewed.exists()):
+            if not room or (use and use != 'bedroom') or (not space['boundary'] and not reviewed.exists() and not (family_trace and family_trace.exists())):
                 continue
             if space['facilitiesUse'] != '900 RESIDENTIAL' or not 120 <= (space['facilitiesSquareFeet'] or 0) <= 350:
                 continue
@@ -52,9 +72,22 @@ def main():
                 sources = [ledger_path, Path(floor['pdf']), Path('scripts/draft_trace.py')]
                 if reviewed.exists():
                     sources.append(reviewed)
+                if family_trace and family_trace.exists():
+                    sources.append(family_trace)
                 if reviewed.exists():
                     trace = json.loads(reviewed.read_text())
-                elif trace_path.exists() and trace_path.stat().st_mtime >= max(source.stat().st_mtime for source in sources):
+                elif family_trace and family_trace.exists():
+                    trace = copy.deepcopy(json.loads(family_trace.read_text()))
+                    trace['pdf'] = floor['pdf']
+                    trace['sha256'] = hashlib.sha256(Path(floor['pdf']).read_bytes()).hexdigest()
+                    trace['roomLabel'] = room
+                    trace['drawing'] = trace['drawing'].replace(seed[0], room[0], 1)
+                    for attached in trace.get('attachedSpaces', []):
+                        attached['roomNumber'] = room + attached['roomNumber'][len(seed):]
+                    if 'reportedArea' in trace:
+                        trace['reportedArea']['squareFeet'] = space['facilitiesSquareFeet']
+                elif (trace_path.exists() and trace_path.stat().st_mtime >= max(source.stat().st_mtime for source in sources)
+                      and json.loads(trace_path.read_text()).get('recoveredFrom') == (source_floor if recovery else None)):
                     trace = json.loads(trace_path.read_text())
                 else:
                     if page is None:
@@ -62,9 +95,12 @@ def main():
                         horizontal, vertical = drawing_lines(page, 3)
                         drawings = page.get_drawings()
                     trace = draft(config, floor, space, page, horizontal, vertical, drawings)
+                    if recovery:
+                        trace['recoveredFrom'] = source_floor
                     drafted += 1
                 kinds = sorted(opening['kind'] for opening in trace['openings'])
-                if kinds != ['door', 'window']:
+                if kinds != ['door', 'window'] and not (family_trace or reviewed.exists() or
+                                                       (recovery and kinds.count('door') == 1 and kinds.count('window') >= 1 and trace['fixtures'])):
                     rejected[room] = 'needs one clear door and exterior window'
                     continue
                 content = json.dumps(trace, indent=2) + '\n'
@@ -73,6 +109,8 @@ def main():
                 output = generated / f'{building}-{room}.ts'
                 model_path = model_dir / f'{room}.json'
                 dependencies = [trace_path, Path(floor['pdf']), Path('scripts/plan_geometry.py')]
+                if family_trace and family_trace.exists():
+                    dependencies.append(family_trace)
                 if model_path.exists() and model_path.stat().st_mtime >= max(source.stat().st_mtime for source in dependencies):
                     model = json.loads(model_path.read_text())
                     write_geometry(output, model)
@@ -88,7 +126,8 @@ def main():
                 models[room], traces[room] = model, trace
             except (ValueError, KeyError, IndexError) as error:
                 rejected[room] = str(error)
-    groups = transformed_template_groups(models)
+    preferred = [room for room in sorted(models) if room == '1251' or room[0] != '1']
+    groups = transformed_template_groups(models, preferred=preferred)
     shared = {room: (seed, match) for seed, members in groups for room, match in members.items() if room != seed}
     imports, rows = [], []
     for room in sorted(models):
@@ -124,8 +163,10 @@ def main():
     queue = root / 'generated/room-review.json'
     facilities = json.loads(Path(config['facilities']).read_text())['rooms']
     missing = [room for room in ledger['facilitiesWithoutEnclosure'] if room[0] in args.floors]
-    possible_bedrooms = [room for room in missing if facilities[room]['roomUse'] == '900 RESIDENTIAL'
-                         and 120 <= facilities[room]['squareFeet'] <= 350]
+    possible_bedrooms = [room for room in missing if room not in models and
+                         decisions.get(room, {}).get('use') != 'support' and
+                         facilities[room]['roomUse'] == '900 RESIDENTIAL' and
+                         120 <= facilities[room]['squareFeet'] <= 350]
     queue.write_text(json.dumps({'included': sorted(models), 'rejectedClosedRooms': rejected,
                                  'possibleBedroomsWithoutEnclosure': possible_bedrooms,
                                  'facilitiesWithoutEnclosure': missing,

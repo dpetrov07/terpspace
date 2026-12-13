@@ -7,7 +7,7 @@ import { normalizeRoomGeometry } from "./normalize-room-geometry";
 
 export const residenceHalls = index.buildings;
 export const roomIndex = residenceHalls.flatMap((hall) => hall.rooms);
-type Catalog = { families: Record<string, any>; rooms: Array<{ id: string; family: string; openings: any[]; reportedArea?: any; notes: any }> };
+type Catalog = { families: Record<string, any>; rooms: Array<{ id: string; family: string; openings: any[]; reportedArea?: any; attachedRoomNumbers?: string[]; notes: any }> };
 const catalogs = new Map<string, Promise<Catalog>>();
 const resolved = new Map<string, { room: Room; layouts: FurnitureLayout[] }>();
 
@@ -27,7 +27,9 @@ export async function loadRoom(roomId: string) {
   if (resolved.has(roomId)) return resolved.get(roomId)!;
   const data = await catalog;
   const entry = data.rooms.find((room) => room.id === roomId)!;
-  const geometry = { ...data.families[entry.family], openings: entry.openings, reportedArea: entry.reportedArea };
+  const family = data.families[entry.family];
+  const geometry = { ...family, openings: entry.openings, reportedArea: entry.reportedArea,
+    attachedSpaces: entry.attachedRoomNumbers ? family.attachedSpaces?.map((space: any, index: number) => ({ ...space, roomNumber: entry.attachedRoomNumbers![index] })) : family.attachedSpaces };
   const room = normalizeRoomGeometry(buildingId === "pyon-chen"
     ? fromPyonChenCatalog({ geometry, notes: entry.notes })
     : fromGeneratedCatalog({ geometry, notes: entry.notes }, buildingId, hall.name));

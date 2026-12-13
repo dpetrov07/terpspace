@@ -1,4 +1,422 @@
 {
+  "1110": {
+    "floor": "1",
+    "point": [
+      514.77,
+      777.0
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "1117": {
+    "floor": "1",
+    "point": [
+      710.1,
+      698.55
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "1134": {
+    "floor": "1",
+    "point": [
+      664.38,
+      993.99
+    ],
+    "use": "support",
+    "evidence": [
+      "User correction after floor-plan review: 1134 is not a bedroom."
+    ]
+  },
+  "1139": {
+    "floor": "1",
+    "point": [
+      716.94,
+      1079.25
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "1211": {
+    "floor": "1",
+    "point": [
+      240.06,
+      679.11
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "1213": {
+    "floor": "1",
+    "point": [
+      169.41,
+      688.89
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User-confirmed bedroom from manual floor-plan review."
+    ]
+  },
+  "1218": {
+    "floor": "1",
+    "point": [
+      92.43,
+      775.14
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User-confirmed bedroom from manual floor-plan review."
+    ]
+  },
+  "1220": {
+    "floor": "1",
+    "point": [
+      51.27,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "1230": {
+    "floor": "1",
+    "point": [
+      49.23,
+      625.95
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1231": {
+    "floor": "1",
+    "point": [
+      138.78,
+      625.59
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1232": {
+    "floor": "1",
+    "point": [
+      50.43,
+      586.23
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1233": {
+    "floor": "1",
+    "point": [
+      138.48,
+      586.41
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1234": {
+    "floor": "1",
+    "point": [
+      51.96,
+      549.27
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1235": {
+    "floor": "1",
+    "point": [
+      140.31,
+      545.76
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1236": {
+    "floor": "1",
+    "point": [
+      50.61,
+      506.61
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1237": {
+    "floor": "1",
+    "point": [
+      141.81,
+      509.01
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1238": {
+    "floor": "1",
+    "point": [
+      50.91,
+      469.29
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1239": {
+    "floor": "1",
+    "point": [
+      141.12,
+      467.19
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1240": {
+    "floor": "1",
+    "point": [
+      51.96,
+      426.6
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1241": {
+    "floor": "1",
+    "point": [
+      140.94,
+      427.23
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1242": {
+    "floor": "1",
+    "point": [
+      53.85,
+      390.03
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1243": {
+    "floor": "1",
+    "point": [
+      141.0,
+      390.24
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1244": {
+    "floor": "1",
+    "point": [
+      56.28,
+      366.69
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1245": {
+    "floor": "1",
+    "point": [
+      141.93,
+      344.04
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1246": {
+    "floor": "1",
+    "point": [
+      58.92,
+      303.66
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1250": {
+    "floor": "1",
+    "point": [
+      63.87,
+      264.46
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1251": {
+    "floor": "1",
+    "point": [
+      133.0,
+      262.0
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Closed bedroom-sized room with independent door, exterior window and entry-side wardrobe on first-floor plan."
+    ]
+  },
+  "1253": {
+    "floor": "1",
+    "point": [
+      133.41,
+      227.79
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "Likely bedroom: repeated floor-2-sized enclosure matches floor-1 wall runs; floor-1 plan shows corridor door, exterior window, and entry-side closets."
+    ]
+  },
+  "1255": {
+    "floor": "1",
+    "point": [
+      113.7,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
+    ]
+  },
+  "2106": {
+    "floor": "2",
+    "point": [
+      509.19,
+      786.69
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x106 is not a bedroom."
+    ]
+  },
+  "2108": {
+    "floor": "2",
+    "point": [
+      558.69,
+      781.11
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x108 is not a bedroom."
+    ]
+  },
+  "2110": {
+    "floor": "2",
+    "point": [
+      606.87,
+      781.47
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "2117": {
+    "floor": "2",
+    "point": [
+      747.33,
+      700.56
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "2126": {
+    "floor": "2",
+    "point": [
+      652.89,
+      842.85
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x126 is a confirmed bedroom."
+    ]
+  },
+  "2139": {
+    "floor": "2",
+    "point": [
+      713.13,
+      1079.19
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "2211": {
+    "floor": "2",
+    "point": [
+      239.82,
+      679.11
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "2220": {
+    "floor": "2",
+    "point": [
+      51.03,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "2255": {
+    "floor": "2",
+    "point": [
+      113.49,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
+    ]
+  },
   "3105": {
     "floor": "3",
     "point": [
@@ -8,6 +426,402 @@
     "use": "support",
     "evidence": [
       "User-reviewed non-bedroom: no closets and abnormal shape unlike surrounding bedrooms; merged region has multiple doors and windows."
+    ]
+  },
+  "3106": {
+    "floor": "3",
+    "point": [
+      509.19,
+      786.69
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x106 is not a bedroom."
+    ]
+  },
+  "3108": {
+    "floor": "3",
+    "point": [
+      558.69,
+      781.11
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x108 is not a bedroom."
+    ]
+  },
+  "3110": {
+    "floor": "3",
+    "point": [
+      606.87,
+      781.47
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "3117": {
+    "floor": "3",
+    "point": [
+      747.33,
+      700.58
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "3126": {
+    "floor": "3",
+    "point": [
+      652.89,
+      842.85
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x126 is a confirmed bedroom."
+    ]
+  },
+  "3139": {
+    "floor": "3",
+    "point": [
+      713.13,
+      1079.19
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "3211": {
+    "floor": "3",
+    "point": [
+      239.82,
+      679.11
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "3220": {
+    "floor": "3",
+    "point": [
+      51.03,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "3255": {
+    "floor": "3",
+    "point": [
+      113.49,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
+    ]
+  },
+  "4106": {
+    "floor": "4",
+    "point": [
+      509.19,
+      786.69
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x106 is not a bedroom."
+    ]
+  },
+  "4108": {
+    "floor": "4",
+    "point": [
+      558.69,
+      781.11
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x108 is not a bedroom."
+    ]
+  },
+  "4110": {
+    "floor": "4",
+    "point": [
+      606.87,
+      781.47
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "4117": {
+    "floor": "4",
+    "point": [
+      747.33,
+      700.56
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "4126": {
+    "floor": "4",
+    "point": [
+      652.89,
+      842.85
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x126 is a confirmed bedroom."
+    ]
+  },
+  "4139": {
+    "floor": "4",
+    "point": [
+      713.13,
+      1079.19
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "4211": {
+    "floor": "4",
+    "point": [
+      239.82,
+      679.11
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "4220": {
+    "floor": "4",
+    "point": [
+      51.03,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "4255": {
+    "floor": "4",
+    "point": [
+      113.49,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
+    ]
+  },
+  "5106": {
+    "floor": "5",
+    "point": [
+      509.19,
+      786.7
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x106 is not a bedroom."
+    ]
+  },
+  "5108": {
+    "floor": "5",
+    "point": [
+      558.69,
+      781.11
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x108 is not a bedroom."
+    ]
+  },
+  "5110": {
+    "floor": "5",
+    "point": [
+      606.87,
+      781.48
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "5117": {
+    "floor": "5",
+    "point": [
+      747.33,
+      700.56
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "5126": {
+    "floor": "5",
+    "point": [
+      652.89,
+      842.87
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x126 is a confirmed bedroom."
+    ]
+  },
+  "5139": {
+    "floor": "5",
+    "point": [
+      713.13,
+      1079.19
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "5211": {
+    "floor": "5",
+    "point": [
+      239.82,
+      679.11
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "5220": {
+    "floor": "5",
+    "point": [
+      51.03,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "5255": {
+    "floor": "5",
+    "point": [
+      113.49,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
+    ]
+  },
+  "6106": {
+    "floor": "6",
+    "point": [
+      509.25,
+      786.69
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x106 is not a bedroom."
+    ]
+  },
+  "6108": {
+    "floor": "6",
+    "point": [
+      558.78,
+      781.11
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x108 is not a bedroom."
+    ]
+  },
+  "6110": {
+    "floor": "6",
+    "point": [
+      606.96,
+      781.47
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x110 is not a bedroom."
+    ]
+  },
+  "6117": {
+    "floor": "6",
+    "point": [
+      747.39,
+      700.56
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x117 is not a bedroom."
+    ]
+  },
+  "6126": {
+    "floor": "6",
+    "point": [
+      652.95,
+      842.85
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x126 is a confirmed bedroom."
+    ]
+  },
+  "6139": {
+    "floor": "6",
+    "point": [
+      713.22,
+      1079.19
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x139 is not a bedroom."
+    ]
+  },
+  "6211": {
+    "floor": "6",
+    "point": [
+      246.51,
+      671.58
+    ],
+    "use": "bedroom",
+    "evidence": [
+      "User manual floor-plan review: x211 is a confirmed bedroom with attached bathroom."
+    ]
+  },
+  "6220": {
+    "floor": "6",
+    "point": [
+      51.09,
+      763.83
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x220 is not a bedroom."
+    ]
+  },
+  "6255": {
+    "floor": "6",
+    "point": [
+      113.55,
+      173.16
+    ],
+    "use": "support",
+    "evidence": [
+      "User manual floor-plan review: x255 is not a bedroom."
     ]
   }
 }

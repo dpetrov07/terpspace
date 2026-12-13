@@ -19,10 +19,12 @@ const families = {};
 const rooms = roomCatalog.map(({ geometry, notes }) => {
   const number = notes.roomLabel || notes.room;
   const base = Object.fromEntries(['walls', 'interiorWalls', 'fixtures', 'attachedSpaces'].filter(key => geometry[key] !== undefined).map(key => [key, geometry[key]]));
+  const attachedRoomNumbers = building === 'johnson-whittle' ? base.attachedSpaces?.map(space => space.roomNumber) : undefined;
+  if (attachedRoomNumbers) base.attachedSpaces = base.attachedSpaces.map(space => ({ ...space, roomNumber: '' }));
   const key = crypto.createHash('sha256').update(JSON.stringify(base)).digest('hex').slice(0, 16);
   families[key] ||= base;
   return { id: `${building}-${number}-outline`, number, floor: number[0], family: key,
-    openings: geometry.openings, reportedArea: geometry.reportedArea, notes };
+    openings: geometry.openings, reportedArea: geometry.reportedArea, ...(attachedRoomNumbers ? { attachedRoomNumbers } : {}), notes };
 });
 const out = path.resolve('public/room-data');
 fs.mkdirSync(out, { recursive: true });

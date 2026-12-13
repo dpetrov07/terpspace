@@ -1,0 +1,259 @@
+{
+  "pdf": "floor_plans/johnson-whittle/pdfs/johnsonwittle2.pdf",
+  "sha256": "2a2ef61245633b65cface37964066775c89a2d8fce53fb2002509464ff446787",
+  "page": 1,
+  "drawing": "435_2.vfm",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "pointsPerFoot": 3.272727272727273,
+    "label": "SCALE: 1.0\" = 22.0'"
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "wallThicknessInches": 3,
+  "roomLabel": "2211",
+  "description": "User-confirmed L-shaped bedroom with attached bathroom 2211A",
+  "crop": [
+    207,
+    643,
+    281,
+    730
+  ],
+  "boundary": [
+    {
+      "wallId": "wall-1",
+      "point": [
+        219.06,
+        721.08
+      ]
+    },
+    {
+      "wallId": "wall-2",
+      "point": [
+        219.06,
+        656.34
+      ]
+    },
+    {
+      "wallId": "wall-3",
+      "point": [
+        269.16,
+        656.34
+      ]
+    },
+    {
+      "wallId": "wall-4",
+      "point": [
+        269.16,
+        687.72
+      ]
+    },
+    {
+      "wallId": "wall-5",
+      "point": [
+        236.1,
+        687.72
+      ]
+    },
+    {
+      "wallId": "wall-6",
+      "point": [
+        236.1,
+        721.08
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "window",
+      "kind": "window",
+      "wallId": "wall-2",
+      "span": [
+        [
+          231.54,
+          656.34
+        ],
+        [
+          241.32,
+          656.34
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    },
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "wall-6",
+      "span": [
+        [
+          220.14,
+          721.08
+        ],
+        [
+          231.06,
+          721.08
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          221.16,
+          720.96
+        ],
+        "span": [
+          [
+            221.16,
+            720.96
+          ],
+          [
+            221.16,
+            711.12
+          ]
+        ]
+      }
+    },
+    {
+      "id": "bath-door",
+      "kind": "door",
+      "wallId": "wall-5",
+      "span": [
+        [
+          236.1,
+          709.08
+        ],
+        [
+          236.1,
+          721.08
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          236.1,
+          709.08
+        ],
+        "span": [
+          [
+            236.1,
+            709.08
+          ],
+          [
+            246,
+            709.08
+          ]
+        ]
+      }
+    }
+  ],
+  "fixtures": [],
+  "attachedSpaces": [
+    {
+      "roomNumber": "2211A",
+      "kind": "bathroom",
+      "boundary": [
+        {
+          "wallId": "bath-1",
+          "point": [
+            236.1,
+            721.08
+          ],
+          "kind": "allocation"
+        },
+        {
+          "wallId": "bath-2",
+          "point": [
+            236.1,
+            687.72
+          ]
+        },
+        {
+          "wallId": "bath-3",
+          "point": [
+            269.16,
+            687.72
+          ]
+        },
+        {
+          "wallId": "bath-4",
+          "point": [
+            269.16,
+            721.08
+          ]
+        }
+      ],
+      "fixtures": [
+        {
+          "id": "bath-sink",
+          "name": "Sink / vanity symbol",
+          "kind": "sink",
+          "corners": [
+            [
+              238.26,
+              693.12
+            ],
+            [
+              248.88,
+              703.74
+            ]
+          ]
+        },
+        {
+          "id": "bath-shower",
+          "name": "Shower enclosure symbol",
+          "kind": "shower",
+          "corners": [
+            [
+              255.78,
+              689.22
+            ],
+            [
+              268.26,
+              700.26
+            ]
+          ]
+        },
+        {
+          "id": "bath-toilet",
+          "name": "Toilet symbol",
+          "kind": "toilet",
+          "corners": [
+            [
+              257.04,
+              710.46
+            ],
+            [
+              267.12,
+              718.5
+            ]
+          ]
+        }
+      ],
+      "reportedArea": {
+        "squareFeet": 75,
+        "provenance": "User-provided UMD Facilities website room list, 2026-12-07; original page not independently inspected",
+        "reference": "floor_plans/johnson-whittle/facilities.json",
+        "areaBasis": "Facilities area convention and rounding not confirmed; do not fit plan geometry to these values."
+      },
+      "boundaryNotes": "Bathroom shares the L-shaped bedroom partition. Fixture footprints follow the plan symbols; door swing is schematic because the PDF leaf is unclear."
+    }
+  ],
+  "boundaryNotes": "L-shaped bedroom and attached bath use PDF interior faces and the drawn passage at the southeast partition. The bath is a distinct numbered space.",
+  "limitations": "Scale-based vector estimate; bathroom door swing, heights and wall thickness are schematic. Bath traced area differs from Facilities; occupancy unknown.",
+  "reportedArea": {
+    "squareFeet": 194,
+    "provenance": "User-provided UMD Facilities website room list, 2026-12-07; original page not independently inspected",
+    "reference": "floor_plans/johnson-whittle/facilities.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; do not fit plan geometry to these values."
+  }
+}

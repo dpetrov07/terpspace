@@ -1,0 +1,180 @@
+{
+  "pdf": "floor_plans/johnson-whittle/pdfs/johnsonwittle1.pdf",
+  "sha256": "f1a30690fd1698678c118556fa64188c1241135c82f1679447556c01f095e2fb",
+  "page": 1,
+  "drawing": "435_1.vfm",
+  "coordinateSystem": "Displayed PDF points; top-left origin; x right, y down.",
+  "scale": {
+    "pointsPerFoot": 3.272727272727273,
+    "label": "SCALE: 1.0\" = 22.0'"
+  },
+  "axes": {
+    "x": [
+      1,
+      0
+    ],
+    "z": [
+      0,
+      1
+    ]
+  },
+  "wallThicknessInches": 3,
+  "roomLabel": "1237",
+  "description": "Likely first-floor bedroom in repeated west-wing family",
+  "crop": [
+    97.56,
+    473.64,
+    186.3,
+    534.6
+  ],
+  "boundary": [
+    {
+      "wallId": "wall-1",
+      "point": [
+        109.56,
+        522.6
+      ]
+    },
+    {
+      "wallId": "wall-2",
+      "point": [
+        109.56,
+        485.64
+      ]
+    },
+    {
+      "wallId": "wall-3",
+      "point": [
+        174.3,
+        485.64
+      ]
+    },
+    {
+      "wallId": "wall-4",
+      "point": [
+        174.3,
+        522.6
+      ]
+    }
+  ],
+  "openings": [
+    {
+      "id": "door",
+      "kind": "door",
+      "wallId": "wall-1",
+      "span": [
+        [
+          109.56,
+          498.66
+        ],
+        [
+          109.56,
+          509.58
+        ]
+      ],
+      "bottomInches": 0,
+      "heightInches": 80,
+      "leaf": {
+        "hinge": [
+          109.68000030517578,
+          499.67999267578125
+        ],
+        "span": [
+          [
+            109.68000030517578,
+            499.67999267578125
+          ],
+          [
+            119.52000427246094,
+            499.67999267578125
+          ]
+        ]
+      }
+    },
+    {
+      "id": "window-3",
+      "kind": "window",
+      "wallId": "wall-3",
+      "span": [
+        [
+          174.3,
+          499.2
+        ],
+        [
+          174.3,
+          509.04
+        ]
+      ],
+      "bottomInches": 34,
+      "heightInches": 48
+    }
+  ],
+  "fixtures": [
+    {
+      "id": "closet-1",
+      "name": "Apparent wardrobe",
+      "corners": [
+        [
+          109.56,
+          522.6
+        ],
+        [
+          119.34,
+          515.46
+        ]
+      ],
+      "front": "z-"
+    },
+    {
+      "id": "closet-2",
+      "name": "Apparent wardrobe",
+      "corners": [
+        [
+          109.56,
+          485.64
+        ],
+        [
+          119.34,
+          492.78
+        ]
+      ],
+      "front": "z+"
+    }
+  ],
+  "boundaryNotes": "Floor-2 family enclosure matches first-floor walls; first-floor door, exterior window and two wardrobe partitions are PDF-supported. Spurious inter-room gap proposals were removed.",
+  "limitations": "Floor face and openings are automated estimates. Heights and wall thickness are visualization placeholders.",
+  "reportedArea": {
+    "squareFeet": 220,
+    "provenance": "User-provided UMD Facilities website room list, 2026-12-07; original page not independently inspected",
+    "reference": "floor_plans/johnson-whittle/facilities.json",
+    "areaBasis": "Facilities area convention and rounding not confirmed; do not fit plan geometry to these values."
+  },
+  "interiorWalls": [
+    {
+      "id": "closet-partition-1",
+      "span": [
+        [
+          119.34,
+          515.46
+        ],
+        [
+          119.34,
+          522.6
+        ]
+      ]
+    },
+    {
+      "id": "closet-partition-2",
+      "span": [
+        [
+          119.34,
+          485.64
+        ],
+        [
+          119.34,
+          492.78
+        ]
+      ]
+    }
+  ]
+}

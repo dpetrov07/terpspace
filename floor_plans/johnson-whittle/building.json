@@ -48,11 +48,50 @@
   "ledger": "floor_plans/johnson-whittle/generated/space-ledger.json",
   "generation": "assisted",
   "catalogFloors": [
+    "1",
     "2",
     "3",
     "4",
     "5",
     "6"
   ],
-  "reviews": "floor_plans/johnson-whittle/reviews.json"
+  "reviews": "floor_plans/johnson-whittle/reviews.json",
+  "reviewedFamilies": {
+    "126": "2126",
+    "211": "2211"
+  },
+  "reviewedFamilyFloors": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6"
+  ],
+  "recoveredRooms": [
+    "1213",
+    "1218",
+    "1230",
+    "1231",
+    "1232",
+    "1233",
+    "1234",
+    "1235",
+    "1236",
+    "1237",
+    "1238",
+    "1239",
+    "1240",
+    "1241",
+    "1242",
+    "1243",
+    "1244",
+    "1245",
+    "1246",
+    "1250",
+    "1253"
+  ],
+  "recoverFromFloor": {
+    "1": "2"
+  }
 }

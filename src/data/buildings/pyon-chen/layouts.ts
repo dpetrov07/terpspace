@@ -1,7 +1,7 @@
 import { furniture, type FurnitureId } from "@/data/furniture";
 import type { FurniturePlacement, Point, Room, SourceInfo } from "@/data/room";
 import { inches } from "@/data/units";
-import { closetFront, footprintInside, furnitureFootprint, openingRect, overlaps, type Rect } from "@/lib/furniture-placement";
+import { canPlaceFurniture, closetFront, footprintInside, furnitureFootprint, openingRect, overlaps, turn, type Rect } from "@/lib/furniture-placement";
 
 export type FurnitureLayout = {
   id: string;
@@ -97,7 +97,7 @@ export function validateFurnitureLayout(room: Room, items: FurniturePlacement[])
     const front: Rect = { x: item.x + normal.x * (d.depth / 2 + clearance / 2), z: item.z + normal.z * (d.depth / 2 + clearance / 2),
       width: Math.abs(normal.x) * clearance + Math.abs(normal.z) * Math.min(d.length, inches(24)),
       depth: Math.abs(normal.z) * clearance + Math.abs(normal.x) * Math.min(d.length, inches(24)) };
-    if (!footprintInside(room, front) || footprints.some((r, j) => j !== i && overlaps(r, front)) || storageZones.bodies.some((r) => overlaps(r, front))) errors.push(`${item.id}: front access is obstructed`);
+    if (!footprintInside(room, front) || footprints.some((r, j) => j !== i && items[j].id !== `chair-${item.id}` && overlaps(r, front)) || storageZones.bodies.some((r) => overlaps(r, front))) errors.push(`${item.id}: front access is obstructed`);
   });
   return errors;
 }
@@ -312,6 +312,21 @@ export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2):
     return Math.cos(angle) * (item.x - doorway.x) - Math.sin(angle) * (item.z - doorway.z) < 0
       ? { ...item, rotation: (item.rotation + 180) % 360 } : item;
   });
+  const chair = "pyon-chen-chair";
+  const distance = (furniture[desk].dimensions.depth + furniture[chair].dimensions.depth) / 2;
+  for (const layout of layouts) {
+    for (const item of layout.furniture.filter(item => item.furnitureId === desk)) {
+      // Center first, then shift along the worktop to clear window and aisle buffers.
+      const positions = [0, 3, -3, 6, -6, 9, -9, 11, -11, 14, -14].map<FurniturePlacement>(shift => {
+        const offset = turn({ x: inches(shift), z: distance }, item.rotation);
+        return { id: `chair-${item.id}`, furnitureId: chair, x: item.x + offset.x,
+          z: item.z + offset.z, rotation: (item.rotation + 180) % 360 };
+      });
+      const seat = positions.find(p => !validateFurnitureLayout(room, [...layout.furniture, p]).length)
+        ?? positions.find(p => canPlaceFurniture(room, layout.furniture, p));
+      if (seat) layout.furniture.push(seat);
+    }
+  }
   layouts.sort((a, b) => Number(b.id === (sets === 2 ? "two-sets" : "one-set")) - Number(a.id === (sets === 2 ? "two-sets" : "one-set")));
   return layouts;
 }

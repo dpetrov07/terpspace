@@ -210,5 +210,14 @@ def build(field, image, product):
     texture(mesh, image, settings, product["colorHex"])
     if not fit and "swatch" not in settings:
         mesh.visual.vertex_attributes["color"] = trimesh.visual.color.to_rgba(rgb**2.2)
+    if "seatHeight" in settings:
+        # Move the seating surface without changing the back height or the footprint.
+        x, y, z = ((mesh.vertices - mesh.bounds[0]) / mesh.extents).T
+        seat = (abs(x-.5) < .35) & (abs(z-.63) < .2) & (y < .65)
+        level = np.percentile(y[seat], 95)
+        target = settings["seatHeight"] / product["dimensionsInches"]["height"]
+        mesh.vertices[:, 1] = np.interp(y, [0, level, 1], [0, target, 1])
+    if settings.get("flatTop"):
+        mesh.vertices[:, 1] = np.minimum(mesh.vertices[:, 1], mesh.bounds[1, 1] - .005*mesh.extents[1])
     mesh.remove_unreferenced_vertices()
     return mesh

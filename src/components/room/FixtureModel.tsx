@@ -15,7 +15,11 @@ export function FixtureModel({ fixture, room }: { fixture: FixtureFootprint; roo
       {[-1, 1].map((side) => <group key={side} position={[side * width * 0.3, 0, railZ]}>
         <mesh position={[0, inches(35), 0]}><boxGeometry args={[inches(1), inches(70), inches(0.4)]} /><meshStandardMaterial color="#c8cece" metalness={0.35} roughness={0.58} /></mesh>
         {[0, 1, 2, 3, 4, 5].map((slot) => <mesh key={slot} position={[0, inches(47 + slot * 4), -inches(0.21)]}><boxGeometry args={[inches(0.3), inches(0.8), inches(0.08)]} /><meshStandardMaterial color="#8d999b" /></mesh>)}
-        <mesh position={[0, inches(60), (shelfFront - railZ) / 2]}><boxGeometry args={[inches(0.5), inches(0.5), railZ - shelfFront]} /><meshStandardMaterial color="#c6cccc" /></mesh>
+        <mesh position={[0, inches(63.65), (shelfFront - railZ) / 2]}><boxGeometry args={[inches(0.5), inches(0.5), railZ - shelfFront]} /><meshStandardMaterial color="#c6cccc" /></mesh>
+        <mesh position={[0, inches(60.3), shelfFront + inches(1) - railZ]}>
+          <boxGeometry args={[inches(.5), inches(6.7), inches(.65)]} />
+          <meshStandardMaterial color="#c6cccc" metalness={.3} roughness={.5} />
+        </mesh>
       </group>)}
       {[shelfFront, shelfBack].map((z) => <mesh key={z} position={[0, inches(64), z]}><boxGeometry args={[width - inches(1), inches(0.35), inches(0.4)]} /><meshStandardMaterial color="#d4d9d8" metalness={0.3} roughness={0.55} /></mesh>)}
       {Array.from({ length: wires + 1 }, (_, index) => <mesh key={index} position={[-width / 2 + inches(0.5) + index * (width - inches(1)) / wires, inches(64), (shelfFront + shelfBack) / 2]}><boxGeometry args={[inches(0.25), inches(0.25), shelfDepth]} /><meshStandardMaterial color="#d4d9d8" metalness={0.3} roughness={0.55} /></mesh>)}

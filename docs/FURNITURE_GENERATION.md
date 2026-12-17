@@ -42,6 +42,10 @@ Start with empty `settings` for a new shape. TripoSR predicts density and color,
 
 The tracked cutouts are original OpenAI ImageGen outputs under the [output terms](https://openai.com/policies/terms-of-use/). See the [prompts](../furniture/prompts.json). Retailer listings supply product facts and purchase links. The models are unofficial approximations. NYHAMN uses its seated footprint and TÅGARP uses the widest diameter.
 
+## University furniture
+
+Run `python scripts/furniture/umd.py` in the same environment to publish the four shared GLBs and Blender thumbnails under `public/university-models/`. Optional arguments are `desk`, `bed`, `chair` and `dresser`. These measured models use the [hall specifications](PYON_CHEN_FURNITURE_SPECS.md), reference photos and the existing oak texture. They skip neural inference to preserve openings, adjustable supports and exact contact surfaces. Keep `lift-` on the movable bed nodes. The renderer offsets them from the 30-inch setting without moving the end frames. Physical sizes live in the hall furniture definitions and must match the export.
+
 ## Provider choice
 
 [TripoSR](https://github.com/VAST-AI-Research/TripoSR) and its [MIT weights](https://huggingface.co/stabilityai/TripoSR) ran locally on Apple silicon with no per-item fee. The batch reuses one network. For another provider, register a callable in `generate.py` returning a textured, Y-up Trimesh. The publisher handles final sizing, export, preview and catalog updates.

@@ -13,10 +13,10 @@
       "height": 32.8
     },
     "id": "target-whirlpool-wh31s1e",
-    "thumbnail": "/product-thumbnails/target-whirlpool-wh31s1e.png?v=7765aa8a29617104",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31s1e.png?v=fa6b6084ac7b08cd",
     "model": {
       "kind": "glb",
-      "src": "/product-models/target-whirlpool-wh31s1e.glb?v=7765aa8a29617104",
+      "src": "/product-models/target-whirlpool-wh31s1e.glb?v=fa6b6084ac7b08cd",
       "base": "fridge",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -37,10 +37,10 @@
       "height": 32.8
     },
     "id": "target-whirlpool-wh31bke",
-    "thumbnail": "/product-thumbnails/target-whirlpool-wh31bke.png?v=0e0e621d95a58b9c",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31bke.png?v=ab5d4b5acf436907",
     "model": {
       "kind": "glb",
-      "src": "/product-models/target-whirlpool-wh31bke.glb?v=0e0e621d95a58b9c",
+      "src": "/product-models/target-whirlpool-wh31bke.glb?v=ab5d4b5acf436907",
       "base": "fridge",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -157,10 +157,10 @@
       "height": 30.375
     },
     "id": "ikea-sandsberg-30605423",
-    "thumbnail": "/product-thumbnails/ikea-sandsberg-30605423.png?v=71c5e9ecf4d47352",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-30605423.png?v=a1baa50182346e60",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-sandsberg-30605423.glb?v=71c5e9ecf4d47352",
+      "src": "/product-models/ikea-sandsberg-30605423.glb?v=a1baa50182346e60",
       "base": "chair",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -180,10 +180,10 @@
       "height": 35.375
     },
     "id": "ikea-nyhamn-39306373",
-    "thumbnail": "/product-thumbnails/ikea-nyhamn-39306373.png?v=85a407293c4b1fbb",
+    "thumbnail": "/product-thumbnails/ikea-nyhamn-39306373.png?v=6a29a514123142ac",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-nyhamn-39306373.glb?v=85a407293c4b1fbb",
+      "src": "/product-models/ikea-nyhamn-39306373.glb?v=6a29a514123142ac",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",

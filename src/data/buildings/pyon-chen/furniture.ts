@@ -18,7 +18,7 @@ const unknownHeight = { ...verified, height: "unknown" } as const;
 
 export const furniture = {
   "pyon-chen-adjustable-bed": defineFurniture({
-    id: "pyon-chen-adjustable-bed", buildingId: "pyon-chen", name: "Adjustable lifted bed", category: "bed",
+    id: "pyon-chen-adjustable-bed", buildingId: "pyon-chen", name: "Adjustable lifted bed", category: "bed", model: "bed",
     dimensionsInches: { length: 85, depth: 39, height: 36 }, confidence: verified,
     measurementsInches: { maxUnderBedClearance: 30, supportHeight: 30, illustratedMattressThickness: 6 },
     mattressId: "pyon-chen-xl-mattress",
@@ -68,7 +68,7 @@ export const furniture = {
     notes: ["Two mattresses are listed per bunk assembly. Thickness is unknown; do not reuse the lifted-bed illustration's thickness."],
   }),
   "pyon-chen-desk": defineFurniture({
-    id: "pyon-chen-desk", buildingId: "pyon-chen", name: "Desk with hutch", category: "desk",
+    id: "pyon-chen-desk", buildingId: "pyon-chen", name: "Desk with hutch", category: "desk", model: "desk",
     dimensionsInches: { length: 42, depth: 26, height: 56 },
     confidence: { length: "verified", depth: "conflicting", height: "conflicting" },
     measurementsInches: { worktopHeight: 30, hutchHeight: 26, hutchDepth: 12 },
@@ -81,8 +81,16 @@ export const furniture = {
       "The illustrative model uses the PDF dimensions because it supplies worktop and hutch details. Confirm the actual desk before relying on fit.",
     ],
   }),
+  "pyon-chen-chair": defineFurniture({
+    id: "pyon-chen-chair", buildingId: "pyon-chen", name: "Desk chair", category: "chair", model: "chair",
+    dimensionsInches: { length: 19, depth: 21, height: 32 },
+    measurementsInches: { seatHeight: 18 },
+    confidence: { length: "unknown", depth: "unknown", height: "unknown" },
+    specifications: [{ sourceId: "hall", section: "Desk Chair" }],
+    notes: ["Dimensions estimated from the room photographs relative to the 30-inch worktop."],
+  }),
   "pyon-chen-dresser": defineFurniture({
-    id: "pyon-chen-dresser", buildingId: "pyon-chen", name: "4-drawer dresser", category: "dresser",
+    id: "pyon-chen-dresser", buildingId: "pyon-chen", name: "4-drawer dresser", category: "dresser", model: "dresser",
     dimensionsInches: { length: 30, depth: 24, height: 39 }, confidence: verified,
     specifications: [
       { sourceId: "hall", section: "4-Drawer Dresser", dimensionsInches: { length: 30, depth: 24, height: 39 } },

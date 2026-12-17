@@ -1,4 +1,4 @@
-import { Component, Suspense, type ReactNode } from "react";
+import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { Clone, useGLTF } from "@react-three/drei";
 import type { Product } from "@/data/products";
 
@@ -53,15 +53,25 @@ class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function ImportedGLB({ src }: { src: string }) {
+function ImportedGLB({ src, lift }: { src: string; lift: number }) {
   const { scene } = useGLTF(src, false);
-  return <Clone object={scene} castShadow receiveShadow dispose={null} />;
+  const model = useMemo(() => {
+    if (!lift) return scene;
+    const copy = scene.clone();
+    copy.traverse(node => { if (node.name.startsWith("lift-")) node.position.y += lift; });
+    return copy;
+  }, [scene, lift]);
+  return <Clone object={model} castShadow receiveShadow dispose={null} />;
+}
+
+export function FurnitureAsset({ src, lift = 0, fallback }: { src: string; lift?: number; fallback: ReactNode }) {
+  return <ModelBoundary key={src} fallback={fallback}>
+    <Suspense fallback={fallback}><ImportedGLB src={src} lift={lift} /></Suspense>
+  </ModelBoundary>;
 }
 
 export function ProductModel({ product }: { product: Product }) {
   const fallback = <ProceduralProduct product={product} />;
   if (product.model.kind === "procedural") return fallback;
-  return <ModelBoundary key={product.model.src} fallback={fallback}>
-    <Suspense fallback={fallback}><ImportedGLB src={product.model.src} /></Suspense>
-  </ModelBoundary>;
+  return <FurnitureAsset src={product.model.src} fallback={fallback} />;
 }

@@ -1,14 +1,19 @@
 import type { FurniturePlacement, Room } from "@/data/room";
-import { type ThreeEvent } from "@react-three/fiber";
 import { furniture } from "@/data/furniture";
-import { useTexture } from "@react-three/drei";
-import { useMemo } from "react";
-import { BoxGeometry, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
+import { Edges, useTexture } from "@react-three/drei";
+import { memo, useMemo, type Ref } from "react";
+import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
 import { RoomArchitecture } from "./room/RoomArchitecture";
 import { FurnitureModel, type WoodMaterials } from "./room/FurnitureModel";
 
-export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", selectedId, invalidId = null, onFurnitureDown, onFurnitureMove, onFurnitureUp }: { room: Room; showFurniture?: boolean; wallMode?: "adaptive" | "transparent"; selectedId: string | null; invalidId?: string | null; onFurnitureDown: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureMove: (event: ThreeEvent<PointerEvent>, item: FurniturePlacement) => void; onFurnitureUp: (event: ThreeEvent<PointerEvent>) => void }) {
+const Architecture = memo(RoomArchitecture);
+const Model = memo(FurnitureModel);
+
+export function RoomModel({ room, items = room.defaultLayout.furniture, showFurniture, wallMode, selectedId, invalid, models }: {
+  room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent";
+  selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
+}) {
   const oak = useTexture("/textures/oak-veneer-03.jpg");
   const [plasterNormal, laminateColor, laminateNormal] = useTexture([
     "/textures/white_plaster_02_nor_gl_1k.jpg",
@@ -65,24 +70,25 @@ export function RoomModel({ room, showFurniture = true, wallMode = "adaptive", s
   }, [oak, plasterNormal, laminateColor, laminateNormal, floorRotation]);
   return (
     <group>
-      <RoomArchitecture room={room} wallMode={wallMode} surfaces={surfaces} />
-      {showFurniture && room.defaultLayout.furniture.map((item) => (
-        <group key={item.id} position={[item.x, 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} onPointerDown={(event) => onFurnitureDown(event, item)} onPointerMove={(event) => onFurnitureMove(event, item)} onPointerUp={onFurnitureUp} onPointerCancel={onFurnitureUp}>
-          {selectedId === item.id && <mesh position={[0, 0.012, 0]} rotation={[-Math.PI / 2, 0, 0]}>
-            <planeGeometry args={[furniture[item.furnitureId].dimensions.length + inches(2), furniture[item.furnitureId].dimensions.depth + inches(2)]} />
-            <meshBasicMaterial color={invalidId === item.id ? "#e02d3e" : "#9c70db"} transparent opacity={invalidId === item.id ? 0.8 : 0.22} depthWrite={false} />
-          </mesh>}
-          <FurnitureModel furnitureId={item.furnitureId} wood={wood} />
-          {selectedId === item.id && invalidId !== item.id && <lineSegments position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
-            <edgesGeometry args={[new BoxGeometry(furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1))]} />
-            <lineBasicMaterial color="#9c70db" transparent opacity={0.7} depthTest={false} />
-          </lineSegments>}
-          {invalidId === item.id && <mesh position={[0, (furniture[item.furnitureId].dimensions.height ?? inches(30)) / 2, 0]}>
-            <boxGeometry args={[furniture[item.furnitureId].dimensions.length + inches(1), furniture[item.furnitureId].dimensions.height ?? inches(30), furniture[item.furnitureId].dimensions.depth + inches(1)]} />
-            <meshBasicMaterial color="#d91f32" wireframe depthTest={false} />
-          </mesh>}
-        </group>
-      ))}
+      <Architecture room={room} wallMode={wallMode} surfaces={surfaces} />
+      <group ref={models}>
+        {showFurniture && items.map(item => {
+          const { length, depth, height } = furniture[item.furnitureId].dimensions;
+          const h = height ?? inches(30);
+          const color = invalid ? "#d91f32" : "#7447c8";
+          return <group key={item.id} position={[item.x, item.elevation ?? 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} userData={{ itemId: item.id }}>
+            <Model furnitureId={item.furnitureId} wood={wood} />
+            {models && <mesh position={[0, h / 2, 0]} visible={false} userData={{ hitArea: true }}>
+              <boxGeometry args={[length + inches(3), h + inches(1), depth + inches(3)]} />
+            </mesh>}
+            {selectedId === item.id && <mesh position={[0, h / 2, 0]} renderOrder={9} raycast={() => null}>
+              <boxGeometry args={[length + 0.012, h + 0.012, depth + 0.012]} />
+              <meshBasicMaterial color={color} transparent opacity={invalid ? 0.27 : 0.055} depthWrite={false} depthTest={false} />
+              <Edges color={color} transparent opacity={invalid ? 1 : 0.85} depthTest={false} depthWrite={false} renderOrder={10} raycast={() => null} />
+            </mesh>}
+          </group>;
+        })}
+      </group>
     </group>
   );
 }

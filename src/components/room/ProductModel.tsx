@@ -14,13 +14,13 @@ function ProceduralProduct({ product }: { product: Product }) {
   const trim = product.color === "Black" ? "#666d70" : "#858c8e";
   return <group scale={[length, height, depth]}>
     {product.model.kind === "procedural" && product.model.base === "fridge" && <>
-      <Part position={[0, .5, 0]} size={[1, .98, .93]} color={color} />
+      <Part position={[0, .5, 0]} size={[1, 1, .93]} color={color} />
       <Part position={[0, .71, .47]} size={[.95, .005, .012]} color={dark} />
       <Part position={[-.36, .79, .485]} size={[.035, .11, .025]} color={trim} />
       <Part position={[-.36, .36, .485]} size={[.035, .13, .025]} color={trim} />
     </>}
     {product.model.kind === "procedural" && product.model.base === "microwave" && <>
-      <Part position={[0, .5, 0]} size={[1, .96, .93]} color={color} />
+      <Part position={[0, .5, 0]} size={[1, 1, .93]} color={color} />
       <Part position={[-.14, .53, .47]} size={[.61, .65, .012]} color={dark} />
       <Part position={[-.14, .53, .48]} size={[.51, .5, .005]} color="#343d44" />
       <Part position={[.3, .54, .47]} size={[.2, .52, .012]} color={trim} />

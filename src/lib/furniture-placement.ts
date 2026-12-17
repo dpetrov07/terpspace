@@ -6,8 +6,9 @@ export type Rect = { x: number; z: number; width: number; depth: number };
 const eps = 1e-6;
 
 export function furnitureFootprint(item: FurniturePlacement): Rect {
-  const d = furniture[item.furnitureId].dimensions, swap = Math.round(item.rotation / 90) % 2 !== 0;
-  return { x: item.x, z: item.z, width: swap ? d.depth : d.length, depth: swap ? d.length : d.depth };
+  const d = furniture[item.furnitureId].dimensions, angle = item.rotation * Math.PI / 180;
+  const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+  return { x: item.x, z: item.z, width: d.length * c + d.depth * s, depth: d.depth * c + d.length * s };
 }
 export function overlaps(a: Rect, b: Rect, gap = 0) {
   return Math.abs(a.x - b.x) < (a.width + b.width) / 2 + gap - eps && Math.abs(a.z - b.z) < (a.depth + b.depth) / 2 + gap - eps;
@@ -54,7 +55,7 @@ export function closetRackFront(fixture: FixtureFootprint, room: Room) {
 }
 export function footprintInside(room: Room, r: Rect) {
   const left = r.x - r.width / 2, right = r.x + r.width / 2, top = r.z - r.depth / 2, bottom = r.z + r.depth / 2;
-  if (![[left, top], [right, top], [left, bottom], [right, bottom]].every(([x, z]) => containsPoint(room, { x, z }))) return false;
+  if (![[left, top], [right, top], [left, bottom], [right, bottom]].every(([x, z]) => containsPoint(room, { x: x + Math.sign(r.x - x) * eps, z: z + Math.sign(r.z - z) * eps }))) return false;
   // Corners alone miss narrow concave notches. Current room walls are orthogonal.
   return !room.walls.some(({ start: a, end: b }) =>
     (Math.abs(a.x - b.x) < eps && a.x > left + eps && a.x < right - eps && Math.min(a.z, b.z) < bottom - eps && Math.max(a.z, b.z) > top + eps) ||
@@ -70,11 +71,120 @@ export function openingRect(room: Room, id: string, depth: number, padding = 0):
     depth: Math.abs(dz) * (o.width + padding * 2) + Math.abs(dx) * depth };
 }
 
-export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
-  const footprint = furnitureFootprint(candidate);
-  if (!footprintInside(room, footprint)) return false;
-  if (items.some((item) => item.id !== candidate.id && overlaps(footprint, furnitureFootprint(item), inches(1)))) return false;
-  if (room.fixtures.some((fixture) => overlaps(footprint, fixture))) return false;
-  return !room.openings.some((opening) => opening.kind === "door" && overlaps(footprint, openingRect(room, opening.id, inches(30))));
+export function doorClearance(room: Room, door: Room["openings"][number]) {
+  const swing = door.doorLeaf && door.doorLeaf.openAngleDegrees > 0 ? door.doorLeaf.width : 0;
+  return openingRect(room, door.id, Math.max(inches(30), swing));
 }
 
+type Box = Rect & { rotation: number };
+
+export function turn(p: Point, degrees: number): Point {
+  const a = degrees * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+  return { x: c * p.x + s * p.z, z: c * p.z - s * p.x };
+}
+
+function local(box: Box, p: Point) {
+  return turn({ x: p.x - box.x, z: p.z - box.z }, -box.rotation);
+}
+
+function boxFor(item: FurniturePlacement): Box {
+  const { length, depth } = furniture[item.furnitureId].dimensions;
+  return { ...item, width: length, depth };
+}
+
+// Project onto both rectangles' local axes. Touching edges are allowed.
+function projected(a: Box, b: Box) {
+  const angle = (b.rotation - a.rotation) * Math.PI / 180;
+  const c = Math.abs(Math.cos(angle)), s = Math.abs(Math.sin(angle));
+  return { ...local(a, b), width: c * b.width + s * b.depth, depth: c * b.depth + s * b.width };
+}
+function intersects(a: Box, b: Box) {
+  return overlaps({ ...a, x: 0, z: 0 }, projected(a, b)) && overlaps({ ...b, x: 0, z: 0 }, projected(b, a));
+}
+
+export function itemHeight(item: FurniturePlacement) {
+  return furniture[item.furnitureId].dimensions.height ?? inches(30);
+}
+
+export function portable(item: FurniturePlacement) {
+  return ["microwave", "lamp", "storage"].includes(furniture[item.furnitureId].category);
+}
+
+export function surface(item: FurniturePlacement) {
+  const def = furniture[item.furnitureId];
+  const box = boxFor(item);
+  const base = item.elevation ?? 0;
+  if (def.category === "desk" && "measurements" in def) {
+    const { worktopHeight, hutchDepth } = def.measurements;
+    const offset = turn({ x: 0, z: hutchDepth / 2 }, item.rotation);
+    return { ...box, x: box.x + offset.x, z: box.z + offset.z, depth: box.depth - hutchDepth, elevation: base + worktopHeight };
+  }
+  if (["dresser", "mini-fridge", "shelving"].includes(def.category)) return { ...box, elevation: base + itemHeight(item) };
+}
+
+export function fitSurface(top: Box & { elevation: number }, item: FurniturePlacement, tolerance = 0) {
+  const p = projected(top, boxFor(item));
+  const dx = (top.width - p.width) / 2, dz = (top.depth - p.depth) / 2;
+  if (dx < -eps || dz < -eps || Math.abs(p.x) > dx + tolerance + eps || Math.abs(p.z) > dz + tolerance + eps) return;
+  const clamp = (v: number, limit: number) => Math.abs(v) <= tolerance ? 0 : Math.max(-limit, Math.min(limit, v));
+  const offset = turn({ x: clamp(p.x, dx), z: clamp(p.z, dz) }, top.rotation);
+  return { ...item, x: top.x + offset.x, z: top.z + offset.z, elevation: top.elevation };
+}
+
+export function supports(base: FurniturePlacement, item: FurniturePlacement) {
+  if (!item.elevation || !portable(item)) return false;
+  const top = surface(base);
+  return !!top && Math.abs(top.elevation - item.elevation) < eps && !!fitSurface(top, item);
+}
+
+function clearsBed(bed: FurniturePlacement, other: FurniturePlacement) {
+  const def = furniture[bed.furnitureId];
+  if (!("measurements" in def)) return false;
+  const clearance = def.category === "bed" ? def.measurements.supportHeight - inches(2.75)
+    : def.category === "bunk-bed" ? def.measurements.underBedClearance : 0;
+  if (!(clearance >= (other.elevation ?? 0) + itemHeight(other) - eps)) return false;
+  const box = boxFor(bed);
+  return [-1, 1].every(side => {
+    const offset = turn({ x: side * (box.width / 2 - inches(1)), z: 0 }, bed.rotation);
+    return !intersects({ ...box, x: bed.x + offset.x, z: bed.z + offset.z, width: inches(2) }, boxFor(other));
+  });
+}
+
+export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
+  const box = boxFor(candidate), y = candidate.elevation ?? 0;
+  if (!Number.isFinite(y) || y < 0 || y + itemHeight(candidate) > room.height + eps) return false;
+  if (y && !items.some(item => supports(item, candidate))) return false;
+  if (candidate.rotation % 90 === 0) {
+    if (!footprintInside(room, furnitureFootprint(candidate))) return false;
+  } else {
+    if (!containsPoint(room, candidate)) return false;
+    for (const { start, end } of room.walls) {
+      const dx = end.x - start.x, dz = end.z - start.z;
+      if (intersects(box, { x: (start.x + end.x) / 2, z: (start.z + end.z) / 2,
+        width: Math.hypot(dx, dz), depth: 0, rotation: -Math.atan2(dz, dx) * 180 / Math.PI })) return false;
+    }
+  }
+  if (room.fixtures.some(f => intersects(box, { ...f, rotation: 0 }))) return false;
+  if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
+  return items.every(item => {
+    if (item.id === candidate.id) return true;
+    const bottom = item.elevation ?? 0;
+    return bottom >= y + itemHeight(candidate) - eps || y >= bottom + itemHeight(item) - eps ||
+      !intersects(box, boxFor(item)) || supports(item, candidate) || supports(candidate, item) ||
+      clearsBed(item, candidate) || clearsBed(candidate, item);
+  });
+}
+
+// Carry supported objects in the base's local frame for both dragging and rotation.
+export function previewPlacement(room: Room, candidate: FurniturePlacement) {
+  const items = room.defaultLayout.furniture;
+  const original = items.find(item => item.id === candidate.id)!;
+  const angle = candidate.rotation - original.rotation;
+  const next = items.map(item => {
+    if (item === original) return candidate;
+    if (!supports(original, item)) return item;
+    const offset = turn({ x: item.x - original.x, z: item.z - original.z }, angle);
+    return { ...item, x: candidate.x + offset.x, z: candidate.z + offset.z, rotation: (item.rotation + angle + 360) % 360 };
+  });
+  return { items: next, valid: next.every((item, i) => item === items[i] || canPlaceFurniture(room, next, item)) };
+}

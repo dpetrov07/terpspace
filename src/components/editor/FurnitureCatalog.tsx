@@ -7,7 +7,7 @@ import { products, type ProductId, type ProductCategory } from "@/data/products"
 const productIds = Object.keys(products) as ProductId[];
 const retailers = [...new Set(productIds.map(id => products[id].retailer))];
 const categories: Record<ProductCategory, string> = {
-  "mini-fridge": "Appliances", microwave: "Appliances", shelving: "Storage", cart: "Storage", seating: "Seating",
+  "mini-fridge": "Appliances", microwave: "Appliances", shelving: "Storage", cart: "Storage", seating: "Seating", lamp: "Lighting", storage: "Storage",
 };
 const university = "University Furniture";
 const filters = ["All", university, ...new Set(Object.values(categories))];
@@ -17,11 +17,10 @@ type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   available: FurnitureId[];
-  disabled: boolean;
   add: (id: FurnitureId) => void;
 };
 
-export function FurnitureCatalog({ open, setOpen, available, disabled, add }: Props) {
+export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
   const panel = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const [drawer, setDrawer] = useState(false);
@@ -104,7 +103,7 @@ export function FurnitureCatalog({ open, setOpen, available, disabled, add }: Pr
           <p>Choose a thumbnail to add furniture from this hall.</p>
           <div className="university-grid">
             {supplied.map(id => (
-              <button key={id} disabled={disabled} onClick={() => addItem(id)} aria-label={`Add ${furniture[id].name} to room`}>
+              <button key={id} onClick={() => addItem(id)} aria-label={`Add ${furniture[id].name} to room`}>
                 <FurnitureThumbnail id={id} />
                 {furniture[id].name.replace(" · PDF configuration", "")}
               </button>
@@ -127,7 +126,7 @@ export function FurnitureCatalog({ open, setOpen, available, disabled, add }: Pr
                   <small>{d.length}″ W × {d.depth}″ D × {d.height}″ H</small>
                 </div>
                 <div className="product-actions">
-                  <button disabled={disabled} onClick={() => addItem(id)}>＋ Add to Room</button>
+                  <button onClick={() => addItem(id)}>＋ Add to Room</button>
                   <a href={product.affiliateUrl ?? product.productUrl} target="_blank" rel="noopener noreferrer">View Product ↗</a>
                 </div>
               </article>;

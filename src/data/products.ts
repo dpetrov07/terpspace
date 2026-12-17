@@ -1,6 +1,6 @@
 import { inches } from "./units";
 
-export type ProductCategory = "mini-fridge" | "microwave" | "shelving" | "cart" | "seating";
+export type ProductCategory = "mini-fridge" | "microwave" | "shelving" | "cart" | "seating" | "lamp" | "storage";
 export type ProductModel =
   | { kind: "procedural"; base: "fridge" | "microwave" | "cube-shelf" | "cart" | "chair"; representation: "approximate" }
   | { kind: "glb"; src: string; representation: "approximate" | "official"; license: string; attribution: string };

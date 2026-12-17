@@ -6,3 +6,5 @@ __pycache__/
 # Disposable plan extraction and catalog intermediates.
 /floor_plans/*/generated/
 /src/data/generated/
+
+/furniture/generated/

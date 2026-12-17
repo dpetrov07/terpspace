@@ -1,0 +1,239 @@
+{
+  "target-whirlpool-wh31s1e": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "category": "mini-fridge",
+    "retailer": "Target",
+    "color": "Stainless steel",
+    "colorHex": "#aeb5b7",
+    "productUrl": "https://www.target.com/p/-/A-17304429",
+    "regularPriceUsd": 219.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "id": "target-whirlpool-wh31s1e",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31s1e.png?v=7765aa8a29617104",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-whirlpool-wh31s1e.glb?v=7765aa8a29617104",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-whirlpool-wh31bke": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "category": "mini-fridge",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#292b2e",
+    "productUrl": "https://www.target.com/p/-/A-51812669",
+    "regularPriceUsd": 209.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "id": "target-whirlpool-wh31bke",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31bke.png?v=0e0e621d95a58b9c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-whirlpool-wh31bke.glb?v=0e0e621d95a58b9c",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-black-decker-50568401": {
+    "name": "BLACK+DECKER 0.7 cu ft microwave",
+    "category": "microwave",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#303237",
+    "productUrl": "https://www.target.com/p/-/A-50568401",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 17.3,
+      "depth": 13.0,
+      "height": 10.2
+    },
+    "id": "target-black-decker-50568401",
+    "thumbnail": "/product-thumbnails/target-black-decker-50568401.png?v=74a73f2be2af676d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-black-decker-50568401.glb?v=74a73f2be2af676d",
+      "base": "microwave",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-20631663": {
+    "name": "KALLAX shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeae2",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-20631663/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-20631663",
+    "thumbnail": "/product-thumbnails/ikea-kallax-20631663.png?v=867dc74661cb02a3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-20631663.glb?v=867dc74661cb02a3",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-40582181": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#292d2e",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-black-40582181/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "id": "ikea-raskog-40582181",
+    "thumbnail": "/product-thumbnails/ikea-raskog-40582181.png?v=43d182f2c08b06e0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-40582181.glb?v=43d182f2c08b06e0",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-30586783": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#e9e8e3",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "id": "ikea-raskog-30586783",
+    "thumbnail": "/product-thumbnails/ikea-raskog-30586783.png?v=030366f8ef2fdc5e",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-30586783.glb?v=030366f8ef2fdc5e",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-30605423": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#282b2b",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-black-30605423/",
+    "regularPriceUsd": 15.0,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-30605423",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-30605423.png?v=71c5e9ecf4d47352",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-30605423.glb?v=71c5e9ecf4d47352",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-nyhamn-39306373": {
+    "name": "NYHAMN sleeper sofa / futon",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Knisa gray/beige",
+    "colorHex": "#b5a89c",
+    "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-knisa-gray-beige-s39306373/",
+    "dimensionsInches": {
+      "length": 78.75,
+      "depth": 38.25,
+      "height": 35.375
+    },
+    "id": "ikea-nyhamn-39306373",
+    "thumbnail": "/product-thumbnails/ikea-nyhamn-39306373.png?v=85a407293c4b1fbb",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-nyhamn-39306373.glb?v=85a407293c4b1fbb",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tagarp-60464049": {
+    "name": "TÅGARP floor uplighter",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "Black / white",
+    "colorHex": "#26262a",
+    "productUrl": "https://www.ikea.com/us/en/p/tagarp-floor-uplighter-black-white-60464049/",
+    "dimensionsInches": {
+      "length": 9,
+      "depth": 9,
+      "height": 71
+    },
+    "id": "ikea-tagarp-60464049",
+    "thumbnail": "/product-thumbnails/ikea-tagarp-60464049.png?v=16d8f4e92f932537",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tagarp-60464049.glb?v=16d8f4e92f932537",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-helmer-20625025": {
+    "name": "HELMER drawer unit on casters",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Red",
+    "colorHex": "#c91e1e",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-red-20625025/",
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-20625025",
+    "thumbnail": "/product-thumbnails/ikea-helmer-20625025.png?v=99b37a04714ad95c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-20625025.glb?v=99b37a04714ad95c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  }
+}

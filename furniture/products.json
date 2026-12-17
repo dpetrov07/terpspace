@@ -1,0 +1,305 @@
+{
+  "target-whirlpool-wh31s1e": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "retailer": "Target",
+    "category": "mini-fridge",
+    "color": "Stainless steel",
+    "colorHex": "#aeb5b7",
+    "productUrl": "https://www.target.com/p/-/A-17304429",
+    "base": "fridge",
+    "regularPriceUsd": 219.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "image": "fridge.png",
+    "settings": {
+      "fit": "front",
+      "metal": 0.25,
+      "roughness": 0.33,
+      "case": "#383a3b",
+      "smooth": 22,
+      "floor": 0.011
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "target-whirlpool-wh31bke": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "retailer": "Target",
+    "category": "mini-fridge",
+    "color": "Black",
+    "colorHex": "#292b2e",
+    "productUrl": "https://www.target.com/p/-/A-51812669",
+    "base": "fridge",
+    "regularPriceUsd": 209.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "image": "fridge.png",
+    "settings": {
+      "fit": "front",
+      "metal": 0.16,
+      "roughness": 0.32,
+      "tint": "#414448",
+      "smooth": 22,
+      "floor": 0.011
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "target-black-decker-50568401": {
+    "name": "BLACK+DECKER 0.7 cu ft microwave",
+    "retailer": "Target",
+    "category": "microwave",
+    "color": "Black",
+    "colorHex": "#303237",
+    "productUrl": "https://www.target.com/p/-/A-50568401",
+    "base": "microwave",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 17.3,
+      "depth": 13.0,
+      "height": 10.2
+    },
+    "image": "microwave.png",
+    "settings": {
+      "fit": "front",
+      "metal": 0.1,
+      "roughness": 0.27,
+      "smooth": 22,
+      "floor": 0.005
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-kallax-20631663": {
+    "name": "KALLAX shelf unit",
+    "retailer": "IKEA",
+    "category": "shelving",
+    "color": "White",
+    "colorHex": "#eeeae2",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-20631663/",
+    "base": "cube-shelf",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "image": "shelf.png",
+    "settings": {
+      "fit": "grid"
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-raskog-40582181": {
+    "name": "RÅSKOG utility cart",
+    "retailer": "IKEA",
+    "category": "cart",
+    "color": "Black",
+    "colorHex": "#292d2e",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-black-40582181/",
+    "base": "cart",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "image": "cart.png",
+    "settings": {
+      "rotate": [
+        -23,
+        22,
+        0
+      ],
+      "mirror": -1,
+      "offset": -2.5,
+      "smooth": 36,
+      "swatch": [
+        0.34,
+        0.19,
+        0.39,
+        0.21
+      ],
+      "metal": 0.18,
+      "fit": "tiers",
+      "trim": 0.13,
+      "roughness": 0.4
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-raskog-30586783": {
+    "name": "RÅSKOG utility cart",
+    "retailer": "IKEA",
+    "category": "cart",
+    "color": "White",
+    "colorHex": "#e9e8e3",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/",
+    "base": "cart",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "image": "cart.png",
+    "settings": {
+      "rotate": [
+        -23,
+        22,
+        0
+      ],
+      "mirror": -1,
+      "offset": -2.5,
+      "smooth": 36,
+      "swatch": [
+        0.34,
+        0.19,
+        0.39,
+        0.21
+      ],
+      "metal": 0.18,
+      "tint": "#e9e8e3",
+      "fit": "tiers",
+      "trim": 0.13,
+      "roughness": 0.4
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-sandsberg-30605423": {
+    "name": "SANDSBERG chair",
+    "retailer": "IKEA",
+    "category": "seating",
+    "color": "Black",
+    "colorHex": "#282b2b",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-black-30605423/",
+    "base": "chair",
+    "regularPriceUsd": 15.0,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "image": "chair.png",
+    "settings": {
+      "rotate": [
+        -17,
+        19,
+        0
+      ],
+      "mirror": -1,
+      "offset": 0,
+      "smooth": 24,
+      "swatch": [
+        0.46,
+        0.09,
+        0.6,
+        0.14
+      ],
+      "floor": 0.055,
+      "fit": "perforated",
+      "repeat": 6
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-nyhamn-39306373": {
+    "name": "NYHAMN sleeper sofa / futon",
+    "retailer": "IKEA",
+    "category": "seating",
+    "color": "Knisa gray/beige",
+    "colorHex": "#b5a89c",
+    "base": "box",
+    "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-knisa-gray-beige-s39306373/",
+    "dimensionsInches": {
+      "length": 78.75,
+      "depth": 38.25,
+      "height": 35.375
+    },
+    "image": "nyhamn.png",
+    "settings": {
+      "rotate": [
+        -15,
+        19,
+        0
+      ],
+      "mirror": 1,
+      "smooth": 32,
+      "swatch": [
+        0.306,
+        0.073,
+        0.596,
+        0.39
+      ],
+      "repeat": 2.3,
+      "floor": 0.05,
+      "roughness": 0.9,
+      "trim": 0.155
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-tagarp-60464049": {
+    "name": "TÅGARP floor uplighter",
+    "retailer": "IKEA",
+    "category": "lamp",
+    "color": "Black / white",
+    "colorHex": "#26262a",
+    "base": "box",
+    "productUrl": "https://www.ikea.com/us/en/p/tagarp-floor-uplighter-black-white-60464049/",
+    "dimensionsInches": {
+      "length": 9,
+      "depth": 9,
+      "height": 71
+    },
+    "image": "lamp.png",
+    "settings": {
+      "fit": "radial",
+      "roughness": 0.38
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-helmer-20625025": {
+    "name": "HELMER drawer unit on casters",
+    "retailer": "IKEA",
+    "category": "storage",
+    "color": "Red",
+    "colorHex": "#c91e1e",
+    "base": "box",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-red-20625025/",
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "image": "helmer.png",
+    "settings": {
+      "fit": "front",
+      "metal": 0.12,
+      "roughness": 0.35,
+      "seam": 0.095,
+      "floor": 0.01
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  }
+}

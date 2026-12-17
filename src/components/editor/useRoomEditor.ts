@@ -3,20 +3,18 @@
 import { useEffect, useState } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
-import { loadRoom, roomIndex } from "@/data/rooms";
+import { loadRoom } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
 import { canPlaceFurniture } from "@/lib/furniture-placement";
 import type { FurniturePlacement, Room } from "@/data/room";
 
-const storageKey = (roomId: string) => `umd-room-layout:v1:${roomId}`;
-
 type Edit = { roomId: string; furniture: FurniturePlacement[]; selected: string | null; message: string; dirty: boolean; invalid?: { original: FurniturePlacement; dirty: boolean } };
 
-function readSaved(room: Room) {
+function readSaved(room: Room, key: string) {
   try {
-    const raw = localStorage.getItem(storageKey(room.id));
+    const raw = localStorage.getItem(key);
     if (!raw) return null;
     const data: unknown = JSON.parse(raw);
     if (!data || typeof data !== "object") return null;
@@ -32,11 +30,10 @@ function readSaved(room: Room) {
   } catch { return null; }
 }
 
-export function useRoomEditor() {
-  const [roomId, setRoomId] = useState(roomIndex[0].id);
+export function useRoomEditor(roomId: string, example: boolean) {
+  const key = `umd-room-layout:v1:${example ? "example:" : ""}${roomId}`;
   const [showFurniture, setShowFurniture] = useState(true);
   const [layoutId, setLayoutId] = useState<string | null>(null);
-  const [addId, setAddId] = useState<FurnitureId>("pyon-chen-desk");
   const [view, setView] = useState<"perspective" | "top">("perspective");
   const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
@@ -54,19 +51,13 @@ export function useRoomEditor() {
   const bounds = room ? roomBounds(room) : { centerX: 0, centerZ: 0, width: 0, depth: 0 };
   const active = placements.find((item) => item.id === selected);
   const availableFurniture = (Object.keys(furniture) as FurnitureId[]).filter((id) => !isProductId(id) && furniture[id].buildingId === room?.buildingId && furniture[id].category !== "mattress");
-  const selectedAddId = availableFurniture.includes(addId) ? addId : availableFurniture[0];
-
-  useEffect(() => {
-    const requested = new URLSearchParams(window.location.search).get("room");
-    if (requested && roomIndex.some((candidate) => candidate.id === requested)) setRoomId(requested);
-  }, []);
 
   useEffect(() => {
     if (!definition) return;
-    const saved = readSaved(definition);
+    const saved = readSaved(definition, key);
     setLayoutId(saved?.layoutId ?? null);
     setEdit(saved ? { roomId, furniture: saved.furniture, selected: saved.furniture[0]?.id ?? null, message: "Saved layout loaded.", dirty: false } : null);
-  }, [roomId, definition]);
+  }, [roomId, definition, key]);
 
   useEffect(() => {
     if (!invalid) return;
@@ -122,18 +113,18 @@ export function useRoomEditor() {
     if (!invalid) return;
     setEdit({ roomId, furniture: placements.map((item) => item.id === invalid.original.id ? invalid.original : item), selected: invalid.original.id, message: "Placement canceled.", dirty: invalid.dirty });
   }
-  function addFurniture() {
-    if (invalid || !selectedAddId) return;
+  function addFurniture(furnitureId: FurnitureId) {
+    if (invalid || !furnitureId) return;
     const candidates: FurniturePlacement[] = [];
     const id = `added-${crypto.randomUUID()}`;
     for (const rotation of [0, 90]) for (let x = bounds.centerX - bounds.width / 2; x <= bounds.centerX + bounds.width / 2; x += inches(6)) for (let z = bounds.centerZ - bounds.depth / 2; z <= bounds.centerZ + bounds.depth / 2; z += inches(6)) {
-      candidates.push({ id, furnitureId: selectedAddId, x, z, rotation });
+      candidates.push({ id, furnitureId, x, z, rotation });
     }
     candidates.sort((a, b) => (a.x - bounds.centerX) ** 2 + (a.z - bounds.centerZ) ** 2 - (b.x - bounds.centerX) ** 2 - (b.z - bounds.centerZ) ** 2);
     const item = candidates.find((candidate) => canPlaceFurniture(room!, placements, candidate));
-    if (!item) { setEdit({ roomId, furniture: placements, selected, message: `No clear spot for ${furniture[selectedAddId].name.toLowerCase()}.`, dirty: Boolean(dirty) }); return; }
+    if (!item) { setEdit({ roomId, furniture: placements, selected, message: `No clear spot for ${furniture[furnitureId].name.toLowerCase()}.`, dirty: Boolean(dirty) }); return; }
     setShowFurniture(true);
-    setEdit({ roomId, furniture: [...placements, item], selected: item.id, message: `${furniture[selectedAddId].name} added. Drag to position it.`, dirty: true });
+    setEdit({ roomId, furniture: [...placements, item], selected: item.id, message: `${furniture[furnitureId].name} added. Drag to position it.`, dirty: true });
   }
   function removeFurniture() {
     if (!active || invalid) return;
@@ -142,17 +133,17 @@ export function useRoomEditor() {
   function save() {
     if (invalid) return;
     try {
-      localStorage.setItem(storageKey(roomId), JSON.stringify({ version: 1, layoutId: layout.id, furniture: placements }));
+      localStorage.setItem(key, JSON.stringify({ version: 1, layoutId: layout.id, furniture: placements }));
       setEdit({ roomId, furniture: placements, selected, message: "Layout saved on this device.", dirty: false });
     } catch { setEdit({ roomId, furniture: placements, selected, message: "Could not save on this device.", dirty: Boolean(dirty) }); }
   }
   function reset() {
     if (invalid) return;
-    try { localStorage.removeItem(storageKey(roomId)); } catch { /* Storage may be unavailable. */ }
+    try { localStorage.removeItem(key); } catch { /* Storage may be unavailable. */ }
     setEdit({ roomId, furniture: layout.furniture, selected: null, message: "Starting layout restored.", dirty: false });
   }
 
   return { room, roomId, layout, layouts, placements, selected, message, dirty, invalid, active,
-    availableFurniture, selectedAddId, showFurniture, setShowFurniture, setAddId, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
+    availableFurniture, showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, move, rotate, cancelPlacement, addFurniture, removeFurniture, save, reset };
 }

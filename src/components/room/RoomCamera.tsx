@@ -12,8 +12,9 @@ function entranceOutward(room: Room) {
   return new Vector3(dz / length, 0, -dx / length);
 }
 
-export function FitCamera({ room, view, resetKey, padding }: { room: Room; view: "perspective" | "top"; resetKey: number; padding: number }) {
+export function FitCamera({ room, view, resetKey, padding, fitOnResize }: { room: Room; view: "perspective" | "top"; resetKey: number; padding: number; fitOnResize: boolean }) {
   const { camera, size } = useThree();
+  const aspect = fitOnResize ? size.width / size.height : null;
   useLayoutEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
     const bounds = roomBounds(room);
@@ -36,7 +37,7 @@ export function FitCamera({ room, view, resetKey, padding }: { room: Room; view:
     }
     camera.position.copy(target).addScaledVector(direction, distance * padding);
     camera.updateProjectionMatrix();
-  }, [camera, room.id, size.width, size.height, view, resetKey, padding]);
+  }, [camera, room.id, aspect, view, resetKey, padding]);
   return null;
 }
 

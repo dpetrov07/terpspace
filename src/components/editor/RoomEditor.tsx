@@ -1,17 +1,29 @@
 "use client";
 
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { RoomViewer } from "@/components/RoomViewer";
-import { furniture, type FurnitureId } from "@/data/furniture";
+import { furniture } from "@/data/furniture";
+import { isProductId, products } from "@/data/products";
 import { residenceHalls } from "@/data/rooms";
+import { Icon } from "../PlanHeader";
+import { FurnitureThumbnail } from "../FurnitureThumbnail";
+import { FurnitureCatalog } from "./FurnitureCatalog";
 import { useRoomEditor } from "./useRoomEditor";
 
-export function RoomEditor() {
-  const { room, layout, layouts, placements, selected, message, dirty, invalid, active, availableFurniture, selectedAddId,
-    showFurniture, setShowFurniture, setAddId, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
-    changeLayout, select, move, rotate, cancelPlacement, addFurniture, removeFurniture, save, reset } = useRoomEditor();
+export function RoomEditor({ roomId, example }: { roomId: string; example: boolean }) {
+  const sidebar = useRef<HTMLElement>(null);
+  const [catalogOpen, setCatalogOpen] = useState(false);
+  const { room, layout, layouts, placements, selected, message, dirty, invalid, active, availableFurniture,
+    showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
+    changeLayout, select, move, rotate, cancelPlacement, addFurniture, removeFurniture, save, reset } = useRoomEditor(roomId, example);
   if (!room) return <main className="editor-shell">Loading room…</main>;
   const hall = residenceHalls.find((candidate) => candidate.id === room.buildingId)!;
+  function selectItem(id: string) {
+    setShowFurniture(true);
+    select(id);
+    sidebar.current?.scrollTo(0, 0);
+  }
   return (
     <main className="editor-shell">
       <header className="editor-bar">
@@ -19,8 +31,8 @@ export function RoomEditor() {
           <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7v18m0-5h22v5M9 17V12h5a3 3 0 0 1 3 3v2m0 0v-5h7a3 3 0 0 1 3 3v2H5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
           <span>DormPlanner</span>
         </Link>
-        <span className="editor-room-title">{hall.name} · Room {room.plan?.roomNumber}</span>
-        <Link className="change-room" href="/" aria-disabled={Boolean(invalid)} onClick={(event) => { if (invalid) event.preventDefault(); }}><span aria-hidden="true">‹</span> Change Room</Link>
+        <span className="editor-room-title">{hall.name} · {example ? "Representative layout" : `Room ${room.plan?.roomNumber}`}</span>
+        <Link className="change-room" href={`/halls/${hall.id}?${example ? "example" : "room"}=${encodeURIComponent(roomId)}`} aria-disabled={Boolean(invalid)} onClick={(event) => { if (invalid) event.preventDefault(); }}><span aria-hidden="true">‹</span> Change Room</Link>
         <span className={invalid || message === "Could not save on this device." ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{invalid || message === "Could not save on this device." ? "!" : dirty ? "•" : "✓"}</span>{invalid ? "Fix placement" : message === "Could not save on this device." ? "Save failed" : dirty ? "Unsaved" : "Saved"}</span>
       </header>
       <div className="editor-main">
@@ -34,35 +46,57 @@ export function RoomEditor() {
           </div>
           {invalid && <div className="canvas-warning" role="status">Move or rotate the red item until it fits, or revert its placement.</div>}
         </section>
-        <aside className="editor-sidebar" aria-label="Furniture controls">
+        <aside ref={sidebar} className="editor-sidebar" aria-label="Furniture controls">
+          {!catalogOpen && <button className="catalog-launch" aria-controls="furniture-catalog" onClick={() => setCatalogOpen(true)}>
+            <span aria-hidden="true">＋</span> Add Furniture
+          </button>}
           <h1>Selected Item</h1>
-          <div className="item-picker">
-            <span className="item-tile" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="m24 5 17 10v18L24 43 7 33V15L24 5Zm0 19v19m0-19L7 15m17 9 17-9" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></span>
-            <label className="visually-hidden" htmlFor="selected-furniture">Selected furniture</label>
-            <select id="selected-furniture" value={selected ?? ""} disabled={Boolean(invalid)} onChange={(event) => { setShowFurniture(true); select(event.target.value || null); }}>
-              <option value="">Select furniture</option>
-              {placements.map((item) => <option key={item.id} value={item.id}>{furniture[item.furnitureId].name}{item.id.startsWith("added-") ? " · added" : ""}</option>)}
-            </select>
+          <div className="selected-card">
+            <span className="item-tile">{active ? <FurnitureThumbnail id={active.furnitureId} /> : <Icon name="design" />}</span>
+            {active ? <div>
+              <strong>{furniture[active.furnitureId].name}</strong>
+              {isProductId(active.furnitureId) && <a href={products[active.furnitureId].affiliateUrl ?? products[active.furnitureId].productUrl} target="_blank" rel="noopener noreferrer">
+                View at {products[active.furnitureId].retailer} ↗
+              </a>}
+            </div> : <span>Select an item in the room or the list below.</span>}
+            {active && <button aria-label="Clear selection" disabled={Boolean(invalid)} onClick={() => select(null)}>×</button>}
           </div>
           <div className="editor-rotate">
             <button type="button" onClick={() => rotate(-90)} disabled={!active} aria-label="Rotate selected furniture left 90 degrees"><span aria-hidden="true">↶</span> Rotate Left</button>
             <button type="button" onClick={() => rotate(90)} disabled={!active} aria-label="Rotate selected furniture right 90 degrees"><span aria-hidden="true">↷</span> Rotate Right</button>
           </div>
           {invalid && <button className="revert-button" type="button" onClick={cancelPlacement}>Revert placement</button>}
+          <button className="editor-remove" type="button" onClick={removeFurniture} disabled={!active || Boolean(invalid)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" /></svg> Remove Item</button>
           <div className="editor-divider" />
-          <details className="editor-add">
-            <summary><span aria-hidden="true">＋</span> Add Furniture <span className="summary-chevron" aria-hidden="true">⌄</span></summary>
-            <div className="editor-add-body"><label className="visually-hidden" htmlFor="add-furniture">Furniture type</label><select id="add-furniture" value={selectedAddId ?? ""} disabled={Boolean(invalid) || !availableFurniture.length} onChange={(event) => setAddId(event.target.value as FurnitureId)}>{availableFurniture.map((id) => <option key={id} value={id}>{furniture[id].name}</option>)}</select><button type="button" onClick={addFurniture} disabled={Boolean(invalid) || !availableFurniture.length}>Add to room</button></div>
-          </details>
-          <div className="editor-divider" />
-          <button className="editor-remove" type="button" onClick={removeFurniture} disabled={!active || Boolean(invalid)}><span aria-hidden="true">♜</span> Remove Item</button>
           <div className="editor-bottom">
-            <button className="editor-save" type="button" onClick={save} disabled={Boolean(invalid)}><span aria-hidden="true">▣</span> Save Layout</button>
+            <button className="editor-save" type="button" onClick={save} disabled={Boolean(invalid)}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h9V3M7 21v-7h10v7" /></svg> Save Layout</button>
             <button className="editor-reset" type="button" onClick={reset} disabled={Boolean(invalid)}><span aria-hidden="true">↶</span> Reset Layout</button>
-            <details className="editor-options"><summary>Room options</summary><label>Starting layout<select value={layout.id} disabled={Boolean(invalid)} onChange={(event) => changeLayout(event.target.value)}>{layouts.map((candidate) => <option key={candidate.id} value={candidate.id}>{candidate.name.replace(" · illustrative", "")}</option>)}</select></label><label className="editor-show"><input type="checkbox" checked={showFurniture} disabled={Boolean(invalid)} onChange={(event) => setShowFurniture(event.target.checked)} /> Show furniture</label></details>
             <p className={invalid ? "editor-status blocked" : "editor-status"} role="status">{message}</p>
           </div>
+          <details className="room-items" open>
+            <summary>Room Items ({placements.length})</summary>
+            {placements.map((item, index) => (
+              <button key={item.id} disabled={Boolean(invalid)} aria-pressed={item.id === selected} onClick={() => selectItem(item.id)}>
+                <FurnitureThumbnail id={item.furnitureId} />
+                {furniture[item.furnitureId].name}
+                <span>#{index + 1}</span>
+              </button>
+            ))}
+            {!placements.length && <p>Add furniture from the catalog.</p>}
+          </details>
+          <details className="editor-options">
+            <summary>Room Options</summary>
+            <fieldset disabled={Boolean(invalid)}>
+              <legend>Starting layout</legend>
+              {layouts.map(candidate => <label key={candidate.id}>
+                <input type="radio" name="layout" checked={layout.id === candidate.id} onChange={() => changeLayout(candidate.id)} />
+                {candidate.name.replace(" · illustrative", "")}
+              </label>)}
+            </fieldset>
+            <label><input type="checkbox" checked={showFurniture} disabled={Boolean(invalid)} onChange={event => setShowFurniture(event.target.checked)} /> Show furniture</label>
+          </details>
         </aside>
+        <FurnitureCatalog open={catalogOpen} setOpen={setCatalogOpen} available={availableFurniture} disabled={Boolean(invalid)} add={addFurniture} />
       </div>
     </main>
   );

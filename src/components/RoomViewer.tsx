@@ -49,8 +49,8 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
   }
   return (
     <Canvas shadows="percentage" style={{ touchAction: "none", cursor: dragging ? "grabbing" : "grab" }} onPointerMissed={() => { if (!readOnly && !invalidId) onSelect(null); }} camera={{ fov: 45, near: 0.025, far: 100 }}>
-      <FitCamera room={room} view={view} resetKey={resetViewKey} padding={readOnly ? 1.13 : 1.05} />
-      <color attach="background" args={["#dce4e7"]} />
+      <FitCamera fitOnResize={readOnly} room={room} view={view} resetKey={resetViewKey} padding={readOnly ? 1.13 : 1.05} />
+      {!readOnly && <color attach="background" args={["#dce4e7"]} />}
       <ambientLight intensity={0.48} />
       <hemisphereLight args={["#f6f8ff", "#7b8586", 0.85]} />
       <Daylight room={room} />

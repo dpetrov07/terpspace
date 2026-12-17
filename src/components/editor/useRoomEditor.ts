@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
+import { isProductId } from "@/data/products";
 import { loadRoom, roomIndex } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
@@ -24,7 +25,7 @@ function readSaved(room: Room) {
     const items = saved.furniture as FurniturePlacement[];
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&
-      furniture[item.furnitureId].category !== "mattress" && furniture[item.furnitureId].buildingId === room.buildingId && Number.isFinite(item.x) && Number.isFinite(item.z) &&
+      furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || furniture[item.furnitureId].buildingId === room.buildingId) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
       Number.isInteger(item.rotation) && item.rotation >= 0 && item.rotation < 360 && item.rotation % 90 === 0)) return null;
     if (!items.every((item) => canPlaceFurniture(room!, items, item))) return null;
     return { layoutId: saved.layoutId, furniture: items };
@@ -52,7 +53,7 @@ export function useRoomEditor() {
   const room = definition ? { ...definition, defaultLayout: { source: layout.source, furniture: placements } } : null;
   const bounds = room ? roomBounds(room) : { centerX: 0, centerZ: 0, width: 0, depth: 0 };
   const active = placements.find((item) => item.id === selected);
-  const availableFurniture = (Object.keys(furniture) as FurnitureId[]).filter((id) => furniture[id].buildingId === room?.buildingId && furniture[id].category !== "mattress");
+  const availableFurniture = (Object.keys(furniture) as FurnitureId[]).filter((id) => !isProductId(id) && furniture[id].buildingId === room?.buildingId && furniture[id].category !== "mattress");
   const selectedAddId = availableFurniture.includes(addId) ? addId : availableFurniture[0];
 
   useEffect(() => {

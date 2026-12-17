@@ -1,12 +1,15 @@
 import { MeshStandardMaterial } from "three";
 import { furniture, type FurnitureId } from "@/data/furniture";
+import { isProductId, products } from "@/data/products";
 import { BedModel, BunkBedModel } from "./BedModels";
 import { DeskModel } from "./DeskModel";
 import { DresserModel } from "./DresserModel";
+import { ProductModel } from "./ProductModel";
 
 export type WoodMaterials = { light: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
 
 export function FurnitureModel({ furnitureId, wood }: { furnitureId: FurnitureId; wood: WoodMaterials }) {
+  if (isProductId(furnitureId)) return <ProductModel product={products[furnitureId]} />;
   const item = furniture[furnitureId];
   if (item.category === "bunk-bed") return <BunkBedModel item={item} wood={wood} />;
   if (item.category === "bed" && item.measurements.supportHeight !== undefined) return <BedModel item={item} wood={wood} />;

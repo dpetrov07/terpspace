@@ -20,7 +20,7 @@
 .tour-scene::after, .tour-scene::before { content: ""; z-index: 1; }
 .tour-scene::after { background: linear-gradient(#170d0b99, transparent 19%, transparent 78%, #160e09a8); }
 .tour-scene::before { background: linear-gradient(90deg, #180d09d9, #220f0a99 25%, transparent 58%); }
-.tour :where(header,nav,footer,a,button,.tour-copy > div,.tour-hint,.tour-brand span) { display: flex; align-items: center; gap: .55em; }
+.tour :where(header,nav,footer,a,button,.tour-copy > div,.tour-hint) { display: flex; align-items: center; gap: .55em; }
 .tour a { text-decoration: none; }
 .tour button { border: 0; padding: 0; background: none; color: inherit; text-shadow: inherit; }
 .tour :focus-visible { outline: 3px solid var(--lilac); outline-offset: 4px; }
@@ -29,8 +29,7 @@
 .tour :is(a,button):hover { color: #ecd6ff; }
 .tour svg { width: 1.25em; height: 1.25em; flex: none; }
 .tour .tour-brand { font-size: clamp(24px, 2.25vw, 42px); font-weight: 850; letter-spacing: -.04em; gap: .38em; }
-.tour-brand span { width: 1.42em; height: 1.42em; border-radius: .35em; justify-content: center; background: linear-gradient(#9248fb,#6924df); }
-.tour-brand svg { width: .92em; height: .92em; }
+.tour-brand .brand-logo { width: 1.42em; height: 1.42em; }
 .tour nav { gap: 2.25em; font-weight: 600; }
 .tour .tour-rooms { padding: .38em .8em; border: 1.6px solid; border-radius: .55em; }
 .tour-skip { position: absolute; bottom: 5vh; right: var(--edge); }

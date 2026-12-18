@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { RoomViewer } from "@/components/RoomViewer";
 import { furniture } from "@/data/furniture";
 import { isProductId, products } from "@/data/products";
@@ -29,10 +30,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
   return (
     <main className="editor-shell">
       <header className="editor-bar">
-        <Link className="editor-brand" href="/" aria-label="DormPlanner home">
-          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 7v18m0-5h22v5M9 17V12h5a3 3 0 0 1 3 3v2m0 0v-5h7a3 3 0 0 1 3 3v2H5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
-          <span>DormPlanner</span>
-        </Link>
+        <Brand className="editor-brand" />
         <span className="editor-room-title">{hall.name} · {editor.exampleTitle ?? `Room ${room.plan?.roomNumber}`}</span>
         <Link className="change-room" href={`/halls/${hall.id}?${example ? "example" : "room"}=${encodeURIComponent(roomId)}`}><span aria-hidden="true">‹</span> Change Room</Link>
         <span className={message === "Could not save on this device." ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{message === "Could not save on this device." ? "!" : dirty ? "•" : "✓"}</span>{message === "Could not save on this device." ? "Save failed" : dirty ? "Unsaved" : "Saved"}</span>

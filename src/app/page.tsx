@@ -2,6 +2,7 @@
 
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 import { Component, useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { Icon } from "@/components/PlanHeader";
 import { residenceHalls } from "@/data/rooms";
@@ -70,7 +71,7 @@ export default function Home() {
       </SceneBoundary>}
     </div>
     <header>
-      <Link className="tour-brand" href="/" onClick={() => setReset(n => n + 1)}><span><Icon name="bed" /></span>DormPlanner</Link>
+      <Brand className="tour-brand" onClick={() => setReset(n => n + 1)} />
       <nav aria-label="Main navigation" inert={intro !== false}>
         <Link href="/halls">Explore Halls</Link>
         <button onClick={() => setPanel("How It Works")}>How It Works</button>

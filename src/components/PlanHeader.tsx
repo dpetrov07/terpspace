@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Brand } from "@/components/Brand";
 
 const paths = {
   person: "M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM3 22a9 8 0 0 1 18 0",
@@ -22,7 +23,7 @@ export function Icon({ name }: { name: keyof typeof paths }) {
 
 export function PlanHeader({ home, planner }: { home?: boolean; planner: string }) {
   return <header className="home-header">
-    <Link className="home-brand" href="/"><span className="home-brand-icon"><Icon name="bed" /></span>DormPlanner</Link>
+    <Brand className="home-brand" />
     <nav className="home-nav" aria-label="Main navigation">
       <Link aria-current={home ? "page" : undefined} href="/">Home</Link>
       <Link aria-current={!home ? "location" : undefined} href="/halls">Residence Halls</Link>

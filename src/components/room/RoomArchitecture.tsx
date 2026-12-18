@@ -1,14 +1,14 @@
 import type { Opening, Room, Wall } from "@/data/room";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
-import { DataTexture, Mesh, MeshStandardMaterial, Path, RepeatWrapping, RGBAFormat, SRGBColorSpace, Shape, Vector2 } from "three";
+import { DataTexture, Group, Mesh, MeshStandardMaterial, Path, RepeatWrapping, RGBAFormat, SRGBColorSpace, Shape, Vector2 } from "three";
 import { floorSlabThickness, finishedFloor, inches, interiorWallThickness } from "@/data/units";
+import { Casing, Hallway, Sash } from "./Interior";
 import { FixtureModel } from "./FixtureModel";
 import { containsPoint } from "@/lib/furniture-placement";
 import { bathroomPlacement } from "./bathroom-placement";
 import { BathroomFixtureModel } from "./BathroomFixtures";
 
-const doorEdge = new MeshStandardMaterial({ color: "#776657", roughness: 0.86, transparent: true, opacity: 0.84, depthWrite: false });
 const doorHardware = new MeshStandardMaterial({ color: "#777d7a", metalness: 0.72, roughness: 0.35 });
 const baseboardPaint = new MeshStandardMaterial({ color: "#535657", roughness: 0.94 });
 const fadedBaseboardPaint = new MeshStandardMaterial({ color: "#535657", roughness: 0.94, transparent: true, opacity: 0.08, depthWrite: false });
@@ -53,7 +53,9 @@ function doorHinge(opening: Opening) {
   return opening.doorLeaf?.hingeOffset ?? opening.offset - opening.width / 2;
 }
 
-function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = true, wallMode, opaquePaint, transparentPaint, doorPaint, floorPaint, boundary = room.walls }: { room: Room; wall: Wall; nextWall: Wall; nextFilled?: boolean; withBaseboard?: boolean; wallMode: "adaptive" | "transparent"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; doorPaint: MeshStandardMaterial; floorPaint: MeshStandardMaterial; boundary?: Wall[] }) {
+function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = true, wallMode, opaquePaint, transparentPaint, doorPaint, floorPaint, boundary = room.walls }: { room: Room; wall: Wall; nextWall: Wall; nextFilled?: boolean; withBaseboard?: boolean; wallMode: "adaptive" | "transparent" | "inside"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; doorPaint: MeshStandardMaterial; floorPaint: MeshStandardMaterial; boundary?: Wall[] }) {
+  const inside = wallMode === "inside";
+  const details = useRef<Group>(null);
   const body = useRef<Mesh[]>([]);
   const baseboards = useRef<Mesh[]>([]);
   const midpoint = { x: (wall.start.x + wall.end.x) / 2, z: (wall.start.z + wall.end.z) / 2 };
@@ -64,7 +66,8 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
   const interior = isInteriorWall(room, wall);
   useFrame(({ camera }) => {
     const facing = ((camera.position.x - midpoint.x) * nx + (camera.position.z - midpoint.z) * nz) * inward < -inches(4);
-    const faded = wallMode === "transparent" || (!interior && facing);
+    const faded = wallMode === "transparent" || (!inside && !interior && facing);
+    if (details.current) details.current.visible = !faded;
     for (const mesh of body.current) mesh.material = faded ? transparentPaint : opaquePaint;
     for (const baseboard of baseboards.current) baseboard.material = faded ? fadedBaseboardPaint : baseboardPaint;
   });
@@ -122,7 +125,7 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
 
   return (
     <group position={[wall.start.x, finishedFloor, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
-      {surfaces.map((shape, index) => <mesh key={index} ref={(mesh) => { if (mesh) body.current[index] = mesh; }} position={[0, 0, -visualThickness]} material={opaquePaint}>
+      {surfaces.map((shape, index) => <mesh castShadow={inside} receiveShadow key={index} ref={(mesh) => { if (mesh) body.current[index] = mesh; }} position={[0, 0, -visualThickness]} material={opaquePaint}>
         <extrudeGeometry args={[shape, { depth: visualThickness, bevelEnabled: false }]} />
       </mesh>)}
       {doors.map((door, index) => {
@@ -130,6 +133,9 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
         const edge = hinge > door.offset ? door.offset + door.width / 2 : door.offset - door.width / 2;
         const side = hinge > door.offset ? -1 : 1;
         return <group key={`${door.id}-frame`}>
+          {inside && door.id === "door" && boundary === room.walls && <group position={[door.offset, 0, -visualThickness]}>
+            <Hallway height={room.height} wood={doorPaint} wall={opaquePaint} />
+          </group>}
           <mesh ref={(mesh) => { if (mesh) body.current[surfaces.length + index] = mesh; }} position={[(edge + hinge) / 2 + side * inches(0.25), door.height / 2, -visualThickness / 2]} material={opaquePaint}>
             <boxGeometry args={[Math.abs(hinge - edge) + inches(0.5), door.height, visualThickness]} />
           </mesh>
@@ -138,15 +144,19 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
           </mesh>}
         </group>;
       })}
-      {openings.map((opening) => <OpeningModel key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
-      {withBaseboard && baseSegments.map(({ left, right }, index) => <mesh key={left} ref={(mesh) => { if (mesh) baseboards.current[index] = mesh; }} position={[(left + right) / 2, inches(1.5), inches(0.15)]} material={baseboardPaint}>
-          <boxGeometry args={[right - left, inches(3), inches(0.3)]} />
+      <group ref={details}>
+        {doors.map(door => <group key={door.id} position={[door.offset, door.height / 2, 0]}><Casing width={door.width} height={door.height} depth={visualThickness} /></group>)}
+        {openings.filter(o => o.kind === "window").map(opening => <OpeningModel inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
+      </group>
+      {openings.filter(o => o.kind === "door").map((opening) => <OpeningModel inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
+      {withBaseboard && baseSegments.map(({ left, right }, index) => <mesh receiveShadow key={left} ref={(mesh) => { if (mesh) baseboards.current[index] = mesh; }} position={[(left + right) / 2, inches(1.75), inches(.25)]} material={baseboardPaint}>
+          <boxGeometry args={[right - left, inches(3.5), inches(.5)]} />
         </mesh>)}
     </group>
   );
 }
 
-function OpeningModel({ opening, wallDepth, inward, doorPaint }: { opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
+function OpeningModel({ inside, opening, wallDepth, inward, doorPaint }: { inside: boolean; opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
     const leaf = opening.doorLeaf;
@@ -156,7 +166,7 @@ function OpeningModel({ opening, wallDepth, inward, doorPaint }: { opening: Open
     const angle = -direction * (leaf?.openAngleDegrees || 90 * inward) * Math.PI / 180;
     return (
       <group position={[hinge, 0, -wallDepth / 2]} rotation={[0, angle, 0]}>
-        <mesh position={[direction * width / 2, y, 0]} material={[doorEdge, doorEdge, doorEdge, doorEdge, doorPaint, doorPaint]}>
+        <mesh castShadow receiveShadow position={[direction * width / 2, y, 0]} material={doorPaint}>
           <boxGeometry args={[width, opening.height - inches(1), inches(1.5)]} />
         </mesh>
         {[-1, 1].map((face) => <group key={face} position={[direction * (width - inches(3)), inches(36), face * inches(0.9)]}>
@@ -172,13 +182,13 @@ function OpeningModel({ opening, wallDepth, inward, doorPaint }: { opening: Open
   const glassWidth = opening.width - jamb * 2;
   const rail = Math.min(inches(1.25), opening.height / 12);
   const glassHeight = opening.height - rail * 2;
-  const slats = Math.max(6, Math.min(18, Math.round(glassHeight / inches(3.5))));
   return (
     <group position={[opening.offset, y, 0]}>
-      <mesh position={[0, 0, -wallDepth * 0.7]}>
+      <Sash width={opening.width} height={opening.height} depth={wallDepth} />
+      {!inside && <mesh position={[0, 0, -wallDepth * 0.7]}>
         <boxGeometry args={[glassWidth, glassHeight, inches(0.2)]} />
-        <meshPhysicalMaterial color="#91bbc4" roughness={0.16} metalness={0.05} transparent opacity={0.65} depthWrite={false} />
-      </mesh>
+        <meshPhysicalMaterial color="#91bbc4" roughness={0.16} metalness={0.05} transparent opacity={0.24} depthWrite={false} />
+      </mesh>}
       {[-1, 1].map((side) => <mesh key={side} position={[side * (opening.width - jamb) / 2, 0, -wallDepth / 2]}>
         <boxGeometry args={[jamb, opening.height, wallDepth]} />
         <meshStandardMaterial color="#d5d6d2" roughness={0.72} />
@@ -186,10 +196,6 @@ function OpeningModel({ opening, wallDepth, inward, doorPaint }: { opening: Open
       {[-1, 1].map((end) => <mesh key={end} position={[0, end * (opening.height - rail) / 2, -wallDepth / 2]}>
         <boxGeometry args={[glassWidth, rail, wallDepth]} />
         <meshStandardMaterial color="#d5d6d2" roughness={0.72} />
-      </mesh>)}
-      {Array.from({ length: slats }, (_, index) => <mesh key={index} position={[0, glassHeight / 2 - (index + 0.5) * glassHeight / slats, inches(0.14)]}>
-        <boxGeometry args={[glassWidth - inches(0.3), inches(0.32), inches(0.12)]} />
-        <meshStandardMaterial color="#e3e2dc" roughness={0.9} transparent opacity={0.84} depthWrite={false} />
       </mesh>)}
     </group>
   );
@@ -281,7 +287,7 @@ function coveredByMainWall(wall: Wall, mainWalls: Wall[]) {
   return spans.length > 0 && covered >= length - wall.thickness * 2;
 }
 
-export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wallMode: "adaptive" | "transparent"; surfaces: { floor: MeshStandardMaterial; opaqueWall: MeshStandardMaterial; transparentWall: MeshStandardMaterial; door: MeshStandardMaterial } }) {
+export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wallMode: "adaptive" | "transparent" | "inside"; surfaces: { floor: MeshStandardMaterial; opaqueWall: MeshStandardMaterial; transparentWall: MeshStandardMaterial; door: MeshStandardMaterial } }) {
   const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
   const closetFills = closetWallFills(room);
   const filledWallIds = new Set(closetFills.flatMap((fill) => fill.wallIds));

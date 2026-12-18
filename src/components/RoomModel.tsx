@@ -1,18 +1,19 @@
 import type { FurniturePlacement, Room } from "@/data/room";
 import { furniture } from "@/data/furniture";
-import { Edges, useTexture } from "@react-three/drei";
+import { Edges, Shadow, useTexture } from "@react-three/drei";
 import { memo, useMemo, type Ref } from "react";
 import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
+import { DormDecor, type Decor } from "./room/DormDecor";
 import { RoomArchitecture } from "./room/RoomArchitecture";
 import { FurnitureModel, type WoodMaterials } from "./room/FurnitureModel";
 
 const Architecture = memo(RoomArchitecture);
 const Model = memo(FurnitureModel);
 
-export function RoomModel({ room, items = room.defaultLayout.furniture, showFurniture, wallMode, selectedId, invalid, models }: {
-  room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent";
-  selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
+export function RoomModel({ room, items = room.defaultLayout.furniture, showFurniture, wallMode, decor, selectedId, invalid, models }: {
+  room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent" | "inside";
+  decor?: Decor; selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
 }) {
   const oak = useTexture("/textures/oak-veneer-03.jpg");
   const [plasterNormal, laminateColor, laminateNormal] = useTexture([
@@ -71,12 +72,14 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   return (
     <group>
       <Architecture room={room} wallMode={wallMode} surfaces={surfaces} />
+      {showFurniture && decor && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside"} />}
       <group ref={models}>
         {showFurniture && items.map(item => {
           const { length, depth, height } = furniture[item.furnitureId].dimensions;
           const h = height ?? inches(30);
           const color = invalid ? "#d91f32" : "#7447c8";
           return <group key={item.id} position={[item.x, item.elevation ?? 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} userData={{ itemId: item.id }}>
+            {!item.elevation && <Shadow raycast={() => null} position={[0,.002,0]} scale={[length * 1.64, depth * 1.64, 1]} opacity={.4} colorStop={.35} />}
             <Model furnitureId={item.furnitureId} wood={wood} />
             {models && <mesh position={[0, h / 2, 0]} visible={false} userData={{ hitArea: true }}>
               <boxGeometry args={[length + inches(3), h + inches(1), depth + inches(3)]} />

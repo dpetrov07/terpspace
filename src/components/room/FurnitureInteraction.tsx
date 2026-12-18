@@ -8,12 +8,14 @@ import { inches } from "@/data/units";
 import { furnitureFootprint, itemHeight } from "@/lib/furniture-placement";
 import { dragPlacement, rotatePlacement } from "@/lib/furniture-snapping";
 import type { useRoomEditor } from "../editor/useRoomEditor";
+import type { Decor } from "./DormDecor";
 import { RoomModel } from "../RoomModel";
 
 export type Editing = Pick<ReturnType<typeof useRoomEditor>, "active" | "snap" | "setSnap" | "select" | "place" | "rotate" | "duplicate" | "removeFurniture" | "undo" | "redo" | "canUndo" | "canRedo">;
 type Props = {
   room: Room;
   editing: Editing;
+  decor?: Decor;
   showFurniture: boolean;
   wallMode: "adaptive" | "transparent";
   toolbar: RefObject<HTMLDivElement | null>;
@@ -206,7 +208,7 @@ export function FurnitureInteraction(props: Props) {
   const bounds = roomBounds(room);
   const y = (preview?.item.elevation ?? 0) + 0.015;
   return <>
-    <RoomModel room={room} items={preview?.items} models={models} wallMode={wallMode} showFurniture={showFurniture} selectedId={editing.active?.id} invalid={preview && !preview.valid} />
+    <RoomModel decor={props.decor} room={room} items={preview?.items} models={models} wallMode={wallMode} showFurniture={showFurniture} selectedId={editing.active?.id} invalid={preview && !preview.valid} />
     {preview?.guides.map(({ axis, at }) => <Line key={axis} color="#7447c8" lineWidth={1.5} transparent opacity={0.8} depthTest={false} renderOrder={11}
       points={axis === "x" ? [[at, y, bounds.centerZ - bounds.depth / 2], [at, y, bounds.centerZ + bounds.depth / 2]]
         : [[bounds.centerX - bounds.width / 2, y, at], [bounds.centerX + bounds.width / 2, y, at]]} />)}

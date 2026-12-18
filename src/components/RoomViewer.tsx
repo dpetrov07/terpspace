@@ -1,42 +1,56 @@
 "use client";
 
-import { useRef } from "react";
+import { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { AdaptiveDpr, OrbitControls } from "@react-three/drei";
 import type { Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
+import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
+import { Interior } from "./room/Interior";
 import { RoomModel } from "./RoomModel";
-import { Daylight, FitCamera } from "./room/RoomCamera";
+import { FitCamera } from "./room/RoomCamera";
 import { FurnitureInteraction, type Editing } from "./room/FurnitureInteraction";
+
+export type View = "perspective" | "top" | "walk";
 
 type Props = {
   room: Room;
   showFurniture?: boolean;
   wallMode?: "adaptive" | "transparent";
   editing?: Editing;
-  view?: "perspective" | "top";
+  view?: View;
+  tour?: WalkOptions;
+  evening?: boolean;
+  decorated?: boolean;
   resetViewKey?: number;
 };
 
-export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0 }: Props) {
+export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
   const toolbar = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLOutputElement>(null);
   const snap = editing?.snap;
   const active = showFurniture && editing?.active;
-  const scene = { room, showFurniture, wallMode };
+  const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
+  const walking = view === "walk";
   return <>
-    <Canvas shadows="percentage" style={{ touchAction: "none", cursor: "grab" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
-      <FitCamera fitOnResize={!editing} room={room} view={view} resetKey={resetViewKey} padding={editing ? 1.05 : 1.13} />
-      {editing && <color attach="background" args={["#dce4e7"]} />}
-      <ambientLight intensity={0.48} />
-      <hemisphereLight args={["#f6f8ff", "#7b8586", 0.85]} />
-      <Daylight room={room} />
-      {editing ? <FurnitureInteraction {...scene} editing={editing} toolbar={toolbar} status={status} /> : <RoomModel {...scene} />}
-      <OrbitControls makeDefault key={`${room.id}-${view}-${resetViewKey}`} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
+    <Canvas shadows="percentage" performance={{ min: .75, debounce: 500 }} frameloop="demand" dpr={[1, 1.5]}
+      style={{ touchAction: "none", cursor: "grab" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
+      <Suspense fallback={null}>
+        {walking ? <>
+          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} {...tour} />
+          <RoomModel {...scene} wallMode="inside" />
+        </> : <>
+          <FitCamera fitOnResize={!editing} room={room} view={view} resetKey={resetViewKey} padding={editing ? 1.05 : 1.13} />
+          {editing ? <FurnitureInteraction {...scene} editing={editing} toolbar={toolbar} status={status} /> : <RoomModel {...scene} />}
+          <OrbitControls makeDefault key={`${room.id}-${view}-${resetViewKey}`} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
+        </>}
+        <AdaptiveDpr />
+        <Interior room={room} evening={evening} showFurniture={showFurniture} decorated={decorated} inside={walking} />
+      </Suspense>
     </Canvas>
-    {editing && <>
+    {editing && !walking && <>
       <div className="edit-tools" role="group" aria-label="Editing controls">
         <button title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled={!editing.canUndo} onClick={editing.undo}>↶</button>
         <button title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled={!editing.canRedo} onClick={editing.redo}>↷</button>

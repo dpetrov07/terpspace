@@ -188,3 +188,29 @@ export function previewPlacement(room: Room, candidate: FurniturePlacement) {
   });
   return { items: next, valid: next.every((item, i) => item === items[i] || canPlaceFurniture(room, next, item)) };
 }
+
+export function walkingClearance(room: Room, furnished: boolean) {
+  const radius = .19;
+  const obstacles: Box[] = room.fixtures.map(f => ({ ...f, rotation: 0 }));
+  if (furnished) obstacles.push(...room.defaultLayout.furniture.filter(item => !item.elevation).map(boxFor));
+  for (const { start, end } of [...room.walls, ...room.interiorWalls ?? []]) {
+    const dx = end.x - start.x, dz = end.z - start.z;
+    obstacles.push({ x: (start.x + end.x) / 2, z: (start.z + end.z) / 2, width: Math.hypot(dx, dz),
+      depth: 0, rotation: -Math.atan2(dz, dx) * 180 / Math.PI });
+  }
+  for (const door of room.openings.filter(o => o.kind === "door")) {
+    const wall = room.walls.find(w => w.id === door.wallId);
+    if (!wall) continue;
+    const angle = -Math.atan2(wall.end.z - wall.start.z, wall.end.x - wall.start.x) * 180 / Math.PI;
+    const hinge = door.doorLeaf?.hingeOffset ?? door.offset - door.width / 2;
+    const side = hinge > door.offset ? -1 : 1;
+    const rotation = angle - side * (door.doorLeaf?.openAngleDegrees || 90);
+    const width = door.doorLeaf?.width ?? door.width;
+    const pivot = turn({ x: hinge, z: 0 }, angle), offset = turn({ x: side * width / 2, z: 0 }, rotation);
+    obstacles.push({ x: wall.start.x + pivot.x + offset.x, z: wall.start.z + pivot.z + offset.z, width, depth: .045, rotation });
+  }
+  return (point: Point) => containsPoint(room, point) && !obstacles.some(box => {
+    const p = local(box, point);
+    return Math.hypot(Math.max(0, Math.abs(p.x) - box.width / 2), Math.max(0, Math.abs(p.z) - box.depth / 2)) < radius;
+  });
+}

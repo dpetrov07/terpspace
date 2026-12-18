@@ -1,5 +1,6 @@
 "use client";
 
+import type { View } from "../RoomViewer";
 import { useEffect, useState } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
@@ -42,7 +43,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
   const key = `umd-room-layout:v1:${example ? "example:" : ""}${roomId}`;
   const [showFurniture, setShowFurniture] = useState(true);
   const [snap, setSnap] = useState(true);
-  const [view, setView] = useState<"perspective" | "top">("perspective");
+  const [view, setView] = useState<View>("perspective");
   const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
   const [edit, setEdit] = useState<Edit | null>(null);
@@ -121,6 +122,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
     candidates.sort((a, b) => distance(a) - distance(b));
     const item = candidates.find(candidate => canPlaceFurniture(room!, placements, candidate));
     if (!item) return update({ message: `No clear spot for ${furniture[furnitureId].name.toLowerCase()}.` });
+    if (view === "walk") setView("perspective");
     setShowFurniture(true);
     commit([...placements, item], item.id, `${furniture[furnitureId].name} added. Drag to position it.`);
   }

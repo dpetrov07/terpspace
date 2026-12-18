@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
-import { furniture, type FurnitureId } from "@/data/furniture";
+import { accessories, furniture, type FurnitureId } from "@/data/furniture";
 import { Icon } from "../PlanHeader";
 import { FurnitureThumbnail } from "../FurnitureThumbnail";
 import { products, type ProductId, type ProductCategory } from "@/data/products";
@@ -77,6 +77,11 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
   const query = search.trim().toLowerCase();
   const supplied = !shop && retailer === "All" && (category === "All" || category === university)
     ? available.filter(id => furniture[id].name.toLowerCase().includes(query)) : [];
+  const extras = (Object.keys(accessories) as (keyof typeof accessories)[]).filter(id => {
+    const item = accessories[id];
+    return !shop && retailer === "All" && (category === "All" || category === (item.category === "bedding" ? "Bedding" : "Decor"))
+      && item.name.toLowerCase().includes(query);
+  });
   const matches = productIds.filter(id => {
     const product = products[id];
     const group = categories[product.category];
@@ -130,6 +135,14 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
             ))}
           </div>
         </details>}
+        {extras.length > 0 && <details open>
+          <summary>Bedding and decor</summary>
+          <div className="university-grid">
+            {extras.map(id => <button key={id} {...cardDrag(id)} onClick={() => addItem(id)}>
+              <FurnitureThumbnail id={id} />{accessories[id].name}
+            </button>)}
+          </div>
+        </details>}
         {matches.length > 0 && <details key="products" open>
           <summary><Icon name="shop" />Purchasable Products <small>Buy online</small></summary>
           <p>Approximate models and estimated prices. Check the retailer before buying.</p>
@@ -153,7 +166,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
             })}
           </div>
         </details>}
-        {!supplied.length && !matches.length && <p>No matching furniture. Try another search or filter.</p>}
+        {!supplied.length && !extras.length && !matches.length && <p>No matching furniture. Try another search or filter.</p>}
       </div>
     </>
   );

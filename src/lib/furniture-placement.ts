@@ -1,5 +1,6 @@
-import { furniture } from "@/data/furniture";
+import { furniture, bedLevels, shelfGrid } from "@/data/furniture";
 import type { FixtureFootprint, FurniturePlacement, Point, Room } from "@/data/room";
+import { mounted } from "./wall-placement";
 import { inches } from "@/data/units";
 
 export type Rect = { x: number; z: number; width: number; depth: number };
@@ -83,7 +84,7 @@ export function turn(p: Point, degrees: number): Point {
   return { x: c * p.x + s * p.z, z: c * p.z - s * p.x };
 }
 
-function local(box: Box, p: Point) {
+export function local(box: Box, p: Point) {
   return turn({ x: p.x - box.x, z: p.z - box.z }, -box.rotation);
 }
 
@@ -106,8 +107,43 @@ export function itemHeight(item: FurniturePlacement) {
   return furniture[item.furnitureId].dimensions.height ?? inches(30);
 }
 
+export function bedLift(item: FurniturePlacement) {
+  return inches(bedLevels[item.bedHeight ?? "high"] - bedLevels.high);
+}
+
+export function isWallItem(item: FurniturePlacement) {
+  return furniture[item.furnitureId].category === "wall-art";
+}
+
+export function isBedding(item: FurniturePlacement) {
+  return ["bedding", "pillow", "topper"].includes(furniture[item.furnitureId].category);
+}
+
+function layer(item: FurniturePlacement) {
+  const category = furniture[item.furnitureId].category;
+  return category === "topper" ? 0 : category === "pillow" ? 4 : item.furnitureId === "sheet" ? 1 : item.furnitureId === "blanket" ? 3 : 2;
+}
+
+function layerHeight(base: FurniturePlacement, item: FurniturePlacement, items: FurniturePlacement[]) {
+  let y = itemHeight(base) + bedLift(base);
+  for (const other of items) {
+    if (other.supportId === base.id && other.id !== item.id && layer(other) < layer(item) && intersects(boxFor(item), boxFor(other))) y += itemHeight(other);
+  }
+  return y;
+}
+
+export function settleBedding(items: FurniturePlacement[]) {
+  return items.map(item => {
+    if (!item.supportId || !isBedding(item)) return item;
+    const bed = items.find(base => base.id === item.supportId && furniture[base.furnitureId].model === "bed");
+    if (!bed) return item;
+    const elevation = layerHeight(bed, item, items);
+    return elevation === item.elevation ? item : { ...item, elevation };
+  });
+}
+
 export function portable(item: FurniturePlacement) {
-  return ["microwave", "lamp", "storage", "appliance", "decor", "pillow", "topper"].includes(furniture[item.furnitureId].category);
+  return isBedding(item) || ["microwave", "lamp", "storage", "appliance", "decor"].includes(furniture[item.furnitureId].category);
 }
 
 export function surface(item: FurniturePlacement, load: FurniturePlacement) {
@@ -115,9 +151,11 @@ export function surface(item: FurniturePlacement, load: FurniturePlacement) {
   const box = boxFor(item);
   const base = item.elevation ?? 0;
   const category = furniture[load.furnitureId].category;
-  if (category === "pillow" || category === "topper") {
-    if (def.model === "bed") return { ...box, width: box.width - inches(4), elevation: base + itemHeight(item) };
-    if (category === "pillow" && def.category === "topper") return { ...box, elevation: base + itemHeight(item) };
+  if (isBedding(load)) {
+    if (def.model === "bed" && def.mattressId) {
+      const mattress = furniture[def.mattressId as FurniturePlacement["furnitureId"]].dimensions;
+      return { ...box, width: mattress.length, depth: category === "topper" ? box.depth : mattress.depth, elevation: base + itemHeight(item) + bedLift(item) };
+    }
     return;
   }
   if (def.category === "desk" && "measurements" in def) {
@@ -137,10 +175,24 @@ export function fitSurface(top: Box & { id: string; elevation: number }, item: F
   return { ...item, x: top.x + offset.x, z: top.z + offset.z, elevation: top.elevation, supportId: top.id };
 }
 
+export function cubbies(base: FurniturePlacement, item: FurniturePlacement) {
+  const def = furniture[base.furnitureId];
+  if (def.category !== "shelving" || def.model.base !== "cube-shelf" || isBedding(item)) return [];
+  const box = boxFor(base);
+  const { cell, columns, rows, pitch, bottom } = shelfGrid(box.width, itemHeight(base));
+  if (itemHeight(item) > cell + eps) return [];
+  return Array.from({ length: rows * columns }, (_, i) => {
+    const offset = turn({ x: (i % columns - (columns - 1) / 2) * pitch, z: 0 }, base.rotation);
+    return { ...box, x: base.x + offset.x, z: base.z + offset.z, width: cell, elevation: bottom + Math.floor(i / columns) * pitch };
+  });
+}
+
 export function supports(base: FurniturePlacement, item: FurniturePlacement) {
   if (!item.elevation || (item.supportId && item.supportId !== base.id) || !portable(item)) return false;
   const top = surface(base, item);
-  return !!top && Math.abs(top.elevation - item.elevation) < eps && !!fitSurface(top, item);
+  if (!top) return false;
+  if ((isBedding(item) || Math.abs(top.elevation - item.elevation) < eps) && fitSurface(top, item)) return true;
+  return cubbies(base, item).some(cell => Math.abs(cell.elevation - item.elevation!) < eps && !!fitSurface(cell, item));
 }
 
 // Local solids follow the model frames in scripts/furniture/umd.py.
@@ -166,10 +218,11 @@ function solids(item: FurniturePlacement) {
     ];
   }
   if ("measurements" in def && (def.category === "bed" || def.category === "bunk-bed")) {
-    const clearance = def.category === "bed" ? def.measurements.supportHeight - inches(2.75) : def.measurements.underBedClearance;
-    const deck = def.model === "bed" ? def.measurements.supportHeight - inches(.9) : clearance;
-    return [part(deck, h), ...[-1, 1].flatMap(side => [
-      part(0, deck, inches(2), box.depth, side * (box.width / 2 - inches(1))),
+    const support = def.measurements.supportHeight + bedLift(item);
+    const clearance = def.category === "bed" ? support - inches(2.75) : def.measurements.underBedClearance;
+    const deck = def.model === "bed" ? support - inches(.9) : clearance;
+    return [part(deck, h + bedLift(item)), ...[-1, 1].flatMap(side => [
+      part(0, h, inches(2), box.depth, side * (box.width / 2 - inches(1))),
       part(clearance, deck, box.width, inches(1.5), 0, side * (box.depth / 2 - inches(.75))),
     ])];
   }
@@ -180,6 +233,8 @@ function collide(a: FurniturePlacement, b: FurniturePlacement) {
   if ((furniture[a.furnitureId].category === "rug") !== (furniture[b.furnitureId].category === "rug")) return false;
   const ay = a.elevation ?? 0, by = b.elevation ?? 0;
   if (ay >= by + itemHeight(b) - eps || by >= ay + itemHeight(a) - eps || !intersects(boxFor(a), boxFor(b))) return false;
+  if ((furniture[a.furnitureId].category === "shelving" && supports(a, b)) ||
+      (furniture[b.furnitureId].category === "shelving" && supports(b, a))) return false;
   const other = solids(b);
   return solids(a).some(p => other.some(q => p.bottom < q.top - eps && q.bottom < p.top - eps && intersects(p, q)));
 }
@@ -187,7 +242,12 @@ function collide(a: FurniturePlacement, b: FurniturePlacement) {
 export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
   const box = boxFor(candidate), y = candidate.elevation ?? 0;
   if (!Number.isFinite(y) || y < 0 || y + itemHeight(candidate) > room.height + eps) return false;
-  if (y && !items.some(item => supports(item, candidate))) return false;
+  if (isWallItem(candidate)) {
+    if (!mounted(room, candidate)) return false;
+  } else if (y) {
+    const base = items.find(item => supports(item, candidate));
+    if (!base || (isBedding(candidate) && Math.abs(layerHeight(base, candidate, items) - y) > eps)) return false;
+  }
   if (candidate.rotation % 90 === 0) {
     if (!footprintInside(room, furnitureFootprint(candidate))) return false;
   } else {
@@ -199,26 +259,47 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
     }
   }
   if (room.fixtures.some(f => intersects(box, { ...f, rotation: 0 }))) return false;
-  if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
+  if (!isWallItem(candidate) && room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
   return items.every(item => item.id === candidate.id || !collide(item, candidate));
+}
+
+export function clearanceWarning(room: Room, items: FurniturePlacement[], item: FurniturePlacement) {
+  const box = boxFor(item);
+  if (!isWallItem(item) && room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return "Doorway blocked";
+  if ((item.elevation ?? 0) + itemHeight(item) > room.height + eps) return "Not enough ceiling clearance";
+  for (const other of items) {
+    if (other.id === item.id || !collide(item, other)) continue;
+    if ([item, other].some(p => ["bed", "bunk-bed", "desk", "shelving"].includes(furniture[p.furnitureId].category))) return "Insufficient clearance for the frame or shelf";
+  }
+  if (furniture[item.furnitureId].category === "rug") return;
+  for (const fixture of room.fixtures) {
+    if (fixture.kind) continue;
+    if (intersects(box, { ...fixture, rotation: 0 })) return "Closet blocked";
+    const front = closetRackFront(fixture, room);
+    const axis = front.startsWith("x") ? "x" : "z", size = axis === "x" ? "width" : "depth";
+    const reach = inches(12);
+    const access = { ...fixture, rotation: 0, [size]: reach,
+      [axis]: fixture[axis] + (front.endsWith("+") ? 1 : -1) * (fixture[size] + reach) / 2 };
+    if (intersects(box, access)) return "Closet access obstructed";
+  }
 }
 
 // Carry supported objects in the base's local frame for both dragging and rotation.
 export function moveStack(items: FurniturePlacement[], candidate: FurniturePlacement) {
   const original = items.find(item => item.id === candidate.id);
-  if (!original) return [...items, candidate];
+  if (!original) return settleBedding([...items, candidate]);
   const angle = candidate.rotation - original.rotation;
   const lift = (candidate.elevation ?? 0) - (original.elevation ?? 0);
   const stack = new Set([original]);
   for (const base of stack) {
     for (const item of items) if (supports(base, item)) stack.add(item);
   }
-  return items.map(item => {
+  return settleBedding(items.map(item => {
     if (item === original) return candidate;
     if (!stack.has(item)) return item;
     const offset = turn({ x: item.x - original.x, z: item.z - original.z }, angle);
     return { ...item, elevation: item.elevation! + lift, x: candidate.x + offset.x, z: candidate.z + offset.z, rotation: (item.rotation + angle + 360) % 360 };
-  });
+  }));
 }
 
 export function previewPlacement(room: Room, candidate: FurniturePlacement) {

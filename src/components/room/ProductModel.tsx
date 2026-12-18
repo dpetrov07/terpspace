@@ -1,6 +1,7 @@
 import { BufferAttribute, type BufferGeometry, Mesh, type MeshStandardMaterial } from "three";
-import { Component, Suspense, useMemo, type ReactNode } from "react";
+import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
 import { Clone, useGLTF } from "@react-three/drei";
+import { shelfGrid } from "@/data/furniture";
 import { inches } from "@/data/units";
 import type { Product } from "@/data/products";
 
@@ -27,10 +28,6 @@ function ProceduralProduct({ product }: { product: Product }) {
       <Part position={[-.14, .53, .48]} size={[.51, .5, .005]} color="#343d44" />
       <Part position={[.3, .54, .47]} size={[.2, .52, .012]} color={trim} />
       <Part position={[.3, .65, .485]} size={[.12, .08, .006]} color={dark} />
-    </>}
-    {product.model.base === "cube-shelf" && <>
-      {[-.475, 0, .475].map((x) => <Part key={x} position={[x, .5, 0]} size={[.05, 1, 1]} color={color} />)}
-      {[.025, .2625, .5, .7375, .975].map((y) => <Part key={y} position={[0, y, 0]} size={[1, .05, 1]} color={color} />)}
     </>}
     {product.model.base === "cart" && <>
       {[-.42, .42].flatMap((x) => [-.4, .4].map((z) => <Part key={`${x}-${z}`} position={[x, .52, z]} size={[.055, .88, .055]} color={color} />))}
@@ -72,12 +69,17 @@ function shadeDrawerPulls(geometry: BufferGeometry) {
   geometry.setAttribute("color", tint);
 }
 
-function ImportedGLB({ src, lift, oak }: { src: string; lift: number; oak?: MeshStandardMaterial }) {
+function ImportedGLB({ src, lift, oak, color }: { color?: string; src: string; lift: number; oak?: MeshStandardMaterial }) {
   const { scene } = useGLTF(src, false);
   const model = useMemo(() => {
-    if (!lift && !oak) return scene;
+    if (!lift && !oak && !color) return scene;
     const copy = scene.clone();
     copy.traverse(node => {
+      if (color && node instanceof Mesh) {
+        node.material = node.material.clone();
+        node.material.vertexColors = false;
+        node.material.color.set(color);
+      }
       if (node.name.startsWith("lift-")) node.position.y += lift;
       if (oak && node instanceof Mesh && node.name.endsWith("oak")) {
         if (oak.vertexColors) shadeDrawerPulls(node.geometry);
@@ -85,18 +87,40 @@ function ImportedGLB({ src, lift, oak }: { src: string; lift: number; oak?: Mesh
       }
     });
     return copy;
-  }, [scene, lift, oak]);
+  }, [scene, lift, oak, color]);
+  useEffect(() => () => {
+    if (color) model.traverse(node => { if (node instanceof Mesh) node.material.dispose(); });
+  }, [color, model]);
   return <Clone object={model} castShadow receiveShadow dispose={null} />;
 }
 
-export function FurnitureAsset({ src, lift = 0, oak, fallback, scale }: { src: string; scale?: [number, number, number]; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
+export function FurnitureAsset({ src, lift = 0, oak, fallback, scale, color }: { color?: string; src: string; scale?: [number, number, number]; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
   return <ModelBoundary key={src} fallback={fallback}>
-    <Suspense fallback={fallback}><group scale={scale}><ImportedGLB oak={oak} src={src} lift={lift} /></group></Suspense>
+    <Suspense fallback={fallback}><group scale={scale}><ImportedGLB color={color} oak={oak} src={src} lift={lift} /></group></Suspense>
   </ModelBoundary>;
 }
 
-export function ProductModel({ product }: { product: Product }) {
+function CubeShelf({ product }: { product: Product }) {
+  const { length, height, depth } = product.dimensions;
+  const { side, bottom, pitch, divider, columns, rows } = shelfGrid(length, height);
+  const color = product.colorHex;
+  return <>
+    {Array.from({ length: columns + 1 }, (_, i) => {
+      const edge = i === 0 || i === columns;
+      const x = edge ? Math.sign(i - .5) * (length - side) / 2 : (i - columns / 2) * pitch;
+      return <Part key={i} position={[x,height / 2,0]} size={[edge ? side : divider,height,depth]} color={color} />;
+    })}
+    {Array.from({ length: rows + 1 }, (_, i) => {
+      const edge = i === 0 || i === rows;
+      const y = edge ? i === 0 ? bottom / 2 : height - bottom / 2 : bottom + i * pitch - divider / 2;
+      return <Part key={i} position={[0,y,0]} size={[length - side * 2,edge ? bottom : divider,depth - .001]} color={color} />;
+    })}
+  </>;
+}
+
+export function ProductModel({ product, color }: { product: Product; color?: string }) {
+  if (product.model.base === "cube-shelf") return <CubeShelf product={product} />;
   const fallback = <ProceduralProduct product={product} />;
   if (product.model.kind === "procedural") return fallback;
-  return <FurnitureAsset src={product.model.src} scale={product.model.scale} fallback={fallback} />;
+  return <FurnitureAsset color={color} src={product.model.src} scale={product.model.scale} fallback={fallback} />;
 }

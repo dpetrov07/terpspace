@@ -3,7 +3,10 @@
 import { Suspense, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, OrbitControls } from "@react-three/drei";
-import type { Room } from "@/data/room";
+import type { FurniturePlacement, Room } from "@/data/room";
+import { beddingColors, bedLevels, furniture, type FurnitureId } from "@/data/furniture";
+import { cubbies, fitSurface, isBedding, isWallItem, surface } from "@/lib/furniture-placement";
+import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
 import { Interior } from "./room/Interior";
@@ -34,6 +37,7 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
   const ring = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLOutputElement>(null);
   const active = showFurniture && editing?.active;
+  const wallItem = active && isWallItem(active);
   const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
   const walking = view === "walk";
   return <>
@@ -59,18 +63,24 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
       </div>
       <div ref={cursor} hidden className="catalog-cursor">{editing.pending && <FurnitureThumbnail id={editing.pending.item.furnitureId} />}</div>
       {editing.pending && <button className="cancel-placement" onClick={editing.cancelPlacement}>Cancel · Esc</button>}
-      <div ref={ring} className="rotation-ring" hidden={!active}>
+      <div ref={ring} className="rotation-ring" hidden={!active || !!wallItem}>
         <button data-handle="rotate" title="Drag to rotate · Shift snaps to 90°" aria-label="Rotate around center" onClick={e => { if (!e.detail) editing.rotate(-15); }}>↻</button>
       </div>
       <output ref={status} className="placement-status" />
       <div ref={toolbar} className="item-tools" hidden={!active} role="group" aria-label="Selected furniture">
+        {active && <ItemOptions item={active} room={room} editing={editing} />}
         <button data-handle="move" data-tip="Move · Drag or use arrows" aria-label="Drag to move">
           <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>
         </button>
+        {wallItem ? <>
+          <button data-tip="Lower 1 inch" aria-label="Lower 1 inch" onClick={() => editing.adjustWall(0, -inches(1))}>↓</button>
+          <button data-tip="Raise 1 inch" aria-label="Raise 1 inch" onClick={() => editing.adjustWall(0, inches(1))}>↑</button>
+        </> : <>
         <button data-handle="rotate" data-tip="Rotate · Drag or click for 15°" aria-label="Rotate" onClick={e => { if (!e.detail) editing.rotate(-15); }}>
           <svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 1-3-5l3 3m0-6v6h-6"/></svg>
         </button>
         <button data-tip="Turn 90° · R or Shift R" aria-label="Turn 90 degrees" onClick={e => editing.rotate(e.shiftKey ? 90 : -90, !e.altKey)}>90°</button>
+        </>}
         <button disabled={!!editing.invalidId} data-tip="Duplicate · Ctrl/⌘ D" aria-label="Duplicate" onClick={editing.duplicate}>
           <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
         </button>
@@ -80,4 +90,51 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
       </div>
     </>}
   </>;
+}
+
+function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: Room; editing: Editing }) {
+  const def = furniture[item.furnitureId];
+  if (def.model === "bed") {
+    const level = item.bedHeight ?? "high";
+    return <div className="item-options">
+      <select aria-label="Bed height" value={level} onChange={e => editing.place({ ...item, bedHeight: e.target.value as keyof typeof bedLevels })}>
+        <option value="low">Low (est.)</option><option value="medium">Medium (est.)</option><option value="high">High</option>
+      </select>
+      <span>Mattress {bedLevels[level] + 6}″<br />Rail clearance {bedLevels[level] - 2.75}″</span>
+    </div>;
+  }
+  if (isWallItem(item)) return <div className="item-options">Bottom edge {Math.round((item.elevation ?? 0) / inches(.25)) / 4}″ above floor</div>;
+  if (isBedding(item)) {
+    const variants = (Object.keys(furniture) as FurnitureId[]).filter(id => {
+      const category = furniture[id].category;
+      if (def.category === "pillow" || def.category === "topper") return def.category === category;
+      return id === "comforter" || (category === "bedding" && id !== "sheet" && id !== "blanket");
+    });
+    function changeVariant(furnitureId: FurnitureId) {
+      const next = { ...item, furnitureId };
+      const bed = room.defaultLayout.furniture.find(p => p.id === item.supportId);
+      const top = bed && surface(bed, next);
+      editing.place((top && fitSurface(top, next, inches(8))) || next);
+    }
+    return <div className="item-options">
+      {variants.length > 1 && variants.includes(item.furnitureId) && <select aria-label="Bedding variant" value={item.furnitureId}
+        onChange={e => changeVariant(e.target.value as FurnitureId)}>
+        {variants.map(id => <option key={id} value={id}>{furniture[id].name}</option>)}
+      </select>}
+      <select aria-label="Bedding color" value={item.color ?? ""} onChange={e => editing.place({ ...item, color: e.target.value || undefined })}>
+        <option value="">Original</option>
+        {beddingColors.map((color, i) => <option key={color} value={color}>{["Ivory", "Sage", "Blue", "Clay", "Lilac", "Slate"][i]}</option>)}
+      </select>
+    </div>;
+  }
+  const base = room.defaultLayout.furniture.find(p => p.id === item.supportId);
+  if (!base || furniture[base.furnitureId].category !== "shelving") return null;
+  const top = surface(base, item);
+  if (!top) return null;
+  const levels = [top, ...cubbies(base, item)].map(cell => fitSurface(cell, { ...item, x: cell.x, z: cell.z })).filter(fit => !!fit);
+  if (levels.length < 2) return null;
+  const index = levels.findIndex(fit => Math.abs(fit.elevation - item.elevation!) < 1e-6 && Math.hypot(fit.x - item.x, fit.z - item.z) < inches(7));
+  return <div className="item-options"><select aria-label="Shelf position" value={Math.max(0, index)} onChange={e => editing.place(levels[Number(e.target.value)])}>
+    {levels.map((fit, i) => <option key={i} value={i}>{i ? `Cube ${i}` : "Shelf top"} · {Math.round(fit.elevation / inches(1))}″</option>)}
+  </select></div>;
 }

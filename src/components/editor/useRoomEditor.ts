@@ -2,14 +2,15 @@
 
 import type { View } from "../RoomViewer";
 import { useEffect, useState } from "react";
-import { furniture, type FurnitureId } from "@/data/furniture";
+import { accessories, furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
 import { loadRoom, roomTypeLabel } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { rotatePlacement } from "@/lib/furniture-snapping";
 import { roomBounds } from "@/data/room-geometry";
-import { canPlaceFurniture, fitSurface, moveStack, portable, supports, surface } from "@/lib/furniture-placement";
+import { mount, wallFrame } from "@/lib/wall-placement";
+import { clearanceWarning, isWallItem, isBedding, settleBedding, canPlaceFurniture, fitSurface, moveStack, portable, supports, surface } from "@/lib/furniture-placement";
 import type { FurniturePlacement, Room } from "@/data/room";
 
 type Snapshot = { layoutId: string; furniture: FurniturePlacement[]; selected: string | null; invalidId?: string };
@@ -33,12 +34,15 @@ function readSaved(room: Room, key: string) {
     const items = saved.furniture as FurniturePlacement[];
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&
-      furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || furniture[item.furnitureId].buildingId === room.buildingId) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
-      Number.isInteger(item.rotation) && item.rotation >= 0 && item.rotation < 360)) return null;
-    if (!items.every((item) => canPlaceFurniture(room, items, item))) return null;
+      furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || item.furnitureId in accessories || furniture[item.furnitureId].buildingId === room.buildingId) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
+      Number.isFinite(item.rotation) && item.rotation >= 0 && item.rotation < 360)) return null;
     for (const item of items) {
-      if (item.elevation) item.supportId = items.find(base => supports(base, item))?.id;
+      if (!item.elevation || isWallItem(item)) continue;
+      const parent = items.find(p => p.id === item.supportId);
+      if (parent && furniture[parent.furnitureId].category === "topper") item.supportId = parent.supportId;
+      if (!item.supportId) item.supportId = items.find(base => supports(base, item))?.id;
     }
+    if (!items.every(item => canPlaceFurniture(room, items, item))) return null;
     return { layoutId: saved.layoutId, furniture: items };
   } catch { return null; }
 }
@@ -110,7 +114,15 @@ export function useRoomEditor(roomId: string, example: boolean) {
     commit(items, item.id, "", layout.id, blocked);
   }
   function rotate(degrees: number, align = true) {
-    if (active) place(rotatePlacement(room!, active, active.rotation + degrees, align).item);
+    if (active && !isWallItem(active)) place(rotatePlacement(room!, active, active.rotation + degrees, align).item);
+  }
+  function adjustWall(horizontal: number, vertical: number) {
+    if (!active || !room) return;
+    const wall = [...room.walls, ...room.interiorWalls ?? []].find(w => w.id === active.wallId);
+    if (!wall) return;
+    const { dx, dz } = wallFrame(wall);
+    const result = mount(room, wall, active, { x: active.x + dx * horizontal, z: active.z + dz * horizontal }, (active.elevation ?? 0) + vertical);
+    if (result && (result.elevation !== active.elevation || Math.hypot(active.x - result.x, active.z - result.z) > 1e-6)) place(result);
   }
   function addFurniture(furnitureId: FurnitureId, pointer?: number) {
     if (invalidId) return;
@@ -123,11 +135,15 @@ export function useRoomEditor(roomId: string, example: boolean) {
   }
   function duplicate() {
     if (!active || invalidId) return;
+    if (isWallItem(active) || isBedding(active)) {
+      update({ pending: { item: { ...active, id: `added-${crypto.randomUUID()}`, supportId: undefined, wallId: undefined } } });
+      return;
+    }
     const { furnitureId, x: x0, z: z0 } = active;
     const bounds = roomBounds({ ...room!, attachedSpaces: [] });
     const candidates: FurniturePlacement[] = [];
     const id = `added-${crypto.randomUUID()}`;
-    const seed = { id, furnitureId, rotation: active.rotation, manualRotation: active.manualRotation, x: x0, z: z0 };
+    const seed = { ...active, id, elevation: 0, supportId: undefined };
     if (portable(seed)) for (const base of placements) {
       const top = surface(base, seed);
       const fit = top && fitSurface(top, { ...seed, x: top.x, z: top.z });
@@ -153,6 +169,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
       const lowered = { ...item, elevation: active.elevation ?? 0, supportId: active.supportId };
       items = moveStack(items, lowered);
     }
+    items = settleBedding(items);
     commit(items, null, `${furniture[active.furnitureId].name} removed.`, layout.id, invalidPlacement(items));
   }
   function save() {
@@ -168,8 +185,9 @@ export function useRoomEditor(roomId: string, example: boolean) {
     update({ saved: layout.furniture, message: "Starting layout restored." });
   }
 
-  return { room, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, invalidId, message: invalidId ? "Move or remove the red item, or undo to continue." : edit?.message ?? "", dirty: edit?.saved !== placements, active,
+  const warning = active && room && clearanceWarning(room, placements, active);
+  return { room, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, invalidId, message: invalidId ? `${warning ?? "Invalid placement"}. Move, remove or undo.` : warning || edit?.message || "", dirty: edit?.saved !== placements, active,
     availableFurniture, showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
-    pending, cancelPlacement, changeLayout, select, place, rotate, duplicate, addFurniture, removeFurniture, save, reset,
+    pending, cancelPlacement, adjustWall, changeLayout, select, place, rotate, duplicate, addFurniture, removeFurniture, save, reset,
     undo, redo, canUndo: !!edit?.past.length, canRedo: !!edit?.future.length };
 }

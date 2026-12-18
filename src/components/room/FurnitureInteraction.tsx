@@ -5,13 +5,14 @@ import { Group, Plane, Raycaster, Vector2, Vector3 } from "three";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { inches } from "@/data/units";
-import { itemHeight } from "@/lib/furniture-placement";
+import { mount, wallFrame } from "@/lib/wall-placement";
+import { clearanceWarning, isWallItem, itemHeight, previewPlacement } from "@/lib/furniture-placement";
 import { dragPlacement, footprintCorners, placementGaps, rotatePlacement } from "@/lib/furniture-snapping";
 import type { useRoomEditor } from "../editor/useRoomEditor";
 import type { Decor } from "./DormDecor";
 import { RoomModel } from "../RoomModel";
 
-export type Editing = Pick<ReturnType<typeof useRoomEditor>, "pending" | "cancelPlacement" | "active" | "invalidId" | "select" | "place" | "rotate" | "duplicate" | "removeFurniture" | "undo" | "redo" | "canUndo" | "canRedo">;
+export type Editing = Pick<ReturnType<typeof useRoomEditor>, "adjustWall" | "pending" | "cancelPlacement" | "active" | "invalidId" | "select" | "place" | "rotate" | "duplicate" | "removeFurniture" | "undo" | "redo" | "canUndo" | "canRedo">;
 type Props = {
   room: Room;
   editing: Editing;
@@ -98,6 +99,37 @@ export function FurnitureInteraction(props: Props) {
       plane.constant = -height;
       return ray.ray.intersectPlane(plane, new Vector3());
     }
+    function wallPreview(item: FurniturePlacement, grab?: Vector3) {
+      const { room } = current.current;
+      const { origin, direction } = ray.ray;
+      const topDown = Math.abs(camera.getWorldDirection(new Vector3()).y) > .94;
+      const height = itemHeight(item);
+      let best: FurniturePlacement | undefined, score = Infinity;
+      for (const wall of [...room.walls, ...room.interiorWalls ?? []]) {
+        const { dx, dz } = wallFrame(wall);
+        const dot = direction.z * dx - direction.x * dz;
+        if (!topDown && dot >= -.001) continue;
+        const t = topDown ? ((grab?.y ?? item.elevation ?? inches(60) - height / 2) - origin.y) / direction.y
+          : ((wall.start.z - origin.z) * dx - (wall.start.x - origin.x) * dz) / dot;
+        if (t <= 0) continue;
+        const p = ray.ray.at(t, new Vector3());
+        if (grab && wall.id === item.wallId) {
+          p.x += item.x - grab.x;
+          p.z += item.z - grab.z;
+        }
+        const y = topDown ? item.elevation ?? inches(60) - height / 2
+          : p.y - (grab ? grab.y - (item.elevation ?? 0) : height / 2);
+        const fit = mount(room, wall, item, p, y);
+        if (!fit) continue;
+        const error = Math.hypot(fit.x - p.x, fit.z - p.z, fit.elevation - y) + t * .001;
+        if (error < score) { score = error; best = fit; }
+      }
+      if (best) return { ...previewPlacement(room, best), item: best, guides: [] };
+    }
+    function feedback(result: NonNullable<Preview>) {
+      return clearanceWarning(current.current.room, result.items, result.item) ??
+        (!result.valid ? "Invalid placement" : isWallItem(result.item) ? `Bottom · ${Math.round(result.item.elevation! / inches(1))}″ above floor` : "");
+    }
     function catalogPreview(e: PointerEvent) {
       if (!seed) return;
       hover = e;
@@ -106,16 +138,16 @@ export function FurnitureInteraction(props: Props) {
       thumb.hidden = inside;
       if (!inside) thumb.style.transform = `translate(${e.clientX + 12}px, ${e.clientY + 12}px)`;
       const item = seed;
-      const result = inside ? dragPlacement(current.current.room, item, elevation => {
+      const result = !inside ? undefined : isWallItem(item) ? wallPreview(item) : dragPlacement(current.current.room, item, elevation => {
         const p = project(elevation);
         if (p) return { ...item, x: p.x, z: p.z, elevation };
-      }, !e.altKey) : undefined;
+      }, !e.altKey);
       if (result && !result.item.elevation) seed = { ...item, rotation: result.item.rotation };
       setPreview(result);
       label.dataset.invalid = String(!!result && !result.valid);
-      label.textContent = result && !result.valid ? "Invalid placement" : result?.item.elevation
+      label.textContent = (result && feedback(result)) || (result?.item.elevation
         ? `On surface · ${Math.round(result.item.elevation / inches(1))}″ high`
-        : pending?.pointer === undefined ? "Click to place · R to turn" : "Drop in the room";
+        : isWallItem(item) ? "Choose a wall" : pending?.pointer === undefined ? "Click to place · R to turn" : "Drop in the room");
       return result;
     }
     function drop(e: PointerEvent) {
@@ -183,7 +215,10 @@ export function FurnitureInteraction(props: Props) {
       const { room } = current.current;
       const align = !e.altKey;
       let result: Preview;
-      if (angle !== undefined) {
+      if (isWallItem(item)) {
+        pointer(e);
+        result = wallPreview(item, grab);
+      } else if (angle !== undefined) {
         const delta = angle - Math.atan2(e.clientY - pivot.y, e.clientX - pivot.x);
         let rotation = Math.round(item.rotation + delta * 180 / Math.PI);
         const quarter = Math.round(rotation / 90) * 90;
@@ -202,9 +237,9 @@ export function FurnitureInteraction(props: Props) {
       setPreview(result);
       bar.style.visibility = "hidden";
       label.dataset.invalid = String(!result.valid);
-      label.textContent = !result.valid ? "Invalid placement" : angle !== undefined ? `${result.item.rotation}°`
+      label.textContent = feedback(result) || (angle !== undefined ? `${result.item.rotation}°`
         : result.item.elevation ? `On surface · ${Math.round(result.item.elevation / inches(1))}″ high`
-        : result.guides.length ? "Aligned" : align ? "Moving" : "Free move";
+        : result.guides.length ? "Aligned" : align ? "Moving" : "Free move");
     }
 
     function finish(commit: boolean) {
@@ -251,7 +286,7 @@ export function FurnitureInteraction(props: Props) {
       const { active } = editing;
       const k = e.key.toLowerCase();
       if (seed) {
-        if (k === "r" && !e.ctrlKey && !e.metaKey) {
+        if (k === "r" && !isWallItem(seed) && !e.ctrlKey && !e.metaKey) {
           seed = { ...seed, rotation: (seed.rotation + (e.shiftKey ? 90 : 270)) % 360, manualRotation: true };
           if (hover) catalogPreview(hover);
           e.preventDefault();
@@ -276,6 +311,11 @@ export function FurnitureInteraction(props: Props) {
         const dx = k === "arrowright" ? 1 : k === "arrowleft" ? -1 : 0;
         const dz = k === "arrowdown" ? 1 : k === "arrowup" ? -1 : 0;
         const step = inches(e.shiftKey ? 0.25 : 1);
+        if (isWallItem(active)) {
+          editing.adjustWall(dx * step, -dz * step);
+          e.preventDefault();
+          return;
+        }
         const x = active.x + (right.x * dx - right.z * dz) * step;
         const z = active.z + (right.z * dx + right.x * dz) * step;
         const result = dragPlacement(current.current.room, active, elevation => ({ ...active, x, z, elevation }), false);
@@ -312,7 +352,7 @@ export function FurnitureInteraction(props: Props) {
   const y = (selected?.elevation ?? 0) + 0.015;
   return <>
     <RoomModel decor={props.decor} room={room} items={preview?.items} models={models} wallMode={wallMode} showFurniture={showFurniture} selectedId={selected?.id} invalid={preview ? !preview.valid : !!editing.invalidId} />
-    {selected && placementGaps(room, preview?.items ?? room.defaultLayout.furniture, selected).map(({ start, end, distance }, index) => {
+    {selected && !isWallItem(selected) && placementGaps(room, preview?.items ?? room.defaultLayout.furniture, selected).map(({ start, end, distance }, index) => {
       const total = Math.round(distance / inches(.25)) / 4;
       return <group key={index}>
         <Line points={[[start.x, y, start.z], [end.x, y, end.z]]} color="#573294" lineWidth={1.2} transparent opacity={.75} depthTest={false} renderOrder={11} />

@@ -4,7 +4,7 @@ import { Edges, Shadow, useTexture } from "@react-three/drei";
 import { memo, useEffect, useMemo, type Ref } from "react";
 import { type Group, type Texture, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
-import { entranceDoor } from "@/lib/furniture-placement";
+import { bedLift, entranceDoor } from "@/lib/furniture-placement";
 import { DormDecor, type Decor } from "./room/DormDecor";
 import { RoomArchitecture } from "./room/RoomArchitecture";
 import { FurnitureModel, type WoodMaterials } from "./room/FurnitureModel";
@@ -81,12 +81,14 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
       {showFurniture && decor && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside" || wallMode === "intro"} />}
       <group ref={models}>
         {showFurniture && items.map(item => {
-          const { length, depth, height } = furniture[item.furnitureId].dimensions;
+          const def = furniture[item.furnitureId];
+          const { length, depth, height } = def.dimensions;
+          const rug = def.category === "rug";
           const h = height ?? inches(30);
           const color = invalid ? "#d91f32" : "#7447c8";
-          return <group key={item.id} position={[item.x, item.elevation ?? 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} userData={{ itemId: item.id }}>
-            {!item.elevation && <Shadow raycast={() => null} position={[0,.002,0]} scale={[length * 1.64, depth * 1.64, 1]} opacity={.4} colorStop={.35} />}
-            <Model furnitureId={item.furnitureId} wood={wood} />
+          return <group key={item.id} position={[item.x, rug ? .001 : item.elevation ?? 0, item.z]} rotation={[0, item.rotation * Math.PI / 180, 0]} userData={{ itemId: item.id }}>
+            {!rug && !item.elevation && <Shadow raycast={() => null} position={[0,.002,0]} scale={[length * 1.64, depth * 1.64, 1]} opacity={.4} colorStop={.35} />}
+            <Model furnitureId={item.furnitureId} wood={wood} lift={bedLift(item)} color={item.color} />
             {models && <mesh position={[0, h / 2, 0]} visible={false} userData={{ hitArea: true }}>
               <boxGeometry args={[length + inches(3), h + inches(1), depth + inches(3)]} />
             </mesh>}

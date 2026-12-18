@@ -46,6 +46,9 @@ export type FurniturePlacement = {
   elevation?: number;
   supportId?: string;
   manualRotation?: boolean;
+  bedHeight?: "low" | "medium" | "high";
+  color?: string;
+  wallId?: string;
   rotation: number;
 };
 

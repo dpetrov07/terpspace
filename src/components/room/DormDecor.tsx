@@ -3,7 +3,7 @@ import { useTexture } from "@react-three/drei";
 import { Color, DoubleSide, InstancedMesh, Object3D, PlaneGeometry, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { furniture } from "@/data/furniture";
-import { supports } from "@/lib/furniture-placement";
+import { bedLift, supports } from "@/lib/furniture-placement";
 import { Bedding } from "./Bedding";
 
 type XYZ = [number, number, number];
@@ -157,7 +157,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
       const side = item.id.endsWith("-1") ? -1 : 1;
       return <group key={item.id} position={[item.x,item.elevation ?? 0,item.z]} rotation={[0,item.rotation*Math.PI/180,0]}>
         {model === "bed" && <group rotation={[0,-Math.PI/2,0]}>
-          <Bedding knit={knit} side={side} />
+          <group position={[0, bedLift(item), 0]}><Bedding knit={knit} side={side} /></group>
           {home && [-.48,.32].map(z => <group key={z} position={[0,0,z]}>
             <Block at={[0,.224,0]} size={[.72,.448,.69]} color={side > 0 ? "#a38464" : "#7e665a"} />
             <Block at={[0,.45,0]} size={[.74,.047,.71]} color="#c5ab8f" />

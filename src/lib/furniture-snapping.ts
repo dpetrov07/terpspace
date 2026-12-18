@@ -2,7 +2,7 @@ import { furniture } from "@/data/furniture";
 import type { FurniturePlacement, Point, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { inches } from "@/data/units";
-import { containsPoint, itemHeight, turn, fitSurface, doorClearance, furnitureFootprint, portable, previewPlacement, supports, surface, type Rect } from "./furniture-placement";
+import { local, cubbies, isBedding, containsPoint, itemHeight, turn, fitSurface, doorClearance, furnitureFootprint, portable, previewPlacement, supports, surface, type Rect } from "./furniture-placement";
 
 type Axis = "x" | "z";
 export type Guide = { axis: Axis; at: number };
@@ -80,17 +80,29 @@ export function dragPlacement(room: Room, item: FurniturePlacement, atHeight: (h
   if ((snap || item.elevation) && portable(item)) {
     let best;
     for (const base of room.defaultLayout.furniture) {
-      const top = surface(base, item);
-      if (!top) continue;
-      const point = atHeight(top.elevation);
-      if (!point) continue;
-      const fit = fitSurface(top, point, snap ? inches(7) : 0)
-        ?? (snap && !item.manualRotation && fitSurface(top, { ...point, rotation: base.rotation }, inches(7)));
-      if (!fit) continue;
-      const distance = Math.hypot(point.x - fit.x, point.z - fit.z);
-      const preview = previewPlacement(room, fit);
-      if (!best || (preview.valid !== best.valid ? preview.valid : distance < best.distance)) {
-        best = { ...preview, distance, item: fit, top };
+      const surfaceTop = surface(base, item);
+      if (!surfaceTop) continue;
+      for (const top of [surfaceTop, ...cubbies(base, item)]) {
+        const point = atHeight(top.elevation);
+        if (!point) continue;
+        const bedding = isBedding(item);
+        if (bedding && !item.manualRotation) point.rotation = (base.rotation + (furniture[item.furnitureId].category === "pillow" ? 90 : 0)) % 360;
+        if (snap && bedding && furniture[item.furnitureId].dimensions.length > inches(60)) {
+          const cursor = local(top, point);
+          if (Math.abs(cursor.x) <= top.width / 2 && Math.abs(cursor.z) <= top.depth / 2) {
+            point.x = top.x;
+            point.z = top.z;
+          }
+        }
+        const reach = snap ? inches(bedding ? 16 : 7) : 0;
+        const fit = fitSurface(top, point, reach)
+          ?? (snap && !item.manualRotation && fitSurface(top, { ...point, rotation: base.rotation }, reach));
+        if (!fit) continue;
+        const distance = Math.hypot(point.x - fit.x, point.z - fit.z);
+        const preview = previewPlacement(room, fit);
+        if (!best || (preview.valid !== best.valid ? preview.valid : distance < best.distance)) {
+          best = { ...preview, distance, item: preview.items.find(p => p.id === item.id)!, top };
+        }
       }
     }
     if (best) {
@@ -123,7 +135,7 @@ export function rotatePlacement(room: Room, original: FurniturePlacement, degree
   const guides: Guide[] = [];
   if (snap && item.elevation) {
     const base = room.defaultLayout.furniture.find(base => supports(base, original));
-    const top = base && surface(base, item);
+    const top = base && (cubbies(base, item).find(cell => Math.abs(cell.elevation - item.elevation!) < 1e-6 && fitSurface(cell, original)) ?? surface(base, item));
     if (top) Object.assign(item, fitSurface(top, item, inches(3)));
   }
   const before = furnitureFootprint(original), after = furnitureFootprint(item);

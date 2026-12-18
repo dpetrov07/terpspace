@@ -208,3 +208,16 @@ a { color: inherit; }
 }
 
 .walk-hint { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; pointer-events: none; border-radius: 20px; background: #241630a8; color: white; padding: 8px 14px; font-size: 14px; }
+
+.product-card, .university-grid button { cursor: grab; user-select: none; touch-action: pan-y; }
+.product-card img, .university-grid :is(img,svg) { pointer-events: none; }
+.rotation-ring { position: absolute; border: 1px dashed #7447c888; border-radius: 50%; pointer-events: none; z-index: 2; }
+.rotation-ring button { position: absolute; right: -15px; top: calc(50% - 15px); width: 30px; height: 30px; padding: 0; border: 2px solid white; border-radius: 50%; background: var(--editor-purple); color: white; box-shadow: 0 2px 6px #17133540; font-size: 20px; line-height: 1; cursor: grab; pointer-events: auto; touch-action: none; }
+.rotation-ring.handle-left button { right: auto; left: -15px; }
+.catalog-cursor { position: fixed; left: 0; top: 0; width: 58px; height: 58px; padding: 5px; background: #fffaffed; border-radius: 10px; box-shadow: 0 3px 12px #17133530; pointer-events: none; z-index: 5; }
+.catalog-cursor > * { width: 100%; height: 100%; object-fit: contain; }
+.gap-wrapper { pointer-events: none; }
+.placement-gap { pointer-events: none; white-space: nowrap; padding: 2px 5px; border-radius: 4px; background: #fffaffef; box-shadow: 0 1px 4px #17133522; color: #502987; font: 600 12px/1.3 Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.item-tools, .edit-tools, .placement-status, .camera-controls, .cancel-placement { z-index: 3; }
+.cancel-placement { position: absolute; top: 12px; left: 12px; background: #fffaff; color: var(--editor-ink); border: 0; padding: 10px; border-radius: 10px; font-size: 13px; box-shadow: 0 2px 6px #17133522; }
+.item-tools button:is(:hover,:focus-visible)::after { content: attr(data-tip); position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(100% + 6px); padding: 6px 9px; border-radius: 6px; background: var(--editor-ink); color: white; font-size: 12px; pointer-events: none; white-space: nowrap; }

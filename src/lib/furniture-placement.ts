@@ -87,7 +87,7 @@ function local(box: Box, p: Point) {
   return turn({ x: p.x - box.x, z: p.z - box.z }, -box.rotation);
 }
 
-function boxFor(item: FurniturePlacement): Box {
+function boxFor(item: FurniturePlacement) {
   const { length, depth } = furniture[item.furnitureId].dimensions;
   return { ...item, width: length, depth };
 }
@@ -107,47 +107,81 @@ export function itemHeight(item: FurniturePlacement) {
 }
 
 export function portable(item: FurniturePlacement) {
-  return ["microwave", "lamp", "storage"].includes(furniture[item.furnitureId].category);
+  return ["microwave", "lamp", "storage", "appliance", "decor", "pillow", "topper"].includes(furniture[item.furnitureId].category);
 }
 
-export function surface(item: FurniturePlacement) {
+export function surface(item: FurniturePlacement, load: FurniturePlacement) {
   const def = furniture[item.furnitureId];
   const box = boxFor(item);
   const base = item.elevation ?? 0;
+  const category = furniture[load.furnitureId].category;
+  if (category === "pillow" || category === "topper") {
+    if (def.model === "bed") return { ...box, width: box.width - inches(4), elevation: base + itemHeight(item) };
+    if (category === "pillow" && def.category === "topper") return { ...box, elevation: base + itemHeight(item) };
+    return;
+  }
   if (def.category === "desk" && "measurements" in def) {
     const { worktopHeight, hutchDepth } = def.measurements;
     const offset = turn({ x: 0, z: hutchDepth / 2 }, item.rotation);
     return { ...box, x: box.x + offset.x, z: box.z + offset.z, depth: box.depth - hutchDepth, elevation: base + worktopHeight };
   }
-  if (["dresser", "mini-fridge", "shelving"].includes(def.category)) return { ...box, elevation: base + itemHeight(item) };
+  if (["dresser", "mini-fridge", "shelving", "drawers"].includes(def.category)) return { ...box, elevation: base + itemHeight(item) };
 }
 
-export function fitSurface(top: Box & { elevation: number }, item: FurniturePlacement, tolerance = 0) {
+export function fitSurface(top: Box & { id: string; elevation: number }, item: FurniturePlacement, tolerance = 0) {
   const p = projected(top, boxFor(item));
   const dx = (top.width - p.width) / 2, dz = (top.depth - p.depth) / 2;
   if (dx < -eps || dz < -eps || Math.abs(p.x) > dx + tolerance + eps || Math.abs(p.z) > dz + tolerance + eps) return;
-  const clamp = (v: number, limit: number) => Math.abs(v) <= tolerance ? 0 : Math.max(-limit, Math.min(limit, v));
+  const clamp = (v: number, limit: number) => Math.abs(v) <= Math.min(tolerance, inches(1.5)) ? 0 : Math.max(-limit, Math.min(limit, v));
   const offset = turn({ x: clamp(p.x, dx), z: clamp(p.z, dz) }, top.rotation);
-  return { ...item, x: top.x + offset.x, z: top.z + offset.z, elevation: top.elevation };
+  return { ...item, x: top.x + offset.x, z: top.z + offset.z, elevation: top.elevation, supportId: top.id };
 }
 
 export function supports(base: FurniturePlacement, item: FurniturePlacement) {
-  if (!item.elevation || !portable(item)) return false;
-  const top = surface(base);
+  if (!item.elevation || (item.supportId && item.supportId !== base.id) || !portable(item)) return false;
+  const top = surface(base, item);
   return !!top && Math.abs(top.elevation - item.elevation) < eps && !!fitSurface(top, item);
 }
 
-function clearsBed(bed: FurniturePlacement, other: FurniturePlacement) {
-  const def = furniture[bed.furnitureId];
-  if (!("measurements" in def)) return false;
-  const clearance = def.category === "bed" ? def.measurements.supportHeight - inches(2.75)
-    : def.category === "bunk-bed" ? def.measurements.underBedClearance : 0;
-  if (!(clearance >= (other.elevation ?? 0) + itemHeight(other) - eps)) return false;
-  const box = boxFor(bed);
-  return [-1, 1].every(side => {
-    const offset = turn({ x: side * (box.width / 2 - inches(1)), z: 0 }, bed.rotation);
-    return !intersects({ ...box, x: bed.x + offset.x, z: bed.z + offset.z, width: inches(2) }, boxFor(other));
-  });
+// Local solids follow the model frames in scripts/furniture/umd.py.
+function solids(item: FurniturePlacement) {
+  const def = furniture[item.furnitureId], box = boxFor(item);
+  const h = itemHeight(item), y = item.elevation ?? 0;
+  function part(bottom: number, top: number, width = box.width, depth = box.depth, x = 0, z = 0) {
+    const offset = turn({ x, z }, item.rotation);
+    return { x: item.x + offset.x, z: item.z + offset.z, rotation: item.rotation,
+      width, depth, bottom: y + bottom, top: y + top };
+  }
+  if (def.category === "chair" || (def.category === "seating" && def.model.base === "chair")) {
+    const seat = inches(19), back = inches(def.category === "chair" ? 3 : 4.5);
+    return [part(0, seat), part(seat, h, box.width, back, 0, (back - box.depth) / 2)];
+  }
+  if ("measurements" in def && def.category === "desk") {
+    const { worktopHeight: top, hutchDepth } = def.measurements;
+    return [
+      part(top - inches(.9), top),
+      part(top, h, box.width, hutchDepth, 0, (hutchDepth - box.depth) / 2),
+      part(top - inches(2.3), top, box.width, inches(1.5), 0, -box.depth / 2 + inches(.75)),
+      ...[-1, 1].map(side => part(0, top, inches(1.6), box.depth, side * (box.width / 2 - inches(.8)))),
+    ];
+  }
+  if ("measurements" in def && (def.category === "bed" || def.category === "bunk-bed")) {
+    const clearance = def.category === "bed" ? def.measurements.supportHeight - inches(2.75) : def.measurements.underBedClearance;
+    const deck = def.model === "bed" ? def.measurements.supportHeight - inches(.9) : clearance;
+    return [part(deck, h), ...[-1, 1].flatMap(side => [
+      part(0, deck, inches(2), box.depth, side * (box.width / 2 - inches(1))),
+      part(clearance, deck, box.width, inches(1.5), 0, side * (box.depth / 2 - inches(.75))),
+    ])];
+  }
+  return [part(0, h)];
+}
+
+function collide(a: FurniturePlacement, b: FurniturePlacement) {
+  if ((furniture[a.furnitureId].category === "rug") !== (furniture[b.furnitureId].category === "rug")) return false;
+  const ay = a.elevation ?? 0, by = b.elevation ?? 0;
+  if (ay >= by + itemHeight(b) - eps || by >= ay + itemHeight(a) - eps || !intersects(boxFor(a), boxFor(b))) return false;
+  const other = solids(b);
+  return solids(a).some(p => other.some(q => p.bottom < q.top - eps && q.bottom < p.top - eps && intersects(p, q)));
 }
 
 export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
@@ -166,28 +200,35 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
   }
   if (room.fixtures.some(f => intersects(box, { ...f, rotation: 0 }))) return false;
   if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
-  return items.every(item => {
-    if (item.id === candidate.id) return true;
-    if ((furniture[item.furnitureId].category === "rug") !== (furniture[candidate.furnitureId].category === "rug")) return true;
-    const bottom = item.elevation ?? 0;
-    return bottom >= y + itemHeight(candidate) - eps || y >= bottom + itemHeight(item) - eps ||
-      !intersects(box, boxFor(item)) || supports(item, candidate) || supports(candidate, item) ||
-      clearsBed(item, candidate) || clearsBed(candidate, item);
-  });
+  return items.every(item => item.id === candidate.id || !collide(item, candidate));
 }
 
 // Carry supported objects in the base's local frame for both dragging and rotation.
+export function moveStack(items: FurniturePlacement[], candidate: FurniturePlacement) {
+  const original = items.find(item => item.id === candidate.id);
+  if (!original) return [...items, candidate];
+  const angle = candidate.rotation - original.rotation;
+  const lift = (candidate.elevation ?? 0) - (original.elevation ?? 0);
+  const stack = new Set([original]);
+  for (const base of stack) {
+    for (const item of items) if (supports(base, item)) stack.add(item);
+  }
+  return items.map(item => {
+    if (item === original) return candidate;
+    if (!stack.has(item)) return item;
+    const offset = turn({ x: item.x - original.x, z: item.z - original.z }, angle);
+    return { ...item, elevation: item.elevation! + lift, x: candidate.x + offset.x, z: candidate.z + offset.z, rotation: (item.rotation + angle + 360) % 360 };
+  });
+}
+
 export function previewPlacement(room: Room, candidate: FurniturePlacement) {
   const items = room.defaultLayout.furniture;
-  const original = items.find(item => item.id === candidate.id)!;
-  const angle = candidate.rotation - original.rotation;
-  const next = items.map(item => {
-    if (item === original) return candidate;
-    if (!supports(original, item)) return item;
-    const offset = turn({ x: item.x - original.x, z: item.z - original.z }, angle);
-    return { ...item, x: candidate.x + offset.x, z: candidate.z + offset.z, rotation: (item.rotation + angle + 360) % 360 };
-  });
+  const next = moveStack(items, candidate);
   return { items: next, valid: next.every((item, i) => item === items[i] || canPlaceFurniture(room, next, item)) };
+}
+
+export function entranceDoor(room: Room) {
+  return room.openings.find(o => o.id === "door") ?? room.openings.find(o => o.kind === "door");
 }
 
 export function walkingClearance(room: Room, furnished: boolean) {
@@ -199,7 +240,8 @@ export function walkingClearance(room: Room, furnished: boolean) {
     obstacles.push({ x: (start.x + end.x) / 2, z: (start.z + end.z) / 2, width: Math.hypot(dx, dz),
       depth: 0, rotation: -Math.atan2(dz, dx) * 180 / Math.PI });
   }
-  for (const door of room.openings.filter(o => o.kind === "door")) {
+  const entrance = entranceDoor(room);
+  for (const door of room.openings.filter(o => o.kind === "door" && o !== entrance)) {
     const wall = room.walls.find(w => w.id === door.wallId);
     if (!wall) continue;
     const angle = -Math.atan2(wall.end.z - wall.start.z, wall.end.x - wall.start.x) * 180 / Math.PI;

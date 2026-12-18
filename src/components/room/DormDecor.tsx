@@ -153,7 +153,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
       const definition = furniture[item.furnitureId];
       const model = definition.model;
       if (model !== "bed" && model !== "desk" && model !== "dresser") return null;
-      if (model !== "bed" && items.some(other => supports(item, other))) return null;
+      if (items.some(other => supports(item, other))) return null;
       const side = item.id.endsWith("-1") ? -1 : 1;
       return <group key={item.id} position={[item.x,item.elevation ?? 0,item.z]} rotation={[0,item.rotation*Math.PI/180,0]}>
         {model === "bed" && <group rotation={[0,-Math.PI/2,0]}>

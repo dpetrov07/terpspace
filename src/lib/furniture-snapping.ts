@@ -1,14 +1,15 @@
-import type { FurniturePlacement, Room } from "@/data/room";
+import { furniture } from "@/data/furniture";
+import type { FurniturePlacement, Point, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { inches } from "@/data/units";
-import { fitSurface, doorClearance, furnitureFootprint, portable, previewPlacement, supports, surface, type Rect } from "./furniture-placement";
+import { containsPoint, itemHeight, turn, fitSurface, doorClearance, furnitureFootprint, portable, previewPlacement, supports, surface, type Rect } from "./furniture-placement";
 
 type Axis = "x" | "z";
 export type Guide = { axis: Axis; at: number };
 type Snap = Guide & { delta: number };
-const tolerance = inches(2);
+const tolerance = inches(3);
 
-function* nearbyWalls(room: Room, r: Rect) {
+function* nearbyWalls(room: Room, r: Rect, reach = tolerance) {
   for (const { start, end } of room.walls) {
     const axis = start.x === end.x ? "x" : "z";
     const along = axis === "x" ? "z" : "x";
@@ -16,24 +17,39 @@ function* nearbyWalls(room: Room, r: Rect) {
     if (start[axis] !== end[axis] || r[along] + half < Math.min(start[along], end[along]) - tolerance ||
       r[along] - half > Math.max(start[along], end[along]) + tolerance) continue;
     const size = axis === "x" ? "width" : "depth";
-    if (Math.abs(start[axis] - r[axis]) <= r[size] / 2 + tolerance) yield { axis, at: start[axis], size } as const;
+    if (Math.abs(start[axis] - r[axis]) <= r[size] / 2 + reach) yield { axis, at: start[axis], size } as const;
   }
+}
+
+function faceWall(room: Room, item: FurniturePlacement) {
+  const def = furniture[item.furnitureId];
+  if (item.manualRotation || !["desk", "dresser", "drawers", "shelving", "mini-fridge", "chair", "seating"].includes(def.category)) return item;
+  const r = furnitureFootprint(item);
+  let closest = tolerance, rotation = item.rotation;
+  for (const { axis, at } of nearbyWalls(room, r, def.dimensions.depth / 2 + tolerance)) {
+    const distance = item[axis] - at;
+    const gap = Math.abs(Math.abs(distance) - def.dimensions.depth / 2);
+    if (gap > closest || !containsPoint(room, { ...item, [axis]: at + Math.sign(distance) * inches(.1) })) continue;
+    closest = gap;
+    rotation = axis === "x" ? distance > 0 ? 90 : 270 : distance > 0 ? 0 : 180;
+  }
+  return rotation === item.rotation ? item : { ...item, rotation };
 }
 
 function alignment(room: Room, item: FurniturePlacement) {
   const r = furnitureFootprint(item);
   const bounds = roomBounds({ ...room, attachedSpaces: [] });
   const nearest: Partial<Record<Axis, Snap>> = {};
-  function offer(axis: Axis, at: number, offset = 0) {
+  function offer(axis: Axis, at: number, offset = 0, limit = inches(1.5)) {
     const delta = at - offset - r[axis];
-    if (Math.abs(delta) <= tolerance && Math.abs(delta) < Math.abs(nearest[axis]?.delta ?? Infinity)) {
+    if (Math.abs(delta) <= limit && Math.abs(delta) < Math.abs(nearest[axis]?.delta ?? Infinity)) {
       nearest[axis] = { axis, at, delta };
     }
   }
   offer("x", bounds.centerX);
   offer("z", bounds.centerZ);
   for (const { axis, at, size } of nearbyWalls(room, r)) {
-    offer(axis, at, Math.sign(at - r[axis]) * r[size] / 2);
+    offer(axis, at, Math.sign(at - r[axis]) * r[size] / 2, tolerance);
   }
   function alignRect(other: Rect, edgesOnly = false) {
     for (const axis of ["x", "z"] as const) {
@@ -44,13 +60,15 @@ function alignment(room: Room, item: FurniturePlacement) {
       if (!edgesOnly) offer(axis, other[axis]);
       for (const sign of [-1, 1]) {
         const edge = other[axis] + sign * other[size] / 2;
-        offer(axis, edge, -sign * r[size] / 2);
+        offer(axis, edge, -sign * r[size] / 2, inches(2.5));
         if (!edgesOnly) offer(axis, edge, sign * r[size] / 2);
       }
     }
   }
   for (const other of room.defaultLayout.furniture) {
-    if (item.id !== other.id && !supports(item, other)) alignRect(furnitureFootprint(other));
+    if (item.id === other.id || other.elevation) continue;
+    if ((furniture[item.furnitureId].category === "rug") !== (furniture[other.furnitureId].category === "rug")) continue;
+    alignRect(furnitureFootprint(other));
   }
   for (const fixture of room.fixtures) alignRect(fixture, true);
   for (const door of room.openings) if (door.kind === "door") alignRect(doorClearance(room, door), true);
@@ -59,26 +77,38 @@ function alignment(room: Room, item: FurniturePlacement) {
 
 export function dragPlacement(room: Room, item: FurniturePlacement, atHeight: (height: number) => FurniturePlacement | undefined, snap: boolean) {
   const guides: Guide[] = [];
-  if (portable(item)) {
+  if ((snap || item.elevation) && portable(item)) {
+    let best;
     for (const base of room.defaultLayout.furniture) {
-      const top = surface(base);
+      const top = surface(base, item);
       if (!top) continue;
       const point = atHeight(top.elevation);
-      const fit = point && fitSurface(top, point, snap ? inches(3) : 0);
+      if (!point) continue;
+      const fit = fitSurface(top, point, snap ? inches(7) : 0)
+        ?? (snap && !item.manualRotation && fitSurface(top, { ...point, rotation: base.rotation }, inches(7)));
       if (!fit) continue;
-      if (snap) for (const axis of ["x", "z"] as const) {
-        if (Math.abs(fit[axis] - top[axis]) < 1e-6) guides.push({ axis, at: fit[axis] });
+      const distance = Math.hypot(point.x - fit.x, point.z - fit.z);
+      const preview = previewPlacement(room, fit);
+      if (!best || (preview.valid !== best.valid ? preview.valid : distance < best.distance)) {
+        best = { ...preview, distance, item: fit, top };
       }
-      return { ...previewPlacement(room, fit), guides, item: fit };
+    }
+    if (best) {
+      if (snap) for (const axis of ["x", "z"] as const) {
+        if (Math.abs(best.item[axis] - best.top[axis]) < 1e-6) guides.push({ axis, at: best.item[axis] });
+      }
+      return { ...best, guides };
     }
   }
-  const floor = atHeight(0);
-  if (!floor) return;
+  const point = atHeight(0);
+  if (!point) return;
+  const floor: FurniturePlacement = { ...point, supportId: undefined };
   if (snap) {
-    const matches = alignment(room, floor).sort((a, b) => Math.abs(a.delta) - Math.abs(b.delta));
+    const oriented = faceWall(room, floor);
+    const matches = alignment(room, oriented).sort((a, b) => Math.abs(a.delta) - Math.abs(b.delta));
     const choices = matches.length === 2 ? [matches, [matches[0]], [matches[1]]] : matches.length ? [matches] : [];
     for (const choice of choices) {
-      const adjusted = { ...floor };
+      const adjusted = { ...oriented };
       for (const { axis, delta } of choice) adjusted[axis] += delta;
       const preview = previewPlacement(room, adjusted);
       if (preview.valid) return { ...preview, guides: choice, item: adjusted };
@@ -89,8 +119,13 @@ export function dragPlacement(room: Room, item: FurniturePlacement, atHeight: (h
 
 // When a turn would cut into a nearby wall, keep that edge flush.
 export function rotatePlacement(room: Room, original: FurniturePlacement, degrees: number, snap: boolean) {
-  const item = { ...original, rotation: (degrees % 360 + 360) % 360 };
+  const item = { ...original, manualRotation: true, rotation: (degrees % 360 + 360) % 360 };
   const guides: Guide[] = [];
+  if (snap && item.elevation) {
+    const base = room.defaultLayout.furniture.find(base => supports(base, original));
+    const top = base && surface(base, item);
+    if (top) Object.assign(item, fitSurface(top, item, inches(3)));
+  }
   const before = furnitureFootprint(original), after = furnitureFootprint(item);
   if (snap && !item.elevation) for (const { axis, at, size } of nearbyWalls(room, before)) {
     const dist = before[axis] - at;
@@ -99,4 +134,66 @@ export function rotatePlacement(room: Room, original: FurniturePlacement, degree
     guides.push({ axis, at });
   }
   return { ...previewPlacement(room, item), guides, item };
+}
+
+export function footprintCorners(item: FurniturePlacement) {
+  const { length, depth } = furniture[item.furnitureId].dimensions;
+  return [[-1,-1], [1,-1], [1,1], [-1,1]].map(([x,z]) => {
+    const offset = turn({ x: x * length / 2, z: z * depth / 2 }, item.rotation);
+    return { x: item.x + offset.x, z: item.z + offset.z };
+  });
+}
+
+type Gap = { start: Point; end: Point; distance: number };
+
+// Measure on actual edges, including when a footprint is rotated.
+export function placementGaps(room: Room, items: FurniturePlacement[], item: FurniturePlacement) {
+  const outline = footprintCorners(item);
+  const nearest = new Map<string, Gap>();
+  function measure(points: Point[]) {
+    for (const axis of ["x", "z"] as const) {
+      const along = axis === "x" ? "z" : "x";
+      function extent(shape: Point[], at: number) {
+        let min = Infinity, max = -Infinity;
+        for (let i = 0; i < shape.length; i++) {
+          const a = shape[i], b = shape[(i + 1) % shape.length];
+          const span = b[along] - a[along];
+          if (Math.abs(span) < 1e-7) continue;
+          const t = (at - a[along]) / span;
+          if (t < -1e-7 || t > 1 + 1e-7) continue;
+          const v = a[axis] + t * (b[axis] - a[axis]);
+          min = Math.min(min, v);
+          max = Math.max(max, v);
+        }
+        return { min, max };
+      }
+      // Between consecutive vertices the clearance varies linearly.
+      const values = points.map(p => p[along]);
+      const mid = Math.max(Math.min(...values), Math.min(item[along], Math.max(...values)));
+      for (const p of [{ ...item, [along]: mid }, ...outline, ...points]) {
+        const a = extent(outline, p[along]), b = extent(points, p[along]);
+        if (a.min > a.max || b.min > b.max) continue;
+        const positive = b.min >= a.max - 1e-7;
+        const from = positive ? a.max : a.min, to = positive ? b.min : b.max;
+        const distance = positive ? to - from : from - to;
+        const key = axis + positive;
+        if (distance < -1e-7 || distance > inches(72) || distance >= (nearest.get(key)?.distance ?? Infinity) - 1e-7) continue;
+        nearest.set(key, { start: { ...p, [axis]: from }, end: { ...p, [axis]: to }, distance });
+      }
+    }
+  }
+  for (const wall of room.walls) measure([wall.start, wall.end]);
+  for (const f of room.fixtures) measure([
+    { x: f.x - f.width / 2, z: f.z - f.depth / 2 }, { x: f.x + f.width / 2, z: f.z - f.depth / 2 },
+    { x: f.x + f.width / 2, z: f.z + f.depth / 2 }, { x: f.x - f.width / 2, z: f.z + f.depth / 2 },
+  ]);
+  const y = item.elevation ?? 0;
+  for (const other of items) {
+    const bottom = other.elevation ?? 0;
+    if (item.id === other.id || bottom >= y + itemHeight(item) || y >= bottom + itemHeight(other)) continue;
+    if (supports(other, item) || supports(item, other)) continue;
+    if ((furniture[item.furnitureId].category === "rug") !== (furniture[other.furnitureId].category === "rug")) continue;
+    measure(footprintCorners(other));
+  }
+  return [...nearest.values()].filter(g => g.distance > inches(.125));
 }

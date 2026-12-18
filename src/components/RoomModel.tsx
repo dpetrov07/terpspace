@@ -4,6 +4,7 @@ import { Edges, Shadow, useTexture } from "@react-three/drei";
 import { memo, useEffect, useMemo, type Ref } from "react";
 import { type Group, type Texture, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
+import { entranceDoor } from "@/lib/furniture-placement";
 import { DormDecor, type Decor } from "./room/DormDecor";
 import { RoomArchitecture } from "./room/RoomArchitecture";
 import { FurnitureModel, type WoodMaterials } from "./room/FurnitureModel";
@@ -29,11 +30,11 @@ const Architecture = memo(RoomArchitecture);
 const Model = memo(FurnitureModel);
 
 export function RoomModel({ room, items = room.defaultLayout.furniture, showFurniture, wallMode, decor, selectedId, invalid, models }: {
-  room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent" | "inside";
+  room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent" | "inside" | "intro";
   decor?: Decor; selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
 }) {
   const [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough] = useTexture(roomTextures);
-  const entrance = room.openings.find((opening) => opening.id === "door") ?? room.openings.find((opening) => opening.kind === "door");
+  const entrance = entranceDoor(room);
   const entranceWall = room.walls.find((wall) => wall.id === entrance?.wallId);
   const floorRotation = entranceWall ? Math.atan2(entranceWall.end.z - entranceWall.start.z, entranceWall.end.x - entranceWall.start.x) : 0;
   const { wood, surfaces, maps } = useMemo(() => {
@@ -77,7 +78,7 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   return (
     <group>
       <Architecture room={room} wallMode={wallMode} surfaces={surfaces} />
-      {showFurniture && decor && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside"} />}
+      {showFurniture && decor && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside" || wallMode === "intro"} />}
       <group ref={models}>
         {showFurniture && items.map(item => {
           const { length, depth, height } = furniture[item.furnitureId].dimensions;

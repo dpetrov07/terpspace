@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type PointerEvent } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { Icon } from "../PlanHeader";
 import { FurnitureThumbnail } from "../FurnitureThumbnail";
@@ -18,7 +18,7 @@ type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   available: FurnitureId[];
-  add: (id: FurnitureId) => void;
+  add: (id: FurnitureId, pointer?: number) => void;
 };
 
 export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
@@ -50,8 +50,27 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
     panel.current?.scrollTo(0, 0);
   }, [search, category, retailer, shop]);
 
-  function addItem(id: FurnitureId) {
-    add(id);
+  const press = useRef<PointerEvent<HTMLElement> | null>(null);
+  function cardDrag(id: FurnitureId) {
+    return {
+      onPointerDown(e: PointerEvent<HTMLElement>) {
+        if (!e.isPrimary || e.button !== 0 || (e.target as Element).closest(".product-actions")) return;
+        e.currentTarget.setPointerCapture(e.pointerId);
+        press.current = e;
+      },
+      onPointerMove(e: PointerEvent<HTMLElement>) {
+        const start = press.current;
+        if (start?.pointerId !== e.pointerId || !e.buttons || Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 6) return;
+        press.current = null;
+        e.currentTarget.releasePointerCapture(e.pointerId);
+        addItem(id, e.pointerId);
+      },
+      onLostPointerCapture() { press.current = null; },
+    };
+  }
+
+  function addItem(id: FurnitureId, pointer?: number) {
+    add(id, pointer);
     if (drawer) setOpen(false);
   }
 
@@ -101,10 +120,10 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
       <div className="catalog-results" ref={results}>
         {supplied.length > 0 && <details key="university" open>
           <summary><Icon name="bed" />University Furniture <small>UMD</small></summary>
-          <p>Choose a thumbnail to add furniture from this hall.</p>
+          <p>Click to place or drag into the room.</p>
           <div className="university-grid">
             {supplied.map(id => (
-              <button key={id} onClick={() => addItem(id)} aria-label={`Add ${furniture[id].name} to room`}>
+              <button key={id} {...cardDrag(id)} onClick={() => addItem(id)} aria-label={`Add ${furniture[id].name} to room`}>
                 <FurnitureThumbnail id={id} />
                 {furniture[id].name.replace(" · PDF configuration", "")}
               </button>
@@ -118,7 +137,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
             {matches.map(id => {
               const product = products[id];
               const d = product.dimensionsInches;
-              return <article className="product-card" key={id}>
+              return <article className="product-card" key={id} {...cardDrag(id)}>
                 <FurnitureThumbnail id={id} />
                 <div className="product-card-main">
                   <strong>{product.name}</strong>

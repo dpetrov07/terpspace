@@ -44,6 +44,8 @@ export type FurniturePlacement = {
   x: number;
   z: number;
   elevation?: number;
+  supportId?: string;
+  manualRotation?: boolean;
   rotation: number;
 };
 

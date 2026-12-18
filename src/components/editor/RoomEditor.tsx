@@ -17,7 +17,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
   const [evening, setEvening] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const editor = useRoomEditor(roomId, example);
-  const { room, layout, layouts, placements, selected, message, dirty, active, availableFurniture,
+  const { room, layout, layouts, placements, selected, invalidId, message, dirty, active, availableFurniture,
     showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, addFurniture, save, reset } = editor;
   if (!room) return <main className="editor-shell">Loading room…</main>;
@@ -42,25 +42,25 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
           <div className="camera-controls" role="group" aria-label="Camera controls">
             <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
             <button type="button" className={view === "top" ? "active" : ""} onClick={() => setView("top")} title="Top-down view" aria-label="Top-down view" aria-pressed={view === "top"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
-            <button type="button" className={view === "walk" ? "active" : ""} onClick={() => setView("walk")} title="First-person view · WASD to move, drag to look" aria-label="First-person view" aria-pressed={view === "walk"}><Icon name="person" /></button>
+            <button type="button" className={view === "walk" ? "active" : ""} onClick={() => { editor.cancelPlacement(); setView("walk"); }} title="First-person view · WASD to move, drag to look" aria-label="First-person view" aria-pressed={view === "walk"}><Icon name="person" /></button>
             <button type="button" onClick={() => setResetViewKey((key) => key + 1)} title="Reset camera" aria-label="Reset camera"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M27 13a11 11 0 1 0 1 6M27 5v8h-8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
             <button title="Cozy evening lighting" aria-label="Cozy evening lighting" aria-pressed={evening} className={evening ? "active" : ""} onClick={() => setEvening(!evening)}><Icon name={evening ? "moon" : "sun"} /></button>
             {view !== "walk" && <button type="button" className={wallMode === "transparent" ? "active" : ""} onClick={() => setWallMode((mode) => mode === "adaptive" ? "transparent" : "adaptive")} title={wallMode === "adaptive" ? "Show transparent walls" : "Use camera-facing walls"} aria-label={wallMode === "adaptive" ? "Show transparent walls" : "Use camera-facing walls"} aria-pressed={wallMode === "transparent"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M5 6h22v20H5zM12 6v20M20 6v20" stroke="currentColor" strokeWidth="2" strokeDasharray="4 2" /></svg></button>}
           </div>
         </section>
         <aside className="editor-sidebar" aria-label="Furniture controls">
-          {!catalogOpen && <button className="catalog-launch" aria-controls="furniture-catalog" onClick={() => setCatalogOpen(true)}>
+          {!catalogOpen && <button disabled={!!invalidId} className="catalog-launch" aria-controls="furniture-catalog" onClick={() => setCatalogOpen(true)}>
             <span aria-hidden="true">＋</span> Add Furniture
           </button>}
           <div className="editor-bottom">
-            <button className="editor-save" type="button" onClick={save}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h9V3M7 21v-7h10v7" /></svg> Save Layout</button>
+            <button disabled={!!invalidId || !!editor.pending} className="editor-save" type="button" onClick={save}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h9V3M7 21v-7h10v7" /></svg> Save Layout</button>
             <button className="editor-reset" type="button" onClick={reset}><span aria-hidden="true">↶</span> Reset Layout</button>
             <p className="editor-status" role="status">{message}</p>
           </div>
           <details className="room-items" open>
             <summary>Room Items ({placements.length})</summary>
             {placements.map((item, index) => (
-              <button key={item.id} aria-pressed={item.id === selected} onClick={() => selectItem(item.id)}>
+              <button key={item.id} disabled={!!invalidId && invalidId !== item.id} aria-pressed={item.id === selected} onClick={() => selectItem(item.id)}>
                 <FurnitureThumbnail id={item.furnitureId} />
                 {furniture[item.furnitureId].name}
                 <span>#{index + 1}</span>
@@ -84,7 +84,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
             <label><input type="checkbox" checked={decorated} onChange={event => setDecorated(event.target.checked)} /> Preview bedding and accessories</label>
           </details>
         </aside>
-        <FurnitureCatalog open={catalogOpen} setOpen={setCatalogOpen} available={availableFurniture} add={addFurniture} />
+        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} available={availableFurniture} add={addFurniture} />
       </div>
     </main>
   );

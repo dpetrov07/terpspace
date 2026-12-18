@@ -6,12 +6,13 @@ import { roomBounds } from "@/data/room-geometry";
 import { openingRect, walkingClearance } from "@/lib/furniture-placement";
 
 export type WalkOptions = {
-  intro?: boolean;
-  onEnter?: () => void;
-  onExplore?: () => void;
+  intro: boolean;
+  onEnter: () => void;
 };
 
-export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: WalkOptions & { room: Room; showFurniture: boolean }) {
+export function FirstPerson({ room, showFurniture, tour }: { tour?: WalkOptions; room: Room; showFurniture: boolean }) {
+  const { intro, onEnter } = tour ?? {};
+  const home = !!tour;
   const { camera, gl, size, invalidate } = useThree();
   const keys = useRef(new Set<string>());
   const elapsed = useRef(0);
@@ -25,7 +26,7 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
     const start = eye.clone().addScaledVector(direction, -1.89);
     const end = eye.clone();
     // Follow the clear aisle from the door, even in rooms with an offset entrance.
-    for (let step = 5; step <= (onEnter ? 30 : 17); step++) {
+    for (let step = 5; step <= (home ? 30 : 17); step++) {
       const p = eye.clone().addScaledVector(direction, step * .05);
       if (!clear(p)) break;
       end.copy(p);
@@ -39,15 +40,17 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
       }
     }
     return { start, end, yaw: Math.atan2(-direction.x, -direction.z) };
-  }, [clear, room.walls, onEnter]);
+  }, [clear, room.walls, home]);
 
   useLayoutEffect(() => {
     if (!(camera instanceof PerspectiveCamera)) return;
-    camera.fov = MathUtils.clamp(MathUtils.radToDeg(2 * Math.atan(1.02 * size.height / size.width)), 53, 78);
+    const fov = MathUtils.radToDeg(2 * Math.atan(1.02 * size.height / size.width));
+    // Keep even the edges of wide screens facing into the room.
+    camera.fov = MathUtils.clamp(fov, home ? 0 : 53, 78);
     camera.zoom = 1;
     camera.updateProjectionMatrix();
     invalidate();
-  }, [camera, size, invalidate]);
+  }, [camera, size, home, invalidate]);
 
   useLayoutEffect(() => {
     camera.position.copy(intro ? path.start : path.end);
@@ -68,9 +71,10 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
       if (drag?.pointerId !== e.pointerId || !canvas.hasPointerCapture(e.pointerId)) return;
       const speed = 1.8 / Math.max(320, canvas.clientWidth);
       camera.rotation.y += (e.clientX - drag.clientX) * speed;
-      camera.rotation.x = MathUtils.clamp(camera.rotation.x + (e.clientY - drag.clientY) * speed, -1.42, 1.42);
+      if (home) camera.rotation.y = MathUtils.clamp(camera.rotation.y, path.yaw - .48, path.yaw + .48);
+      const pitch = camera.rotation.x + (e.clientY - drag.clientY) * speed;
+      camera.rotation.x = home ? MathUtils.clamp(pitch, -.38, .18) : MathUtils.clamp(pitch, -1.42, 1.42);
       drag = e;
-      onExplore?.();
       invalidate();
     }
     function key(e: KeyboardEvent) {
@@ -78,7 +82,6 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
       if (!/^Key[WASD]$/.test(e.code) || e.ctrlKey || e.metaKey || e.altKey ||
           (e.target instanceof HTMLElement && e.target.closest("input,select,textarea,dialog,[contenteditable]"))) return;
       keys.current.add(e.code);
-      onExplore?.();
       invalidate();
     }
     function stop() { keys.current.clear(); drag = undefined; }
@@ -95,7 +98,7 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
       window.removeEventListener("keyup", key);
       window.removeEventListener("blur", stop);
     };
-  }, [camera, gl, intro, onExplore, invalidate]);
+  }, [camera, gl, intro, home, path.yaw, invalidate]);
 
   useFrame((_, dt) => {
     if (intro) {
@@ -115,6 +118,7 @@ export function FirstPerson({ room, showFurniture, intro, onEnter, onExplore }: 
     const c = Math.cos(camera.rotation.y), s = Math.sin(camera.rotation.y);
     const p = camera.position;
     const nx = p.x + (x * c + z * s) * step, nz = p.z + (z * c - x * s) * step;
+    if (home && Math.hypot(nx - path.end.x, nz - path.end.z) > .55) return;
     if (clear({ x: nx, z: p.z })) p.x = nx;
     if (clear({ x: p.x, z: nz })) p.z = nz;
     invalidate();

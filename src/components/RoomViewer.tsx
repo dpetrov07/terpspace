@@ -39,7 +39,7 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
       style={{ touchAction: "none", cursor: "grab" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
       <Suspense fallback={null}>
         {walking ? <>
-          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} {...tour} />
+          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} />
           <RoomModel {...scene} wallMode="inside" />
         </> : <>
           <FitCamera fitOnResize={!editing} room={room} view={view} resetKey={resetViewKey} padding={editing ? 1.05 : 1.13} />

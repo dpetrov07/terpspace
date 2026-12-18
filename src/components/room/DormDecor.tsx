@@ -109,26 +109,33 @@ function Print({ picture, at, width, height, tilt = 0 }: { picture: Texture; at:
 export type Decor = { home: boolean; evening: boolean };
 
 export function DormDecor({ room, items, evening, home, inside }: Decor & { room: Room; items: FurniturePlacement[]; inside: boolean }) {
-  const [fabric, art, quad, photo] = useTexture(["/textures/knit.webp", "/textures/prints.webp", "/textures/quad.webp", "/halls/pyon-chen.jpg"]);
+  const [fabric, art, quad, photo, library] = useTexture(["/textures/knit.webp", "/textures/prints.webp", "/textures/quad.webp", "/halls/pyon-chen.jpg", ...(home ? ["/textures/mckeldin.jpg"] : [])]);
   const textures = useMemo(() => {
     const knit = fabric.clone();
     knit.wrapS = knit.wrapT = RepeatWrapping;
     knit.anisotropy = 4;
-    const prints = [0,1,2,3].map(i => {
+    const prints = [0,1,3].map(i => {
       const map = art.clone();
       map.repeat.set(.488,.488);
       map.offset.set(.006 + (i%2)*.5, i < 2 ? .506 : .006);
       return map;
     });
     const textures = [knit, ...prints, quad.clone(), photo.clone()];
+    if (library) {
+      const print = library.clone();
+      const { width, height } = library.image as HTMLImageElement;
+      print.repeat.x = height / width;
+      print.offset.x = (1 - print.repeat.x) / 2;
+      textures.push(print);
+    }
     for (const texture of textures) {
       texture.colorSpace = SRGBColorSpace;
       texture.needsUpdate = true;
     }
     return textures;
-  }, [fabric, art, quad, photo]);
+  }, [fabric, art, quad, photo, library]);
   useEffect(() => () => textures.forEach(t => t.dispose()), [textures]);
-  const [knit, flowers, sunset, maryland, oak, campus, hall] = textures;
+  const [knit, flowers, sunset, oak, campus, hall, mckeldin] = textures;
   const back = home && room.walls.find(w => w.id === "exterior");
   const sill = (room.openings.find(o => o.kind === "window")?.bottom ?? 0) + .02;
   return <>
@@ -173,7 +180,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
         <Print picture={campus} at={[-.655,1.8,0]} width={.155} height={.16} tilt={-.12} />
       </group>
       <group position={[back.end.x,0,0]} rotation={[0,-Math.PI/2,0]}>
-        <Print picture={maryland} at={[-1.81,1.88,0]} width={.54} height={.54} />
+        <Print picture={mckeldin} at={[-1.81,1.88,0]} width={.54} height={.54} />
         <Print picture={flowers} at={[-1.07,1.73,0]} width={.56} height={.73} />
         <Print picture={hall} at={[-2.42,1.49,0]} width={.27} height={.215} tilt={.07} />
       </group>

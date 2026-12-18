@@ -7,7 +7,7 @@ import { DresserModel } from "./DresserModel";
 import { inches } from "@/data/units";
 import { FurnitureAsset, ProductModel } from "./ProductModel";
 
-export type WoodMaterials = { light: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
+export type WoodMaterials = { light: MeshStandardMaterial; dresser: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
 
 export function FurnitureModel({ furnitureId, wood }: { furnitureId: FurnitureId; wood: WoodMaterials }) {
   if (isProductId(furnitureId)) return <ProductModel product={products[furnitureId]} />;
@@ -15,7 +15,7 @@ export function FurnitureModel({ furnitureId, wood }: { furnitureId: FurnitureId
   const fallback = <ProceduralFurniture item={item} wood={wood} />;
   if (!item.model) return fallback;
   const lift = item.model === "bed" ? item.measurements.supportHeight - inches(30) : 0;
-  return <FurnitureAsset src={`/university-models/${item.model}.glb`} lift={lift} fallback={fallback} />;
+  return <FurnitureAsset src={`/university-models/${item.model}.glb`} lift={lift} oak={item.model === "dresser" ? wood.dresser : wood.light} fallback={fallback} />;
 }
 
 function ProceduralFurniture({ item, wood }: { item: FurnitureDefinition; wood: WoodMaterials }) {

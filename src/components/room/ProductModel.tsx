@@ -1,5 +1,7 @@
+import { BufferAttribute, type BufferGeometry, Mesh, type MeshStandardMaterial } from "three";
 import { Component, Suspense, useMemo, type ReactNode } from "react";
 import { Clone, useGLTF } from "@react-three/drei";
+import { inches } from "@/data/units";
 import type { Product } from "@/data/products";
 
 function Part({ position, size, color }: { position: [number, number, number]; size: [number, number, number]; color: string }) {
@@ -53,20 +55,43 @@ class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode
   render() { return this.state.failed ? this.props.fallback : this.props.children; }
 }
 
-function ImportedGLB({ src, lift }: { src: string; lift: number }) {
+// Bake the recessed grip shadow once per shared dresser mesh. Dimensions follow umd.py.
+function shadeDrawerPulls(geometry: BufferGeometry) {
+  if (geometry.hasAttribute("color")) return;
+  const { position, normal } = geometry.attributes;
+  const tint = new BufferAttribute(new Float32Array(position.count * 3).fill(1), 3);
+  for (let i = 0; i < position.count; i++) {
+    const z = position.getZ(i) / inches(1);
+    const y = position.getY(i) / inches(1);
+    if (Math.abs(position.getX(i)) > inches(14.1) || z < 10.8 || y > 38) continue;
+    const recessed = z < 11.5;
+    const lip = Math.abs(normal.getY(i)) > .65;
+    const value = recessed ? .24 : lip ? .53 : 1;
+    tint.setXYZ(i, value, value, value);
+  }
+  geometry.setAttribute("color", tint);
+}
+
+function ImportedGLB({ src, lift, oak }: { src: string; lift: number; oak?: MeshStandardMaterial }) {
   const { scene } = useGLTF(src, false);
   const model = useMemo(() => {
-    if (!lift) return scene;
+    if (!lift && !oak) return scene;
     const copy = scene.clone();
-    copy.traverse(node => { if (node.name.startsWith("lift-")) node.position.y += lift; });
+    copy.traverse(node => {
+      if (node.name.startsWith("lift-")) node.position.y += lift;
+      if (oak && node instanceof Mesh && node.name.endsWith("oak")) {
+        if (oak.vertexColors) shadeDrawerPulls(node.geometry);
+        node.material = oak;
+      }
+    });
     return copy;
-  }, [scene, lift]);
+  }, [scene, lift, oak]);
   return <Clone object={model} castShadow receiveShadow dispose={null} />;
 }
 
-export function FurnitureAsset({ src, lift = 0, fallback }: { src: string; lift?: number; fallback: ReactNode }) {
+export function FurnitureAsset({ src, lift = 0, oak, fallback }: { src: string; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
   return <ModelBoundary key={src} fallback={fallback}>
-    <Suspense fallback={fallback}><ImportedGLB src={src} lift={lift} /></Suspense>
+    <Suspense fallback={fallback}><ImportedGLB oak={oak} src={src} lift={lift} /></Suspense>
   </ModelBoundary>;
 }
 

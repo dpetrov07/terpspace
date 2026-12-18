@@ -1,12 +1,29 @@
 import type { FurniturePlacement, Room } from "@/data/room";
 import { furniture } from "@/data/furniture";
 import { Edges, Shadow, useTexture } from "@react-three/drei";
-import { memo, useMemo, type Ref } from "react";
-import { type Group, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
+import { memo, useEffect, useMemo, type Ref } from "react";
+import { type Group, type Texture, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
 import { inches } from "@/data/units";
 import { DormDecor, type Decor } from "./room/DormDecor";
 import { RoomArchitecture } from "./room/RoomArchitecture";
 import { FurnitureModel, type WoodMaterials } from "./room/FurnitureModel";
+
+export const roomTextures = [
+  "/textures/honey-oak.webp", "/textures/oak-normal.webp", "/textures/oak-rough.webp",
+  "/textures/white_plaster_02_nor_gl_1k.jpg",
+  "/textures/umd-floor-diff.webp", "/textures/umd-floor-normal.webp", "/textures/umd-floor-rough.webp",
+];
+
+function tiled(source: Texture, u: number, v: number, rotation: number, color = false) {
+  const map = source.clone();
+  if (color) map.colorSpace = SRGBColorSpace;
+  map.wrapS = map.wrapT = RepeatWrapping;
+  map.repeat.set(u, v);
+  map.rotation = rotation;
+  map.anisotropy = 4;
+  map.needsUpdate = true;
+  return map;
+}
 
 const Architecture = memo(RoomArchitecture);
 const Model = memo(FurnitureModel);
@@ -15,60 +32,48 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   room: Room; items?: FurniturePlacement[]; showFurniture: boolean; wallMode: "adaptive" | "transparent" | "inside";
   decor?: Decor; selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
 }) {
-  const oak = useTexture("/textures/oak-veneer-03.jpg");
-  const [plasterNormal, laminateColor, laminateNormal] = useTexture([
-    "/textures/white_plaster_02_nor_gl_1k.jpg",
-    "/textures/laminate_floor_03_diff_1k.jpg",
-    "/textures/laminate_floor_03_nor_gl_1k.jpg",
-  ]);
+  const [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough] = useTexture(roomTextures);
   const entrance = room.openings.find((opening) => opening.id === "door") ?? room.openings.find((opening) => opening.kind === "door");
   const entranceWall = room.walls.find((wall) => wall.id === entrance?.wallId);
   const floorRotation = entranceWall ? Math.atan2(entranceWall.end.z - entranceWall.start.z, entranceWall.end.x - entranceWall.start.x) : 0;
-  const wood = useMemo<WoodMaterials>(() => {
-    const horizontal = oak.clone();
-    horizontal.colorSpace = SRGBColorSpace;
-    horizontal.wrapS = horizontal.wrapT = RepeatWrapping;
-    horizontal.repeat.set(2, 1);
-    horizontal.needsUpdate = true;
-    const vertical = horizontal.clone();
-    vertical.rotation = Math.PI / 2;
-    vertical.needsUpdate = true;
-    return {
-      light: new MeshStandardMaterial({ map: horizontal, color: "#dfba91", roughness: 0.76 }),
-      warm: new MeshStandardMaterial({ map: horizontal, color: "#d8ad7d", roughness: 0.82 }),
-      upright: new MeshStandardMaterial({ map: vertical, color: "#dfb78b", roughness: 0.8 }),
-      metal: new MeshStandardMaterial({ color: "#353734", metalness: 0.58, roughness: 0.57 }),
+  const { wood, surfaces, maps } = useMemo(() => {
+    const veneer = (u: number, v: number, rotation = 0) => ({
+      map: tiled(oak, u, v, rotation, true),
+      normalMap: tiled(oakNormal, u, v, rotation),
+      normalScale: new Vector2(.42, .42),
+      roughnessMap: tiled(oakRough, u, v, rotation),
+      roughness: .98,
+      clearcoat: .16,
+      clearcoatRoughness: .34,
+    });
+    // The university GLBs use 37 × 20 inches per UV unit, with U along each board.
+    const grain = veneer(inches(37) / 1.38, inches(20) / .92);
+    const wood: WoodMaterials = {
+      light: new MeshPhysicalMaterial(grain),
+      dresser: new MeshPhysicalMaterial({ ...grain, vertexColors: true }),
+      warm: new MeshPhysicalMaterial({ ...grain, color: "#f4e7dc", roughness: 1.08 }),
+      upright: new MeshPhysicalMaterial(veneer(.72, .55, Math.PI / 2)),
+      metal: new MeshStandardMaterial({ color: "#353734", metalness: .58, roughness: .57 }),
     };
-  }, [oak]);
-  const surfaces = useMemo(() => {
-    const doorGrain = oak.clone();
-    doorGrain.colorSpace = SRGBColorSpace;
-    doorGrain.wrapS = doorGrain.wrapT = RepeatWrapping;
-    doorGrain.rotation = Math.PI / 2;
-    doorGrain.needsUpdate = true;
-    const wallNormal = plasterNormal.clone();
-    wallNormal.wrapS = wallNormal.wrapT = RepeatWrapping;
-    wallNormal.needsUpdate = true;
-    const floorColor = laminateColor.clone();
-    floorColor.colorSpace = SRGBColorSpace;
-    floorColor.wrapS = floorColor.wrapT = RepeatWrapping;
-    floorColor.repeat.set(1 / 2.1, 1 / 2.1);
-    floorColor.rotation = floorRotation;
-    floorColor.anisotropy = 4;
-    floorColor.needsUpdate = true;
-    const floorNormal = laminateNormal.clone();
-    floorNormal.wrapS = floorNormal.wrapT = RepeatWrapping;
-    floorNormal.repeat.copy(floorColor.repeat);
-    floorNormal.rotation = floorRotation;
-    floorNormal.needsUpdate = true;
-    const paint = { color: "#f1eee7", roughness: 0.96, normalMap: wallNormal, normalScale: new Vector2(0.12, 0.12) };
-    return {
+    const paint = { color: "#f1eee7", roughness: .96, normalMap: tiled(plasterNormal, 1, 1, 0), normalScale: new Vector2(.12, .12) };
+    // Slab UVs are in metres. One tile contains 16 staggered 19 cm planks.
+    const floorMap = (map: Texture, color = false) => tiled(map, 1 / 3.04, 1 / 4.2, floorRotation, color);
+    const surfaces = {
       opaqueWall: new MeshStandardMaterial(paint),
-      transparentWall: new MeshStandardMaterial({ ...paint, transparent: true, opacity: 0.24, depthWrite: false }),
-      floor: new MeshStandardMaterial({ map: floorColor, normalMap: floorNormal, normalScale: new Vector2(0.15, 0.15), color: "#7eaae6", roughness: 0.88 }),
-      door: new MeshStandardMaterial({ map: doorGrain, color: "#d3c3ac", roughness: 0.82, transparent: true, opacity: 0.84, depthWrite: false }),
+      transparentWall: new MeshStandardMaterial({ ...paint, transparent: true, opacity: .24, depthWrite: false }),
+      floor: new MeshStandardMaterial({
+        map: floorMap(laminateColor, true), normalMap: floorMap(laminateNormal), normalScale: new Vector2(.42, .42),
+        roughnessMap: floorMap(laminateRough), roughness: 1,
+      }),
+      door: new MeshPhysicalMaterial({ ...veneer(1.5, 1.1, Math.PI / 2), color: "#ddc6b5", clearcoat: .08 }),
     };
-  }, [oak, plasterNormal, laminateColor, laminateNormal, floorRotation]);
+    const maps = new Set(Object.values({ ...wood, ...surfaces }).flatMap(m => [m.map, m.normalMap, m.roughnessMap]));
+    return { wood, surfaces, maps };
+  }, [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, floorRotation]);
+  useEffect(() => () => {
+    maps.forEach(map => map?.dispose());
+    Object.values({ ...wood, ...surfaces }).forEach(material => material.dispose());
+  }, [wood, surfaces, maps]);
   return (
     <group>
       <Architecture room={room} wallMode={wallMode} surfaces={surfaces} />

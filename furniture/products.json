@@ -1767,5 +1767,619 @@
     "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
+  },
+  "walmart-compact-40685377": {
+    "name": "Galanz 2.7 cu ft single-door fridge with freezer",
+    "retailer": "Walmart",
+    "category": "mini-fridge",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.walmart.com/ip/40685377",
+    "regularPriceUsd": 139.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 19.69,
+      "height": 24.69
+    },
+    "image": "compact.png",
+    "settings": {
+      "fit": "front",
+      "flatTop": true,
+      "smooth": 23,
+      "floor": 0.016,
+      "faces": 3800,
+      "roughness": 0.35,
+      "metal": 0.16
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "base": "fridge"
+  },
+  "bestbuy-compact-6625569": {
+    "name": "Insignia 1.7 cu ft mini fridge",
+    "retailer": "Best Buy",
+    "category": "mini-fridge",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.bestbuy.com/product/insignia-1-7-cu-ft-mini-fridge-with-door-storage-and-energy-star-certification-black/J2FPJK9XLZ/sku/6625569",
+    "regularPriceUsd": 89.99,
+    "dimensionsInches": {
+      "length": 18.58,
+      "depth": 17.56,
+      "height": 19.29
+    },
+    "image": "compact.png",
+    "modelFrom": "walmart-compact-40685377",
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "base": "fridge",
+    "dimensionSource": "https://files.bbystatic.com/GUQ5KlBPDbskOwYSZXlrsQ%3D%3D/047d1210-4f31-49df-8a99-de01b5b6608a#page=16"
+  },
+  "homedepot-fridge-334854203": {
+    "name": "Magic Chef 3.1 cu ft fridge with top freezer",
+    "retailer": "Home Depot",
+    "category": "mini-fridge",
+    "color": "Black",
+    "colorHex": "#292b2e",
+    "productUrl": "https://www.homedepot.com/p/334854203",
+    "regularPriceUsd": 261.32,
+    "dimensionsInches": {
+      "length": 18.7,
+      "depth": 20.3,
+      "height": 33.5
+    },
+    "image": "fridge.png",
+    "modelFrom": "target-whirlpool-wh31bke",
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "base": "fridge"
+  },
+  "target-sterilite-84242466": {
+    "name": "Brightroom medium 3-drawer rolling cart",
+    "retailer": "Target",
+    "category": "drawers",
+    "color": "White / clear",
+    "colorHex": "#eeeeec",
+    "productUrl": "https://www.target.com/p/-/A-84242466",
+    "regularPriceUsd": 16,
+    "dimensionsInches": {
+      "length": 12.625,
+      "depth": 14.625,
+      "height": 26.125
+    },
+    "image": "sterilite.png",
+    "settings": {
+      "fit": "front",
+      "flatTop": true,
+      "smooth": 23,
+      "floor": 0.016,
+      "faces": 3800,
+      "seam": 0.07,
+      "mask": true
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-elloven-50474770": {
+    "name": "ELLOVEN monitor stand with drawer",
+    "retailer": "IKEA",
+    "category": "monitor-stand",
+    "color": "White / bamboo",
+    "colorHex": "#eeebe4",
+    "productUrl": "https://www.ikea.com/us/en/p/elloven-monitor-stand-with-drawer-white-50474770/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 18.5,
+      "depth": 10.25,
+      "height": 4
+    },
+    "image": "elloven.png",
+    "settings": {
+      "rotate": [
+        -18,
+        21,
+        1
+      ],
+      "smooth": 32,
+      "flatTop": true,
+      "faces": 5200,
+      "floor": 0.06,
+      "topTrim": 0.155,
+      "mirror": 1
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-lackmini-30514791": {
+    "name": "LACK small bedside table",
+    "retailer": "IKEA",
+    "category": "nightstand",
+    "color": "White",
+    "colorHex": "#f1efe9",
+    "productUrl": "https://www.ikea.com/us/en/p/lack-side-table-white-30514791/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 13.75,
+      "depth": 13.75,
+      "height": 13.75
+    },
+    "image": "lackmini.png",
+    "settings": {
+      "rotate": [
+        -22,
+        28,
+        0
+      ],
+      "smooth": 22,
+      "mirror": 1,
+      "flatTop": true,
+      "faces": 5800,
+      "swatch": [
+        0.36,
+        0.1,
+        0.57,
+        0.18
+      ],
+      "floor": 0.065,
+      "topTrim": 0.09,
+      "threshold": 16
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-fniss-60295438": {
+    "name": "FNISS 3 gallon trash can",
+    "retailer": "IKEA",
+    "category": "bin",
+    "color": "Black",
+    "colorHex": "#242326",
+    "productUrl": "https://www.ikea.com/us/en/p/fniss-trash-can-black-60295438/",
+    "regularPriceUsd": 1.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 11,
+      "height": 11
+    },
+    "image": "fniss.png",
+    "settings": {
+      "fit": "radial",
+      "rim": [
+        0.09,
+        0.89
+      ],
+      "swatch": [
+        0.31,
+        0.36,
+        0.42,
+        0.55
+      ],
+      "roughness": 0.37
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "target-stripemat-94257857": {
+    "name": "Threshold washable striped bedside rug",
+    "retailer": "Target",
+    "category": "rug",
+    "color": "Heathered gray / almond",
+    "colorHex": "#b6a99a",
+    "productUrl": "https://www.target.com/p/-/A-94257857",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 36,
+      "depth": 24,
+      "height": 0.25
+    },
+    "image": "stripemat.png",
+    "settings": {
+      "fit": "overhead",
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "roughness": 0.96,
+      "faces": 3600,
+      "smooth": 18,
+      "floor": 0.1
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "Low pile under ½″. Thickness estimated."
+  },
+  "target-vollerslev-53113114": {
+    "name": "Threshold washable tufted runner",
+    "retailer": "Target",
+    "category": "rug",
+    "color": "Blue",
+    "colorHex": "#455d79",
+    "productUrl": "https://www.target.com/p/-/A-53113114",
+    "regularPriceUsd": 35,
+    "dimensionsInches": {
+      "length": 84,
+      "depth": 24,
+      "height": 0.25
+    },
+    "image": "vollerslev.png",
+    "settings": {
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "roughness": 0.96,
+      "faces": 3600,
+      "smooth": 18,
+      "floor": 0.1,
+      "swatch": [
+        0.26,
+        0.25,
+        0.55,
+        0.64
+      ],
+      "repeat": 5,
+      "tint": "#455d79"
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "Low pile under ½″. Thickness estimated."
+  },
+  "target-vollerslev-50304615": {
+    "name": "Room Essentials washable shag area rug",
+    "retailer": "Target",
+    "category": "rug",
+    "color": "Cream",
+    "colorHex": "#e9dfcf",
+    "productUrl": "https://www.target.com/p/-/A-50304615",
+    "regularPriceUsd": 50,
+    "dimensionsInches": {
+      "length": 66,
+      "depth": 48,
+      "height": 1.25
+    },
+    "image": "vollerslev.png",
+    "settings": {
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "roughness": 0.96,
+      "faces": 3600,
+      "smooth": 18,
+      "floor": 0.1,
+      "swatch": [
+        0.21,
+        0.21,
+        0.63,
+        0.61
+      ],
+      "repeat": 3,
+      "tint": "#ede5d4"
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "High pile over 1″. Thickness estimated."
+  },
+  "target-duvet-81784951": {
+    "name": "Room Essentials reversible Twin XL comforter",
+    "retailer": "Target",
+    "category": "bedding",
+    "color": "Navy / shearling",
+    "colorHex": "#253452",
+    "productUrl": "https://www.target.com/p/-/A-81784951",
+    "regularPriceUsd": 40,
+    "dimensionsInches": {
+      "length": 78,
+      "depth": 36,
+      "height": 2
+    },
+    "image": "duvet.png",
+    "settings": {
+      "fit": "overhead",
+      "rotate": [
+        90,
+        0,
+        0
+      ],
+      "roughness": 0.96,
+      "faces": 5600,
+      "smooth": 18,
+      "floor": 0.1
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "94″ × 66″ flat. Approximate tucked size shown."
+  },
+  "target-corduroy-93388635": {
+    "name": "Threshold pieced corduroy throw pillow",
+    "retailer": "Target",
+    "category": "pillow",
+    "color": "Rust",
+    "colorHex": "#a75535",
+    "productUrl": "https://www.target.com/p/-/A-93388635",
+    "regularPriceUsd": 22,
+    "dimensionsInches": {
+      "length": 18,
+      "depth": 6,
+      "height": 18
+    },
+    "image": "corduroy.png",
+    "settings": {
+      "rotate": [
+        0,
+        0,
+        0
+      ],
+      "threshold": 14,
+      "swatch": [
+        0.36,
+        0.35,
+        0.57,
+        0.53
+      ],
+      "repeat": 4,
+      "smooth": 60,
+      "floor": 0.06,
+      "roughness": 0.95,
+      "faces": 4200
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "18″ × 18″ × 6″, upright."
+  },
+  "bestbuy-microsteel-6568215": {
+    "name": "Insignia 0.9 cu ft countertop microwave",
+    "retailer": "Best Buy",
+    "category": "microwave",
+    "color": "Stainless steel",
+    "colorHex": "#999b9c",
+    "productUrl": "https://www.bestbuy.com/product/Insignia%E2%84%A2%20-%20.9%20Cu.%20Ft.%20Compact%20Countertop%20Microwave%20-%20Stainless%20Steel/6568215",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 18.625,
+      "depth": 14.5,
+      "height": 10.75
+    },
+    "image": "microsteel.png",
+    "settings": {
+      "fit": "front",
+      "case": "#333436",
+      "roughness": 0.32,
+      "metal": 0.2,
+      "smooth": 32,
+      "floor": 0.015,
+      "faces": 4000,
+      "projection": 0.18,
+      "seam": 0.07
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "base": "microwave"
+  },
+  "target-quietset-1012022254": {
+    "name": "Honeywell QuietSet 8-speed tower fan",
+    "retailer": "Target",
+    "category": "tower-fan",
+    "color": "Black",
+    "colorHex": "#232427",
+    "productUrl": "https://www.target.com/p/-/A-1012022254",
+    "regularPriceUsd": 84.99,
+    "dimensionsInches": {
+      "length": 10.95,
+      "depth": 10.95,
+      "height": 39.8
+    },
+    "image": "quietset.png",
+    "settings": {
+      "fit": "front",
+      "mask": true,
+      "seam": 0.012,
+      "projection": 0.41,
+      "smooth": 22,
+      "mirror": 1,
+      "floor": 0.013,
+      "faces": 5100
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "target-core300-94475757": {
+    "name": "Levoit Core Mini air purifier with night light",
+    "retailer": "Target",
+    "category": "appliance",
+    "color": "Cream white",
+    "colorHex": "#f0ece2",
+    "productUrl": "https://www.target.com/p/-/A-94475757",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 6.5,
+      "depth": 6.5,
+      "height": 10.4
+    },
+    "image": "core300.png",
+    "modelFrom": "target-core300-81910071",
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-fylla-60522049": {
+    "name": "FYLLEN pop-up laundry basket",
+    "retailer": "IKEA",
+    "category": "hamper",
+    "color": "White",
+    "colorHex": "#f4f1ed",
+    "productUrl": "https://www.ikea.com/us/en/p/fyllen-laundry-basket-white-60522049/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 17.75,
+      "height": 19.75
+    },
+    "image": "fylla.png",
+    "settings": {
+      "fit": "radial",
+      "rim": [
+        0.12,
+        0.81
+      ],
+      "swatch": [
+        0.29,
+        0.46,
+        0.47,
+        0.61
+      ],
+      "repeat": 4,
+      "roughness": 0.9
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "ikea-vihals-90651742": {
+    "name": "VIHALS folding chair",
+    "retailer": "IKEA",
+    "category": "seating",
+    "color": "Black",
+    "colorHex": "#292a2b",
+    "productUrl": "https://www.ikea.com/us/en/p/vihals-folding-chair-black-90651742/",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 16.875,
+      "depth": 18.5,
+      "height": 31.5
+    },
+    "image": "vihals.png",
+    "settings": {
+      "rotate": [
+        -11,
+        28,
+        0
+      ],
+      "smooth": 26,
+      "floor": 0.055,
+      "threshold": 14,
+      "mirror": -1,
+      "seatHeight": 17.75,
+      "swatch": [
+        0.51,
+        0.07,
+        0.63,
+        0.12
+      ],
+      "faces": 8600
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "base": "chair"
+  },
+  "target-tasklight-94909392": {
+    "name": "Room Essentials task lamp with charging",
+    "retailer": "Target",
+    "category": "desk-accessory",
+    "color": "Black",
+    "colorHex": "#222426",
+    "productUrl": "https://www.target.com/p/-/A-94909392",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 7,
+      "depth": 5,
+      "height": 16
+    },
+    "image": "tasklight.png",
+    "settings": {
+      "rotate": [
+        -18,
+        0,
+        0
+      ],
+      "smooth": 26,
+      "threshold": 10,
+      "floor": 0.025,
+      "faces": 6500,
+      "swatch": [
+        0.28,
+        0.17,
+        0.35,
+        0.22
+      ],
+      "metal": 0.15,
+      "tint": "#303033"
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true
+  },
+  "target-throwgray-90323611": {
+    "name": "Cannon solid plush throw",
+    "retailer": "Target",
+    "category": "blanket",
+    "color": "Gray",
+    "colorHex": "#848384",
+    "productUrl": "https://www.target.com/p/-/A-90323611",
+    "regularPriceUsd": 19.49,
+    "dimensionsInches": {
+      "length": 30,
+      "depth": 16.667,
+      "height": 2.5
+    },
+    "image": "throwgray.png",
+    "settings": {
+      "rotate": [
+        -24,
+        0,
+        0
+      ],
+      "smooth": 19,
+      "floor": 0.12,
+      "roughness": 0.96,
+      "faces": 4600,
+      "swatch": [
+        0.32,
+        0.12,
+        0.55,
+        0.33
+      ],
+      "repeat": 3
+    },
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "60″ × 50″ flat. Approximate folded size shown."
+  },
+  "amazon-skubb-b07jgwsb8t": {
+    "name": "Amazon Basics under-bed storage bags · 2 pack",
+    "retailer": "Amazon",
+    "category": "underbed",
+    "color": "Gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.amazon.com/dp/B07JGWSB8T",
+    "dimensionsInches": {
+      "length": 42,
+      "depth": 18,
+      "height": 6
+    },
+    "image": "skubb.png",
+    "modelFrom": "ikea-skubb-30591058",
+    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "license": "OpenAI Terms of Use – output ownership",
+    "commercialUse": true,
+    "sizeNote": "Places one bag."
   }
 }

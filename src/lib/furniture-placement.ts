@@ -116,12 +116,12 @@ export function isWallItem(item: FurniturePlacement) {
 }
 
 export function isBedding(item: FurniturePlacement) {
-  return ["bedding", "pillow", "topper"].includes(furniture[item.furnitureId].category);
+  return ["bedding", "pillow", "topper", "blanket"].includes(furniture[item.furnitureId].category);
 }
 
 function layer(item: FurniturePlacement) {
   const category = furniture[item.furnitureId].category;
-  return category === "topper" ? 0 : category === "pillow" ? 4 : item.furnitureId === "sheet" ? 1 : item.furnitureId === "blanket" ? 3 : 2;
+  return category === "topper" ? 0 : category === "pillow" ? 4 : item.furnitureId === "sheet" ? 1 : item.furnitureId === "blanket" || category === "blanket" ? 3 : 2;
 }
 
 function layerHeight(base: FurniturePlacement, item: FurniturePlacement, items: FurniturePlacement[]) {
@@ -143,7 +143,7 @@ export function settleBedding(items: FurniturePlacement[]) {
 }
 
 export function portable(item: FurniturePlacement) {
-  return isBedding(item) || ["microwave", "lamp", "storage", "appliance", "decor"].includes(furniture[item.furnitureId].category);
+  return isBedding(item) || ["microwave", "lamp", "storage", "appliance", "decor", "monitor-stand", "desk-accessory"].includes(furniture[item.furnitureId].category);
 }
 
 export function surface(item: FurniturePlacement, load: FurniturePlacement) {
@@ -163,7 +163,8 @@ export function surface(item: FurniturePlacement, load: FurniturePlacement) {
     const offset = turn({ x: 0, z: hutchDepth / 2 }, item.rotation);
     return { ...box, x: box.x + offset.x, z: box.z + offset.z, depth: box.depth - hutchDepth, elevation: base + worktopHeight };
   }
-  if (["dresser", "mini-fridge", "shelving", "drawers"].includes(def.category)) return { ...box, elevation: base + itemHeight(item) };
+  if (def.category === "monitor-stand" && !["lamp", "decor", "desk-accessory"].includes(category)) return;
+  if (["dresser", "mini-fridge", "shelving", "drawers", "nightstand", "monitor-stand"].includes(def.category)) return { ...box, elevation: base + itemHeight(item) };
 }
 
 export function fitSurface(top: Box & { id: string; elevation: number }, item: FurniturePlacement, tolerance = 0) {

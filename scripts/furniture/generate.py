@@ -79,7 +79,7 @@ def publish(sku, item, previous, force, shared=None):
         thumbnail.write_bytes(preview.read_bytes())
 
     product = {k: item[k] for k in ("name", "category", "retailer", "color", "colorHex",
-               "productUrl", "regularPriceUsd", "affiliateUrl", "dimensionsInches") if k in item}
+               "productUrl", "regularPriceUsd", "affiliateUrl", "dimensionsInches", "sizeNote") if k in item}
     product.update(id=sku, thumbnail=preview_url, model={
         "kind": "glb", "src": src, "base": item.get("base", "box"), "representation": "approximate",
         "license": item["license"], "attribution": item["source"],

@@ -41,15 +41,19 @@ def grid(density, threshold, cells):
     return mesh
 
 
-def radial(image, full):
+def radial(image, settings):
     # A one-pixel stem can disappear in the network's downsampled field.
     radius = (np.asarray(image)[::-1, :, 3] > 200).sum(1) / 2
     radius = ndimage.median_filter(radius, 7)
-    top = len(radius)-1 if full else np.argmax(radius > .94 * radius.max())
+    if "rim" in settings:
+        bottom, end = settings["rim"]
+        radius = radius[round(bottom*len(radius)):round(end*len(radius))]
+    top = len(radius)-1 if settings.get("full") or "rim" in settings else np.argmax(radius > .94 * radius.max())
     profile = np.column_stack((radius[:top+1], np.arange(top+1)))
     profile = approximate_polygon(profile, tolerance=1.6)
+    base = 2 if "rim" in settings else top*.95
     profile = np.vstack(([0, 0], profile, profile[-1] - [2, 0],
-                         profile[profile[:, 1] > top * .95][::-1][1:] - [2, -2], [0, top*.95]))
+                         profile[profile[:, 1] > base][::-1][1:] - [2, -2], [0, base]))
     mesh = trimesh.creation.revolve(profile, sections=40)
     mesh.apply_transform(trimesh.transformations.rotation_matrix(-np.pi/2, [1, 0, 0]))
     return mesh
@@ -151,13 +155,16 @@ def texture(mesh, image, settings, color):
     tex = image.convert("RGB")
     tex.thumbnail((1024, 1024))
     uv = xyz[:, :2].copy()
-    if fit == "radial":
+    if fit == "radial" and "swatch" not in settings:
         tex = tex.crop((tex.width//2-3, 0, tex.width//2+3, tex.height))
         uv[:, 0] = .5
     elif fit == "grid":
         tex = tex.crop((6,0,14,tex.height))
         uv[:, 0] = .5
         uv[:, 1] = .05 + .9*y
+    elif fit == "overhead":
+        uv[:, 0] = .025 + .95*x
+        uv[:, 1] = .025 + .95*z
     elif fit == "cylinder":
         # Project the grille onto the cap and repeat the perforations around the body.
         uv[:, 0] = .5 + .34*np.sin(2*np.arctan2(x-.5, z-.5))
@@ -205,7 +212,7 @@ def texture(mesh, image, settings, color):
 def build(field, image, product):
     settings = product.get("settings", {})
     fit = settings.get("fit")
-    mesh = radial(image, settings.get("full")) if fit == "radial" else surface(field[..., 0], settings)
+    mesh = radial(image, settings) if fit == "radial" else surface(field[..., 0], settings)
     # Interpolate appearance from the original neural field before rescaling.
     if not fit and "swatch" not in settings:
         rotation = Rotation.from_euler("xyz", settings.get("rotate", [0,0,0]), degrees=True)
@@ -236,6 +243,6 @@ def build(field, image, product):
         target = settings["seatHeight"] / product["dimensionsInches"]["height"]
         mesh.vertices[:, 1] = np.interp(y, [0, level, 1], [0, target, 1])
     if settings.get("flatTop"):
-        mesh.vertices[:, 1] = np.minimum(mesh.vertices[:, 1], mesh.bounds[1, 1] - .005*mesh.extents[1])
+        mesh.vertices[:, 1] = np.minimum(mesh.vertices[:, 1], mesh.bounds[1, 1] - settings.get("topTrim", .005)*mesh.extents[1])
     mesh.remove_unreferenced_vertices()
     return mesh

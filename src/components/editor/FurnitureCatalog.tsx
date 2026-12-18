@@ -9,6 +9,8 @@ const retailers = [...new Set(productIds.map(id => products[id].retailer))];
 const categories: Record<ProductCategory, string> = {
   "mini-fridge": "Appliances", microwave: "Appliances", shelving: "Storage", cart: "Storage", seating: "Seating", lamp: "Lighting", storage: "Storage",
   appliance: "Appliances", drawers: "Storage", underbed: "Storage", pillow: "Bedding", topper: "Bedding", decor: "Decor", rug: "Decor",
+  bedding: "Bedding", nightstand: "Nightstands", "monitor-stand": "Desk accessories", "desk-accessory": "Desk accessories",
+  bin: "Decor", "tower-fan": "Appliances", hamper: "Storage", blanket: "Bedding",
 };
 const university = "University Furniture";
 const filters = ["All", university, ...new Set(Object.values(categories))];
@@ -157,6 +159,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
                   <span>{product.retailer} · {product.color}</span>
                   {product.regularPriceUsd != null && <strong className="product-price">${product.regularPriceUsd.toFixed(2)}</strong>}
                   <small>{d.length}″ W × {d.depth}″ D × {d.height}″ H</small>
+                  {product.sizeNote && <small>{product.sizeNote}</small>}
                 </div>
                 <div className="product-actions">
                   <button onClick={() => addItem(id)}>＋ Add to Room</button>

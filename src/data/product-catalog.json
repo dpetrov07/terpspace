@@ -150,7 +150,7 @@
     "color": "Black",
     "colorHex": "#282b2b",
     "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-black-30605423/",
-    "regularPriceUsd": 15.0,
+    "regularPriceUsd": 12,
     "dimensionsInches": {
       "length": 15.375,
       "depth": 18.5,
@@ -174,6 +174,7 @@
     "color": "Knisa gray/beige",
     "colorHex": "#b5a89c",
     "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-knisa-gray-beige-s39306373/",
+    "regularPriceUsd": 439,
     "dimensionsInches": {
       "length": 78.75,
       "depth": 38.25,
@@ -197,6 +198,7 @@
     "color": "Black / white",
     "colorHex": "#26262a",
     "productUrl": "https://www.ikea.com/us/en/p/tagarp-floor-uplighter-black-white-60464049/",
+    "regularPriceUsd": 11.99,
     "dimensionsInches": {
       "length": 9,
       "depth": 9,
@@ -220,6 +222,7 @@
     "color": "Red",
     "colorHex": "#c91e1e",
     "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-red-20625025/",
+    "regularPriceUsd": 69.99,
     "dimensionsInches": {
       "length": 11,
       "depth": 17.375,
@@ -230,6 +233,1202 @@
     "model": {
       "kind": "glb",
       "src": "/product-models/ikea-helmer-20625025.glb?v=99b37a04714ad95c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-00473546": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-white-00473546/",
+    "regularPriceUsd": 95,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-00473546",
+    "thumbnail": "/product-thumbnails/ikea-alex-00473546.png?v=534fd427372aa644",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-00473546.glb?v=534fd427372aa644",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-60588894": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#49494c",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-dark-gray-60588894/",
+    "regularPriceUsd": 115,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-60588894",
+    "thumbnail": "/product-thumbnails/ikea-alex-60588894.png?v=ee01c25d67d8a732",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-60588894.glb?v=ee01c25d67d8a732",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-60473548": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Black brown",
+    "colorHex": "#382d28",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-black-brown-60473548/",
+    "regularPriceUsd": 115,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-60473548",
+    "thumbnail": "/product-thumbnails/ikea-alex-60473548.png?v=063c7c42be8b80f4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-60473548.glb?v=063c7c42be8b80f4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-core300-81910071": {
+    "name": "Levoit Core 300 air purifier",
+    "category": "appliance",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-81910071",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 8.7,
+      "depth": 8.7,
+      "height": 14
+    },
+    "id": "target-core300-81910071",
+    "thumbnail": "/product-thumbnails/target-core300-81910071.png?v=9ca7706b4f8d7370",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-core300-81910071.glb?v=9ca7706b4f8d7370",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fado-70096377": {
+    "name": "FADO globe table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/fado-table-lamp-white-70096377/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 10,
+      "depth": 10,
+      "height": 9
+    },
+    "id": "ikea-fado-70096377",
+    "thumbnail": "/product-thumbnails/ikea-fado-70096377.png?v=9850b530eac1c03f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fado-70096377.glb?v=9850b530eac1c03f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fado-00592634": {
+    "name": "FADO globe table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "Pink glass",
+    "colorHex": "#f6c9c8",
+    "productUrl": "https://www.ikea.com/us/en/p/fado-table-lamp-pink-glass-00592634/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 10,
+      "depth": 10,
+      "height": 9
+    },
+    "id": "ikea-fado-00592634",
+    "thumbnail": "/product-thumbnails/ikea-fado-00592634.png?v=8905b28e787e0201",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fado-00592634.glb?v=8905b28e787e0201",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fejka-50621002": {
+    "name": "FEJKA artificial potted grass",
+    "category": "decor",
+    "retailer": "IKEA",
+    "color": "Green",
+    "colorHex": "#749333",
+    "productUrl": "https://www.ikea.com/us/en/p/fejka-artificial-potted-plant-indoor-outdoor-grass-50621002/",
+    "regularPriceUsd": 5.99,
+    "dimensionsInches": {
+      "length": 3.5,
+      "depth": 3.5,
+      "height": 8.25
+    },
+    "id": "ikea-fejka-50621002",
+    "thumbnail": "/product-thumbnails/ikea-fejka-50621002.png?v=80cc4e4408be0a85",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fejka-50621002.glb?v=80cc4e4408be0a85",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-2265294122": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.walmart.com/ip/2265294122",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-2265294122",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-2265294122.png?v=f565fe10a8dfdd51",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-2265294122.glb?v=f565fe10a8dfdd51",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-1559100018": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Gray",
+    "colorHex": "#838083",
+    "productUrl": "https://www.walmart.com/ip/1559100018",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-1559100018",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-1559100018.png?v=871904c1999232ef",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-1559100018.glb?v=871904c1999232ef",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-5314437654": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Cream",
+    "colorHex": "#e8dfcf",
+    "productUrl": "https://www.walmart.com/ip/5314437654",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-5314437654",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-5314437654.png?v=39855494504ff995",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-5314437654.glb?v=39855494504ff995",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-pillow-13970482": {
+    "name": "Room Essentials soft plush pillow",
+    "category": "pillow",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-13970482",
+    "regularPriceUsd": 3.5,
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 20,
+      "height": 5.8
+    },
+    "id": "target-pillow-13970482",
+    "thumbnail": "/product-thumbnails/target-pillow-13970482.png?v=bac17f10da9315ed",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-pillow-13970482.glb?v=bac17f10da9315ed",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-pillow-95019889": {
+    "name": "Threshold medium hotel sateen pillow",
+    "category": "pillow",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-95019889",
+    "regularPriceUsd": 25,
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 20,
+      "height": 6
+    },
+    "id": "target-pillow-95019889",
+    "thumbnail": "/product-thumbnails/target-pillow-95019889.png?v=e31c13d49e809787",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-pillow-13970482.glb?v=bac17f10da9315ed",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.0,
+        1.0344827586206897,
+        1.0
+      ]
+    }
+  },
+  "target-topper-87239732": {
+    "name": "Threshold Cool Touch topper · Twin XL",
+    "category": "topper",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-87239732",
+    "regularPriceUsd": 70,
+    "dimensionsInches": {
+      "length": 78.5,
+      "depth": 38,
+      "height": 2
+    },
+    "id": "target-topper-87239732",
+    "thumbnail": "/product-thumbnails/target-topper-87239732.png?v=7d7b2dff423c24c7",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-topper-87239732.glb?v=7d7b2dff423c24c7",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-topper-87239750": {
+    "name": "Threshold Cool Touch topper · Twin",
+    "category": "topper",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-87239750",
+    "regularPriceUsd": 70,
+    "dimensionsInches": {
+      "length": 73.5,
+      "depth": 38,
+      "height": 2
+    },
+    "id": "target-topper-87239750",
+    "thumbnail": "/product-thumbnails/target-topper-87239750.png?v=094a021619055f8a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-topper-87239732.glb?v=7d7b2dff423c24c7",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.9363057324840764,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-droena-60508430": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-black-60508430/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-60508430",
+    "thumbnail": "/product-thumbnails/ikea-droena-60508430.png?v=ff0e786958a9ef9d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-60508430.glb?v=ff0e786958a9ef9d",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-droena-30574006": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-white-30574006/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-30574006",
+    "thumbnail": "/product-thumbnails/ikea-droena-30574006.png?v=0c16d0224214d73c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-30574006.glb?v=0c16d0224214d73c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-droena-60580812": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Blue",
+    "colorHex": "#486683",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-blue-60580812/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-60580812",
+    "thumbnail": "/product-thumbnails/ikea-droena-60580812.png?v=8229dd9d202838b0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-60580812.glb?v=8229dd9d202838b0",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-droena-90467065": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-black-90467065/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-90467065",
+    "thumbnail": "/product-thumbnails/ikea-droena-90467065.png?v=4afd9a3f58af1e0b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-60508430.glb?v=ff0e786958a9ef9d",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.75,
+        0.75,
+        0.9166666666666666
+      ]
+    }
+  },
+  "ikea-droena-50467067": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-white-50467067/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-50467067",
+    "thumbnail": "/product-thumbnails/ikea-droena-50467067.png?v=f8ee54df6797c965",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-30574006.glb?v=0c16d0224214d73c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.75,
+        0.75,
+        0.9166666666666666
+      ]
+    }
+  },
+  "ikea-droena-30632129": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-dark-gray-30632129/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-30632129",
+    "thumbnail": "/product-thumbnails/ikea-droena-30632129.png?v=5f63791d34fb8af0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-30632129.glb?v=5f63791d34fb8af0",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-turbo-11153539": {
+    "name": "Honeywell TurboForce HT900 desk fan",
+    "category": "appliance",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.target.com/p/-/A-11153539",
+    "regularPriceUsd": 19.99,
+    "dimensionsInches": {
+      "length": 8.94,
+      "depth": 6.3,
+      "height": 10.9
+    },
+    "id": "target-turbo-11153539",
+    "thumbnail": "/product-thumbnails/target-turbo-11153539.png?v=dcb92e7aabaed9be",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-turbo-11153539.glb?v=dcb92e7aabaed9be",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-lampan-20055421": {
+    "name": "LAMPAN table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/lampan-table-lamp-white-20055421/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 7,
+      "depth": 7,
+      "height": 11
+    },
+    "id": "ikea-lampan-20055421",
+    "thumbnail": "/product-thumbnails/ikea-lampan-20055421.png?v=521c2b5597fb487f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lampan-20055421.glb?v=521c2b5597fb487f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-70591061": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-70591061/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 25.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-70591061",
+    "thumbnail": "/product-thumbnails/ikea-skubb-70591061.png?v=acbd77ed33ec7c92",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-70591061.glb?v=acbd77ed33ec7c92",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-30591058": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-30591058/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 25.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-30591058",
+    "thumbnail": "/product-thumbnails/ikea-skubb-30591058.png?v=1e9e37e10e964560",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-30591058.glb?v=1e9e37e10e964560",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-90591055": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-90591055/",
+    "regularPriceUsd": 8.99,
+    "dimensionsInches": {
+      "length": 17,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-90591055",
+    "thumbnail": "/product-thumbnails/ikea-skubb-90591055.png?v=cdfe727685d5451c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-70591061.glb?v=acbd77ed33ec7c92",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-skubb-20591054": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-20591054/",
+    "regularPriceUsd": 8.99,
+    "dimensionsInches": {
+      "length": 17,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-20591054",
+    "thumbnail": "/product-thumbnails/ikea-skubb-20591054.png?v=ed9f376fcea9686a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-30591058.glb?v=1e9e37e10e964560",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.6666666666666666,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-skubb-80591051": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-80591051/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-80591051",
+    "thumbnail": "/product-thumbnails/ikea-skubb-80591051.png?v=00930c8b765d87df",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-70591061.glb?v=acbd77ed33ec7c92",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.392156862745098,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-skubb-10591064": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-10591064/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-10591064",
+    "thumbnail": "/product-thumbnails/ikea-skubb-10591064.png?v=aab7f5e1719968b9",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-30591058.glb?v=1e9e37e10e964560",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.392156862745098,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-helmer-00619902": {
+    "name": "HELMER drawer unit on casters",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-white-00619902/",
+    "regularPriceUsd": 69.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-00619902",
+    "thumbnail": "/product-thumbnails/ikea-helmer-00619902.png?v=13df91393e40aa89",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-00619902.glb?v=13df91393e40aa89",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-helmer-70625023": {
+    "name": "HELMER drawer unit on casters",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-black-70625023/",
+    "regularPriceUsd": 69.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-70625023",
+    "thumbnail": "/product-thumbnails/ikea-helmer-70625023.png?v=d99988db1ab133e1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-70625023.glb?v=d99988db1ab133e1",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-10605424": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-white-10605424/",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-10605424",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-10605424.png?v=0612017dbb489aa0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-10605424.glb?v=0612017dbb489aa0",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-80605425": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Blue",
+    "colorHex": "#426397",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-blue-80605425/",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-80605425",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-80605425.png?v=eafb1422d6cdd697",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-80605425.glb?v=eafb1422d6cdd697",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-nyhamn-19499990": {
+    "name": "NYHAMN sleeper sofa / futon",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Naggen dark gray",
+    "colorHex": "#514f50",
+    "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-naggen-dark-gray-s19499990/",
+    "regularPriceUsd": 499,
+    "dimensionsInches": {
+      "length": 78.75,
+      "depth": 38.25,
+      "height": 35.375
+    },
+    "id": "ikea-nyhamn-19499990",
+    "thumbnail": "/product-thumbnails/ikea-nyhamn-19499990.png?v=d318c68fc7e1952a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-nyhamn-19499990.glb?v=d318c68fc7e1952a",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-50591769": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Gray-green",
+    "colorHex": "#829b8b",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-gray-green-50591769/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-50591769",
+    "thumbnail": "/product-thumbnails/ikea-raskog-50591769.png?v=0e8cfde1db06153c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-50591769.glb?v=0e8cfde1db06153c",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-90591767": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Beige-yellow",
+    "colorHex": "#e6cd88",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-beige-yellow-90591767/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-90591767",
+    "thumbnail": "/product-thumbnails/ikea-raskog-90591767.png?v=bb689c679108c1e4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-90591767.glb?v=bb689c679108c1e4",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-20629716": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Pink",
+    "colorHex": "#e5abae",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-pink-20629716/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-20629716",
+    "thumbnail": "/product-thumbnails/ikea-raskog-20629716.png?v=ebdf6e4332ed0a7b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-20629716.glb?v=ebdf6e4332ed0a7b",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-00586789": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-00586789/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-00586789",
+    "thumbnail": "/product-thumbnails/ikea-raskog-00586789.png?v=41643a1ccf9d38b2",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-00586789.glb?v=41643a1ccf9d38b2",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-00631640": {
+    "name": "KALLAX shelf unit · 2×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-00631640/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-00631640",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00631640.png?v=4f355388b222ded3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00631640.glb?v=4f355388b222ded3",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-20631639": {
+    "name": "KALLAX shelf unit · 2×2",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-20631639/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 30.125
+    },
+    "id": "ikea-kallax-20631639",
+    "thumbnail": "/product-thumbnails/ikea-kallax-20631639.png?v=4e5f544de5ab4c72",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-20631639.glb?v=4e5f544de5ab4c72",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-70637304": {
+    "name": "KALLAX shelf unit · 2×2",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-70637304/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 30.125
+    },
+    "id": "ikea-kallax-70637304",
+    "thumbnail": "/product-thumbnails/ikea-kallax-70637304.png?v=6b1e14210beca0f9",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-70637304.glb?v=6b1e14210beca0f9",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-40631638": {
+    "name": "KALLAX shelf unit · 1×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-40631638/",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 16.375,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-40631638",
+    "thumbnail": "/product-thumbnails/ikea-kallax-40631638.png?v=b3339c674a2b3457",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-40631638.glb?v=b3339c674a2b3457",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-00631635": {
+    "name": "KALLAX shelf unit · 1×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-00631635/",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 16.375,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-00631635",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00631635.png?v=38886b3dffb8e438",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00631635.glb?v=38886b3dffb8e438",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-00415599": {
+    "name": "KALLAX shelf unit · 3×3",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-00415599/",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 43.875,
+      "depth": 15.375,
+      "height": 43.875
+    },
+    "id": "ikea-kallax-00415599",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00415599.png?v=efca0eb2bce85cd3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00415599.glb?v=efca0eb2bce85cd3",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-90637299": {
+    "name": "KALLAX shelf unit · 3×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-90637299/",
+    "regularPriceUsd": 129.99,
+    "dimensionsInches": {
+      "length": 43.875,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-90637299",
+    "thumbnail": "/product-thumbnails/ikea-kallax-90637299.png?v=17c4bbb7d6f51a55",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-90637299.glb?v=17c4bbb7d6f51a55",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-levoit-b08l73ql1v": {
+    "name": "Levoit Core 300S-P smart air purifier",
+    "category": "appliance",
+    "retailer": "Amazon",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.amazon.com/dp/B08L73QL1V",
+    "dimensionsInches": {
+      "length": 8.7,
+      "depth": 8.7,
+      "height": 14.2
+    },
+    "id": "amazon-levoit-b08l73ql1v",
+    "thumbnail": "/product-thumbnails/amazon-levoit-b08l73ql1v.png?v=af3c6ff3c4b2e2f1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-core300-81910071.glb?v=9ca7706b4f8d7370",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.0,
+        1.0142857142857142,
+        1.0
+      ]
+    }
+  },
+  "target-bigjoe-92498799": {
+    "name": "Big Joe Dorm bean bag chair",
+    "category": "seating",
+    "retailer": "Target",
+    "color": "Stretch limo black",
+    "colorHex": "#252527",
+    "productUrl": "https://www.target.com/p/-/A-92498799",
+    "regularPriceUsd": 74.99,
+    "dimensionsInches": {
+      "length": 32,
+      "depth": 29,
+      "height": 26
+    },
+    "id": "target-bigjoe-92498799",
+    "thumbnail": "/product-thumbnails/target-bigjoe-92498799.png?v=2988412423a38712",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-bigjoe-92498799.glb?v=2988412423a38712",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-vollerslev-40519161": {
+    "name": "VOLLERSLEV high pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Gray",
+    "colorHex": "#989697",
+    "productUrl": "https://www.ikea.com/us/en/p/vollerslev-rug-high-pile-gray-40519161/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 1.25
+    },
+    "id": "ikea-vollerslev-40519161",
+    "thumbnail": "/product-thumbnails/ikea-vollerslev-40519161.png?v=a17e6856ab324f63",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-vollerslev-40519161.glb?v=a17e6856ab324f63",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "DormPlanner original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-vanity-78646691": {
+    "name": "Room Essentials vanity mirror",
+    "category": "decor",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-78646691",
+    "regularPriceUsd": 8,
+    "dimensionsInches": {
+      "length": 4.72,
+      "depth": 4.72,
+      "height": 8.54
+    },
+    "id": "target-vanity-78646691",
+    "thumbnail": "/product-thumbnails/target-vanity-78646691.png?v=4b2945ae6e35b702",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-vanity-78646691.glb?v=4b2945ae6e35b702",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",

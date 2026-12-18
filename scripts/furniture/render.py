@@ -5,10 +5,16 @@ import sys
 import bpy
 from mathutils import Vector
 
-def render(path, target, size, angle):
+def render(path, target, size, angle, scale=None):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
     scene = bpy.context.scene
+    if scale:
+        x, y, z = scale
+        for obj in scene.objects:
+            if obj.type == 'MESH':
+                obj.scale = (x, z, y)
+        bpy.context.view_layer.update()
     points = [obj.matrix_world @ Vector(v) for obj in scene.objects if obj.type == 'MESH' for v in obj.bound_box]
     center = Vector((0, 0, max(p.z for p in points) / 2))
     bpy.ops.object.camera_add(location=center + Vector((angle, -1, .4)) * 5)
@@ -37,4 +43,4 @@ def render(path, target, size, angle):
 
 
 if __name__ == '__main__':
-    render(Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]))
+    render(Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), list(map(float, sys.argv[5:])))

@@ -2,7 +2,7 @@ import { furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId, products } from "@/data/products";
 
 export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
-  if (isProductId(id)) return <img src={products[id].thumbnail} alt="" />;
+  if (isProductId(id)) return <img src={products[id].thumbnail} loading="lazy" alt="" />;
   const { category, model } = furniture[id];
   if (model) return <img src={`/university-models/${model}.png`} alt="" />;
   const bunk = category === "bunk-bed";

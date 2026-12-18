@@ -8,6 +8,7 @@ const productIds = Object.keys(products) as ProductId[];
 const retailers = [...new Set(productIds.map(id => products[id].retailer))];
 const categories: Record<ProductCategory, string> = {
   "mini-fridge": "Appliances", microwave: "Appliances", shelving: "Storage", cart: "Storage", seating: "Seating", lamp: "Lighting", storage: "Storage",
+  appliance: "Appliances", drawers: "Storage", underbed: "Storage", pillow: "Bedding", topper: "Bedding", decor: "Decor", rug: "Decor",
 };
 const university = "University Furniture";
 const filters = ["All", university, ...new Set(Object.values(categories))];

@@ -1,10 +1,11 @@
 import catalog from "./product-catalog.json";
 import { inches } from "./units";
 
-export type ProductCategory = "mini-fridge" | "microwave" | "shelving" | "cart" | "seating" | "lamp" | "storage";
+export type ProductCategory = "mini-fridge" | "microwave" | "appliance" | "shelving" | "cart" | "seating" | "lamp"
+  | "storage" | "drawers" | "underbed" | "pillow" | "topper" | "decor" | "rug";
 export type ProductModel = { base: "fridge" | "microwave" | "cube-shelf" | "cart" | "chair" | "box" } & (
   | { kind: "procedural"; representation: "approximate" }
-  | { kind: "glb"; src: string; representation: "approximate" | "official"; license: string; attribution: string }
+  | { kind: "glb"; src: string; scale?: [number, number, number]; representation: "approximate" | "official"; license: string; attribution: string }
 );
 
 export type Product = {

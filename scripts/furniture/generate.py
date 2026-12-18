@@ -37,7 +37,7 @@ def triposr(image, key, item):
 PROVIDERS = {"triposr": triposr}
 
 
-def publish(sku, item, previous, force):
+def publish(sku, item, previous, force, shared=None):
     if not re.fullmatch(r"[a-z0-9-]+", sku):
         raise ValueError(f"Invalid product ID {sku}")
     if item.get("commercialUse") is not True or not item.get("license") or not item.get("source"):
@@ -47,12 +47,19 @@ def publish(sku, item, previous, force):
     provider = item.get("provider", "triposr")
     key = sha256(provider.encode() + image_path.read_bytes()).hexdigest()
     inputs = [key, settings, item["dimensionsInches"], item["colorHex"]]
+    if shared:
+        inputs.append(shared["model"]["src"])
     digest = sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()[:16]
     glb = PUBLIC / f"product-models/{sku}.glb"
     thumbnail = PUBLIC / f"product-thumbnails/{sku}.png"
-    src = f"/product-models/{sku}.glb?v={digest}"
-    rebuild = force or not glb.exists() or previous.get("model", {}).get("src") != src
-    if rebuild:
+    src = shared["model"]["src"] if shared else f"/product-models/{sku}.glb?v={digest}"
+    preview_url = f"/product-thumbnails/{sku}.png?v={digest}"
+    rebuild = force or previous.get("thumbnail") != preview_url or not thumbnail.exists()
+    if shared:
+        model = PUBLIC / src.split("?")[0].lstrip("/")
+        scale = (dimensions(item) / dimensions(shared)).tolist()
+    elif rebuild or not glb.exists():
+        rebuild = True
         image = Image.open(image_path).convert("RGBA")
         image = image.crop(image.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox())
         mesh = PROVIDERS[provider](image, key, item)
@@ -63,20 +70,22 @@ def publish(sku, item, previous, force):
     else:
         model = glb
         print(f"{sku}  cached")
-    if rebuild or not thumbnail.exists():
+    if rebuild:
         preview = CACHE / f"{sku}.png"
         subprocess.run([os.environ.get("BLENDER_PYTHON", sys.executable), HERE / "render.py",
-                        model, preview, "256", ".55"], check=True, stdout=subprocess.DEVNULL)
-        if rebuild:
+                        model, preview, "256", ".55", *(map(str, scale) if shared else [])], check=True, stdout=subprocess.DEVNULL)
+        if not shared:
             glb.write_bytes(model.read_bytes())
         thumbnail.write_bytes(preview.read_bytes())
 
     product = {k: item[k] for k in ("name", "category", "retailer", "color", "colorHex",
                "productUrl", "regularPriceUsd", "affiliateUrl", "dimensionsInches") if k in item}
-    product.update(id=sku, thumbnail=f"/product-thumbnails/{sku}.png?v={digest}", model={
+    product.update(id=sku, thumbnail=preview_url, model={
         "kind": "glb", "src": src, "base": item.get("base", "box"), "representation": "approximate",
         "license": item["license"], "attribution": item["source"],
     })
+    if shared:
+        product["model"]["scale"] = scale
     return product
 
 
@@ -90,8 +99,11 @@ def main():
     CACHE.mkdir(exist_ok=True)
     for folder in ("product-models", "product-thumbnails"):
         (PUBLIC / folder).mkdir(exist_ok=True)
-    for sku in args.ids or items:
-        product = publish(sku, items[sku], catalog.get(sku, {}), args.force)
+    ids = args.ids or items
+    sources = [items[sku]["modelFrom"] for sku in ids if "modelFrom" in items[sku]]
+    for sku in dict.fromkeys([*sources, *ids]):
+        shared = catalog.get(items[sku].get("modelFrom"))
+        product = publish(sku, items[sku], catalog.get(sku, {}), args.force, shared)
         if product != catalog.get(sku):
             catalog[sku] = product
             CATALOG.write_text(json.dumps(catalog, indent=2, ensure_ascii=False) + "\n")

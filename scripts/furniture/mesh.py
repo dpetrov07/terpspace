@@ -19,26 +19,33 @@ def normalize(mesh, size):
     mesh.apply_translation(-size * [.5, 0, .5])
 
 
-def grid(density, threshold):
+def grid(density, threshold, cells):
     # Snap full-length panels to straight lines while retaining through holes.
     mask = (density > threshold).any(axis=0)
     mask = mask[ndimage.find_objects(mask.astype(int))[0]]
+    size = list(mask.shape)
     gaps = []
     for axis in (1, 0):
         spans = np.flatnonzero(np.diff(np.r_[False, mask.mean(axis) < .7, False]))
+        if cells:
+            # Repeat the detected cubby pitch, preserving both outer panels.
+            pitch = np.median(np.diff(spans[::2]))
+            count = cells[1-axis]
+            size[1-axis] += (count - len(spans)//2) * pitch
+            spans = spans[:2] + np.arange(count)[:, None] * pitch
         gaps.append(spans.reshape(-1, 2))
     holes = [box(l, b, r, t).exterior for l, r in gaps[0] for b, t in gaps[1]]
-    profile = Polygon(box(0, 0, *mask.shape).exterior, holes)
+    profile = Polygon(box(0, 0, *size).exterior, holes)
     mesh = trimesh.creation.extrude_polygon(profile, height=1)
     mesh.unmerge_vertices()
     return mesh
 
 
-def radial(image):
+def radial(image, full):
     # A one-pixel stem can disappear in the network's downsampled field.
     radius = (np.asarray(image)[::-1, :, 3] > 200).sum(1) / 2
     radius = ndimage.median_filter(radius, 7)
-    top = np.argmax(radius > .94 * radius.max())
+    top = len(radius)-1 if full else np.argmax(radius > .94 * radius.max())
     profile = np.column_stack((radius[:top+1], np.arange(top+1)))
     profile = approximate_polygon(profile, tolerance=1.6)
     profile = np.vstack(([0, 0], profile, profile[-1] - [2, 0],
@@ -51,7 +58,7 @@ def radial(image):
 def surface(density, settings):
     threshold = settings.get("threshold", 25)
     if settings.get("fit") == "grid":
-        return grid(density, threshold)
+        return grid(density, threshold, settings.get("cells"))
     v, f, _, _ = marching_cubes(density, threshold, gradient_direction="ascent")
     # TripoSR sees the camera looking along -X, with Z up.
     rotation = Rotation.from_euler("xyz", settings.get("rotate", [0, 0, 0]), degrees=True)
@@ -76,7 +83,7 @@ def surface(density, settings):
                     continue
                 near = np.abs(t - end) < settings.get("seam", .04)
                 mesh.vertices[near, i] += .78*(end-t[near])*mesh.extents[i]
-    limit = 5000 if settings.get("fit") == "front" else 12000
+    limit = settings.get("faces", 5000 if settings.get("fit") == "front" else 12000)
     if len(mesh.faces) > limit:
         mesh = mesh.simplify_quadric_decimation(face_count=limit)
     return mesh
@@ -151,12 +158,18 @@ def texture(mesh, image, settings, color):
         tex = tex.crop((6,0,14,tex.height))
         uv[:, 0] = .5
         uv[:, 1] = .05 + .9*y
+    elif fit == "cylinder":
+        # Project the grille onto the cap and repeat the perforations around the body.
+        uv[:, 0] = .5 + .34*np.sin(2*np.arctan2(x-.5, z-.5))
+        uv[:, 1] = .08 + .69*y
+        cap = np.unique(mesh.faces[y[mesh.faces].min(1) >= .93 - 1e-6])
+        uv[cap] = np.column_stack((.09 + .82*x[cap], .817 + .16*z[cap]))
     elif fit == "front":
         # Keep front labels off the sides and rear, splitting only the UV seam.
-        front = z[mesh.faces].min(1) >= 1 - settings.get("seam", .042) - 1e-6
+        front = z[mesh.faces].min(1) >= 1 - settings.get("projection", settings.get("seam", .042)) - 1e-6
         ids = np.unique(mesh.faces[~front])
         atlas = Image.new("RGB", (tex.width+64, tex.height), settings.get("case", color))
-        atlas.paste(tex)
+        atlas.paste(tex, mask=image.getchannel("A").resize(tex.size) if settings.get("mask") else None)
         uv[:, 0] = (.01 + .98*x)*tex.width/atlas.width
         uv[:, 1] = .01 + .98*y
         uv[ids] = [1-32/atlas.width, .5]
@@ -171,6 +184,8 @@ def texture(mesh, image, settings, color):
             uv[:, 1] = (y-.5*z)*settings.get("repeat", 1)
     else:
         tex = Image.new("RGB", (1,1), "white")
+    if settings.get("neutral"):
+        tex = tex.getchannel("R").convert("RGB")
     if "tint" in settings:
         target = np.array(ImageColor.getrgb(settings["tint"]))
         values = np.asarray(tex).astype(float)
@@ -190,7 +205,7 @@ def texture(mesh, image, settings, color):
 def build(field, image, product):
     settings = product.get("settings", {})
     fit = settings.get("fit")
-    mesh = radial(image) if fit == "radial" else surface(field[..., 0], settings)
+    mesh = radial(image, settings.get("full")) if fit == "radial" else surface(field[..., 0], settings)
     # Interpolate appearance from the original neural field before rescaling.
     if not fit and "swatch" not in settings:
         rotation = Rotation.from_euler("xyz", settings.get("rotate", [0,0,0]), degrees=True)
@@ -198,8 +213,11 @@ def build(field, image, product):
         rgb = np.column_stack([ndimage.map_coordinates(channel, coords, order=1)
                                for channel in np.moveaxis(field[..., 1:], -1, 0)])
     if fit == "front":
-        seam = [0, 0, mesh.bounds[1,2] - settings.get("seam", .042)*mesh.extents[2]]
+        seam = [0, 0, mesh.bounds[1,2] - settings.get("projection", settings.get("seam", .042))*mesh.extents[2]]
         mesh = mesh.slice_plane(seam, [0, 0, 1]) + mesh.slice_plane(seam, [0, 0, -1])
+    if fit == "cylinder":
+        seam = [0, mesh.bounds[1,1] - .07*mesh.extents[1], 0]
+        mesh = mesh.slice_plane(seam, [0, 1, 0]) + mesh.slice_plane(seam, [0, -1, 0])
     if fit == "tiers":
         size = dimensions(product)
         normalize(mesh, size)

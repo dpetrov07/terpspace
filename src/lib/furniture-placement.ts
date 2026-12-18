@@ -168,6 +168,7 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
   if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
   return items.every(item => {
     if (item.id === candidate.id) return true;
+    if ((furniture[item.furnitureId].category === "rug") !== (furniture[candidate.furnitureId].category === "rug")) return true;
     const bottom = item.elevation ?? 0;
     return bottom >= y + itemHeight(candidate) - eps || y >= bottom + itemHeight(item) - eps ||
       !intersects(box, boxFor(item)) || supports(item, candidate) || supports(candidate, item) ||
@@ -192,7 +193,7 @@ export function previewPlacement(room: Room, candidate: FurniturePlacement) {
 export function walkingClearance(room: Room, furnished: boolean) {
   const radius = .19;
   const obstacles: Box[] = room.fixtures.map(f => ({ ...f, rotation: 0 }));
-  if (furnished) obstacles.push(...room.defaultLayout.furniture.filter(item => !item.elevation).map(boxFor));
+  if (furnished) obstacles.push(...room.defaultLayout.furniture.filter(item => !item.elevation && furniture[item.furnitureId].category !== "rug").map(boxFor));
   for (const { start, end } of [...room.walls, ...room.interiorWalls ?? []]) {
     const dx = end.x - start.x, dz = end.z - start.z;
     obstacles.push({ x: (start.x + end.x) / 2, z: (start.z + end.z) / 2, width: Math.hypot(dx, dz),

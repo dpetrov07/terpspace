@@ -89,14 +89,14 @@ function ImportedGLB({ src, lift, oak }: { src: string; lift: number; oak?: Mesh
   return <Clone object={model} castShadow receiveShadow dispose={null} />;
 }
 
-export function FurnitureAsset({ src, lift = 0, oak, fallback }: { src: string; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
+export function FurnitureAsset({ src, lift = 0, oak, fallback, scale }: { src: string; scale?: [number, number, number]; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
   return <ModelBoundary key={src} fallback={fallback}>
-    <Suspense fallback={fallback}><ImportedGLB oak={oak} src={src} lift={lift} /></Suspense>
+    <Suspense fallback={fallback}><group scale={scale}><ImportedGLB oak={oak} src={src} lift={lift} /></group></Suspense>
   </ModelBoundary>;
 }
 
 export function ProductModel({ product }: { product: Product }) {
   const fallback = <ProceduralProduct product={product} />;
   if (product.model.kind === "procedural") return fallback;
-  return <FurnitureAsset src={product.model.src} fallback={fallback} />;
+  return <FurnitureAsset src={product.model.src} scale={product.model.scale} fallback={fallback} />;
 }

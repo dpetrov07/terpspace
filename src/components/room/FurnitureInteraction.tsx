@@ -11,7 +11,7 @@ import type { useRoomEditor } from "../editor/useRoomEditor";
 import type { Decor } from "./DormDecor";
 import { RoomModel } from "../RoomModel";
 
-export type Editing = Pick<ReturnType<typeof useRoomEditor>, "active" | "snap" | "setSnap" | "select" | "place" | "rotate" | "duplicate" | "removeFurniture" | "undo" | "redo" | "canUndo" | "canRedo">;
+export type Editing = Pick<ReturnType<typeof useRoomEditor>, "active" | "select" | "place" | "rotate" | "duplicate" | "removeFurniture" | "undo" | "redo" | "canUndo" | "canRedo">;
 type Props = {
   room: Room;
   editing: Editing;
@@ -114,8 +114,8 @@ export function FurnitureInteraction(props: Props) {
       const { item, start, grab, pivot, angle } = drag;
       if (!drag.moved && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 3) return;
       drag.moved = true;
-      const { room, editing: { snap } } = current.current;
-      const align = snap && !e.altKey;
+      const { room } = current.current;
+      const align = !e.altKey;
       let result: Preview;
       if (angle !== undefined) {
         const delta = angle - Math.atan2(e.clientY - pivot.y, e.clientX - pivot.x);
@@ -182,7 +182,7 @@ export function FurnitureInteraction(props: Props) {
       } else if (!active || !showFurniture) return;
       else if (k === "escape") editing.select(null);
       else if (k === "delete" || k === "backspace") editing.removeFurniture();
-      else if (k === "r") editing.rotate(e.shiftKey ? 90 : -90, editing.snap && !e.altKey);
+      else if (k === "r") editing.rotate(e.shiftKey ? 90 : -90, !e.altKey);
       else if (k.startsWith("arrow")) {
         const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
         const dx = k === "arrowright" ? 1 : k === "arrowleft" ? -1 : 0;

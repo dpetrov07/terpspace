@@ -4,7 +4,7 @@ import type { View } from "../RoomViewer";
 import { useEffect, useState } from "react";
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
-import { loadRoom } from "@/data/rooms";
+import { loadRoom, roomTypeLabel } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { rotatePlacement } from "@/lib/furniture-snapping";
@@ -42,7 +42,6 @@ function readSaved(room: Room, key: string) {
 export function useRoomEditor(roomId: string, example: boolean) {
   const key = `umd-room-layout:v1:${example ? "example:" : ""}${roomId}`;
   const [showFurniture, setShowFurniture] = useState(true);
-  const [snap, setSnap] = useState(true);
   const [view, setView] = useState<View>("perspective");
   const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
@@ -97,7 +96,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
     if (preview.valid) commit(preview.items, item.id);
     else update({ message: "No clearance here. Move the item to make space." });
   }
-  function rotate(degrees: number, align = snap) {
+  function rotate(degrees: number, align = true) {
     if (active) place(rotatePlacement(room!, active, active.rotation + degrees, align).item);
   }
   function addFurniture(furnitureId: FurnitureId, source?: FurniturePlacement) {
@@ -146,8 +145,8 @@ export function useRoomEditor(roomId: string, example: boolean) {
     update({ saved: layout.furniture, message: "Starting layout restored." });
   }
 
-  return { room, layout, layouts, placements, selected, message: edit?.message ?? "", dirty: edit?.saved !== placements, active,
-    availableFurniture, snap, setSnap, showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
+  return { room, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, message: edit?.message ?? "", dirty: edit?.saved !== placements, active,
+    availableFurniture, showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, place, rotate, duplicate, addFurniture, removeFurniture, save, reset,
     undo, redo, canUndo: !!edit?.past.length, canRedo: !!edit?.future.length };
 }

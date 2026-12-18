@@ -14,11 +14,10 @@ export function usePreview(id?: string) {
   return room;
 }
 
-export function RoomPreview({ room, label }: { room?: Room; label: string }) {
+export function RoomPreview({ room }: { room?: Room }) {
   const [reset, setReset] = useState(0);
   return <section className="home-preview" aria-label="3D room preview">
     {room ? <RoomViewer room={room} resetViewKey={reset} /> : <span role="status">Loading room…</span>}
-    <div className="home-preview-badge">{label}</div>
     <button aria-label="Reset preview camera" title="Reset preview camera" onClick={() => setReset(reset + 1)}>↻</button>
   </section>;
 }

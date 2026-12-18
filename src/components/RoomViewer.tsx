@@ -30,7 +30,6 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
   const distance = Math.max(bounds.width, bounds.depth);
   const toolbar = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLOutputElement>(null);
-  const snap = editing?.snap;
   const active = showFurniture && editing?.active;
   const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
   const walking = view === "walk";
@@ -54,7 +53,6 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
       <div className="edit-tools" role="group" aria-label="Editing controls">
         <button title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled={!editing.canUndo} onClick={editing.undo}>↶</button>
         <button title="Redo (Ctrl/⌘ Shift Z)" aria-label="Redo" disabled={!editing.canRedo} onClick={editing.redo}>↷</button>
-        <button title="Toggle snapping (hold Alt to bypass)" aria-pressed={snap} onClick={() => editing.setSnap(!snap)}>Snap {snap ? "on" : "off"}</button>
       </div>
       <output ref={status} className="placement-status" />
       <div ref={toolbar} className="item-tools" hidden={!active} role="group" aria-label="Selected furniture">
@@ -64,7 +62,7 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
         <button data-handle="rotate" title="Drag around the item to rotate or click for 15°" aria-label="Rotate" onClick={e => { if (!e.detail) editing.rotate(-15); }}>
           <svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 1-3-5l3 3m0-6v6h-6"/></svg>
         </button>
-        <button title="Turn clockwise (R) or counterclockwise (Shift R)" onClick={e => editing.rotate(e.shiftKey ? 90 : -90, snap && !e.altKey)}>90°</button>
+        <button title="Turn clockwise (R) or counterclockwise (Shift R)" onClick={e => editing.rotate(e.shiftKey ? 90 : -90, !e.altKey)}>90°</button>
         <button title="Duplicate (Ctrl/⌘ D)" aria-label="Duplicate" onClick={editing.duplicate}>
           <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
         </button>

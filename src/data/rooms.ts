@@ -1,4 +1,5 @@
 import index from "../../public/room-data/index.json";
+import { furniture } from "./furniture";
 import type { Room } from "./room";
 import { createIllustrativeLayouts, type FurnitureLayout } from "./buildings/pyon-chen/layouts";
 import { fromPyonChenCatalog } from "./buildings/pyon-chen/rooms";
@@ -23,6 +24,12 @@ function loadCatalog(buildingId: string) {
     catalogs.set(buildingId, catalog);
   }
   return catalog;
+}
+
+export function roomTypeLabel(room: Room) {
+  const beds = room.defaultLayout.furniture.filter(item => furniture[item.furnitureId].category === "bed").length;
+  const occupancy = room.intendedOccupancy ?? (beds || ((room.reportedArea?.squareFeet ?? 0) >= 190 ? 2 : 1));
+  return occupancy === 2 ? "Double Room" : "Single Room";
 }
 
 export async function representativeRooms(hall: Hall) {

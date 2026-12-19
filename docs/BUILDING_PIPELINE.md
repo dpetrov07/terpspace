@@ -54,4 +54,4 @@ For the standard agent-assisted batch workflow, `scripts/building_pipeline.py CO
 
 Run `npm run generate:rooms` for Pyon-Chen or `npm run generate:johnson` for Johnson-Whittle after changing that hall’s source data. Preserve stable room IDs and back up the shared index with both catalogs. Keep all plans, traces and numbered catalogs outside `public/`.
 
-Use `npm run dev:private` to review the local catalogs. Public examples are configured separately in [public-halls.json](../src/data/public-halls.json). No Next.js command performs extraction.
+Use `npm run dev:private` to review the local catalogs. Public room types are rebuilt from the standalone measurements in [public-halls.json](../src/data/public-halls.json). Publishing them does not run the private generator or expose its inputs. No Next.js command performs extraction.

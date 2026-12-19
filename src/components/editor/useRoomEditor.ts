@@ -9,7 +9,7 @@ import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { rotatePlacement } from "@/lib/furniture-snapping";
 import { roomBounds } from "@/data/room-geometry";
-import { mount, wallFrame } from "@/lib/wall-placement";
+import { mount, mounted, wallFrame } from "@/lib/wall-placement";
 import { clearanceWarning, isWallItem, isBedding, settleBedding, canPlaceFurniture, fitSurface, moveStack, portable, supports, surface } from "@/lib/furniture-placement";
 import type { FurniturePlacement, Room } from "@/data/room";
 
@@ -23,6 +23,8 @@ type Edit = Snapshot & {
   future: Snapshot[];
 };
 
+const retiredBeds = new Set<string>(["pyon-chen-single-bed-diagram", "pyon-chen-bunk-bed"]);
+
 function readSaved(room: Room, key: string) {
   try {
     const raw = localStorage.getItem(key);
@@ -31,7 +33,9 @@ function readSaved(room: Room, key: string) {
     if (!data || typeof data !== "object") return null;
     const saved = data as { version?: unknown; layoutId?: unknown; furniture?: unknown };
     if (saved.version !== 1 || typeof saved.layoutId !== "string" || !Array.isArray(saved.furniture)) return null;
-    const items = saved.furniture as FurniturePlacement[];
+    const items = (saved.furniture as FurniturePlacement[]).map(item =>
+      item && retiredBeds.has(item.furnitureId)
+        ? { ...item, furnitureId: "pyon-chen-adjustable-bed" as const, bedHeight: "low" as const } : item);
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&
       furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || item.furnitureId in accessories || furniture[item.furnitureId].buildingId === room.buildingId) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
@@ -42,8 +46,12 @@ function readSaved(room: Room, key: string) {
       if (parent && furniture[parent.furnitureId].category === "topper") item.supportId = parent.supportId;
       if (!item.supportId) item.supportId = items.find(base => supports(base, item))?.id;
     }
-    if (!items.every(item => canPlaceFurniture(room, items, item))) return null;
-    return { layoutId: saved.layoutId, furniture: items };
+    const furnitureWithMountedArt = items.map(item => {
+      if (!isWallItem(item) || mounted(room, item)) return item;
+      const wall = [...room.walls, ...room.interiorWalls ?? []].find(wall => wall.id === item.wallId);
+      return (wall && mount(room, wall, item, item, item.elevation ?? 0)) ?? item;
+    });
+    return { layoutId: saved.layoutId, furniture: settleBedding(furnitureWithMountedArt) };
   } catch { return null; }
 }
 
@@ -63,8 +71,9 @@ export function useRoomEditor(roomId: string, example: boolean) {
       const saved = readSaved(result.room, key);
       const layout = result.layouts.find(l => l.id === saved?.layoutId) ?? result.layouts[0];
       const items = saved?.furniture ?? layout.furniture;
+      const invalidId = saved ? items.find(item => !canPlaceFurniture(result.room, items, item))?.id : undefined;
       setLoaded(result);
-      setEdit({ roomId, layoutId: layout.id, furniture: items, selected: null, message: saved ? "Saved layout loaded." : "",
+      setEdit({ roomId, layoutId: layout.id, furniture: items, selected: invalidId ?? null, invalidId, message: saved ? "Saved layout loaded." : "",
         saved: items, past: [], future: [] });
     });
     return () => { active = false; };

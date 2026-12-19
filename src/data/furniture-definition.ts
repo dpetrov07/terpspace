@@ -13,7 +13,7 @@ export type FurnitureDefinition = {
   id: string;
   buildingId: string;
   name: string;
-  category: "bed" | "bunk-bed" | "mattress" | "desk" | "dresser" | "chair" | "bedding" | "wall-art" | "rug";
+  category: "bed" | "mattress" | "desk" | "dresser" | "chair" | "bedding" | "wall-art" | "rug";
   model?: "bed" | "chair" | "desk" | "dresser";
   dimensions: Dimensions;
   confidence: { length: Confidence; depth: Confidence; height: Confidence };
@@ -21,7 +21,6 @@ export type FurnitureDefinition = {
   measurements: Record<string, number>;
   specifications: Specification[];
   mattressId?: string;
-  mattressCount?: number;
   notes: string[];
 };
 

@@ -147,7 +147,6 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
         </details>}
         {matches.length > 0 && <details key="products" open>
           <summary><Icon name="shop" />Products</summary>
-          <p>Approximate models and estimated prices. Check the retailer before buying.</p>
           <div className="product-list">
             {matches.map(id => {
               const product = products[id];

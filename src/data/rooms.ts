@@ -1,4 +1,4 @@
-import { readRoom, residenceHalls } from "@catalog";
+import { exactRooms, readRoom, residenceHalls } from "@catalog";
 export { residenceHalls, exactRooms, representativeRooms } from "@catalog";
 import { furniture } from "./furniture";
 import type { Room } from "./room";
@@ -25,9 +25,10 @@ export async function loadRoom(roomId: string) {
   const fitted = buildingId === "pyon-chen" ? createIllustrativeLayouts(room)
     : buildingId === "johnson-whittle" ? createIllustrativeLayouts(illustrative, requestedSets) : [];
   const options = fitted.length || buildingId !== "johnson-whittle" ? fitted : createIllustrativeLayouts(illustrative, 1);
-  const layouts = buildingId === "johnson-whittle" ? options.map((layout) => ({ ...layout,
+  const arrangements = buildingId === "johnson-whittle" ? options.map((layout) => ({ ...layout,
     furniture: layout.furniture.map((item) => ({ ...item, furnitureId: item.furnitureId.replace("pyon-chen-", "johnson-whittle-") as typeof item.furnitureId })) }))
     : buildingId === "pyon-chen" ? options : [{ id: "empty", name: "Unfurnished", source: room.defaultLayout.source, furniture: [], notes: [] }];
+  const layouts = exactRooms ? arrangements : arrangements.slice(0, 1);
   const result = { room: { ...room, defaultLayout: layouts[0] ? { source: layouts[0].source, furniture: layouts[0].furniture } : room.defaultLayout }, layouts };
   resolved.set(roomId, result);
   return result;

@@ -5,10 +5,7 @@ The [Pyon-Chen Facilities page](https://drf.umd.edu/facilities/residence-halls-c
 | Item | Published overall dimensions | Open issue |
 | --- | --- | --- |
 | Adjustable lifted bed | 85 × 39 × 36 | Actual height setting unknown. |
-| PDF single bed | 81 × 40 × 38 | Distinct from the webpage's single/lifted bed. |
-| Adjustable bunk bed | 81 × 40 × 61 | Assigned only to identified bunked rooms; none identified here. |
 | XL twin mattress | 80 × 36; thickness unknown | The PDF's 6-inch callout belongs to the lifted-bed illustration. |
-| Twin bunk mattress | 75 × 36; thickness unknown | Two per bunk assembly. |
 | Desk with hutch | Web: 42 × 24 × 53; PDF: 42 × 26 × 56 | Source conflict. The example uses the PDF dimensions. |
 | Desk chair | Estimated 19 × 21 × 32, with an 18-inch seat | Both halls list a chair without dimensions. The estimate uses the supplied room photos and worktop height. |
 | Four-drawer dresser | 30 × 24 × 39 | Sources agree. |

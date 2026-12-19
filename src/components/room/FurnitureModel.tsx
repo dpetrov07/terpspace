@@ -2,7 +2,7 @@ import { RoundedBox, useTexture } from "@react-three/drei";
 import { MeshStandardMaterial } from "three";
 import { furniture, type FurnitureId, type FurnitureDefinition } from "@/data/furniture";
 import { isProductId, products } from "@/data/products";
-import { BedModel, BunkBedModel } from "./BedModels";
+import { BedModel } from "./BedModel";
 import { DeskModel } from "./DeskModel";
 import { DresserModel } from "./DresserModel";
 import { inches } from "@/data/units";
@@ -21,7 +21,6 @@ export function FurnitureModel({ furnitureId, wood, lift = 0, color }: { furnitu
 }
 
 function ProceduralFurniture({ item, wood }: { item: FurnitureDefinition; wood: WoodMaterials }) {
-  if (item.category === "bunk-bed") return <BunkBedModel item={item} wood={wood} />;
   if (item.category === "bed" && item.measurements.supportHeight !== undefined) return <BedModel item={item} wood={wood} />;
   if (item.category === "desk" && item.measurements.worktopHeight !== undefined && item.measurements.hutchHeight !== undefined && item.measurements.hutchDepth !== undefined) return <DeskModel item={item} wood={wood} />;
   if (item.category === "dresser") return <DresserModel item={item} wood={wood} />;

@@ -218,7 +218,7 @@ function solids(item: FurniturePlacement) {
       ...[-1, 1].map(side => part(0, top, inches(1.6), box.depth, side * (box.width / 2 - inches(.8)))),
     ];
   }
-  if ("measurements" in def && (def.category === "bed" || def.category === "bunk-bed")) {
+  if ("measurements" in def && def.category === "bed") {
     const support = def.measurements.supportHeight + bedLift(item);
     const clearance = def.category === "bed" ? support - inches(2.75) : def.measurements.underBedClearance;
     const deck = def.model === "bed" ? support - inches(.9) : clearance;
@@ -270,7 +270,7 @@ export function clearanceWarning(room: Room, items: FurniturePlacement[], item: 
   if ((item.elevation ?? 0) + itemHeight(item) > room.height + eps) return "Not enough ceiling clearance";
   for (const other of items) {
     if (other.id === item.id || !collide(item, other)) continue;
-    if ([item, other].some(p => ["bed", "bunk-bed", "desk", "shelving"].includes(furniture[p.furnitureId].category))) return "Insufficient clearance for the frame or shelf";
+    if ([item, other].some(p => ["bed", "desk", "shelving"].includes(furniture[p.furnitureId].category))) return "Insufficient clearance for the frame or shelf";
   }
   if (furniture[item.furnitureId].category === "rug") return;
   for (const fixture of room.fixtures) {

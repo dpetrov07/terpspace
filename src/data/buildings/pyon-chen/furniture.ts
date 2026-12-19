@@ -18,7 +18,7 @@ const unknownHeight = { ...verified, height: "unknown" } as const;
 
 export const furniture = {
   "pyon-chen-adjustable-bed": defineFurniture({
-    id: "pyon-chen-adjustable-bed", buildingId: "pyon-chen", name: "Adjustable lifted bed", category: "bed", model: "bed",
+    id: "pyon-chen-adjustable-bed", buildingId: "pyon-chen", name: "Adjustable bed", category: "bed", model: "bed",
     dimensionsInches: { length: 85, depth: 39, height: 36 }, confidence: verified,
     measurementsInches: { maxUnderBedClearance: 30, supportHeight: 30, illustratedMattressThickness: 6 },
     mattressId: "pyon-chen-xl-mattress",
@@ -27,32 +27,9 @@ export const furniture = {
       { sourceId: "diagram", section: "Adjustable Lifted Bed", dimensionsInches: { length: 85, depth: 39, height: 36 }, measurementsInches: { depictedMattressBase: 30, depictedMattressThickness: 6 } },
     ],
     notes: [
-      "The webpage calls this a Single Bed; its dimensions match the PDF's Adjustable Lifted Bed, not the PDF's smaller Single Bed.",
+      "The webpage and lifted-bed diagram list the same frame dimensions.",
       "The model illustrates the raised 30-inch setting. Actual bed setting and room assignment are unknown.",
       "The 6-inch mattress thickness is specific to the lifted-bed illustration; it does not verify the thickness of every supplied XL mattress.",
-    ],
-  }),
-  "pyon-chen-single-bed-diagram": defineFurniture({
-    id: "pyon-chen-single-bed-diagram", buildingId: "pyon-chen", name: "Single bed", category: "bed",
-    dimensionsInches: { length: 81, depth: 40, height: 38 }, confidence: verified,
-    measurementsInches: { footboardHeight: 23, supportHeight: 12, headboardAboveSupport: 26 },
-    specifications: [{ sourceId: "diagram", section: "Single Bed", dimensionsInches: { length: 81, depth: 40, height: 38 }, measurementsInches: { footboardHeight: 23, lowerDatum: 12, headboardAboveDatum: 26 } }],
-    notes: [
-      "38 inches is the tallest headboard dimension (12 + 26); the footboard is 23 inches. Mattress thickness and mattress identity are not specified here.",
-      "Do not equate this diagram with the webpage's 85 × 39 single bed or its 61-inch bunk assembly. Room applicability is unresolved.",
-    ],
-  }),
-  "pyon-chen-bunk-bed": defineFurniture({
-    id: "pyon-chen-bunk-bed", buildingId: "pyon-chen", name: "Adjustable bunk bed", category: "bunk-bed",
-    dimensionsInches: { length: 81, depth: 40, height: 61 }, confidence: verified,
-    measurementsInches: { bottomFrameHeight: 49, topFrameHeight: 12, underBedClearance: 11 },
-    mattressId: "pyon-chen-twin-mattress",
-    mattressCount: 2,
-    specifications: [{ sourceId: "hall", section: "Adjustable Bunk Bed (in Double Bunked rooms)", dimensionsInches: { length: 81, depth: 40, height: 61 }, measurementsInches: { bottomFrameHeight: 49, topFrameHeight: 12, underBedClearance: 11 } }],
-    notes: [
-      "Webpage specifies two 36 × 75 mattresses and limits this variant to Double Bunked rooms; the actual configuration is unknown.",
-      "49-inch bottom and 12-inch top frame heights are retained as stated, not interpreted as mattress elevations. Detailed bunk geometry is unknown; only an envelope is supported.",
-      "The webpage says Bedloft is only compatible in a Double Bunked room; no loft kit dimensions are supplied.",
     ],
   }),
   "pyon-chen-xl-mattress": defineFurniture({
@@ -60,12 +37,6 @@ export const furniture = {
     dimensionsInches: { length: 80, depth: 36, height: null }, confidence: unknownHeight,
     specifications: [{ sourceId: "hall", section: "Single Bed / XL Twin mattress", dimensionsInches: { length: 80, depth: 36, height: null } }],
     notes: ["General mattress thickness is not published on the webpage; the lifted-bed diagram's 6-inch callout is stored with that bed illustration only."],
-  }),
-  "pyon-chen-twin-mattress": defineFurniture({
-    id: "pyon-chen-twin-mattress", buildingId: "pyon-chen", name: "Twin mattress · bunk variant", category: "mattress",
-    dimensionsInches: { length: 75, depth: 36, height: null }, confidence: unknownHeight,
-    specifications: [{ sourceId: "hall", section: "Adjustable Bunk Bed / Twin mattresses (2)", dimensionsInches: { length: 75, depth: 36, height: null } }],
-    notes: ["Two mattresses are listed per bunk assembly. Thickness is unknown; do not reuse the lifted-bed illustration's thickness."],
   }),
   "pyon-chen-desk": defineFurniture({
     id: "pyon-chen-desk", buildingId: "pyon-chen", name: "Desk with hutch", category: "desk", model: "desk",

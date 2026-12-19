@@ -1,4 +1,48 @@
 [
-  { "id": "pyon-chen", "name": "Pyon-Chen Hall", "double": [13, 17], "single": [10, 15] },
-  { "id": "johnson-whittle", "name": "Johnson-Whittle Hall", "double": [14, 16], "single": [10, 16] }
+  {
+    "id": "pyon-chen",
+    "name": "Pyon-Chen Hall",
+    "double": {
+      "halfWidth": 1.721249, "halfDepth": 3.017045,
+      "wallThickness": 0.215966, "exteriorThickness": 0.263479,
+      "door": { "x": 0, "width": 1.01504, "leafWidth": 0.915696, "hingeX": -0.434092 },
+      "window": { "x": 0, "width": 0.911376, "innerWidth": 0.812032 },
+      "closets": [
+        { "side": -1, "innerX": 1.060393, "frontZ": 2.101349, "partition": 0.12526 },
+        { "side": 1, "innerX": 1.060393, "frontZ": 2.101349, "partition": 0.12526 }
+      ]
+    },
+    "single": {
+      "halfWidth": 1.567913, "halfDepth": 2.205013,
+      "wallThickness": 0.0762,
+      "door": { "x": 0.00216, "width": 1.01504, "leafWidth": 0.915696, "hingeX": 0.436251 },
+      "window": { "x": 0.002159, "width": 0.911377, "innerWidth": 0.812032 },
+      "closets": [
+        { "side": 1, "innerX": 0.911376, "frontZ": 1.289317, "partition": 0.120941, "depth": 1.036637 }
+      ]
+    }
+  },
+  {
+    "id": "johnson-whittle",
+    "name": "Johnson-Whittle Hall",
+    "double": {
+      "halfWidth": 1.721104, "halfDepth": 3.014726,
+      "wallThickness": 0.0762,
+      "door": { "x": 0, "width": 1.017016, "leafWidth": 0.916435, "hingeX": 0.458217 },
+      "window": { "x": 0, "width": 0.916432 },
+      "closets": [
+        { "side": -1, "innerX": 1.06172, "frontZ": 2.103882 },
+        { "side": 1, "innerX": 1.06172, "frontZ": 2.103882 }
+      ]
+    },
+    "single": {
+      "halfWidth": 1.567434, "halfDepth": 2.204466,
+      "wallThickness": 0.0762,
+      "door": { "x": 0, "width": 1.011428, "leafWidth": 0.916432, "hingeX": 0.413511 },
+      "window": { "x": 0, "width": 0.910844 },
+      "closets": [
+        { "side": 1, "innerX": 0.90805, "frontZ": 1.293622 }
+      ]
+    }
+  }
 ]

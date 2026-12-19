@@ -19,8 +19,6 @@ export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
     </svg>;
   }
   if (model === "chair") return <img onError={missingImage} src={`/university-models/${model}.png`} alt="" />;
-  const bunk = category === "bunk-bed";
-  const lifted = id.endsWith("adjustable-bed");
   return (
     <svg viewBox="0 0 96 76" aria-hidden="true" fill="#dca766" stroke="#91613d" strokeLinejoin="round">
       {category === "dresser" ? <>
@@ -35,13 +33,13 @@ export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
         <path d="M12 29 33 17l51 8-20 12Z" fill="#f3cf96" />
         <path d="M64 37v34l20-12V25Z" /><path d="M31 18V5l53 8v12Z" />
       </> : <>
-        <path d={bunk ? "M54 38V4l34 6v38" : "M54 38V16l34 6v26"} fill="none" strokeWidth="4" />
-        {(bunk ? [0, 24] : [lifted ? 10 : 22]).map(y => <g key={y} transform={`translate(0 ${y})`}>
+        <path d="M54 38V16l34 6v26" fill="none" strokeWidth="4" />
+        <g transform="translate(0 10)">
           <path d="M9 30 54 7l34 6v10L43 47 9 40Z" />
           <path d="M9 30 54 7l34 6v6L43 43 9 36Z" fill="#fff9ef" stroke="#c9bdad" />
           <path d="m9 30 34 7 45-24" fill="none" stroke="#c9bdad" />
-        </g>)}
-        <path d={bunk ? "M9 66V25m34 48V32M9 46l34 7" : "M9 66V36m34 37V43M9 51l34 7"} fill="none" strokeWidth="4" />
+        </g>
+        <path d="M9 66V36m34 37V43M9 51l34 7" fill="none" strokeWidth="4" />
       </>}
     </svg>
   );

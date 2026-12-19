@@ -44,7 +44,7 @@ function ProceduralFurniture({ item, wood }: { item: FurnitureDefinition; wood: 
 
 function Accessory({ item, color }: { item: FurnitureDefinition; color?: string }) {
   const { length, depth, height } = item.dimensions;
-  const [knit, poster, print] = useTexture(["/textures/knit.webp", "/halls/pyon-chen.jpg", "/textures/quad.webp"]);
+  const [knit, poster, print] = useTexture(["/textures/weave.svg", "/textures/sunset.svg", "/textures/hills.svg"]);
   const h = height!;
   if (item.category === "wall-art") {
     const border = item.id === "poster" ? .003 : inches(.65);

@@ -38,6 +38,7 @@ function Plant({ at, scale = 1 }: { at: XYZ; scale?: number }) {
     blade.computeVertexNormals();
     return blade;
   }, []);
+  useEffect(() => () => leaf.dispose(), [leaf]);
   const leaves = useRef<InstancedMesh>(null);
   useLayoutEffect(() => {
     const mesh = leaves.current!;
@@ -109,7 +110,7 @@ function Print({ picture, at, width, height, tilt = 0 }: { picture: Texture; at:
 export type Decor = { home: boolean; evening: boolean };
 
 export function DormDecor({ room, items, evening, home, inside }: Decor & { room: Room; items: FurniturePlacement[]; inside: boolean }) {
-  const [fabric, art, quad, photo, library] = useTexture(["/textures/knit.webp", "/textures/prints.webp", "/textures/quad.webp", "/halls/pyon-chen.jpg", ...(home ? ["/textures/mckeldin.jpg"] : [])]);
+  const [fabric, art, quad, photo, library] = useTexture(["/textures/weave.svg", "/textures/prints.svg", "/textures/hills.svg", "/textures/sunset.svg", ...(home ? ["/textures/mckeldin.jpg"] : [])]);
   const textures = useMemo(() => {
     const knit = fabric.clone();
     knit.wrapS = knit.wrapT = RepeatWrapping;

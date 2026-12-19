@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useRef } from "react";
+import { Component, Suspense, useRef, type Ref } from "react";
 import { Canvas } from "@react-three/fiber";
-import { AdaptiveDpr, OrbitControls } from "@react-three/drei";
+import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { beddingColors, bedLevels, furniture, type FurnitureId } from "@/data/furniture";
 import { cubbies, fitSurface, isBedding, isWallItem, surface } from "@/lib/furniture-placement";
@@ -11,7 +11,7 @@ import { roomBounds } from "@/data/room-geometry";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
 import { Interior } from "./room/Interior";
 import { FurnitureThumbnail } from "./FurnitureThumbnail";
-import { RoomModel } from "./RoomModel";
+import { RoomModel, roomTextures } from "./RoomModel";
 import { FitCamera } from "./room/RoomCamera";
 import { FurnitureInteraction, type Editing } from "./room/FurnitureInteraction";
 
@@ -29,7 +29,33 @@ type Props = {
   resetViewKey?: number;
 };
 
-export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props) {
+export class RoomViewer extends Component<Props> {
+  state = { failed: false };
+  static getDerivedStateFromError() { return { failed: true }; }
+
+  watchCanvas = (canvas: HTMLCanvasElement | null) => {
+    if (!canvas) return;
+    const fail = () => this.setState({ failed: true });
+    canvas.addEventListener("webglcontextcreationerror", fail);
+    canvas.addEventListener("webglcontextlost", fail);
+    return () => {
+      canvas.removeEventListener("webglcontextcreationerror", fail);
+      canvas.removeEventListener("webglcontextlost", fail);
+    };
+  };
+
+  render() {
+    if (!this.state.failed) return <Viewer {...this.props} canvasRef={this.watchCanvas} />;
+    if (this.props.tour) throw new Error("3D tour unavailable");
+    return <div className="viewer-error" role="alert">
+      <strong>3D view unavailable</strong>
+      <span>Check your connection and try again. Use a browser with WebGL 2 and hardware acceleration enabled.</span>
+      <button onClick={() => { useTexture.clear(roomTextures); this.setState({ failed: false }); }}>Retry 3D view</button>
+    </div>;
+  }
+}
+
+function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props & { canvasRef: Ref<HTMLCanvasElement> }) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
   const toolbar = useRef<HTMLDivElement>(null);
@@ -41,9 +67,9 @@ export function RoomViewer({ room, showFurniture = true, wallMode = "adaptive", 
   const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
   const walking = view === "walk";
   return <>
-    <Canvas shadows="percentage" performance={{ min: .75, debounce: 500 }} frameloop="demand" dpr={[1, 1.5]}
+    <Canvas ref={canvasRef} shadows="percentage" performance={{ min: .75, debounce: 500 }} frameloop="demand" dpr={[1, 1.5]}
       style={{ touchAction: "none", cursor: "grab" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
-      <Suspense fallback={null}>
+      <Suspense fallback={<Html center><span role="status" className="scene-loading">Loading 3D room…</span></Html>}>
         {walking ? <>
           <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} />
           <RoomModel {...scene} wallMode={tour?.intro ? "intro" : "inside"} selectedId={editing?.invalidId} invalid={!!editing?.invalidId} />

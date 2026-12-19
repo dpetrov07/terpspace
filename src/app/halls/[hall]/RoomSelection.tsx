@@ -1,5 +1,6 @@
 "use client";
 
+import { BetaLinks, Disclaimer } from "@/components/BetaLinks";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HallPhoto, Icon, PlanHeader } from "@/components/PlanHeader";
@@ -7,7 +8,7 @@ import { RoomPreview, usePreview } from "@/components/RoomPreview";
 import { furniture } from "@/data/furniture";
 import type { Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
-import { loadRoom, representativeRooms, residenceHalls, roomTypeLabel } from "@/data/rooms";
+import { exactRooms, loadRoom, representativeRooms, residenceHalls, roomTypeLabel } from "@/data/rooms";
 import { furnitureFootprint } from "@/lib/furniture-placement";
 import { SearchMenu } from "./SearchMenu";
 
@@ -41,7 +42,7 @@ function RoomType({ room }: { room: Room }) {
 
 export function RoomSelection({ hallId, room, example }: { hallId: string; room?: string; example?: string }) {
   const hall = residenceHalls.find(item => item.id === hallId)!;
-  const [exact, setExact] = useState(hall.rooms.some(item => item.id === room));
+  const [exact, setExact] = useState(exactRooms && hall.rooms.some(item => item.id === room));
   const [roomId, setRoomId] = useState(room ?? hall.featuredRoomId);
   const [exampleId, setExampleId] = useState(example);
   const [types, setTypes] = useState<Room[]>();
@@ -49,7 +50,7 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
     if (exact || types) return;
     representativeRooms(hall).then(ids => Promise.all(ids.map(loadRoom))).then(results => {
       setTypes(results.map(result => result.room));
-      if (!results.length) setExact(true);
+      if (exactRooms && !results.length) setExact(true);
     });
   }, [hall, exact, types]);
 
@@ -72,13 +73,13 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
       <section className="choices">
         <Link className="change-hall" href="/halls">← Change Building</Link>
         <div className="hall-heading">
-          <HallPhoto id={hall.id} />
-          <div><h1>{hall.name}</h1><p>{floors.length} floors · {hall.rooms.length} rooms</p></div>
+          <HallPhoto />
+          <div><h1>{hall.name}</h1><p>Illustrative layouts · Actual rooms vary</p></div>
         </div>
-        <div className="choice-pair">
+        {exactRooms && <div className="choice-pair">
           <button disabled={types?.length === 0} aria-pressed={!exact} onClick={() => setExact(false)}><Icon name="design" /><strong>Explore Room Types</strong></button>
           <button aria-pressed={exact} onClick={() => setExact(true)}><Icon name="search" /><strong>Find My Room</strong></button>
-        </div>
+        </div>}
         {exact ? <section>
           <div className="choice-pair">
             <SearchMenu label="Floor" value={selected.floor} options={floors} select={floor => setRoomId(onFloor(floor)[0].id)} />
@@ -92,6 +93,7 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
           </div>
         </section>}
         {preview && <Link className="home-start" href={planner}>Start Planning <span aria-hidden="true">→</span></Link>}
+        <footer><Disclaimer /><BetaLinks context={sample && !exact ? `${hall.name} · ${roomTypeLabel(sample)}` : hall.name} /></footer>
       </section>
       <RoomPreview room={preview ?? actual} />
     </div>

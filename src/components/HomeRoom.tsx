@@ -8,7 +8,7 @@ import type { WalkOptions } from "./room/FirstPerson";
 
 const assets = ["bed", "chair", "desk", "dresser"].map(name => `/university-models/${name}.glb`);
 assets.forEach(src => useGLTF.preload(src, false));
-useTexture.preload("/textures/quad.webp");
+useTexture.preload("/textures/hills.svg");
 useTexture.preload(roomTextures);
 
 export default function HomeRoom({ id, reset, ...tour }: WalkOptions & {

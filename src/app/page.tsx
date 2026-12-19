@@ -1,5 +1,6 @@
 "use client";
 
+import { BetaLinks } from "@/components/BetaLinks";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
@@ -8,8 +9,8 @@ import { Icon } from "@/components/PlanHeader";
 import { residenceHalls } from "@/data/rooms";
 import "./home.css";
 
-const HomeRoom = dynamic(() => import("@/components/HomeRoom"), { ssr: false });
-const example = "pyon-chen-4136-outline";
+const HomeRoom = dynamic(() => import("@/components/HomeRoom"), { ssr: false, loading: () => <span className="tour-loading" role="status">Loading the 3D tour…</span> });
+const example = residenceHalls[0].featuredRoomId;
 const planner = `/rooms?example=${example}`;
 const introKey = "dormplanner:entered";
 type Panel = "How It Works" | "My Rooms";
@@ -37,8 +38,8 @@ function HomePanel({ title, close }: { title: Panel; close: () => void }) {
     <button className="tour-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
     <h2 id="panel-title">{title}</h2>
     {title === "How It Works" ? <ol>
-      <li>Choose your residence hall and room number, or try a sample room.</li>
-      <li>Drag furniture to arrange it. Switch to first-person to walk through your layout with WASD.</li>
+      <li>Choose a residence hall and a sample room type.</li>
+      <li>Drag furniture to arrange it. In first-person view, drag to look around and use WASD on a keyboard to walk.</li>
       <li>Save your layout on this device and reopen it from My Rooms.</li>
     </ol> : saved.length ? saved.map(item => <Link key={item.href} className="tour-saved" href={item.href}>{item.label} <Icon name="arrow" /></Link>) : <p>No layouts saved on this device yet.</p>}
     <Link className="tour-action" href={planner} prefetch={false}>Open Sample Planner <Icon name="arrow" /></Link>
@@ -80,12 +81,13 @@ export default function Home() {
     </header>
     {intro !== false && <button className="tour-skip" onClick={enter}>Skip intro <Icon name="arrow" /></button>}
     <section className="tour-copy" inert={intro !== false}>
-      <div><img src="/maryland.png" width="30" height="20" alt="" /> University of Maryland</div>
+      <div>University of Maryland · Unofficial</div>
       <h1>Your dorm.<br />Your space.<br /><span>Your way.</span></h1>
-      <p>Explore your exact UMD dorm room, arrange furniture, and plan your space before move-in.</p>
+      <p>Try a sample dorm room, arrange furniture, and plan your space before move-in.</p>
       <Link className="tour-action" href="/halls">Explore Residence Halls <Icon name="arrow" /></Link>
     </section>
     <footer inert={intro !== false}>
+      <BetaLinks context={residenceHalls[0].name + " · Home tour"} />
       {failed ? <span>3D preview unavailable</span> : <span className="tour-hint"><Icon name="mouse" />Drag to look around</span>}
     </footer>
     {panel && <HomePanel title={panel} close={() => setPanel(undefined)} />}

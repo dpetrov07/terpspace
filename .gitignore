@@ -1,10 +1,26 @@
 node_modules/
 .next/
+.next-private/
+.vercel/
 *.tsbuildinfo
 __pycache__/
+.venv/
+.env*
+*.pem
+*.key
+*.p12
+*.pfx
+.npmrc
+credentials.json
+*.log
+*.pyc
+*.tmp
+/out/
+.DS_Store
 
-# Disposable plan extraction and catalog intermediates.
-/floor_plans/*/generated/
+# Keep the private loader, never its local inputs or archived assets.
+/private/*
+!/private/catalog.ts
+/floor_plans/
 /src/data/generated/
-
 /furniture/generated/

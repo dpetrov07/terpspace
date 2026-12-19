@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256">
+  <defs><pattern id="w" width="8" height="8" patternUnits="userSpaceOnUse">
+    <rect width="8" height="8" fill="#ccc"/>
+    <path d="M0 2h4m2 2v4" stroke="#fff" stroke-width="3"/>
+  </pattern></defs>
+  <rect width="256" height="256" fill="url(#w)"/>
+</svg>

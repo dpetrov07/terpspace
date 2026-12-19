@@ -1,29 +1,50 @@
 # DormPlanner
 
-A Next.js room planner with 271 plan-screened Pyon-Chen bedrooms and 240 provisionally screened Johnson-Whittle bedrooms. Students can select a modeled room, inspect its 3D layout, move and rotate furniture, add or remove pieces, and save a layout in localStorage. Johnson-Whittle room use, closets, occupancy, vertical measurements, and furniture assignments still need source review; the model is for planning, not a survey.
+DormPlanner is a 3D dorm room planner for University of Maryland students. It’s an independent student project with no official affiliation with UMD. Room dimensions, furniture models, layouts and prices are approximate.
 
-```bash
-npm install
+## Public beta
+
+- Preview a representative single or double in **Pyon-Chen Hall** or **Johnson-Whittle Hall**.
+- Arrange beds, desks, chairs and dressers. Rotate furniture, adjust bed height, stack compatible items, customize colors and undo or redo edits.
+- Browse [78 products across 22 categories](src/data/product-catalog.json), including shelving, lighting, bedding and appliances. Retailer links are direct and prices may change.
+- Use **Save Layout** to keep a layout in this browser’s localStorage. **Reset Layout** removes the current save. No account is required.
+
+A desktop browser with WebGL works best for editing. **Report an Issue** opens the feedback form. FormSubmit forwards the displayed fields to [Daniel Petrov](mailto:danielpetrovmd@gmail.com). Saved layouts stay on the device. See **Privacy** and **Credits** in the app.
+
+## Development
+
+The app uses Next.js App Router, React, TypeScript and Three.js with React Three Fiber and Drei. Use Node.js 22 and npm.
+
+```sh
+npm ci
 npm run dev
 ```
 
-## Code map
+Open [localhost:3000](http://localhost:3000). Run `npm run typecheck` for a quick check or `npm run build` followed by `npm start` to preview production. No environment file, API keys, Python or generation services are required.
 
-- `src/app/page.tsx` selects a residence hall, floor, and room. `src/app/rooms/page.tsx` mounts the editor.
-- `src/components/editor/` contains the editor controls and state, including version 1 localStorage loading and saving. Saved keys remain `umd-room-layout:v1:<roomId>`.
-- `src/components/RoomViewer.tsx` handles the canvas and drag interaction. `src/components/room/` contains camera framing, walls, floors, openings, closets, bathroom fixtures, and individual furniture meshes.
-- `src/data/room.ts` and `src/lib/furniture-placement.ts` define shared room data and placement checks. `src/data/rooms.ts` and `src/data/furniture.ts` register building catalogs. Pyon-Chen's room assembly, furniture sources, and illustrative layout templates live in `src/data/buildings/pyon-chen/`.
-- `src/data/products.ts` loads the static shopping catalog. The [offline furniture pipeline](docs/FURNITURE_GENERATION.md) publishes GLBs, thumbnails and metadata from licensed cutouts. `ProductModel.tsx` loads a cached model when placed and provides a procedural fallback. Keep product IDs stable for saved layouts.
-- `floor_plans/pyon-chen/inventory.json`, the original PDFs, Facilities areas, and reviewed traces are the source evidence. The pipeline publishes normalized, tracked catalogs under `public/room-data/`; temporary geometry under `src/data/generated/` is ignored and removed after publication.
+### Room modes
 
-Scene distances are meters. Walls form an ordered polygon; openings refer to wall IDs and offsets. Furniture placements use stable room and furniture IDs. Raw PDF-derived traces remain separate from generated data. See [Pyon-Chen coverage](docs/PYON_CHEN_COVERAGE.md).
+**Public** is the default for development and the only production mode. [public-halls.json](src/data/public-halls.json) lists the published halls and each example’s width and depth in feet. [examples.ts](src/data/examples.ts) constructs the rooms independently of architectural plans.
 
-Architectural and furniture decisions are summarized in [room conventions](docs/ROOM_MODEL_CONVENTIONS.md); [Pyon-Chen lessons](docs/PYON_CHEN_LESSONS.md) explain the discovery and classification mistakes to avoid.
+**Private** is for authorized local development. Restore these Git-ignored files from a private backup, then run `npm run dev:private` and open [127.0.0.1:3000](http://127.0.0.1:3000).
 
-## Room generation
+```text
+private/room-data/
+  index.json
+  pyon-chen.json
+  johnson-whittle.json
+```
 
-`space_discovery.py` proposes plan spaces and reconciles vector-drawn room labels with Facilities records. `draft_trace.py` creates source-backed trace drafts for closed enclosures. `plan_geometry.py` converts reviewed PDF traces, and `room_template.py` checks translated traces against target vectors. `room_pipeline.py` builds the catalog with building configuration; `building_pipeline.py` runs discovery and any reviewed catalog generation together. `coverage_report.py` retains the Pyon-Chen coverage ledger. The app requires no Python at runtime.
+The command sets `PRIVATE_ROOMS=1`, binds to loopback and uses a separate `.next-private/` cache. It loads 271 Pyon-Chen and 273 Johnson-Whittle rooms without regeneration. Keep this server local. Back up ignored catalogs and source files separately before cleaning a checkout.
 
-Run `npm run generate:rooms` when Pyon-Chen source data changes; run `npm run generate:johnson` when Johnson-Whittle source data or screening changes. The committed production catalogs are required on a clean checkout; deployment builds do not run Python or PyMuPDF. Use `npm run typecheck` for relevant code changes. Reserve `npm run build` for major milestones or a specific build risk.
+### Optional generation
 
-For a new hall, start with its PDF/Facilities config and the [building pipeline](docs/BUILDING_PIPELINE.md). Review a representative room family, keep durable corrections in overrides or reviewed traces, and add a building data module and furniture definitions when needed. The renderer, camera, editor, and placement checks consume the shared `Room` shape. See the [current roadmap](PROJECT_ROADMAP.md).
+- **Rooms** — Restore the complete private `floor_plans/` tree, including vector samples, hall configurations, PDFs, Facilities records and reviewed traces. With Python 3 available, run `npm run generate:rooms` for Pyon-Chen or `npm run generate:johnson` for Johnson-Whittle. Each updates the private hall catalog and shared index. See the [building pipeline](docs/BUILDING_PIPELINE.md) and [room conventions](docs/ROOM_MODEL_CONVENTIONS.md).
+- **Furniture** — Follow the [offline workflow](docs/FURNITURE_GENERATION.md) to publish approved models, thumbnails and catalog entries. Set `BLENDER_PYTHON` only if Blender uses a separate interpreter. Check the [asset inventory](docs/ASSET_LICENSES.md) and retain the [license notices](public/THIRD-PARTY-NOTICES.txt).
+
+## Vercel deployment
+
+1. Keep the original repository private. Its history contains plans and numbered catalogs. For a public repository, initialize a new Git history from a reviewed source snapshot without the original `.git/` directory.
+2. Import the clean repository into Vercel. Select Next.js, Node.js 22, `npm ci` and `npm run build`. Leave the output directory at its default and `PRIVATE_ROOMS` unset.
+3. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` or, as a fallback, `VERCEL_URL` for social metadata. Local builds fall back to `http://localhost:3000`.
+4. Complete the [beta launch checks](PROJECT_ROADMAP.md) on a preview before promoting to production.

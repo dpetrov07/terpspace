@@ -56,7 +56,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
   function cardDrag(id: FurnitureId) {
     return {
       onPointerDown(e: PointerEvent<HTMLElement>) {
-        if (!e.isPrimary || e.button !== 0 || (e.target as Element).closest(".product-actions")) return;
+        if (e.pointerType === "touch" || !e.isPrimary || e.button !== 0 || (e.target as Element).closest(".product-actions")) return;
         e.currentTarget.setPointerCapture(e.pointerId);
         press.current = e;
       },
@@ -76,6 +76,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
     if (drawer) setOpen(false);
   }
 
+  if (!open) return null;
   const query = search.trim().toLowerCase();
   const supplied = !shop && retailer === "All" && (category === "All" || category === university)
     ? available.filter(id => furniture[id].name.toLowerCase().includes(query)) : [];
@@ -91,7 +92,6 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
       `${product.name} ${product.retailer} ${product.category.replace("-", " ")} ${group} ${product.color}`.toLowerCase().includes(query);
   });
 
-  if (!open) return null;
   const content = (
     <>
       <div className="catalog-heading">
@@ -126,13 +126,13 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
       </div>
       <div className="catalog-results" ref={results}>
         {supplied.length > 0 && <details key="university" open>
-          <summary><Icon name="bed" />University Furniture <small>UMD</small></summary>
-          <p>Click to place or drag into the room.</p>
+          <summary><Icon name="bed" />University Furniture</summary>
+          <p>Choose an item, then tap or click in the room.</p>
           <div className="university-grid">
             {supplied.map(id => (
               <button key={id} {...cardDrag(id)} onClick={() => addItem(id)} aria-label={`Add ${furniture[id].name} to room`}>
                 <FurnitureThumbnail id={id} />
-                {furniture[id].name.replace(" · PDF configuration", "")}
+                {furniture[id].name}
               </button>
             ))}
           </div>
@@ -146,7 +146,7 @@ export function FurnitureCatalog({ open, setOpen, available, add }: Props) {
           </div>
         </details>}
         {matches.length > 0 && <details key="products" open>
-          <summary><Icon name="shop" />Purchasable Products <small>Buy online</small></summary>
+          <summary><Icon name="shop" />Products</summary>
           <p>Approximate models and estimated prices. Check the retailer before buying.</p>
           <div className="product-list">
             {matches.map(id => {

@@ -80,7 +80,7 @@ export function FurnitureInteraction(props: Props) {
     if (pending) {
       canvas.style.cursor = "crosshair";
       label.dataset.invalid = "false";
-      label.textContent = pending.pointer === undefined ? "Click to place · R to turn" : "Drop in the room";
+      label.textContent = pending.pointer === undefined ? "Tap or click to place" : "Drop in the room";
     }
     const ray = new Raycaster();
     const plane = new Plane(new Vector3(0, 1, 0));
@@ -147,7 +147,7 @@ export function FurnitureInteraction(props: Props) {
       label.dataset.invalid = String(!!result && !result.valid);
       label.textContent = (result && feedback(result)) || (result?.item.elevation
         ? `On surface · ${Math.round(result.item.elevation / inches(1))}″ high`
-        : isWallItem(item) ? "Choose a wall" : pending?.pointer === undefined ? "Click to place · R to turn" : "Drop in the room");
+        : isWallItem(item) ? "Choose a wall" : pending?.pointer === undefined ? "Tap or click to place" : "Drop in the room");
       return result;
     }
     function drop(e: PointerEvent) {

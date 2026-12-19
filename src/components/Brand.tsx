@@ -7,7 +7,7 @@ export function Brand({ className, onClick }: { className: string; onClick?: () 
   return (
     <Link className={className} href="/" onClick={onClick} aria-label="DormPlanner home">
       <Image className="brand-logo" src={brandLogo} width={36} height={36} alt="" />
-      DormPlanner
+      DormPlanner <span className="beta-label">Beta</span>
     </Link>
   );
 }

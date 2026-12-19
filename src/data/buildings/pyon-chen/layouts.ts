@@ -52,10 +52,10 @@ function storage(room: Room, f: Frame) {
     }
   }
   // This L-shaped room's wardrobe opens into the side hall, away from the entry wall.
-  const pocket = ["path-9595", "path-9603"].map((id) => room.walls.find((w) => w.id === id));
+  const pocket = room.sidePocketWalls;
   const sideAccess: Rect[] = [], sideBodies: Rect[] = [];
-  if (pocket.every(Boolean)) {
-    const p = pocket.flatMap((w) => [local(f, w!.start), local(f, w!.end)]);
+  if (pocket?.length === 2) {
+    const p = pocket.flatMap((w) => [local(f, w.start), local(f, w.end)]);
     const x0 = Math.min(...p.map((p) => p.x)), x1 = Math.max(...p.map((p) => p.x));
     const z0 = Math.min(...p.map((p) => p.z)), z1 = Math.max(...p.map((p) => p.z));
     sideBodies.push({ x: (x0 + x1) / 2, z: (z0 + z1) / 2, width: x1 - x0, depth: z1 - z0 });
@@ -252,7 +252,7 @@ export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2):
   const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
   const sets = room.intendedOccupancy ?? illustrativeSets ?? (wardrobes >= 2 ? 2 : 1);
   const source: SourceInfo = { status: "placeholder", description: room.intendedOccupancy
-    ? "Illustrative furniture arrangement uses the reviewed room occupancy and published UMD sizes; supplied furniture is unverified."
+    ? "Illustrative furniture arrangement uses the selected room occupancy and published UMD sizes; supplied furniture is unverified."
     : illustrativeSets ? "Illustrative furniture quantities use a building planning assumption and published UMD sizes; occupancy and supplied furniture are unverified."
     : "Illustrative furniture quantities and arrangements use published UMD sizes. Starting set count follows apparent wardrobes where a checked layout fits; occupancy and supplied furniture are unverified." };
   for (const configuration of ["one-set", "one-set-mirrored", "two-sets"] as const) {

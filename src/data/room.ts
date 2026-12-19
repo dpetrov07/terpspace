@@ -84,6 +84,7 @@ export type Room = {
   id: string;
   buildingId: string;
   intendedOccupancy?: 1 | 2;
+  sidePocketWalls?: Wall[];
   floor: string;
   name: string;
   description?: string;

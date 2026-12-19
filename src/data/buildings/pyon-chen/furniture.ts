@@ -28,12 +28,12 @@ export const furniture = {
     ],
     notes: [
       "The webpage calls this a Single Bed; its dimensions match the PDF's Adjustable Lifted Bed, not the PDF's smaller Single Bed.",
-      "The model illustrates the raised 30-inch setting. Actual bed setting and assignment to room 2136 are unknown.",
+      "The model illustrates the raised 30-inch setting. Actual bed setting and room assignment are unknown.",
       "The 6-inch mattress thickness is specific to the lifted-bed illustration; it does not verify the thickness of every supplied XL mattress.",
     ],
   }),
   "pyon-chen-single-bed-diagram": defineFurniture({
-    id: "pyon-chen-single-bed-diagram", buildingId: "pyon-chen", name: "Single bed · PDF configuration", category: "bed",
+    id: "pyon-chen-single-bed-diagram", buildingId: "pyon-chen", name: "Single bed", category: "bed",
     dimensionsInches: { length: 81, depth: 40, height: 38 }, confidence: verified,
     measurementsInches: { footboardHeight: 23, supportHeight: 12, headboardAboveSupport: 26 },
     specifications: [{ sourceId: "diagram", section: "Single Bed", dimensionsInches: { length: 81, depth: 40, height: 38 }, measurementsInches: { footboardHeight: 23, lowerDatum: 12, headboardAboveDatum: 26 } }],
@@ -50,7 +50,7 @@ export const furniture = {
     mattressCount: 2,
     specifications: [{ sourceId: "hall", section: "Adjustable Bunk Bed (in Double Bunked rooms)", dimensionsInches: { length: 81, depth: 40, height: 61 }, measurementsInches: { bottomFrameHeight: 49, topFrameHeight: 12, underBedClearance: 11 } }],
     notes: [
-      "Webpage specifies two 36 × 75 mattresses and limits this variant to Double Bunked rooms; room 2136's configuration is unknown.",
+      "Webpage specifies two 36 × 75 mattresses and limits this variant to Double Bunked rooms; the actual configuration is unknown.",
       "49-inch bottom and 12-inch top frame heights are retained as stated, not interpreted as mattress elevations. Detailed bunk geometry is unknown; only an envelope is supported.",
       "The webpage says Bedloft is only compatible in a Double Bunked room; no loft kit dimensions are supplied.",
     ],

@@ -1,7 +1,11 @@
 import { useEffect, useState } from "react";
 import { loadRoom } from "@/data/rooms";
 import type { Room } from "@/data/room";
-import { RoomViewer } from "./RoomViewer";
+import dynamic from "next/dynamic";
+
+const RoomViewer = dynamic(() => import("./RoomViewer").then(module => module.RoomViewer), {
+  ssr: false, loading: () => <span role="status">Loading 3D preview…</span>,
+});
 
 export function usePreview(id?: string) {
   const [room, setRoom] = useState<Room>();
@@ -18,6 +22,6 @@ export function RoomPreview({ room }: { room?: Room }) {
   const [reset, setReset] = useState(0);
   return <section className="home-preview" aria-label="3D room preview">
     {room ? <RoomViewer room={room} resetViewKey={reset} /> : <span role="status">Loading room…</span>}
-    <button aria-label="Reset preview camera" title="Reset preview camera" onClick={() => setReset(reset + 1)}>↻</button>
+    {room && <button aria-label="Reset preview camera" title="Reset preview camera" onClick={() => setReset(reset + 1)}>↻</button>}
   </section>;
 }

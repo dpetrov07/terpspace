@@ -26,7 +26,7 @@ const rooms = roomCatalog.map(({ geometry, notes }) => {
   return { id: `${building}-${number}-outline`, number, floor: number[0], family: key,
     openings: geometry.openings, reportedArea: geometry.reportedArea, ...(attachedRoomNumbers ? { attachedRoomNumbers } : {}), notes };
 });
-const out = path.resolve('public/room-data');
+const out = path.resolve('private/room-data');
 fs.mkdirSync(out, { recursive: true });
 fs.writeFileSync(path.join(out, `${building}.json`), JSON.stringify({ buildingId: building, families, rooms }) + '\n');
 const indexPath = path.join(out, 'index.json');

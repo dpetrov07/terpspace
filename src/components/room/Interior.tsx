@@ -79,7 +79,7 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
   }, [invalidate, loaded, room.defaultLayout.furniture, showFurniture, decorated, shadowSize, evening, inside]);
   const reach = span * .85;
   return <>
-    <Occlusion inside={inside} />
+    {size.width >= 760 && <Occlusion inside={inside} />}
     <color attach="background" args={[evening ? "#343047" : "#e3e3e7"]} />
     <hemisphereLight args={[evening ? "#aaa4de" : "#fff7ee", "#c2a98e", evening ? .68 : 1.22]} />
     <directionalLight key={shadowSize} ref={sun} position={position} color={evening ? "#b5c5ff" : "#ffe5b8"} intensity={inside ? (evening ? .05 : 8) : (evening ? .65 : 1.32)}
@@ -108,7 +108,7 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
 }
 
 function Backdrop({ evening }: { evening: boolean }) {
-  const quad = useTexture("/textures/quad.webp");
+  const quad = useTexture("/textures/hills.svg");
   const backdrop = useMemo(() => {
     const map = quad.clone();
     map.colorSpace = SRGBColorSpace;

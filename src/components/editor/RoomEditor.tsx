@@ -1,5 +1,6 @@
 "use client";
 
+import { BetaLinks, Disclaimer } from "@/components/BetaLinks";
 import { useState } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
@@ -21,6 +22,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
     showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, addFurniture, save, reset } = editor;
   if (!room) return <main className="editor-shell">Loading room…</main>;
+  const storageError = message.startsWith("Could not");
   const hall = residenceHalls.find((candidate) => candidate.id === room.buildingId)!;
   function selectItem(id: string) {
     if (view === "walk") setView("perspective");
@@ -33,12 +35,12 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
         <Brand className="editor-brand" />
         <span className="editor-room-title">{hall.name} · {editor.exampleTitle ?? `Room ${room.plan?.roomNumber}`}</span>
         <Link className="change-room" href={`/halls/${hall.id}?${example ? "example" : "room"}=${encodeURIComponent(roomId)}`}><span aria-hidden="true">‹</span> Change Room</Link>
-        <span className={message === "Could not save on this device." ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{message === "Could not save on this device." ? "!" : dirty ? "•" : "✓"}</span>{message === "Could not save on this device." ? "Save failed" : dirty ? "Unsaved" : "Saved"}</span>
+        <span className={storageError ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{storageError ? "!" : dirty ? "•" : "✓"}</span>{storageError ? "Storage error" : dirty ? "Unsaved" : "Saved"}</span>
       </header>
       <div className="editor-main">
         <section className="editor-canvas" aria-label="3D room editor">
           <RoomViewer room={room} decorated={decorated} evening={evening} showFurniture={showFurniture} wallMode={wallMode} editing={editor} view={view} resetViewKey={resetViewKey} />
-          {view === "walk" && <span className="walk-hint">WASD to move · Drag to look around</span>}
+          {view === "walk" && <span className="walk-hint">Drag to look around · WASD to walk</span>}
           <div className="camera-controls" role="group" aria-label="Camera controls">
             <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
             <button type="button" className={view === "top" ? "active" : ""} onClick={() => setView("top")} title="Top-down view" aria-label="Top-down view" aria-pressed={view === "top"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
@@ -52,6 +54,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
           {!catalogOpen && <button disabled={!!invalidId} className="catalog-launch" aria-controls="furniture-catalog" onClick={() => setCatalogOpen(true)}>
             <span aria-hidden="true">＋</span> Add Furniture
           </button>}
+          <p className="touch-tip">Tap an item, then tap the room to place it. A computer with a mouse and keyboard works best for precise edits.</p>
           <div className="editor-bottom">
             <button disabled={!!invalidId || !!editor.pending} className="editor-save" type="button" onClick={save}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h9V3M7 21v-7h10v7" /></svg> Save Layout</button>
             <button className="editor-reset" type="button" onClick={reset}><span aria-hidden="true">↶</span> Reset Layout</button>
@@ -73,16 +76,17 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
           </details>
           <details className="editor-options">
             <summary>Room Options</summary>
-            <fieldset>
+            {layouts.length > 1 && <fieldset>
               <legend>Starting layout</legend>
               {layouts.map(candidate => <label key={candidate.id}>
                 <input type="radio" name="layout" checked={layout.id === candidate.id} onChange={() => changeLayout(candidate.id)} />
                 {candidate.name.replace(" · illustrative", "")}
               </label>)}
-            </fieldset>
+            </fieldset>}
             <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
             <label><input type="checkbox" checked={decorated} onChange={event => setDecorated(event.target.checked)} /> Preview bedding and accessories</label>
           </details>
+          <footer><BetaLinks editor context={[hall.name, editor.exampleTitle].filter(Boolean).join(" · ")} /><Disclaimer /></footer>
         </aside>
         <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} available={availableFurniture} add={addFurniture} />
       </div>

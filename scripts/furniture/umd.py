@@ -11,7 +11,7 @@ import trimesh
 from generate import HERE, PUBLIC
 
 OUT = PUBLIC / "university-models"
-oak = Image.open(PUBLIC / "textures/oak-veneer-03.jpg")
+oak = Image.open(PUBLIC / "textures/honey-oak.webp")
 oak.thumbnail((512, 512))
 oak.format = "JPEG"
 parts = defaultdict(list)

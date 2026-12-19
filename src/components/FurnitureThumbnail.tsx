@@ -1,10 +1,14 @@
 import { furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId, products } from "@/data/products";
 
+function missingImage(event: React.SyntheticEvent<HTMLImageElement>) {
+  event.currentTarget.hidden = true;
+}
+
 export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
-  if (isProductId(id)) return <img src={products[id].thumbnail} loading="lazy" alt="" />;
+  if (isProductId(id)) return <img onError={missingImage} src={products[id].thumbnail} loading="lazy" alt="" />;
   const { category, model } = furniture[id];
-  if (id === "poster" || id === "print") return <img src={id === "print" ? "/textures/quad.webp" : "/halls/pyon-chen.jpg"} alt="" />;
+  if (id === "poster" || id === "print") return <img onError={missingImage} src={id === "print" ? "/textures/hills.svg" : "/textures/sunset.svg"} alt="" />;
   if (category === "bedding" || id === "mirror" || id === "mat") {
     const mirror = id === "mirror";
     return <svg viewBox="0 0 96 76" aria-hidden="true">
@@ -14,7 +18,7 @@ export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
         <path d="M12 24h72M12 52h72M29 15v46M48 15v46M67 15v46" stroke="#fff9" />}
     </svg>;
   }
-  if (model) return <img src={`/university-models/${model}.png`} alt="" />;
+  if (model === "chair") return <img onError={missingImage} src={`/university-models/${model}.png`} alt="" />;
   const bunk = category === "bunk-bed";
   const lifted = id.endsWith("adjustable-bed");
   return (

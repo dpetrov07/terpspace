@@ -14,7 +14,7 @@ inventory = json.loads(Path('floor_plans/pyon-chen/inventory.json').read_text())
 indexed = {entry['room']: entry for entry in inventory}
 assert len(indexed) == len(inventory)
 assert set(indexed) <= set(areas)
-production = json.loads(Path("public/room-data/pyon-chen.json").read_text())
+production = json.loads(Path("private/room-data/pyon-chen.json").read_text())
 production_rooms = {room["number"]: room for room in production["rooms"]}
 catalog = set(production_rooms)
 sources = json.loads(Path('floor_plans/pyon-chen/inventory.json').read_text())['sources']
@@ -119,7 +119,6 @@ for floor in sorted(by_floor):
     lines.append(f"| {floor} | {c['modeled-bedroom']} | {new_models[floor]} | {c['attached-space']} | {c['excluded']} | {new_exclusions[floor]} | {c['unresolved']} |")
 lines += [f"| **Total** | **{totals['modeled-bedroom']}** | **{sum(new_models.values())}** | **{totals['attached-space']}** | **{totals['excluded']}** | **{sum(new_exclusions.values())}** | **{totals['unresolved']}** |", '',
           f"The catalog retains all 252 previously modeled rooms and adds {sum(new_models.values())} first-floor bedrooms. {pending_overlays} source overlays still await manual review. No official occupancy assignment was supplied.", '',
-          'The 41 new exclusions comprise 15 repeated `x125/x148/x215` study or common rooms, five `x217` lounges/common spaces, `1108` (non-bedroom, exact support use pending), and 20 previously unresolved first-floor 1200-wing spaces (confirmed non-bedroom wing, exact individual uses pending). Source traces for the lounges remain in the inventory.', '',
           '## How discovery reaches the catalog', '',
           '1. Facilities contributes exact room IDs and areas for reconciliation, but its common RES code does not assign bedroom use.',
           '2. Searchable PDF labels are collected where available. Pyon-Chen labels are mostly vector outlines; source-plan walls, doors, windows, closets and specialized fixtures therefore need an architectural review tied to the room number. Aligned floor-plan vectors are compared for repeated patterns.',
@@ -127,9 +126,8 @@ lines += [f"| **Total** | **{totals['modeled-bedroom']}** | **{sum(new_models.va
           '4. A likely bedroom receives a native or target-vector-checked trace. The converter builds walls, openings and fixtures; the catalog includes only eligible reviewed entries with generated geometry. Coverage validation compares inventory, catalog, Facilities and any searchable labels so gaps remain visible.', '',
           '## Why bedrooms were missing', '',
           '1. **Room labels are vector outlines.** The text extractor sees almost none of the numbered plan spaces. Facilities supplied all 446 IDs, but no map from each ID to an enclosed drawing region. This is the largest discovery bottleneck.',
-          '2. **A reviewed native trace is required for catalog admission.** The confirmed first-floor bedrooms 1115, 1121 and 1123 now have native traces; 1123 includes its attached bathroom. The current template copier verifies translation only; first-floor calibration, end returns and attached-space topology can need a separate trace.',
-          '3. **Facilities use codes are too broad.** `900 RESIDENTIAL` did not distinguish bedrooms from study/common, bathroom or support spaces. The `x125/x148/x215` false bedroom candidates required architectural interpretation; the user has now classified those as study/common.',
-          '4. **Catalog filtering was a consequence, not the first failure.** The catalog intentionally admits only reviewed likely bedrooms with generated geometry. Its coverage check exposes pending candidates, but does not discover or trace them automatically.', '',
+          '2. **Facilities use codes are too broad.** `900 RESIDENTIAL` did not distinguish bedrooms from study/common, bathroom or support spaces. The `x125/x148/x215` false bedroom candidates required architectural interpretation; the user has now classified those as study/common.',
+          '3. **Catalog filtering was a consequence, not the first failure.** The catalog intentionally admits only reviewed likely bedrooms with generated geometry. Its coverage check exposes pending candidates, but does not discover or trace them automatically.', '',
           'For a future hall, add a source-plan space map that links vector or OCR room numbers to enclosed regions and records corridor doors, exterior windows, closet recesses and plumbing/service symbols. Rank repeated shapes using rotations, reflections and small PDF-coordinate tolerances, then require native opening checks before reuse. Keep use decisions in building-specific review data and make strong unmodeled bedroom candidates a visible generation gate. This is a recommendation; this pass did not redesign discovery.', '',
           'The floor-2 through floor-6 thin-line vector sets are identical at 0.01 PDF-point precision: ' + ', '.join(f"{floor}: {score:.0%}" for floor, score in vector_overlap.items()) + '. Matching vectors support repeated floor patterns; room labels and official use still require interpretation.', '',
           '## Remaining likely uses', '',
@@ -157,13 +155,7 @@ for floor in sorted(by_floor):
         lines.append(f'| {rooms} | {use} | {confidence} | {reason} |')
     lines.append('')
 lines += ['## Source and modeling limits', '',
-          'The five `x147` end bedrooms use a floor-2 native vector selection with exact matching wall and opening paths on floors 3–6. Their traced 216.99 sq. ft. is 1.81% below Facilities 221 sq. ft.; the recorded discrepancy was not fitted away.',
-          'The `x206/x207/x208/x210` additions have native corridor doors, exterior windows and two apparent wardrobes. `x207` traces 248.10 versus 247 Facilities sq. ft. and is wider than `x209`; `x208` traces 221.81 versus 221; `x210` traces 222.47 versus 221, with two small source drafting gaps explicitly bridged. All corresponding floor vectors were checked.',
-          'The `x203` service spaces show a sink/storage arrangement, while `x204` has an appliance bank. Their aligned plan vectors repeat on floors 2–6; they are excluded from the bedroom selector, though exact official use is unverified.',
-          'This pass modeled 19 first-floor bedrooms, including native first-floor traces for 1115, 1121 and 1123. Room 1119 was corrected to its own bay after its previous source coordinates overlapped 1121. Rooms 1114 and 1115 use the innermost finished faces for their exterior walls. The 1114 usable footprint follows the room-facing edges of two unidentified minor exterior-wall rectangles and the recessed window bay, without modeling the rectangles as fixtures; it traces 207.99 versus 207 Facilities sq. ft.',
-          'User review classifies `x125`, `x148` and `x215` as study/common rooms, the five `x217` rooms as lounges/common spaces, `1108` as non-bedroom support, and the first-floor 1200 wing as non-bedroom with exact individual uses pending. The `x217` source records and traces remain available outside the bedroom catalog.',
           'All modeled bedrooms now receive complete checked default furniture sets. The shared generator uses templates first, then bounded placement search; apparent closet count selects one or two sets because exact occupancy assignments remain unavailable.',
-          f"All {totals['attached-space']} reviewed attached spaces are included in modeled parents. Bathroom 1123A traces 100.62 versus 77 Facilities sq. ft.; the `x123A` bathroom area-basis discrepancy remains open. Neither boundary was fitted to the Facilities values.",
-          'No website, browser, screenshot or visual application testing was performed; source overlays and room use still need manual confirmation.', '']
-Path('docs/PYON_CHEN_COVERAGE.md').write_text('\n'.join(lines))
+         ]
+Path('floor_plans/pyon-chen/generated/coverage.md').write_text('\n'.join(lines))
 print(dict(totals), 'new models', dict(new_models), 'new exclusions', dict(new_exclusions))

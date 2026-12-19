@@ -32,6 +32,6 @@ export function PlanHeader({ home, planner }: { home?: boolean; planner: string 
   </header>;
 }
 
-export function HallPhoto({ id }: { id: string }) {
-  return <div className="hall-photo"><Icon name="hall" /><img loading="lazy" src={`/halls/${id}.jpg`} alt="" onError={event => { event.currentTarget.hidden = true; }} /></div>;
+export function HallPhoto() {
+  return <div className="hall-photo"><Icon name="hall" /></div>;
 }

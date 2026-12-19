@@ -18,6 +18,7 @@ export function fromPyonChenCatalog(entry: { geometry: PlanGeometry; notes: any 
     buildingId: "pyon-chen", floor: trace.roomLabel[0], id: `pyon-chen-${trace.roomLabel}-outline`, name: `Pyon-Chen · Room ${trace.roomLabel}`, description: trace.description, plan, roomUse: trace.roomUse, overlayReview: trace.overlayReview,
     intendedOccupancy: "intendedOccupancy" in trace ? trace.intendedOccupancy as 1 | 2 : undefined,
     height: inches(96), walls: geometry.walls,
+    sidePocketWalls: geometry.walls.filter(w => w.id === "path-9595" || w.id === "path-9603"),
     sources: {
       footprint: planSource, height: verticalSource,
       wallThickness: { status: "placeholder", description: "Uniform 3-inch visualization thickness; wall-face positions come from vectors but thicknesses have not been measured for this sample." },

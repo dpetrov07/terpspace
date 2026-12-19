@@ -1,7 +1,7 @@
 "use client";
 
+import { useEffect, useMemo, useState } from "react";
 import type { View } from "../RoomViewer";
-import { useEffect, useState } from "react";
 import { accessories, furniture, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
 import { loadRoom, roomTypeLabel } from "@/data/rooms";
@@ -74,7 +74,9 @@ export function useRoomEditor(roomId: string, example: boolean) {
   const layout = layouts.find(candidate => candidate.id === edit?.layoutId) ?? layouts[0];
   const placements = edit?.furniture ?? [];
   const selected = edit?.selected ?? null;
-  const room = loaded && edit?.roomId === roomId ? { ...loaded.room, defaultLayout: { source: layout.source, furniture: placements } } : null;
+  const room = useMemo(() => loaded && edit?.roomId === roomId
+    ? { ...loaded.room, defaultLayout: { source: layout.source, furniture: placements } }
+    : null, [loaded, edit?.roomId, roomId, layout, placements]);
   const invalidId = edit?.invalidId;
   const pending = edit?.pending;
   const active = !pending ? placements.find(item => item.id === selected) : undefined;
@@ -180,7 +182,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
     } catch { update({ message: "Could not save on this device." }); }
   }
   function reset() {
-    try { localStorage.removeItem(key); } catch { /* Storage may be unavailable. */ }
+    try { localStorage.removeItem(key); } catch { return update({ message: "Could not reset the saved layout on this device." }); }
     commit(layout.furniture, null, "Starting layout restored.");
     update({ saved: layout.furniture, message: "Starting layout restored." });
   }

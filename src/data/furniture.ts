@@ -13,7 +13,7 @@ export const accessories = {
   sheet: accessory("sheet", "Fitted sheet", "bedding", 80, 36, .25),
   comforter: accessory("comforter", "Comforter", "bedding", 80, 36, 2),
   blanket: accessory("blanket", "Throw blanket", "bedding", 24, 36, 1),
-  poster: accessory("poster", "Campus poster", "wall-art", 18, .12, 24),
+  poster: accessory("poster", "Sunset poster", "wall-art", 18, .12, 24),
   mirror: accessory("mirror", "Wall mirror", "wall-art", 16, 1, 48),
   print: accessory("print", "Framed wall art", "wall-art", 24, 1, 16),
   mat: accessory("mat", "Floor mat", "rug", 30, 18, .25),

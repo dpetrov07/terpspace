@@ -7,7 +7,7 @@ from pathlib import Path
 
 
 def geometry(room):
-    catalog = json.loads(Path('public/room-data/pyon-chen.json').read_text())
+    catalog = json.loads(Path('private/room-data/pyon-chen.json').read_text())
     entry = next(item for item in catalog['rooms'] if item['number'] == room)
     return {**catalog['families'][entry['family']], 'openings': entry['openings']}
 

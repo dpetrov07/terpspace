@@ -1,7 +1,8 @@
 {
-  "name": "umd-room-design",
+  "name": "terpspace",
   "version": "0.1.0",
   "private": true,
+  "repository": "https://github.com/dpetrov07/terpspace.git",
   "scripts": {
     "generate:rooms": "bash scripts/generate_rooms.sh",
     "dev": "next dev",

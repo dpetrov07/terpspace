@@ -1,6 +1,6 @@
 # TerpSpace
 
-TerpSpace is a 3D dorm room planner for University of Maryland students.
+TerpSpace is a 3D dorm room planner for University of Maryland students. The source is maintained in [dpetrov07/terpspace](https://github.com/dpetrov07/terpspace).
 
 ## Room planner
 
@@ -9,7 +9,7 @@ TerpSpace is a 3D dorm room planner for University of Maryland students.
 - Browse [78 products across 22 categories](src/data/product-catalog.json), including shelving, lighting, bedding and appliances. Retailer links are direct and prices may change.
 - Use **Save Layout** to keep a layout in this browser’s localStorage. **Reset Layout** removes the current save. No account is required.
 
-A desktop browser with WebGL works best for editing. **Report an Issue** opens the feedback form. FormSubmit forwards the displayed fields to [Daniel Petrov](mailto:danielpetrovmd@gmail.com). Saved layouts stay on the device. See **Privacy** and **Credits** in the app.
+A desktop browser with WebGL works best for editing. **Feedback** opens the feedback form. FormSubmit forwards the displayed fields to [Daniel Petrov](mailto:danielpetrovmd@gmail.com). Saved layouts stay on the device. See **Privacy** and **Credits** in the app.
 
 ## Development
 
@@ -45,7 +45,7 @@ The command sets `PRIVATE_ROOMS=1`, binds to loopback and uses a separate `.next
 ## Vercel deployment
 
 1. Keep the original repository private. Its history contains plans and numbered catalogs. For a public repository, initialize a new Git history from a reviewed source snapshot without the original `.git/` directory.
-2. Import the clean repository into Vercel. Select Next.js, Node.js 22, `npm ci` and `npm run build`. Leave the output directory at its default and `PRIVATE_ROOMS` unset.
+2. Use the existing Vercel project linked to [dpetrov07/terpspace](https://github.com/dpetrov07/terpspace), with `main` as the production branch. Keep Next.js, Node.js 22, `npm ci` and `npm run build`. Leave the output directory at its default and `PRIVATE_ROOMS` unset.
 3. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` or, as a fallback, `VERCEL_URL` for social metadata. Local builds fall back to `http://localhost:3000`.
 4. Enable [Web Analytics](https://vercel.com/docs/analytics/quickstart#enable-web-analytics-in-vercel) in the Vercel project before the production deployment. The root layout includes Web Analytics and Speed Insights on production Vercel deployments. Check both dashboards after the first visits.
 5. Complete the [launch checks](PROJECT_ROADMAP.md) on a preview before promoting to production.

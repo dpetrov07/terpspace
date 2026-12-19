@@ -4,11 +4,12 @@ import type { Room } from "@/data/room";
 import { loadRoom } from "@/data/rooms";
 import { roomTextures } from "./RoomModel";
 import { RoomViewer } from "./RoomViewer";
+import { eveningWindowView } from "./room/Interior";
 import type { WalkOptions } from "./room/FirstPerson";
 
 const assets = ["bed", "chair", "desk", "dresser"].map(name => `/university-models/${name}.glb`);
 assets.forEach(src => useGLTF.preload(src, false));
-useTexture.preload("/textures/hills.svg");
+useTexture.preload(eveningWindowView);
 useTexture.preload(roomTextures);
 
 export default function HomeRoom({ id, reset, ...tour }: WalkOptions & {

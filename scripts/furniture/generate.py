@@ -1,4 +1,4 @@
-"""Publish one or more licensed product cutouts to the static DormPlanner catalog."""
+"""Publish one or more licensed product cutouts to the static TerpSpace catalog."""
 import argparse
 from hashlib import sha256
 import json

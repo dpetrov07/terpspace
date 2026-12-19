@@ -42,7 +42,7 @@ Start with empty `settings` for a new shape. TripoSR predicts density and color,
 - The `front` fit flattens appliance faces and projects the original label detail. Increase `seam` when a recessed drawer loses its texture. `grid` detects openings in a straight-on shelf. `tiers` fits repeated open trays to the inferred height bands. `radial` revolves an upright silhouette directly when thin poles disappear in the neural field.
 - `swatch` selects a normalized left/top/right/bottom rectangle of the cropped image for UV tiling. `repeat`, `tint`, `metal` and `roughness` tune the finish. The chair’s `perforated` fit uses a surface pattern. Small perforations, controls and drawer pulls are texture details. Hidden surfaces and casters are estimates.
 
-The tracked cutouts are original OpenAI ImageGen outputs under the [output terms](https://openai.com/policies/terms-of-use/). See the [prompts](../furniture/prompts.json). Retailer listings supply product facts and purchase links. The models are unofficial approximations. NYHAMN uses its seated footprint, TÅGARP uses the widest diameter and FEJKA uses the pot diameter for placement. The [Core 300S-P specs](https://levoit.com/products/core-300s-p-smart-air-purifier) supply the Amazon variant's dimensions.
+The tracked cutouts are original OpenAI ImageGen outputs under the [output terms](https://openai.com/policies/terms-of-use/). See the [prompts](../furniture/prompts.json). Retailer listings supply product facts and purchase links. NYHAMN uses its seated footprint, TÅGARP uses the widest diameter and FEJKA uses the pot diameter for placement. The [Core 300S-P specs](https://levoit.com/products/core-300s-p-smart-air-purifier) supply the Amazon variant's dimensions.
 
 ## University furniture
 

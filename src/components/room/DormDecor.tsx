@@ -79,8 +79,13 @@ function Lamp({ evening, side }: { evening: boolean; side: number }) {
 
 function Desk({ screen, evening, side }: { screen: Texture; evening: boolean; side: number }) {
   return <>
-    <Books at={[-.406,1.153,-.14]} />
-    <Plant at={[.29,1.423,-.18]} />
+    <Books at={[side > 0 ? -.406 : .04,1.153,-.14]} />
+    {side > 0 ? <Plant at={[.29,1.423,-.18]} /> : <group position={[-.26,1.423,-.16]} rotation={[0,-.13,0]}>
+      <Block at={[0,.066,0]} size={[.2,.132,.11]} color="#315367" />
+      <Block at={[0,.101,.057]} size={[.18,.026,.004]} color="#202426" />
+      <mesh position={[.058,.055,.058]}><circleGeometry args={[.024,24]} /><meshStandardMaterial color="#111820" /></mesh>
+      <Block at={[-.055,.058,.057]} size={[.062,.021,.003]} color="#d7b37b" />
+    </group>}
     <Lamp evening={evening} side={side} />
     <group position={[-.038,.766,.145]} rotation={[0,.1,0]}>
       <Block at={[0,.004,0]} size={[.34,.012,.225]} color="#908d88" />
@@ -88,14 +93,25 @@ function Desk({ screen, evening, side }: { screen: Texture; evening: boolean; si
       <Block at={[0,.011,.064]} size={[.108,.002,.063]} color="#777475" />
       <group position={[0,.004,-.11]} rotation={[-.23,0,0]}>
         <Block at={[0,.104,0]} size={[.34,.208,.01]} color="#242127" />
-        <mesh position={[0,.105,.006]}><planeGeometry args={[.323,.188]} /><meshBasicMaterial map={screen} /></mesh>
+        <mesh position={[0,.105,.006]}><planeGeometry args={[.323,.188]} /><meshBasicMaterial map={screen} color={evening ? "#c9c9ca" : "white"} toneMapped={false} /></mesh>
       </group>
     </group>
     <group position={[side*.35,.762,.17]} rotation={[0,-.14,0]}>
       <Block at={[0,.013,0]} size={[.156,.026,.214]} color="#e9d6ba" />
-      <Block at={[0,.028,0]} size={[.16,.005,.218]} color="#485339" />
+      <Block at={[0,.028,0]} size={[.16,.005,.218]} color={side > 0 ? "#485339" : "#732e2c"} />
       <Block at={[.016,.035,.005]} size={[.009,.009,.15]} color="#292528" />
     </group>
+    {side > 0 ? <group position={[.26,.766,-.23]}>
+      <mesh position={[0,.054,0]} castShadow>
+        <cylinderGeometry args={[.041,.034,.105,24,1,true]} /><meshStandardMaterial color="#c5d1c2" side={DoubleSide} roughness={.35} />
+      </mesh>
+      <mesh position={[0,.077,0]}><cylinderGeometry args={[.039,.039,.001,24]} /><meshStandardMaterial color="#433021" /></mesh>
+      <mesh position={[.042,.05,0]} rotation={[0,0,.15]}><torusGeometry args={[.025,.006,8,20]} /><meshStandardMaterial color="#c5d1c2" /></mesh>
+    </group> : <group position={[-.22,.765,-.22]} rotation={[0,.17,0]}>
+      <Block at={[0,.002,0]} size={[.144,.004,.097]} color="#e9d5a7" />
+      <Block at={[-.024,.005,.015]} size={[.14,.003,.093]} color="#e1e1d7" />
+      <Block at={[-.06,.009,.013]} size={[.009,.008,.106]} color="#263c67" />
+    </group>}
   </>;
 }
 
@@ -110,33 +126,33 @@ function Print({ picture, at, width, height, tilt = 0 }: { picture: Texture; at:
 export type Decor = { home: boolean; evening: boolean };
 
 export function DormDecor({ room, items, evening, home, inside }: Decor & { room: Room; items: FurniturePlacement[]; inside: boolean }) {
-  const [fabric, art, quad, photo, library] = useTexture(["/textures/weave.svg", "/textures/prints.svg", "/textures/hills.svg", "/textures/sunset.svg", ...(home ? ["/textures/mckeldin.jpg"] : [])]);
+  const images = useTexture([
+    "/textures/weave.svg", "/textures/study-notes.webp", "/textures/mckeldin-mall.webp",
+    ...(home ? ["/textures/after-hours.webp", "/textures/mckeldin.jpg", "/textures/maryland-flag.svg",
+      "/textures/black-eyed-susan.webp", "/textures/chesapeake-chart.webp"] : []),
+  ]);
   const textures = useMemo(() => {
-    const knit = fabric.clone();
-    knit.wrapS = knit.wrapT = RepeatWrapping;
-    knit.anisotropy = 4;
-    const prints = [0,1,3].map(i => {
-      const map = art.clone();
-      map.repeat.set(.488,.488);
-      map.offset.set(.006 + (i%2)*.5, i < 2 ? .506 : .006);
-      return map;
-    });
-    const textures = [knit, ...prints, quad.clone(), photo.clone()];
-    if (library) {
-      const print = library.clone();
-      const { width, height } = library.image as HTMLImageElement;
-      print.repeat.x = height / width;
-      print.offset.x = (1 - print.repeat.x) / 2;
-      textures.push(print);
-    }
-    for (const texture of textures) {
+    const maps = images.map(image => {
+      const texture = image.clone();
       texture.colorSpace = SRGBColorSpace;
       texture.needsUpdate = true;
+      return texture;
+    });
+    const [knit, , scenic, , library] = maps;
+    knit.wrapS = knit.wrapT = RepeatWrapping;
+    knit.anisotropy = 4;
+    const scenicImage = scenic.image as HTMLImageElement;
+    scenic.repeat.y = (scenicImage.width / scenicImage.height) / (.323 / .188);
+    scenic.offset.y = (1 - scenic.repeat.y) / 2;
+    if (library) {
+      const libraryImage = library.image as HTMLImageElement;
+      library.repeat.x = libraryImage.height / libraryImage.width;
+      library.offset.x = (1 - library.repeat.x) / 2;
     }
-    return textures;
-  }, [fabric, art, quad, photo, library]);
+    return maps;
+  }, [images]);
   useEffect(() => () => textures.forEach(t => t.dispose()), [textures]);
-  const [knit, flowers, sunset, oak, campus, hall, mckeldin] = textures;
+  const [knit, study, scenic, radio, library, flag, botanical, chart] = textures;
   const back = home && room.walls.find(w => w.id === "exterior");
   const sill = (room.openings.find(o => o.kind === "window")?.bottom ?? 0) + .02;
   return <>
@@ -165,7 +181,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
             <Block at={[-side*.362,.31,0]} size={[.018,.034,.16]} color="#493228" />
           </group>)}
         </group>}
-        {model === "desk" && <Desk side={side} screen={side > 0 ? campus : sunset} evening={evening} />}
+        {model === "desk" && <Desk side={side} screen={side > 0 ? study : scenic} evening={evening} />}
         {model === "dresser" && <group>
           <Books at={[-.31,.991,-.11]} /><Plant at={[.19,.991,-.083]} scale={1.23} />
         </group>}
@@ -175,19 +191,30 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
       <group position={[0,0,back.start.z]}>
         <Plant at={[-.31,sill,.074]} scale={.77} />
         <Books at={[.17,sill,.077]} />
-        <Print picture={sunset} at={[-1.1,1.74,0]} width={.66} height={.51} />
-        <Print picture={oak} at={[1.135,1.74,0]} width={.51} height={.59} />
-        <Print picture={hall} at={[-.647,1.58,0]} width={.155} height={.14} tilt={.092} />
-        <Print picture={campus} at={[-.655,1.8,0]} width={.155} height={.16} tilt={-.12} />
+        <Print picture={radio} at={[-1.08,1.77,0]} width={.57} height={.71} tilt={.025} />
+        <Print picture={botanical} at={[1.065,1.72,0]} width={.46} height={.585} />
       </group>
       <group position={[back.end.x,0,0]} rotation={[0,-Math.PI/2,0]}>
-        <Print picture={mckeldin} at={[-1.81,1.88,0]} width={.54} height={.54} />
-        <Print picture={flowers} at={[-1.07,1.73,0]} width={.56} height={.73} />
-        <Print picture={hall} at={[-2.42,1.49,0]} width={.27} height={.215} tilt={.07} />
+        <Print picture={library} at={[-1.81,1.88,0]} width={.54} height={.54} />
+        <mesh position={[-.97,1.85,.027]} receiveShadow><planeGeometry args={[.78,.52]} /><meshStandardMaterial map={flag} roughness={.95} /></mesh>
       </group>
       <group position={[back.start.x,0,0]} rotation={[0,Math.PI/2,0]}>
-        <Print picture={campus} at={[1.74,1.73,0]} width={.72} height={.54} />
-        <Print picture={flowers} at={[.91,1.66,0]} width={.32} height={.41} />
+        <Print picture={chart} at={[1.81,1.78,0]} width={.71} height={.59} tilt={-.027} />
+        <group position={[1.10,1.65,.014]}>
+          <Block at={[0,0,0]} size={[.32,.25,.027]} color="#9c6d48" />
+          <group position={[-.069,.027,.016]} rotation={[0,0,.13]}>
+            <Block at={[0,0,0]} size={[.125,.151,.003]} color="#f1dfb7" />
+            <Block at={[0,.06,.004]} size={[.013,.011,.007]} color="#a83e3f" />
+            {[.027,.005,-.017,-.040].map((y, index) =>
+              <Block key={y} at={[-index*.004,y,.002]} size={[.079-index*.008,.003,.001]} color="#82766b" />)}
+          </group>
+          <group position={[.070,-.009,.018]} rotation={[0,0,-.14]}>
+            <Block at={[0,0,0]} size={[.096,.145,.003]} color="#c3cbe0" />
+            <Block at={[0,.055,.004]} size={[.011,.011,.007]} color="#cf9d41" />
+            <Block at={[0,.025,.003]} size={[.080,.009,.002]} color="#43516e" />
+            <Block at={[0,-.042,.003]} size={[.080,.014,.002]} color="#f1f0df" />
+          </group>
+        </group>
       </group>
     </>}
   </>;

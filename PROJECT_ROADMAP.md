@@ -1,6 +1,6 @@
-# DormPlanner roadmap
+# TerpSpace roadmap
 
-The initial beta supports four representative rooms. Exact room selection remains private.
+TerpSpace supports one representative single and double in each hall. Exact room selection remains private.
 
 ## Completed
 
@@ -12,6 +12,7 @@ The initial beta supports four representative rooms. Exact room selection remain
 ## Before public launch
 
 - [ ] Test the preview on a desktop, phone and tablet. Check navigation, all four rooms, touch controls, editing, undo and redo, and reopening a saved layout.
+- [ ] Find licensed exterior photos of Pyon-Chen and Johnson-Whittle.
 - [ ] Activate FormSubmit for the release site and confirm a test report reaches the developer with the expected hall or sample context.
 - [ ] Check the two Amazon listings that blocked automated verification, the Levoit Core 300S-P and Amazon Basics under-bed storage bags. Replace or remove unavailable links.
 - [ ] Confirm the release uses the clean public source, the intended sharing URL and accessible credits. Keep the original Git history private.

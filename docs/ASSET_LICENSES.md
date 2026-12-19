@@ -1,15 +1,16 @@
-# Beta asset inventory · 2026-12-18
+# Asset inventory
 
 ## Included
 
 | Material | Basis and obligations |
 | --- | --- |
-| Four sample rooms | Original rectangular planning examples from [public dimensions](../src/data/public-halls.json). No plan excerpts. The 544 numbered rooms, PDFs and traces stay private pending permission and privacy review. |
-| 65 product GLBs and 78 PNG previews | All 78 [records](../furniture/products.json) match the generation fingerprints and 36 [prompted cutouts](../furniture/prompts.json). Trimesh exports have no external resources. Blender renders the previews. Retailer links supply facts, not image rights. These are unofficial approximations. |
+| Four representative rooms | [Public dimensions](../src/data/public-halls.json) contain factual measurements for one single and double per hall. The planner reconstructs walls, closets and openings in its own coordinate system. Numbered room mappings, source PDFs, traces and full catalogs stay private. |
+| 65 product GLBs and 78 PNG previews | All 78 [records](../furniture/products.json) match the generation fingerprints and 36 [prompted cutouts](../furniture/prompts.json). Trimesh exports have no external resources. Blender renders the previews. Retailer links supply facts, not image rights. |
 | University furniture | Four original [scripted models](../scripts/furniture/umd.py) based on [measurements](PYON_CHEN_FURNITURE_SPECS.md), with a project-rendered chair thumbnail and original SVG silhouettes. Reference photos and diagrams are excluded. |
 | Wood, floor and plaster | Adapted [Red Oak Veneer](https://polyhaven.com/a/red_oak_veneer), [Laminate Floor 03](https://polyhaven.com/a/laminate_floor_03) and [White Plaster 02](https://polyhaven.com/a/white_plaster_02) from Poly Haven. Plaster checksum matches the publisher. [CC0](https://polyhaven.com/license) allows redistribution without credit. |
-| Library photograph | [Meihe Chen, McKeldin Library Jan 2019](https://commons.wikimedia.org/wiki/File:McKeldin_Library_Jan_2019.jpg). Keep credit, source, square crop disclosure and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) on the photo and adaptations. |
-| Graphics | DormPlanner SVG, interface icons, procedural decor and the hills, sunset, prints and weave SVGs are project artwork. The static social card uses that logo and rasterized [Geist](https://github.com/vercel/geist-font) lettering (OFL 1.1). No font files ship. No official UMD logo, seal or mascot identified in the shipped graphics. Keep school names descriptive and the unofficial label. [UMD logo rules](https://brand.umd.edu/visual-identity/logos). |
+| Campus photographs | [McKeldin Library Jan 2019 by Meihe Chen](https://commons.wikimedia.org/wiki/File:McKeldin_Library_Jan_2019.jpg) is square-cropped for a wall print. [McKeldin Mall sunset by Blacktupelo](https://commons.wikimedia.org/wiki/File:McKeldin_Mall_sunset_University_Maryland_College_Park.jpg) is resized and cropped for a laptop wallpaper and the daytime editor window. Keep the credits and [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) for both photos and their adaptations. |
+| Maryland flag and artwork | The [Maryland flag graphic](https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg) is CC0. The Black-eyed Susan print is original TerpSpace artwork. The [1857 U.S. Coast Survey chart of the Chesapeake Bay](https://commons.wikimedia.org/wiki/File:1857_U.S._Coast_Survey_Chart_or_Map_of_the_Chesapeake_Bay_-_Geographicus_-_ChesapeakeBay2-uscs-1857.jpg) is public domain. [UMD logo rules](https://brand.umd.edu/visual-identity/logos) apply to any future university marks. |
+| Graphics | The purple cube, interface icons and decor graphics are TerpSpace artwork. The After Hours poster and fictional evening courtyard are original ImageGen assets. The study notes screen is project artwork. The static social card uses the cube and rasterized [Geist](https://github.com/vercel/geist-font) lettering (OFL 1.1). |
 
 [OpenAI terms](https://openai.com/policies/terms-of-use/) assign output rights to the user where permitted. Users must hold rights to inputs. The project records original generated inputs with no retailer photo inputs documented. This relies on those records and does not establish exclusive rights or clear third-party logos and designs. Replace any disputed product with the existing procedural model and an original thumbnail.
 
@@ -17,7 +18,7 @@ The actual converter runs locally. [TripoSR code](https://github.com/VAST-AI-Res
 
 ## Withheld in private/assets
 
-- [Resident Life](https://reslife.umd.edu/explore-halls/residence-halls/heritage-community) hall photos lack documented redistribution rights. Use the building icon or obtain original photos with written permission.
+- [Resident Life](https://reslife.umd.edu/explore-halls/residence-halls/heritage-community) hall photos lack documented redistribution rights. Hall selection links to the photos on UMD Facilities pending licensed exterior photos.
 - Source or permission is unresolved for `maryland.png`, `quad.webp`, `prints.webp`, `knit.webp` and `oak-veneer-03.jpg`. Use text, original SVGs and CC0 oak. The previous bed, desk and dresser GLBs embedded that JPEG. Keep those originals and their renders private. Unused legacy thumbnails and spare floor maps are also archived.
 
 ## Software

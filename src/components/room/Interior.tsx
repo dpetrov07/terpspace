@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useProgress, useTexture } from "@react-three/drei";
-import { Color, DirectionalLight, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from "three";
+import { DirectionalLight, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from "three";
 import { SSAOPass } from "three/examples/jsm/postprocessing/SSAOPass.js";
 import type { Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
@@ -107,20 +107,23 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
   </>;
 }
 
+export const eveningWindowView = "/textures/courtyard-evening.webp";
+
 function Backdrop({ evening }: { evening: boolean }) {
-  const quad = useTexture("/textures/hills.svg");
+  const photo = useTexture(evening ? eveningWindowView : "/textures/mckeldin-mall.webp");
   const backdrop = useMemo(() => {
-    const map = quad.clone();
+    const map = photo.clone();
     map.colorSpace = SRGBColorSpace;
-    map.repeat.set(6, 6);
-    map.offset.set(-2.65, -2.45);
+    map.repeat.setScalar(evening ? 5.5 : 4.5);
+    map.offset.setScalar((1 - map.repeat.x) / 2);
     map.needsUpdate = true;
     return map;
-  }, [quad]);
+  }, [photo, evening]);
   useEffect(() => () => backdrop.dispose(), [backdrop]);
+  const { height, width } = photo.image as HTMLImageElement;
   return <mesh>
-    <planeGeometry args={[17.1, 11.4]} />
-    <meshBasicMaterial map={backdrop} color={evening ? "#505991" : new Color(2.12, 2.02, 1.9)} />
+    <planeGeometry args={[12, 12 * height / width]} />
+    <meshBasicMaterial map={backdrop} color={evening ? "#dfdded" : "white"} toneMapped={false} />
   </mesh>;
 }
 

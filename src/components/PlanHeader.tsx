@@ -10,7 +10,6 @@ const paths = {
   bookmark: "M5 3h14v19l-7-5-7 5Z",
   arrow: "M3 12h18m-7-7 7 7-7 7",
   campus: "M1 21h22M3 21V11h4m10 0h4v10M7 21V7l5-5 5 5v14M10 21v-5h4v5M10 8v1m4-1v1m-4 3v1m4-1v1",
-  hall: "M4 21V4h16v17H4Zm5 0v-5h6v5M8 8v1m4-1v1m4-1v1M8 12v1m4-1v1m4-1v1",
   design: "M12 2 2 7v10l10 5 10-5V7L12 2Zm0 10v10M2 7l10 5 10-5",
   shop: "M2 3h3l3 13h11l3-9H6M9 20h.1m9 0h.1",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
@@ -32,6 +31,9 @@ export function PlanHeader({ home, planner }: { home?: boolean; planner: string 
   </header>;
 }
 
-export function HallPhoto() {
-  return <div className="hall-photo"><Icon name="hall" /></div>;
+export function HallPhotoLink({ hall }: { hall: { id: string; name: string } }) {
+  return <a className="hall-photo-link" href={`https://drf.umd.edu/facilities/residence-halls-communities/${hall.id}-hall`}
+    target="_blank" rel="noreferrer" aria-label={`Exterior photo of ${hall.name} on the UMD website (opens in a new tab)`}>
+    Exterior photo at UMD <span aria-hidden="true">↗</span>
+  </a>;
 }

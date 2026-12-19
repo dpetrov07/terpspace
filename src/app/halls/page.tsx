@@ -1,9 +1,8 @@
 "use client";
 
-import { BetaLinks, Disclaimer } from "@/components/BetaLinks";
 import Link from "next/link";
 import { useState } from "react";
-import { HallPhoto, Icon, PlanHeader } from "@/components/PlanHeader";
+import { HallPhotoLink, Icon, PlanHeader } from "@/components/PlanHeader";
 import { residenceHalls } from "@/data/rooms";
 
 export default function Halls() {
@@ -12,18 +11,18 @@ export default function Halls() {
   return <main className="home-shell">
     <PlanHeader planner={`/rooms?example=${residenceHalls[0].featuredRoomId}`} />
     <section className="hall-directory">
-      <h1>Select a Residence Hall</h1>
-      <p>Choose a building to explore room types.</p>
+      <h1>Residence Halls</h1>
       <label className="hall-search"><Icon name="search" /><input type="search" aria-label="Search residence halls" placeholder="Search residence halls…" value={query} onChange={event => setQuery(event.target.value)} /></label>
       <div className="hall-grid">
-        {matches.map(hall => <Link key={hall.id} href={`/halls/${hall.id}`} className="hall-card" prefetch={false}>
-          <HallPhoto />
-          <div><h2>{hall.name}</h2><p>Single and double examples</p></div>
-          <span aria-hidden="true">→</span>
-        </Link>)}
+        {matches.map(hall => <article key={hall.id} className="hall-card">
+          <Link href={`/halls/${hall.id}`} className="hall-card-link" prefetch={false}>
+            <h2>{hall.name}</h2>
+            <span aria-hidden="true">→</span>
+          </Link>
+          <HallPhotoLink hall={hall} />
+        </article>)}
       </div>
       {!matches.length && <p role="status">No halls found. Try a shorter name.</p>}
-      <footer><Disclaimer /><BetaLinks /></footer>
     </section>
   </main>;
 }

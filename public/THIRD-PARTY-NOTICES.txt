@@ -1,9 +1,27 @@
-DormPlanner | Credits and licenses
+TerpSpace | Credits and licenses
 
 McKeldin Library Jan 2019 by Meihe Chen (Pulsarwind)
 https://commons.wikimedia.org/wiki/File:McKeldin_Library_Jan_2019.jpg
 The photograph and its square crop displayed in the room are licensed under CC BY-SA 4.0.
 https://creativecommons.org/licenses/by-sa/4.0/
+
+McKeldin Mall sunset University Maryland College Park by Blacktupelo
+https://commons.wikimedia.org/wiki/File:McKeldin_Mall_sunset_University_Maryland_College_Park.jpg
+Resized and shown cropped on a laptop screen and in the daytime editor window.
+The photograph and adaptations are licensed under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Flag of Maryland artwork from Open Clip Art Library via Wikimedia Commons
+https://commons.wikimedia.org/wiki/File:Flag_of_Maryland.svg
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+1857 U.S. Coast Survey chart of the Chesapeake Bay
+U.S. Coast Survey, via Geographicus and Wikimedia Commons. Public domain. Resized for the wall print.
+https://commons.wikimedia.org/wiki/File:1857_U.S._Coast_Survey_Chart_or_Map_of_the_Chesapeake_Bay_-_Geographicus_-_ChesapeakeBay2-uscs-1857.jpg
+
+Black-eyed Susan print and study notes screen by TerpSpace. Original artwork.
+After Hours poster and the fictional blue-hour dorm courtyard view are original TerpSpace artwork created with OpenAI ImageGen.
 
 Wood, flooring and plaster textures adapted from Poly Haven (CC0)
 https://polyhaven.com/a/red_oak_veneer

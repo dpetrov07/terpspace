@@ -1,8 +1,8 @@
-# DormPlanner
+# TerpSpace
 
-DormPlanner is a 3D dorm room planner for University of Maryland students. It’s an independent student project with no official affiliation with UMD. Room dimensions, furniture models, layouts and prices are approximate.
+TerpSpace is a 3D dorm room planner for University of Maryland students.
 
-## Public beta
+## Room planner
 
 - Preview a representative single or double in **Pyon-Chen Hall** or **Johnson-Whittle Hall**.
 - Arrange beds, desks, chairs and dressers. Rotate furniture, adjust bed height, stack compatible items, customize colors and undo or redo edits.
@@ -24,7 +24,7 @@ Open [localhost:3000](http://localhost:3000). Run `npm run typecheck` for a quic
 
 ### Room modes
 
-**Public** is the default for development and the only production mode. [public-halls.json](src/data/public-halls.json) lists the published halls and each example’s width and depth in feet. [examples.ts](src/data/examples.ts) constructs the rooms independently of architectural plans.
+**Public** is the default for development and the only production mode. [public-halls.json](src/data/public-halls.json) lists the published halls and measured horizontal dimensions for one typical single and double per hall. [examples.ts](src/data/examples.ts) rebuilds their footprints, closets and openings from those measurements. Numbered room mappings, source plans and full catalogs stay private.
 
 **Private** is for authorized local development. Restore these Git-ignored files from a private backup, then run `npm run dev:private` and open [127.0.0.1:3000](http://127.0.0.1:3000).
 
@@ -47,4 +47,5 @@ The command sets `PRIVATE_ROOMS=1`, binds to loopback and uses a separate `.next
 1. Keep the original repository private. Its history contains plans and numbered catalogs. For a public repository, initialize a new Git history from a reviewed source snapshot without the original `.git/` directory.
 2. Import the clean repository into Vercel. Select Next.js, Node.js 22, `npm ci` and `npm run build`. Leave the output directory at its default and `PRIVATE_ROOMS` unset.
 3. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` or, as a fallback, `VERCEL_URL` for social metadata. Local builds fall back to `http://localhost:3000`.
-4. Complete the [beta launch checks](PROJECT_ROADMAP.md) on a preview before promoting to production.
+4. Enable [Web Analytics](https://vercel.com/docs/analytics/quickstart#enable-web-analytics-in-vercel) in the Vercel project before the production deployment. The root layout includes Web Analytics and Speed Insights on production Vercel deployments. Check both dashboards after the first visits.
+5. Complete the [launch checks](PROJECT_ROADMAP.md) on a preview before promoting to production.

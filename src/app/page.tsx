@@ -1,6 +1,5 @@
 "use client";
 
-import { BetaLinks } from "@/components/BetaLinks";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
@@ -12,7 +11,7 @@ import "./home.css";
 const HomeRoom = dynamic(() => import("@/components/HomeRoom"), { ssr: false, loading: () => <span className="tour-loading" role="status">Loading the 3D tour…</span> });
 const example = residenceHalls[0].featuredRoomId;
 const planner = `/rooms?example=${example}`;
-const introKey = "dormplanner:entered";
+const introKey = "terpspace:entered";
 type Panel = "How It Works" | "My Rooms";
 
 class SceneBoundary extends Component<{ children: ReactNode; failed: () => void }> {
@@ -30,7 +29,7 @@ function HomePanel({ title, close }: { title: Panel; close: () => void }) {
       const keys = new Set(Object.keys(localStorage));
       return residenceHalls.flatMap(h => h.rooms.flatMap(r => ["room", "example"].flatMap(type =>
         keys.has(`umd-room-layout:v1:${type === "example" ? "example:" : ""}${r.id}`)
-          ? [{ href: `/rooms?${type}=${r.id}`, label: `${h.name} · ${type === "room" ? r.number : "Sample " + r.number}` }] : [])));
+          ? [{ href: `/rooms?${type}=${r.id}`, label: `${h.name} · ${r.number}` }] : [])));
     } catch { return []; }
   });
   useEffect(() => { dialog.current?.showModal(); }, []);
@@ -38,11 +37,11 @@ function HomePanel({ title, close }: { title: Panel; close: () => void }) {
     <button className="tour-close" aria-label="Close" onClick={() => dialog.current?.close()}>×</button>
     <h2 id="panel-title">{title}</h2>
     {title === "How It Works" ? <ol>
-      <li>Choose a residence hall and a sample room type.</li>
+      <li>Choose a hall and room type.</li>
       <li>Drag furniture to arrange it. In first-person view, drag to look around and use WASD on a keyboard to walk.</li>
       <li>Save your layout on this device and reopen it from My Rooms.</li>
     </ol> : saved.length ? saved.map(item => <Link key={item.href} className="tour-saved" href={item.href}>{item.label} <Icon name="arrow" /></Link>) : <p>No layouts saved on this device yet.</p>}
-    <Link className="tour-action" href={planner} prefetch={false}>Open Sample Planner <Icon name="arrow" /></Link>
+    <Link className="tour-action" href={planner} prefetch={false}>Open Planner <Icon name="arrow" /></Link>
   </dialog>;
 }
 
@@ -58,7 +57,7 @@ export default function Home() {
   useEffect(() => {
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     let seen = false;
-    try { seen = !!sessionStorage.getItem(introKey); } catch {}
+    try { seen = !!(sessionStorage.getItem(introKey) ?? sessionStorage.getItem("dormplanner:entered")); } catch {}
     if (motion.matches || seen) enter();
     else setIntro(true);
     const change = () => { if (motion.matches) enter(); };
@@ -81,15 +80,13 @@ export default function Home() {
     </header>
     {intro !== false && <button className="tour-skip" onClick={enter}>Skip intro <Icon name="arrow" /></button>}
     <section className="tour-copy" inert={intro !== false}>
-      <div>University of Maryland · Unofficial</div>
       <h1>Your dorm.<br />Your space.<br /><span>Your way.</span></h1>
-      <p>Try a sample dorm room, arrange furniture, and plan your space before move-in.</p>
+      <p>Plan your UMD dorm room in 3D before move-in.</p>
       <Link className="tour-action" href="/halls">Explore Residence Halls <Icon name="arrow" /></Link>
     </section>
-    <footer inert={intro !== false}>
-      <BetaLinks context={residenceHalls[0].name + " · Home tour"} />
+    <div className="tour-status" inert={intro !== false}>
       {failed ? <span>3D preview unavailable</span> : <span className="tour-hint"><Icon name="mouse" />Drag to look around</span>}
-    </footer>
+    </div>
     {panel && <HomePanel title={panel} close={() => setPanel(undefined)} />}
   </main>;
 }

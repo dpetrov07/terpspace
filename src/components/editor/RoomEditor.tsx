@@ -1,6 +1,5 @@
 "use client";
 
-import { BetaLinks, Disclaimer } from "@/components/BetaLinks";
 import { useState } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
@@ -86,7 +85,6 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
             <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
             <label><input type="checkbox" checked={decorated} onChange={event => setDecorated(event.target.checked)} /> Preview bedding and accessories</label>
           </details>
-          <footer><BetaLinks editor context={[hall.name, editor.exampleTitle].filter(Boolean).join(" · ")} /><Disclaimer /></footer>
         </aside>
         <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} available={availableFurniture} add={addFurniture} />
       </div>

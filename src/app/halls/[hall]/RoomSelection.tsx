@@ -1,9 +1,8 @@
 "use client";
 
-import { BetaLinks, Disclaimer } from "@/components/BetaLinks";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { HallPhoto, Icon, PlanHeader } from "@/components/PlanHeader";
+import { HallPhotoLink, Icon, PlanHeader } from "@/components/PlanHeader";
 import { RoomPreview, usePreview } from "@/components/RoomPreview";
 import { furniture } from "@/data/furniture";
 import type { Room } from "@/data/room";
@@ -30,6 +29,9 @@ function RoomType({ room }: { room: Room }) {
   return <>
     <svg aria-hidden="true" viewBox={`${b.centerX - b.width / 2 - .1} ${b.centerZ - b.depth / 2 - .1} ${b.width + .2} ${b.depth + .2}`}>
       <polygon points={room.walls.map(({ start }) => `${start.x},${start.z}`).join(" ")} fill="#e7d9c8" stroke="#897869" strokeWidth=".09" />
+      {room.fixtures.map(closet => <rect key={closet.id} x={closet.x - closet.width / 2} y={closet.z - closet.depth / 2}
+        width={closet.width} height={closet.depth} fill="#cdbda9" stroke="#897869" strokeWidth=".035" />)}
+      {room.interiorWalls?.map(wall => <line key={wall.id} x1={wall.start.x} y1={wall.start.z} x2={wall.end.x} y2={wall.end.z} stroke="#897869" strokeWidth=".09" />)}
       {room.defaultLayout.furniture.map(item => {
         const f = furnitureFootprint(item);
         return <rect key={item.id} x={f.x - f.width / 2} y={f.z - f.depth / 2} width={f.width} height={f.depth} rx=".045"
@@ -71,10 +73,10 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
     <PlanHeader planner={planner} />
     <div className="selection">
       <section className="choices">
-        <Link className="change-hall" href="/halls">← Change Building</Link>
+        <Link className="change-hall" href="/halls">← All halls</Link>
         <div className="hall-heading">
-          <HallPhoto />
-          <div><h1>{hall.name}</h1><p>Illustrative layouts · Actual rooms vary</p></div>
+          <h1>{hall.name}</h1>
+          <HallPhotoLink hall={hall} />
         </div>
         {exactRooms && <div className="choice-pair">
           <button disabled={types?.length === 0} aria-pressed={!exact} onClick={() => setExact(false)}><Icon name="design" /><strong>Explore Room Types</strong></button>
@@ -87,13 +89,12 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
           </div>
           {preview && <p>≈ {roomInfo(preview).dimensions}</p>}
         </section> : <section>
-          <h2>Choose a room type</h2>
+          <h2>Room type</h2>
           <div className="choice-pair room-types">
             {types?.map(type => <button key={type.id} aria-pressed={type.id === sample?.id} onClick={() => setExampleId(type.id)}><RoomType room={type} /></button>)}
           </div>
         </section>}
         {preview && <Link className="home-start" href={planner}>Start Planning <span aria-hidden="true">→</span></Link>}
-        <footer><Disclaimer /><BetaLinks context={sample && !exact ? `${hall.name} · ${roomTypeLabel(sample)}` : hall.name} /></footer>
       </section>
       <RoomPreview room={preview ?? actual} />
     </div>

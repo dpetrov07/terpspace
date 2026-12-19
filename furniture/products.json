@@ -23,7 +23,7 @@
       "floor": 0.011,
       "flatTop": true
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -51,7 +51,7 @@
       "floor": 0.011,
       "flatTop": true
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -77,7 +77,7 @@
       "smooth": 22,
       "floor": 0.005
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -99,7 +99,7 @@
     "settings": {
       "fit": "grid"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -138,7 +138,7 @@
       "trim": 0.13,
       "roughness": 0.4
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -178,7 +178,7 @@
       "trim": 0.13,
       "roughness": 0.4
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -218,7 +218,7 @@
       "seatHeight": 17.75,
       "tint": "#242627"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -256,7 +256,7 @@
       "trim": 0.155,
       "seatHeight": 12.25
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "regularPriceUsd": 439
@@ -279,7 +279,7 @@
       "fit": "radial",
       "roughness": 0.38
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "regularPriceUsd": 11.99
@@ -305,7 +305,7 @@
       "seam": 0.095,
       "floor": 0.01
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "regularPriceUsd": 69.99
@@ -333,7 +333,7 @@
       "case": "#eaeaea",
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -360,7 +360,7 @@
       "case": "#eaeaea",
       "tint": "#49494c"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -387,7 +387,7 @@
       "case": "#eaeaea",
       "tint": "#382d28"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -416,7 +416,7 @@
       ],
       "faces": 4600
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -447,7 +447,7 @@
       "floor": 0.025,
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -478,7 +478,7 @@
       "floor": 0.025,
       "tint": "#f6c9c8"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -501,7 +501,7 @@
       "smooth": 4,
       "floor": 0.018
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -539,7 +539,7 @@
       "roughness": 0.94,
       "tint": "#303033"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -577,7 +577,7 @@
       "roughness": 0.94,
       "tint": "#838083"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -615,7 +615,7 @@
       "roughness": 0.94,
       "tint": "#e8dfcf"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -651,7 +651,7 @@
       ],
       "repeat": 2
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -669,7 +669,7 @@
       "height": 6
     },
     "image": "pillow.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "target-pillow-13970482"
@@ -706,7 +706,7 @@
       ],
       "repeat": 2
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -724,7 +724,7 @@
       "height": 2
     },
     "image": "topper.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "target-topper-87239732"
@@ -763,7 +763,7 @@
       "roughness": 0.89,
       "tint": "#303033"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -801,7 +801,7 @@
       "roughness": 0.89,
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -839,7 +839,7 @@
       "roughness": 0.89,
       "tint": "#486683"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -857,7 +857,7 @@
       "height": 9.75
     },
     "image": "drona.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-droena-60508430"
@@ -876,7 +876,7 @@
       "height": 9.75
     },
     "image": "drona.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-droena-30574006"
@@ -915,7 +915,7 @@
       "roughness": 0.89,
       "tint": "#535356"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -941,7 +941,7 @@
       "seam": 0.01,
       "projection": 0.45
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -964,7 +964,7 @@
       "full": true,
       "roughness": 0.35
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1001,7 +1001,7 @@
       "roughness": 0.88,
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1038,7 +1038,7 @@
       "roughness": 0.88,
       "tint": "#535356"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1056,7 +1056,7 @@
       "height": 7.5
     },
     "image": "skubb.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-skubb-70591061"
@@ -1075,7 +1075,7 @@
       "height": 7.5
     },
     "image": "skubb.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-skubb-30591058"
@@ -1094,7 +1094,7 @@
       "height": 7.5
     },
     "image": "skubb.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-skubb-70591061"
@@ -1113,7 +1113,7 @@
       "height": 7.5
     },
     "image": "skubb.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "ikea-skubb-30591058"
@@ -1143,7 +1143,7 @@
       "neutral": true,
       "flatTop": true
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "box"
@@ -1173,7 +1173,7 @@
       "neutral": true,
       "flatTop": true
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "box"
@@ -1213,7 +1213,7 @@
       "seatHeight": 17.75,
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "chair"
@@ -1253,7 +1253,7 @@
       "seatHeight": 17.75,
       "tint": "#426397"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "chair"
@@ -1293,7 +1293,7 @@
       "seatHeight": 12.25,
       "tint": "#514f50"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "box"
@@ -1333,7 +1333,7 @@
       "roughness": 0.4,
       "tint": "#829b8b"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cart"
@@ -1373,7 +1373,7 @@
       "roughness": 0.4,
       "tint": "#e6cd88"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cart"
@@ -1413,7 +1413,7 @@
       "roughness": 0.4,
       "tint": "#e5abae"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cart"
@@ -1453,7 +1453,7 @@
       "roughness": 0.4,
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cart"
@@ -1480,7 +1480,7 @@
       ],
       "tint": "#332c28"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1507,7 +1507,7 @@
       ],
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1534,7 +1534,7 @@
       ],
       "tint": "#332c28"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1561,7 +1561,7 @@
       ],
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1588,7 +1588,7 @@
       ],
       "tint": "#332c28"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1615,7 +1615,7 @@
       ],
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1642,7 +1642,7 @@
       ],
       "tint": "#efeee9"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "cube-shelf"
@@ -1660,7 +1660,7 @@
       "height": 14.2
     },
     "image": "core300.png",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "modelFrom": "target-core300-81910071"
@@ -1698,7 +1698,7 @@
       "tint": "#343436",
       "faces": 8500
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1734,7 +1734,7 @@
       "roughness": 1,
       "faces": 4500
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1764,7 +1764,7 @@
       "roughness": 0.23,
       "metal": 0.19
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1791,7 +1791,7 @@
       "roughness": 0.35,
       "metal": 0.16
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "fridge"
@@ -1811,7 +1811,7 @@
     },
     "image": "compact.png",
     "modelFrom": "walmart-compact-40685377",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "fridge",
@@ -1832,7 +1832,7 @@
     },
     "image": "fridge.png",
     "modelFrom": "target-whirlpool-wh31bke",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "fridge"
@@ -1860,7 +1860,7 @@
       "seam": 0.07,
       "mask": true
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1891,7 +1891,7 @@
       "topTrim": 0.155,
       "mirror": 1
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1929,7 +1929,7 @@
       "topTrim": 0.09,
       "threshold": 16
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1961,7 +1961,7 @@
       ],
       "roughness": 0.37
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -1991,7 +1991,7 @@
       "smooth": 18,
       "floor": 0.1
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "Low pile under ½″. Thickness estimated."
@@ -2029,7 +2029,7 @@
       "repeat": 5,
       "tint": "#455d79"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "Low pile under ½″. Thickness estimated."
@@ -2067,7 +2067,7 @@
       "repeat": 3,
       "tint": "#ede5d4"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "High pile over 1″. Thickness estimated."
@@ -2098,7 +2098,7 @@
       "smooth": 18,
       "floor": 0.1
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "94″ × 66″ flat. Approximate tucked size shown."
@@ -2136,7 +2136,7 @@
       "roughness": 0.95,
       "faces": 4200
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "18″ × 18″ × 6″, upright."
@@ -2166,7 +2166,7 @@
       "projection": 0.18,
       "seam": 0.07
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "microwave"
@@ -2195,7 +2195,7 @@
       "floor": 0.013,
       "faces": 5100
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -2214,7 +2214,7 @@
     },
     "image": "core300.png",
     "modelFrom": "target-core300-81910071",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -2247,7 +2247,7 @@
       "repeat": 4,
       "roughness": 0.9
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -2284,7 +2284,7 @@
       ],
       "faces": 8600
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "base": "chair"
@@ -2322,7 +2322,7 @@
       "metal": 0.15,
       "tint": "#303033"
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true
   },
@@ -2358,7 +2358,7 @@
       ],
       "repeat": 3
     },
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "60″ × 50″ flat. Approximate folded size shown."
@@ -2377,7 +2377,7 @@
     },
     "image": "skubb.png",
     "modelFrom": "ikea-skubb-30591058",
-    "source": "DormPlanner original AI cutout (OpenAI ImageGen)",
+    "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "sizeNote": "Places one bag."

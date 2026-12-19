@@ -1,4 +1,5 @@
 import type { Opening, Room, Wall } from "@/data/room";
+import { doorSwing } from "@/data/room-geometry";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
 import { DataTexture, Group, Mesh, MeshStandardMaterial, Path, RepeatWrapping, RGBAFormat, SRGBColorSpace, Shape, Vector2 } from "three";
@@ -47,10 +48,6 @@ function isInteriorWall(room: Room, wall: Wall) {
 
 function wallThickness(room: Room, wall: Wall) {
   return isInteriorWall(room, wall) ? interiorWallThickness : Math.min(wall.thickness, inches(1.25));
-}
-
-function doorHinge(opening: Opening) {
-  return opening.doorLeaf?.hingeOffset ?? opening.offset - opening.width / 2;
 }
 
 function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = true, wallMode, opaquePaint, transparentPaint, doorPaint, floorPaint, boundary = room.walls }: { room: Room; wall: Wall; nextWall: Wall; nextFilled?: boolean; withBaseboard?: boolean; wallMode: "adaptive" | "transparent" | "inside" | "intro"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; doorPaint: MeshStandardMaterial; floorPaint: MeshStandardMaterial; boundary?: Wall[] }) {
@@ -128,22 +125,16 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
       {surfaces.map((shape, index) => <mesh castShadow={inside} receiveShadow key={index} ref={(mesh) => { if (mesh) body.current[index] = mesh; }} position={[0, 0, -visualThickness]} material={opaquePaint}>
         <extrudeGeometry args={[shape, { depth: visualThickness, bevelEnabled: false }]} />
       </mesh>)}
-      {doors.map((door, index) => {
-        const hinge = doorHinge(door);
-        const edge = hinge > door.offset ? door.offset + door.width / 2 : door.offset - door.width / 2;
-        const side = hinge > door.offset ? -1 : 1;
-        return <group key={`${door.id}-frame`}>
+      {doors.map(door => (
+        <group key={`${door.id}-frame`}>
           {wallMode === "intro" && door === entranceDoor(room) && boundary === room.walls && <group position={[door.offset, 0, -visualThickness]}>
             <Hallway height={room.height} wood={doorPaint} wall={opaquePaint} />
           </group>}
-          <mesh ref={(mesh) => { if (mesh) body.current[surfaces.length + index] = mesh; }} position={[(edge + hinge) / 2 + side * inches(0.25), door.height / 2, -visualThickness / 2]} material={opaquePaint}>
-            <boxGeometry args={[Math.abs(hinge - edge) + inches(0.5), door.height, visualThickness]} />
-          </mesh>
           {door === room.openings.find((opening) => opening.kind === "door") && <mesh position={[door.offset, -floorSlabThickness / 2, -visualThickness / 2]} material={floorPaint}>
             <boxGeometry args={[door.width, floorSlabThickness, visualThickness]} />
           </mesh>}
-        </group>;
-      })}
+        </group>
+      ))}
       <group ref={details}>
         {doors.map(door => <group key={door.id} position={[door.offset, door.height / 2, 0]}><Casing width={door.width} height={door.height} depth={visualThickness} /></group>)}
         {openings.filter(o => o.kind === "window").map(opening => <OpeningModel inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
@@ -159,11 +150,9 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
 function OpeningModel({ closed, inside, opening, wallDepth, inward, doorPaint }: { closed?: boolean; inside: boolean; opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
-    const leaf = opening.doorLeaf;
-    const direction = doorHinge(opening) > opening.offset ? -1 : 1;
-    const hinge = closed ? opening.offset - direction * opening.width / 2 : doorHinge(opening);
-    const width = closed ? opening.width : leaf?.width ?? opening.width - inches(2);
-    const angle = closed ? 0 : -direction * (leaf?.openAngleDegrees || 90 * inward) * Math.PI / 180;
+    const { direction, hinge, width: leafWidth } = doorSwing(opening);
+    const width = closed ? opening.width : leafWidth;
+    const angle = closed ? 0 : -direction * (opening.doorLeaf?.openAngleDegrees || 90 * inward) * Math.PI / 180;
     return (
       <group position={[hinge, 0, -wallDepth / 2]} rotation={[0, angle, 0]}>
         <mesh castShadow receiveShadow position={[direction * width / 2, y, 0]} material={doorPaint}>

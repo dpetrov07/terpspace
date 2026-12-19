@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { HallPhotoLink, Icon, PlanHeader } from "@/components/PlanHeader";
+import { HallPhoto } from "@/components/HallPhoto";
+import { Icon, PlanHeader } from "@/components/PlanHeader";
 import { residenceHalls } from "@/data/rooms";
 
 export default function Halls() {
@@ -14,13 +15,13 @@ export default function Halls() {
       <h1>Residence Halls</h1>
       <label className="hall-search"><Icon name="search" /><input type="search" aria-label="Search residence halls" placeholder="Search residence halls…" value={query} onChange={event => setQuery(event.target.value)} /></label>
       <div className="hall-grid">
-        {matches.map(hall => <article key={hall.id} className="hall-card">
-          <Link href={`/halls/${hall.id}`} className="hall-card-link" prefetch={false}>
+        {matches.map(hall => <Link key={hall.id} href={`/halls/${hall.id}`} className="hall-card" prefetch={false}>
+          <HallPhoto hall={hall} decorative />
+          <div className="hall-card-label">
             <h2>{hall.name}</h2>
             <span aria-hidden="true">→</span>
-          </Link>
-          <HallPhotoLink hall={hall} />
-        </article>)}
+          </div>
+        </Link>)}
       </div>
       {!matches.length && <p role="status">No halls found. Try a shorter name.</p>}
     </section>

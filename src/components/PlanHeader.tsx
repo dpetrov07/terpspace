@@ -20,7 +20,7 @@ export function Icon({ name }: { name: keyof typeof paths }) {
   return <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={paths[name]} /></svg>;
 }
 
-export function PlanHeader({ home, planner }: { home?: boolean; planner: string }) {
+export function PlanHeader({ home, planner, backHref }: { home?: boolean; planner: string; backHref?: string }) {
   return <header className="home-header">
     <Brand className="home-brand" />
     <nav className="home-nav" aria-label="Main navigation">
@@ -28,12 +28,6 @@ export function PlanHeader({ home, planner }: { home?: boolean; planner: string 
       <Link aria-current={!home ? "location" : undefined} href="/halls">Residence Halls</Link>
       <Link href={planner} prefetch={false}>Planner</Link>
     </nav>
+    {backHref && <Link className="page-back" href={backHref}><span aria-hidden="true">←</span> Back</Link>}
   </header>;
-}
-
-export function HallPhotoLink({ hall }: { hall: { id: string; name: string } }) {
-  return <a className="hall-photo-link" href={`https://drf.umd.edu/facilities/residence-halls-communities/${hall.id}-hall`}
-    target="_blank" rel="noreferrer" aria-label={`Exterior photo of ${hall.name} on the UMD website (opens in a new tab)`}>
-    Exterior photo at UMD <span aria-hidden="true">↗</span>
-  </a>;
 }

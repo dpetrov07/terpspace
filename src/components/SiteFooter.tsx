@@ -25,7 +25,7 @@ function Feedback({ context, editor }: { context?: string; editor: boolean }) {
       <textarea name="message" rows={5} required maxLength={3000} placeholder="What happened, or what would you change?" />
     </label>
     <label>Reply email (optional)<input name="contact" type="email" autoComplete="email" /></label>
-    <small>Please omit room numbers and sensitive details. FormSubmit forwards these fields to the developer and opens a new tab to finish sending.</small>
+    <small>Please leave room numbers and personal details out of your message.</small>
     <button className="site-send" type="submit">Send feedback</button>
   </form>;
 }
@@ -44,9 +44,10 @@ export function SiteFooter() {
   useEffect(() => { if (feedback) dialog.current?.showModal(); }, [feedback]);
   return <footer className="site-footer">
     <nav aria-label="Site information" className="site-links">
+      <Link href="/about">About</Link>
       <Link href="/policy">Privacy</Link>
       <button type="button" onClick={openFeedback}>Feedback</button>
-      <a href={`mailto:${email}`}>Contact</a>
+      <Link href="/contact">Contact</Link>
       <a href="/THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener" aria-label="Asset credits and licenses">Credits</a>
     </nav>
     {feedback && createPortal(

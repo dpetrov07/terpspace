@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { HallPhotoLink, Icon, PlanHeader } from "@/components/PlanHeader";
+import { HallPhoto } from "@/components/HallPhoto";
+import { Icon, PlanHeader } from "@/components/PlanHeader";
 import { RoomPreview, usePreview } from "@/components/RoomPreview";
 import { furniture } from "@/data/furniture";
 import type { Room } from "@/data/room";
@@ -70,13 +71,12 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
   }, [preview, query]);
 
   return <main className="home-shell">
-    <PlanHeader planner={planner} />
+    <PlanHeader planner={planner} backHref="/halls" />
     <div className="selection">
       <section className="choices">
-        <Link className="change-hall" href="/halls">← All halls</Link>
         <div className="hall-heading">
           <h1>{hall.name}</h1>
-          <HallPhotoLink hall={hall} />
+          <HallPhoto hall={hall} />
         </div>
         {exactRooms && <div className="choice-pair">
           <button disabled={types?.length === 0} aria-pressed={!exact} onClick={() => setExact(false)}><Icon name="design" /><strong>Explore Room Types</strong></button>

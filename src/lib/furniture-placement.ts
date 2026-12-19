@@ -1,5 +1,6 @@
 import { furniture, bedLevels, shelfGrid } from "@/data/furniture";
 import type { FixtureFootprint, FurniturePlacement, Point, Room } from "@/data/room";
+import { doorSwing } from "@/data/room-geometry";
 import { mounted } from "./wall-placement";
 import { inches } from "@/data/units";
 
@@ -327,10 +328,8 @@ export function walkingClearance(room: Room, furnished: boolean) {
     const wall = room.walls.find(w => w.id === door.wallId);
     if (!wall) continue;
     const angle = -Math.atan2(wall.end.z - wall.start.z, wall.end.x - wall.start.x) * 180 / Math.PI;
-    const hinge = door.doorLeaf?.hingeOffset ?? door.offset - door.width / 2;
-    const side = hinge > door.offset ? -1 : 1;
+    const { hinge, direction: side, width } = doorSwing(door);
     const rotation = angle - side * (door.doorLeaf?.openAngleDegrees || 90);
-    const width = door.doorLeaf?.width ?? door.width;
     const pivot = turn({ x: hinge, z: 0 }, angle), offset = turn({ x: side * width / 2, z: 0 }, rotation);
     obstacles.push({ x: wall.start.x + pivot.x + offset.x, z: wall.start.z + pivot.z + offset.z, width, depth: .045, rotation });
   }

@@ -1,4 +1,15 @@
-import type { Room } from "./room";
+import type { Opening, Room } from "./room";
+import { inches } from "./units";
+
+export function doorSwing(opening: Opening) {
+  const leaf = opening.doorLeaf;
+  const direction = leaf && leaf.hingeOffset > opening.offset ? -1 : 1;
+  return {
+    direction,
+    hinge: opening.offset - direction * opening.width / 2,
+    width: leaf?.width ?? opening.width - inches(2),
+  };
+}
 
 export function roomBounds(room: Room) {
   const walls = [...room.walls, ...(room.attachedSpaces?.flatMap((space) => space.walls) ?? [])];

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { brandLogo } from "@/components/Brand";
+import { Monitoring } from "@/components/Monitoring";
 import "./globals.css";
 
 const title = "DormPlanner · Plan your dorm room in 3D";
@@ -16,5 +17,8 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en"><body>
+    {children}
+    {process.env.VERCEL_ENV === "production" && <Monitoring />}
+  </body></html>;
 }

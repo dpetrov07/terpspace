@@ -14,6 +14,11 @@ const paths = {
   shop: "M2 3h3l3 13h11l3-9H6M9 20h.1m9 0h.1",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
   bed: "M2 5v15m0-4h20v4M5 13V9h4v4m2 0V9h8a3 3 0 0 1 3 3v1H2",
+  add: "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2ZM8 12h8m-4-4v8",
+  sparkles: "M10 3c.7 4.6 2.4 6.3 7 7-4.6.7-6.3 2.4-7 7-.7-4.6-2.4-6.3-7-7 4.6-.7 6.3-2.4 7-7Zm9 11v6m-3-3h6",
+  tag: "M3 12 12 3h8l1 1v8l-9 9-9-9Zm13-5h.1",
+  store: "M3 10l2-6h14l2 6M3 10h18M4 10v10h16V10m-11 10v-6h6v6",
+  external: "M13 4h7v7m0-7-9 9m6 0v7H4V7h7",
 };
 
 export function Icon({ name }: { name: keyof typeof paths }) {

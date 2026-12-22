@@ -86,7 +86,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
             <label><input type="checkbox" checked={decorated} onChange={event => setDecorated(event.target.checked)} /> Preview bedding and accessories</label>
           </details>
         </aside>
-        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} available={availableFurniture} add={addFurniture} />
+        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} available={availableFurniture} add={addFurniture} />
       </div>
     </main>
   );

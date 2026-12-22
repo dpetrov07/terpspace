@@ -14,20 +14,29 @@ def dimensions(product):
 
 
 def normalize(mesh, size):
+    if isinstance(mesh, trimesh.Scene):
+        scale = size / mesh.extents
+        transform = np.diag([*scale, 1])
+        transform[:3, 3] = -mesh.bounds[0] * scale - size * [.5, 0, .5]
+        mesh.apply_transform(transform)
+        return
     mesh.apply_translation(-mesh.bounds[0])
     mesh.apply_scale(size / mesh.extents)
     mesh.apply_translation(-size * [.5, 0, .5])
 
 
-def grid(density, threshold, cells):
+def grid(density, threshold, settings):
     # Snap full-length panels to straight lines while retaining through holes.
     mask = (density > threshold).any(axis=0)
     mask = mask[ndimage.find_objects(mask.astype(int))[0]]
     size = list(mask.shape)
     gaps = []
     for axis in (1, 0):
+        if "openings" in settings:
+            gaps.append(np.array(settings["openings"][1-axis]) * size[1-axis])
+            continue
         spans = np.flatnonzero(np.diff(np.r_[False, mask.mean(axis) < .7, False]))
-        if cells:
+        if cells := settings.get("cells"):
             # Repeat the detected cubby pitch, preserving both outer panels.
             pitch = np.median(np.diff(spans[::2]))
             count = cells[1-axis]
@@ -36,7 +45,11 @@ def grid(density, threshold, cells):
         gaps.append(spans.reshape(-1, 2))
     holes = [box(l, b, r, t).exterior for l, r in gaps[0] for b, t in gaps[1]]
     profile = Polygon(box(0, 0, *size).exterior, holes)
-    mesh = trimesh.creation.extrude_polygon(profile, height=1)
+    back = settings.get("back", 0)
+    mesh = trimesh.creation.extrude_polygon(profile, height=1-back)
+    if back:
+        mesh.apply_translation([0, 0, back])
+        mesh += trimesh.creation.extrude_polygon(box(0, 0, *size), height=back)
     mesh.unmerge_vertices()
     return mesh
 
@@ -62,7 +75,7 @@ def radial(image, settings):
 def surface(density, settings):
     threshold = settings.get("threshold", 25)
     if settings.get("fit") == "grid":
-        return grid(density, threshold, settings.get("cells"))
+        return grid(density, threshold, settings)
     v, f, _, _ = marching_cubes(density, threshold, gradient_direction="ascent")
     # TripoSR sees the camera looking along -X, with Z up.
     rotation = Rotation.from_euler("xyz", settings.get("rotate", [0, 0, 0]), degrees=True)
@@ -158,7 +171,7 @@ def texture(mesh, image, settings, color):
     if fit == "radial" and "swatch" not in settings:
         tex = tex.crop((tex.width//2-3, 0, tex.width//2+3, tex.height))
         uv[:, 0] = .5
-    elif fit == "grid":
+    elif fit == "grid" and "swatch" not in settings:
         tex = tex.crop((6,0,14,tex.height))
         uv[:, 0] = .5
         uv[:, 1] = .05 + .9*y

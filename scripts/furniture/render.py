@@ -5,7 +5,7 @@ import sys
 import bpy
 from mathutils import Vector
 
-def render(path, target, size, angle, scale=None):
+def render(path, target, size, angle, scale=None, fitted=False):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     bpy.ops.import_scene.gltf(filepath=str(path.resolve()))
     scene = bpy.context.scene
@@ -33,7 +33,12 @@ def render(path, target, size, angle, scale=None):
         light.data.energy = energy
         light.data.size = 3
     scene.render.engine = 'CYCLES'
-    scene.cycles.samples = 8
+    scene.cycles.samples = 128 if fitted else 8
+    if fitted:
+        # Transparent plastic needs more paths for clean alpha edges.
+        scene.cycles.adaptive_threshold = .015
+        scene.view_settings.view_transform = 'Standard'
+        scene.view_settings.exposure = -.55
     scene.cycles.use_denoising = True
     scene.render.resolution_x = scene.render.resolution_y = size
     scene.render.resolution_percentage = 100
@@ -43,4 +48,8 @@ def render(path, target, size, angle, scale=None):
 
 
 if __name__ == '__main__':
-    render(Path(sys.argv[1]), Path(sys.argv[2]), int(sys.argv[3]), float(sys.argv[4]), list(map(float, sys.argv[5:])))
+    args = sys.argv[1:]
+    fitted = args[-1] == '--fitted'
+    if fitted:
+        args.pop()
+    render(Path(args[0]), Path(args[1]), int(args[2]), float(args[3]), list(map(float, args[4:])), fitted)

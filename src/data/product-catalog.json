@@ -1940,5 +1940,720 @@
         0.8674698795180722
       ]
     }
+  },
+  "ikea-knarrevik-20569977": {
+    "name": "KNARREVIK two-tier nightstand",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#262628",
+    "productUrl": "https://www.ikea.com/us/en/p/knarrevik-nightstand-black-20569977/",
+    "regularPriceUsd": 14.99,
+    "dimensionsInches": {
+      "length": 16.5,
+      "depth": 13.25,
+      "height": 20.5
+    },
+    "id": "ikea-knarrevik-20569977",
+    "thumbnail": "/product-thumbnails/ikea-knarrevik-20569977.png?v=80f05453fcfe5eda",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-knarrevik-20569977.glb?v=80f05453fcfe5eda",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-93327184": {
+    "name": "Brightroom 41 qt under-bed storage box",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / White",
+    "colorHex": "#e6e6e5",
+    "productUrl": "https://www.target.com/p/-/A-93327184",
+    "regularPriceUsd": 10,
+    "dimensionsInches": {
+      "length": 29.25,
+      "depth": 18.25,
+      "height": 6
+    },
+    "id": "target-brightroom-93327184",
+    "thumbnail": "/product-thumbnails/target-brightroom-93327184.png?v=fb441c10d36e8748",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93327184.glb?v=fb441c10d36e8748",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-94908607": {
+    "name": "Brightroom 3-drawer storage tower with natural top",
+    "category": "drawers",
+    "retailer": "Target",
+    "color": "White / Natural",
+    "colorHex": "#efeeeb",
+    "productUrl": "https://www.target.com/p/-/A-94908607",
+    "regularPriceUsd": 50,
+    "dimensionsInches": {
+      "length": 15.95,
+      "depth": 21.46,
+      "height": 25.4
+    },
+    "sizeNote": "Listed dimensions, as pictured without casters.",
+    "id": "target-brightroom-94908607",
+    "thumbnail": "/product-thumbnails/target-brightroom-94908607.png?v=e3b4ccde36ba4fa4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-94908607.glb?v=e3b4ccde36ba4fa4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model; CC0 wood texture",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references; grain texture adapted from Poly Haven Red Oak Veneer (CC0)"
+    }
+  },
+  "walmart-sterilite-3174193941": {
+    "name": "Sterilite Stackers 40 qt under-bed latch tote",
+    "category": "underbed",
+    "retailer": "Walmart",
+    "color": "Clear / Dark Gray",
+    "colorHex": "#535458",
+    "productUrl": "https://www.walmart.com/ip/3174193941",
+    "regularPriceUsd": 10.98,
+    "dimensionsInches": {
+      "length": 25.75,
+      "depth": 18.375,
+      "height": 7.25
+    },
+    "id": "walmart-sterilite-3174193941",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-3174193941.png?v=20cbdbc4e7c1b556",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-3174193941.glb?v=20cbdbc4e7c1b556",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-sterilite-b0grjmpd1t": {
+    "name": "Sterilite wide 3-drawer rolling cart",
+    "category": "drawers",
+    "retailer": "Amazon",
+    "color": "White / Clear",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.amazon.com/dp/B0GRJMPD1T",
+    "regularPriceUsd": 45.58,
+    "dimensionsInches": {
+      "length": 21.875,
+      "depth": 15.375,
+      "height": 26.125
+    },
+    "id": "amazon-sterilite-b0grjmpd1t",
+    "thumbnail": "/product-thumbnails/amazon-sterilite-b0grjmpd1t.png?v=0b79ef7c49010e55",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/amazon-sterilite-b0grjmpd1t.glb?v=0b79ef7c49010e55",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-93327178": {
+    "name": "Brightroom 90 qt deep storage tote",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / White",
+    "colorHex": "#e6e6e5",
+    "productUrl": "https://www.target.com/p/-/A-93327178",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 29.25,
+      "depth": 18.25,
+      "height": 13.75
+    },
+    "sizeNote": "For raised beds. Check clearance before buying.",
+    "id": "target-brightroom-93327178",
+    "thumbnail": "/product-thumbnails/target-brightroom-93327178.png?v=98e67e3cfc9ca447",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93327178.glb?v=98e67e3cfc9ca447",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "walmart-sterilite-631966786": {
+    "name": "Sterilite Stackers 76 qt deep latch tote",
+    "category": "underbed",
+    "retailer": "Walmart",
+    "color": "Clear / Dark Gray",
+    "colorHex": "#535458",
+    "productUrl": "https://www.walmart.com/ip/631966786",
+    "regularPriceUsd": 13.98,
+    "dimensionsInches": {
+      "length": 25.75,
+      "depth": 18.375,
+      "height": 13.25
+    },
+    "sizeNote": "For raised beds. Check clearance before buying.",
+    "id": "walmart-sterilite-631966786",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-631966786.png?v=05f73610a0a7110f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-3174193941.glb?v=20cbdbc4e7c1b556",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.0,
+        1.8275862068965516,
+        1.0
+      ]
+    }
+  },
+  "ikea-samla-39440814": {
+    "name": "SAMLA 15 gal low storage box with lid",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Clear",
+    "colorHex": "#e0e1e2",
+    "productUrl": "https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s39440814/",
+    "regularPriceUsd": 27.99,
+    "dimensionsInches": {
+      "length": 31,
+      "depth": 22.5,
+      "height": 7
+    },
+    "id": "ikea-samla-39440814",
+    "thumbnail": "/product-thumbnails/ikea-samla-39440814.png?v=f02500341d2f1734",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-samla-39440814.glb?v=f02500341d2f1734",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-brimnes-10234942": {
+    "name": "BRIMNES nightstand with drawer and shelf",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#ecebe8",
+    "productUrl": "https://www.ikea.com/us/en/p/brimnes-nightstand-white-10234942/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 16.125,
+      "height": 20.875
+    },
+    "id": "ikea-brimnes-10234942",
+    "thumbnail": "/product-thumbnails/ikea-brimnes-10234942.png?v=08db79010db77d6c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-brimnes-10234942.glb?v=08db79010db77d6c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-storklinta-90559296": {
+    "name": "STORKLINTA 2-drawer bedside chest",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#ebeae8",
+    "productUrl": "https://www.ikea.com/us/en/p/storklinta-2-drawer-chest-white-with-2-drawers-90559296/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 19.625,
+      "depth": 18.875,
+      "height": 20.875
+    },
+    "sizeNote": "Requires wall anchoring per IKEA.",
+    "id": "ikea-storklinta-90559296",
+    "thumbnail": "/product-thumbnails/ikea-storklinta-90559296.png?v=c8fa4089979b5562",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-storklinta-90559296.glb?v=c8fa4089979b5562",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-eket-20333951": {
+    "name": "EKET 2-door storage cabinet",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.ikea.com/us/en/p/eket-cabinet-with-2-doors-and-shelf-white-20333951/",
+    "regularPriceUsd": 95,
+    "dimensionsInches": {
+      "length": 27.5,
+      "depth": 13.75,
+      "height": 27.5
+    },
+    "sizeNote": "Cabinet body dimensions. Floor placement requires separately sold feet or legs.",
+    "id": "ikea-eket-20333951",
+    "thumbnail": "/product-thumbnails/ikea-eket-20333951.png?v=40f318351772c272",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-eket-20333951.glb?v=40f318351772c272",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-84242464": {
+    "name": "Brightroom wide 3-drawer rolling cart",
+    "category": "drawers",
+    "retailer": "Target",
+    "color": "White / Clear",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.target.com/p/-/A-84242464",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 21.875,
+      "depth": 15.375,
+      "height": 26.125
+    },
+    "sizeNote": "Height includes casters.",
+    "id": "target-brightroom-84242464",
+    "thumbnail": "/product-thumbnails/target-brightroom-84242464.png?v=af24dfc8a726530e",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-84242464.glb?v=af24dfc8a726530e",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-94908628": {
+    "name": "Brightroom wide rolling under-bed drawer",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#ecebea",
+    "productUrl": "https://www.target.com/p/-/A-94908628",
+    "regularPriceUsd": 22,
+    "dimensionsInches": {
+      "length": 26.7,
+      "depth": 18.3,
+      "height": 7.78
+    },
+    "sizeNote": "Height includes casters (6.3″ without).",
+    "id": "target-brightroom-94908628",
+    "thumbnail": "/product-thumbnails/target-brightroom-94908628.png?v=128926232e15a134",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-94908628.glb?v=128926232e15a134",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-93251461": {
+    "name": "Brightroom 27 gal heavy-duty storage tote",
+    "category": "storage",
+    "retailer": "Target",
+    "color": "Black / Yellow",
+    "colorHex": "#27282a",
+    "productUrl": "https://www.target.com/p/-/A-93251461",
+    "regularPriceUsd": 10,
+    "dimensionsInches": {
+      "length": 28.5,
+      "depth": 19.625,
+      "height": 15.5
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "target-brightroom-93251461",
+    "thumbnail": "/product-thumbnails/target-brightroom-93251461.png?v=142bd1010574c8b1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93251461.glb?v=142bd1010574c8b1",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-89977301": {
+    "name": "Brightroom 20 gal latching storage tote",
+    "category": "storage",
+    "retailer": "Target",
+    "color": "Gray / Sage",
+    "colorHex": "#3d3e3e",
+    "productUrl": "https://www.target.com/p/-/A-89977301",
+    "regularPriceUsd": 9,
+    "dimensionsInches": {
+      "length": 23,
+      "depth": 18.25,
+      "height": 15.75
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "target-brightroom-89977301",
+    "thumbnail": "/product-thumbnails/target-brightroom-89977301.png?v=87e18ba81da0aefd",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-89977301.glb?v=87e18ba81da0aefd",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-93286400": {
+    "name": "Brightroom 60 qt under-bed latching bin",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / Teal",
+    "colorHex": "#cae1df",
+    "productUrl": "https://www.target.com/p/-/A-93286400",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 18.875,
+      "height": 7
+    },
+    "id": "target-brightroom-93286400",
+    "thumbnail": "/product-thumbnails/target-brightroom-93286400.png?v=5289ce7f3e005b75",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93286400.glb?v=5289ce7f3e005b75",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "walmart-sterilite-17927557021": {
+    "name": "Sterilite 18 gal snap-lid storage tote",
+    "category": "storage",
+    "retailer": "Walmart",
+    "color": "Blue",
+    "colorHex": "#264c80",
+    "productUrl": "https://www.walmart.com/ip/17927557021",
+    "regularPriceUsd": 4.98,
+    "dimensionsInches": {
+      "length": 22.625,
+      "depth": 17.125,
+      "height": 15.5
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "walmart-sterilite-17927557021",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-17927557021.png?v=632630b739c1b82e",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-17927557021.glb?v=632630b739c1b82e",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-baggebo-50481172": {
+    "name": "BAGGEBO metal shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeede8",
+    "productUrl": "https://www.ikea.com/us/en/p/baggebo-shelf-unit-metal-white-50481172/",
+    "regularPriceUsd": 24.99,
+    "dimensionsInches": {
+      "length": 23.625,
+      "depth": 9.875,
+      "height": 45.625
+    },
+    "id": "ikea-baggebo-50481172",
+    "thumbnail": "/product-thumbnails/ikea-baggebo-50481172.png?v=f1fd5031e0050eb6",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-baggebo-50481172.glb?v=f1fd5031e0050eb6",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-hyllis-30428326": {
+    "name": "HYLLIS 3-tier shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Galvanized steel",
+    "colorHex": "#acb0ad",
+    "productUrl": "https://www.ikea.com/us/en/p/hyllis-shelf-unit-indoor-outdoor-30428326/",
+    "regularPriceUsd": 22.99,
+    "dimensionsInches": {
+      "length": 23.625,
+      "depth": 10.625,
+      "height": 29.125
+    },
+    "id": "ikea-hyllis-30428326",
+    "thumbnail": "/product-thumbnails/ikea-hyllis-30428326.png?v=7750b394ba7a7e96",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-hyllis-30428326.glb?v=7750b394ba7a7e96",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-room-essentials-94938840": {
+    "name": "Room Essentials modern nightstand with drawer",
+    "category": "nightstand",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#29282a",
+    "productUrl": "https://www.target.com/p/-/A-94938840",
+    "regularPriceUsd": 60,
+    "dimensionsInches": {
+      "length": 18.9,
+      "depth": 18.03,
+      "height": 25.51
+    },
+    "id": "target-room-essentials-94938840",
+    "thumbnail": "/product-thumbnails/target-room-essentials-94938840.png?v=5e4a5b9d9d4228e0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-room-essentials-94938840.glb?v=5e4a5b9d9d4228e0",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model; CC0 wood texture",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references; grain texture adapted from Poly Haven Red Oak Veneer (CC0)"
+    }
+  },
+  "ikea-smagora-60465529": {
+    "name": "SMÅGÖRA shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeede7",
+    "productUrl": "https://www.ikea.com/us/en/p/smagoera-shelf-unit-white-60465529/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 11.375,
+      "depth": 9.875,
+      "height": 34.625
+    },
+    "id": "ikea-smagora-60465529",
+    "thumbnail": "/product-thumbnails/ikea-smagora-60465529.png?v=9f23e5824c7652d4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-smagora-60465529.glb?v=9f23e5824c7652d4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-mainstays-524813286": {
+    "name": "Mainstays 3-shelf bookcase",
+    "category": "shelving",
+    "retailer": "Walmart",
+    "color": "True Black Oak",
+    "colorHex": "#302e2c",
+    "productUrl": "https://www.walmart.com/ip/524813286",
+    "regularPriceUsd": 29.96,
+    "dimensionsInches": {
+      "length": 24.8,
+      "depth": 11.65,
+      "height": 31.65
+    },
+    "id": "walmart-mainstays-524813286",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-524813286.png?v=f0d114b521cd3a85",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-524813286.glb?v=f0d114b521cd3a85",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-gladom-50411990": {
+    "name": "GLADOM bedside tray table",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#292929",
+    "productUrl": "https://www.ikea.com/us/en/p/gladom-tray-table-black-50411990/",
+    "regularPriceUsd": 19.99,
+    "dimensionsInches": {
+      "length": 17.5,
+      "depth": 17.5,
+      "height": 20.625
+    },
+    "id": "ikea-gladom-50411990",
+    "thumbnail": "/product-thumbnails/ikea-gladom-50411990.png?v=ddee222a1a590141",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-gladom-50411990.glb?v=ddee222a1a590141",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-arende-60605073": {
+    "name": "ÄRENDE high-pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Gray",
+    "colorHex": "#908f8d",
+    "productUrl": "https://www.ikea.com/us/en/p/aerende-rug-high-pile-gray-60605073/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 1.25
+    },
+    "sizeNote": "Height uses the listed pile length.",
+    "id": "ikea-arende-60605073",
+    "thumbnail": "/product-thumbnails/ikea-arende-60605073.png?v=c074726387fad3f3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-arende-60605073.glb?v=c074726387fad3f3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-lattbetong-70620964": {
+    "name": "LÄTTBETONG flatwoven runner",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Beige / Light Brown",
+    "colorHex": "#b5a68e",
+    "productUrl": "https://www.ikea.com/us/en/p/laettbetong-runner-flatwoven-beige-light-brown-70620964/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 0.2
+    },
+    "sizeNote": "Thickness estimated for the model.",
+    "id": "ikea-lattbetong-70620964",
+    "thumbnail": "/product-thumbnails/ikea-lattbetong-70620964.png?v=2877525f68b2861f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lattbetong-70620964.glb?v=2877525f68b2861f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tanum-30212675": {
+    "name": "TÅNUM flatwoven rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Assorted colors",
+    "colorHex": "#92867f",
+    "productUrl": "https://www.ikea.com/us/en/p/tanum-rug-flatwoven-assorted-colors-30212675/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 35,
+      "depth": 24,
+      "height": 0.25
+    },
+    "sizeNote": "Color and pattern vary by rug.",
+    "id": "ikea-tanum-30212675",
+    "thumbnail": "/product-thumbnails/ikea-tanum-30212675.png?v=9869f6e341c00467",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tanum-30212675.glb?v=9869f6e341c00467",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tiphede-40456757": {
+    "name": "TIPHEDE flatwoven rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Natural / Black",
+    "colorHex": "#bfb6a2",
+    "productUrl": "https://www.ikea.com/us/en/p/tiphede-rug-flatwoven-natural-black-40456757/",
+    "regularPriceUsd": 14.99,
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 0.125
+    },
+    "sizeNote": "Modeled with a thin profile.",
+    "id": "ikea-tiphede-40456757",
+    "thumbnail": "/product-thumbnails/ikea-tiphede-40456757.png?v=b39ee859f8ce1952",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tiphede-40456757.glb?v=b39ee859f8ce1952",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-mainstays-5408951480": {
+    "name": "Mainstays 2-drawer fabric nightstand",
+    "category": "nightstand",
+    "retailer": "Walmart",
+    "color": "Gray",
+    "colorHex": "#69686b",
+    "productUrl": "https://www.walmart.com/ip/5408951480",
+    "regularPriceUsd": 39.96,
+    "dimensionsInches": {
+      "length": 17.7,
+      "depth": 13.75,
+      "height": 21
+    },
+    "id": "walmart-mainstays-5408951480",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-5408951480.png?v=8681af116d4551bf",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-5408951480.glb?v=8681af116d4551bf",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-furinno-b07fkx3h1h": {
+    "name": "Furinno JUST 3-tier bedside table",
+    "category": "nightstand",
+    "retailer": "Amazon",
+    "color": "Columbia Walnut / Black",
+    "colorHex": "#574334",
+    "productUrl": "https://www.amazon.com/dp/B07FKX3H1H",
+    "regularPriceUsd": 16.99,
+    "dimensionsInches": {
+      "length": 13.4,
+      "depth": 11.5,
+      "height": 22.8
+    },
+    "id": "amazon-furinno-b07fkx3h1h",
+    "thumbnail": "/product-thumbnails/amazon-furinno-b07fkx3h1h.png?v=0ff76adac27ba333",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/amazon-furinno-b07fkx3h1h.glb?v=0ff76adac27ba333",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
   }
 }

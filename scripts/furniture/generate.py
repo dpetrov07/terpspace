@@ -11,6 +11,7 @@ import sys
 import numpy as np
 from PIL import Image
 
+from fitted import fit_product
 from mesh import build, dimensions, normalize
 
 HERE = Path(__file__).resolve().parent
@@ -33,8 +34,8 @@ def triposr(image, key, item):
     return build(np.load(path).astype("f"), image, item)
 
 
-# Providers take a cutout, cache key and product and return a textured Y-up Trimesh.
-PROVIDERS = {"triposr": triposr}
+# Providers return textured Y-up geometry for the common scale, export and thumbnail steps.
+PROVIDERS = {"triposr": triposr, "fitted": lambda image, key, item: fit_product(item)}
 
 
 def publish(sku, item, previous, force, shared=None):
@@ -66,14 +67,18 @@ def publish(sku, item, previous, force, shared=None):
         normalize(mesh, dimensions(item))
         model = CACHE / f"{sku}.glb"
         mesh.export(model, include_normals=True)
-        print(f"{sku}  {len(mesh.faces)} triangles, {model.stat().st_size//1024} KiB", flush=True)
+        parts = mesh.geometry.values() if hasattr(mesh, "geometry") else [mesh]
+        triangles = sum(len(part.faces) for part in parts)
+        print(f"{sku}  {triangles} triangles, {model.stat().st_size//1024} KiB", flush=True)
     else:
         model = glb
         print(f"{sku}  cached")
     if rebuild:
         preview = CACHE / f"{sku}.png"
+        render_options = ["--fitted"] if provider == "fitted" else []
         subprocess.run([os.environ.get("BLENDER_PYTHON", sys.executable), HERE / "render.py",
-                        model, preview, "256", ".55", *(map(str, scale) if shared else [])], check=True, stdout=subprocess.DEVNULL)
+                        model, preview, "256", ".55", *(map(str, scale) if shared else []),
+                        *render_options], check=True, stdout=subprocess.DEVNULL)
         if not shared:
             glb.write_bytes(model.read_bytes())
         thumbnail.write_bytes(preview.read_bytes())

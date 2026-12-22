@@ -8,16 +8,6 @@ function missingImage(event: React.SyntheticEvent<HTMLImageElement>) {
 export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
   if (isProductId(id)) return <img onError={missingImage} src={products[id].thumbnail} loading="lazy" alt="" />;
   const { category, model } = furniture[id];
-  if (id === "poster" || id === "print") return <img onError={missingImage} src={id === "print" ? "/textures/hills.svg" : "/textures/sunset.svg"} alt="" />;
-  if (category === "bedding" || id === "mirror" || id === "mat") {
-    const mirror = id === "mirror";
-    return <svg viewBox="0 0 96 76" aria-hidden="true">
-      <rect x={mirror ? 34 : 10} y={mirror ? 5 : 14} width={mirror ? 28 : 76} height={mirror ? 66 : 48} rx="5"
-        fill={mirror ? "#cadddf" : id === "sheet" ? "#ebe3da" : id === "comforter" ? "#859879" : "#ac7259"} stroke="#756962" strokeWidth="2" />
-      {mirror ? <path d="M41 40l13-18m-9 24 10-14" stroke="white" strokeWidth="3" /> :
-        <path d="M12 24h72M12 52h72M29 15v46M48 15v46M67 15v46" stroke="#fff9" />}
-    </svg>;
-  }
   if (model === "chair") return <img onError={missingImage} src={`/university-models/${model}.png`} alt="" />;
   return (
     <svg viewBox="0 0 96 76" aria-hidden="true" fill="#dca766" stroke="#91613d" strokeLinejoin="round">

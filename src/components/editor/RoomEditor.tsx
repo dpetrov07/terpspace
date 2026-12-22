@@ -13,7 +13,6 @@ import { FurnitureCatalog } from "./FurnitureCatalog";
 import { useRoomEditor } from "./useRoomEditor";
 
 export function RoomEditor({ roomId, example }: { roomId: string; example: boolean }) {
-  const [decorated, setDecorated] = useState(false);
   const [evening, setEvening] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const editor = useRoomEditor(roomId, example);
@@ -38,7 +37,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
       </header>
       <div className="editor-main">
         <section className="editor-canvas" aria-label="3D room editor">
-          <RoomViewer room={room} decorated={decorated} evening={evening} showFurniture={showFurniture} wallMode={wallMode} editing={editor} view={view} resetViewKey={resetViewKey} />
+          <RoomViewer room={room} evening={evening} showFurniture={showFurniture} wallMode={wallMode} editing={editor} view={view} resetViewKey={resetViewKey} />
           {view === "walk" && <span className="walk-hint">Drag to look around · WASD to walk</span>}
           <div className="camera-controls" role="group" aria-label="Camera controls">
             <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
@@ -83,7 +82,6 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
               </label>)}
             </fieldset>}
             <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
-            <label><input type="checkbox" checked={decorated} onChange={event => setDecorated(event.target.checked)} /> Preview bedding and accessories</label>
           </details>
         </aside>
         <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} available={availableFurniture} add={addFurniture} />

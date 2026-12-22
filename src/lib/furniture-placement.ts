@@ -1,7 +1,6 @@
 import { furniture, bedLevels, shelfGrid } from "@/data/furniture";
 import type { FixtureFootprint, FurniturePlacement, Point, Room } from "@/data/room";
 import { doorSwing } from "@/data/room-geometry";
-import { mounted } from "./wall-placement";
 import { inches } from "@/data/units";
 
 export type Rect = { x: number; z: number; width: number; depth: number };
@@ -112,17 +111,13 @@ export function bedLift(item: FurniturePlacement) {
   return inches(bedLevels[item.bedHeight ?? "high"] - bedLevels.high);
 }
 
-export function isWallItem(item: FurniturePlacement) {
-  return furniture[item.furnitureId].category === "wall-art";
-}
-
 export function isBedding(item: FurniturePlacement) {
   return ["bedding", "pillow", "topper", "blanket"].includes(furniture[item.furnitureId].category);
 }
 
 function layer(item: FurniturePlacement) {
   const category = furniture[item.furnitureId].category;
-  return category === "topper" ? 0 : category === "pillow" ? 4 : item.furnitureId === "sheet" ? 1 : item.furnitureId === "blanket" || category === "blanket" ? 3 : 2;
+  return category === "topper" ? 0 : category === "pillow" ? 4 : category === "blanket" ? 3 : 2;
 }
 
 function layerHeight(base: FurniturePlacement, item: FurniturePlacement, items: FurniturePlacement[]) {
@@ -221,12 +216,17 @@ function solids(item: FurniturePlacement) {
   }
   if ("measurements" in def && def.category === "bed") {
     const support = def.measurements.supportHeight + bedLift(item);
-    const clearance = def.category === "bed" ? support - inches(2.75) : def.measurements.underBedClearance;
-    const deck = def.model === "bed" ? support - inches(.9) : clearance;
-    return [part(deck, h + bedLift(item)), ...[-1, 1].flatMap(side => [
-      part(0, h, inches(2), box.depth, side * (box.width / 2 - inches(1))),
-      part(clearance, deck, box.width, inches(1.5), 0, side * (box.depth / 2 - inches(.75))),
-    ])];
+    const span = box.width - inches(4);
+    return [
+      part(support - inches(.9), h + bedLift(item), span, box.depth - inches(3)),
+      ...[-1, 1].flatMap(side => [
+        part(support - inches(2.75), support, span, inches(1.5), 0, side * (box.depth / 2 - inches(.75))),
+        ...[-1, 1].map(end => part(0, h, inches(2), inches(2),
+          end * (box.width / 2 - inches(1)), side * (box.depth / 2 - inches(1)))),
+        ...[10, 21, 32].map(at => part(inches(at - 1.325), inches(at + 1.325),
+          inches(1.05), box.depth - inches(4), side * (box.width / 2 - inches(1)))),
+      ]),
+    ];
   }
   return [part(0, h)];
 }
@@ -244,9 +244,7 @@ function collide(a: FurniturePlacement, b: FurniturePlacement) {
 export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candidate: FurniturePlacement) {
   const box = boxFor(candidate), y = candidate.elevation ?? 0;
   if (!Number.isFinite(y) || y < 0 || y + itemHeight(candidate) > room.height + eps) return false;
-  if (isWallItem(candidate)) {
-    if (!mounted(room, candidate)) return false;
-  } else if (y) {
+  if (y) {
     const base = items.find(item => supports(item, candidate));
     if (!base || (isBedding(candidate) && Math.abs(layerHeight(base, candidate, items) - y) > eps)) return false;
   }
@@ -261,13 +259,13 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
     }
   }
   if (room.fixtures.some(f => intersects(box, { ...f, rotation: 0 }))) return false;
-  if (!isWallItem(candidate) && room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
+  if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
   return items.every(item => item.id === candidate.id || !collide(item, candidate));
 }
 
 export function clearanceWarning(room: Room, items: FurniturePlacement[], item: FurniturePlacement) {
   const box = boxFor(item);
-  if (!isWallItem(item) && room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return "Doorway blocked";
+  if (room.openings.some(o => o.kind === "door" && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return "Doorway blocked";
   if ((item.elevation ?? 0) + itemHeight(item) > room.height + eps) return "Not enough ceiling clearance";
   for (const other of items) {
     if (other.id === item.id || !collide(item, other)) continue;

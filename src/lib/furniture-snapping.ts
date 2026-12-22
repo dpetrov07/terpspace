@@ -23,7 +23,7 @@ function* nearbyWalls(room: Room, r: Rect, reach = tolerance) {
 
 function faceWall(room: Room, item: FurniturePlacement) {
   const def = furniture[item.furnitureId];
-  if (item.manualRotation || !["desk", "dresser", "drawers", "shelving", "mini-fridge", "chair", "seating"].includes(def.category)) return item;
+  if (item.manualRotation || !["desk", "dresser", "drawers", "nightstand", "shelving", "mini-fridge", "chair", "seating"].includes(def.category)) return item;
   const r = furnitureFootprint(item);
   let closest = tolerance, rotation = item.rotation;
   for (const { axis, at } of nearbyWalls(room, r, def.dimensions.depth / 2 + tolerance)) {

@@ -5,7 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { beddingColors, bedLevels, furniture, type FurnitureId } from "@/data/furniture";
-import { cubbies, fitSurface, isBedding, isWallItem, surface } from "@/lib/furniture-placement";
+import { cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
 import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
@@ -63,7 +63,6 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
   const ring = useRef<HTMLDivElement>(null);
   const status = useRef<HTMLOutputElement>(null);
   const active = showFurniture && editing?.active;
-  const wallItem = active && isWallItem(active);
   const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
   const walking = view === "walk";
   return <>
@@ -89,7 +88,7 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
       </div>
       <div ref={cursor} hidden className="catalog-cursor">{editing.pending && <FurnitureThumbnail id={editing.pending.item.furnitureId} />}</div>
       {editing.pending && <button className="cancel-placement" onClick={editing.cancelPlacement}>Cancel · Esc</button>}
-      <div ref={ring} className="rotation-ring" hidden={!active || !!wallItem}>
+      <div ref={ring} className="rotation-ring" hidden={!active}>
         <button data-handle="rotate" title="Drag to rotate · Shift snaps to 90°" aria-label="Rotate around center" onClick={e => { if (!e.detail) editing.rotate(-15); }}>↻</button>
       </div>
       <output ref={status} className="placement-status" />
@@ -98,15 +97,10 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
         <button data-handle="move" data-tip="Move · Drag or use arrows" aria-label="Drag to move">
           <svg viewBox="0 0 24 24"><path d="M12 2v20M2 12h20M8 6l4-4 4 4M8 18l4 4 4-4M6 8l-4 4 4 4m12-8 4 4-4 4"/></svg>
         </button>
-        {wallItem ? <>
-          <button data-tip="Lower 1 inch" aria-label="Lower 1 inch" onClick={() => editing.adjustWall(0, -inches(1))}>↓</button>
-          <button data-tip="Raise 1 inch" aria-label="Raise 1 inch" onClick={() => editing.adjustWall(0, inches(1))}>↑</button>
-        </> : <>
         <button data-handle="rotate" data-tip="Rotate · Drag or click for 15°" aria-label="Rotate" onClick={e => { if (!e.detail) editing.rotate(-15); }}>
           <svg viewBox="0 0 24 24"><path d="M21 10a9 9 0 1 1-3-5l3 3m0-6v6h-6"/></svg>
         </button>
         <button data-tip="Turn 90° · R or Shift R" aria-label="Turn 90 degrees" onClick={e => editing.rotate(e.shiftKey ? 90 : -90, !e.altKey)}>90°</button>
-        </>}
         <button disabled={!!editing.invalidId} data-tip="Duplicate · Ctrl/⌘ D" aria-label="Duplicate" onClick={editing.duplicate}>
           <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>
         </button>
@@ -129,13 +123,8 @@ function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: 
       <span>Mattress {bedLevels[level] + 6}″<br />Rail clearance {bedLevels[level] - 2.75}″</span>
     </div>;
   }
-  if (isWallItem(item)) return <div className="item-options">Bottom edge {Math.round((item.elevation ?? 0) / inches(.25)) / 4}″ above floor</div>;
   if (isBedding(item)) {
-    const variants = (Object.keys(furniture) as FurnitureId[]).filter(id => {
-      const category = furniture[id].category;
-      if (def.category === "pillow" || def.category === "topper") return def.category === category;
-      return id === "comforter" || (category === "bedding" && id !== "sheet" && id !== "blanket");
-    });
+    const variants = (Object.keys(furniture) as FurnitureId[]).filter(id => furniture[id].category === def.category);
     function changeVariant(furnitureId: FurnitureId) {
       const next = { ...item, furnitureId };
       const bed = room.defaultLayout.furniture.find(p => p.id === item.supportId);

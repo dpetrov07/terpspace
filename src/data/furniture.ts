@@ -2,24 +2,7 @@ import { furniture as pyonChenFurniture } from "./buildings/pyon-chen/furniture"
 import { furniture as johnsonWhittleFurniture } from "./buildings/johnson-whittle/furniture";
 import { products } from "./products";
 import { inches } from "./units";
-import { defineFurniture, type FurnitureDefinition } from "./furniture-definition";
-
-function accessory(id: string, name: string, category: FurnitureDefinition["category"], length: number, depth: number, height: number) {
-  return defineFurniture({ id, name, category, buildingId: "shared", dimensionsInches: { length, depth, height },
-    confidence: { length: "unknown", depth: "unknown", height: "unknown" }, specifications: [], notes: [] });
-}
-
-export const accessories = {
-  sheet: accessory("sheet", "Fitted sheet", "bedding", 80, 36, .25),
-  comforter: accessory("comforter", "Comforter", "bedding", 80, 36, 2),
-  blanket: accessory("blanket", "Throw blanket", "bedding", 24, 36, 1),
-  poster: accessory("poster", "Sunset poster", "wall-art", 18, .12, 24),
-  mirror: accessory("mirror", "Wall mirror", "wall-art", 16, 1, 48),
-  print: accessory("print", "Framed wall art", "wall-art", 24, 1, 16),
-  mat: accessory("mat", "Floor mat", "rug", 30, 18, .25),
-};
-
-export const furniture = { ...accessories, ...pyonChenFurniture, ...johnsonWhittleFurniture, ...products };
+export const furniture = { ...pyonChenFurniture, ...johnsonWhittleFurniture, ...products };
 export type FurnitureId = keyof typeof furniture;
 export type { FurnitureDefinition } from "./furniture-definition";
 

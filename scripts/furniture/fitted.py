@@ -336,8 +336,8 @@ def shelving(scene, w, h, d, spec):
                 (.14, upper - lower, .10), .02)
 
 
-def tube(scene, material, bottom, top, radius):
-    mesh = trimesh.creation.cylinder(radius=radius, segment=[bottom, top], sections=24)
+def tube(scene, material, bottom, top, radius, sections=24):
+    mesh = trimesh.creation.cylinder(radius=radius, segment=[bottom, top], sections=sections)
     mesh.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(mesh.vertices), 2)), material=material)
     scene.add_geometry(mesh)
 
@@ -380,9 +380,11 @@ def brimnes(scene, w, h, d):
     box(scene, white, (0, split - 1.31, d / 2 - .30), (4.6, .51, .57), .15)
 
 
-def fabric_drawers(scene, w, h, d):
+def fabric_drawers(scene, w, h, d, spec):
     steel = finish("27282a", .45)
-    laminate = wood()
+    laminate = wood(tones=spec.get("woodTones"))
+    count = spec.get("count", 2)
+    gap = spec.get("openHeight", 0)
     cloth = Image.new("RGB", (12, 12), "#747577")
     weave = ImageDraw.Draw(cloth)
     for x in (0, 4, 8):
@@ -397,8 +399,11 @@ def fabric_drawers(scene, w, h, d):
         box(scene, steel, (x, h - .30, 0), (.60, .60, d), .05)
     box(scene, laminate, (0, h - .30, 0), (w - 1.20, .60, d), .05, grain="horizontal")
     box(scene, steel, (0, 1.48, d / 2 - .35), (w - 1.2, .50, .59), .055)
-    pitch = (h - 2.3) / 2
-    for row in range(2):
+    if gap:
+        box(scene, laminate, (0, h - gap - .90, 0), (w - 1.2, .6, d - .26), grain="horizontal")
+        box(scene, steel, (w * .23, h, -d * .18), (3.2, .04, 1.3))
+    pitch = (h - 2.3 - gap) / count
+    for row in range(count):
         y = 1.48 + row * pitch
         for x in (-w / 2 + .48, w / 2 - .48):
             box(scene, steel, (x, y, 0), (.65, .45, d - .40), .05)
@@ -467,6 +472,232 @@ def monitor_stand(scene, w, h, d):
         (drawer_w - .36, top - bottom, .24), grain="horizontal")
 
 
+def rug(scene, w, h, d, product):
+    color = product["colorHex"].lstrip("#")
+    spec = product["settings"]
+    rng = np.random.default_rng(104)
+    fleck = rng.normal(0, 15 if spec.get("shag") else 10, (192, 192))
+    tuft = Image.fromarray(np.uint8(rng.integers(175, 250, (48, 48)))).resize((192, 192), Image.Resampling.BICUBIC)
+    fiber = np.asarray(tuft, dtype=float) + fleck
+    texture = Image.fromarray(np.uint8(np.clip(fiber, 0, 255))).convert("RGB")
+    face = finish(color, .98, texture=texture)
+    dv, du = np.gradient(fiber)
+    normals = np.stack((-du * .020, -dv * .020, np.ones_like(fiber)), axis=-1)
+    normals /= np.linalg.norm(normals, axis=-1, keepdims=True)
+    face.normalTexture = Image.fromarray(np.uint8(np.rint(127.5 + 127.5 * normals)))
+    unpadded = min(.13, h * .30)
+    backing = finish(spec.get("backing", "80786a"), .92)
+    box(scene, backing, (0, unpadded / 2, 0), (w - .14, unpadded, d - .14), .04)
+    mesh = molded([
+        (unpadded, w - .10, d - .10, .31),
+        (h * .82, w, d, .34),
+        (h, w - .10, d - .10, .37),
+    ], face)
+    mesh.visual.uv = mesh.vertices[:, [0, 2]] / (6 if spec.get("shag") else 4)
+    scene.add_geometry(mesh)
+
+
+def wire_deck(scene, material, w, d, top, thickness):
+    radius = .056
+    y = top - radius
+    for z in np.linspace(-d / 2 + radius, d / 2 - radius, round(d / .82) + 1):
+        tube(scene, material, (-w / 2, y, z), (w / 2, y, z), radius, 8)
+    for x in np.linspace(-w / 2 + radius, w / 2 - radius, max(3, round(w / 7) + 1)):
+        tube(scene, material, (x, y - .12, -d / 2), (x, y - .12, d / 2), radius, 8)
+    for length, span, swap in ((w, d, False), (d, w, True)):
+        ends = np.linspace(-length / 2 + radius, length / 2 - radius, round(length / 1.25) + 1)
+        for edge in (radius - span / 2, span / 2 - radius):
+            points = [(edge, v, u) if swap else (u, v, edge)
+                      for u, v in zip(ends, [y, top - thickness + radius] * len(ends))]
+            for a, b in ((points[0], (points[-1][0], y, points[-1][2])),
+                         ((points[0][0], top - thickness + radius, points[0][2]),
+                          (points[-1][0], top - thickness + radius, points[-1][2])),
+                         *zip(points, points[1:])):
+                tube(scene, material, a, b, radius, 8)
+
+
+def rack(scene, spec):
+    frame = finish(spec["frame"], .38, metallic=spec.get("metal", .12))
+    deck = wood(tones=spec["woodTones"]) if "woodTones" in spec else frame
+    solids = []
+    for x, z, w, d, bottom, top, shape in spec["parts"]:
+        height = top - bottom
+        center = (x, (top + bottom) / 2, z)
+        if shape == "post":
+            tube(scene, frame, (x, bottom, z), (x, top, z), w / 2, 16)
+        elif shape in ("wire", "basket"):
+            piece = trimesh.Scene()
+            if shape == "wire":
+                wire_deck(piece, frame, w, d, top, height)
+            else:
+                wire_deck(piece, frame, w - 1.3, d - 1.3, bottom + .24, .24)
+                for length, span, swap in ((w, d, False), (d, w, True)):
+                    for side in (-1, 1):
+                        edge = side * span / 2
+                        def point(u, v, s):
+                            return (s, v, u) if swap else (u, v, s)
+                        tube(piece, frame, point(-length / 2, top - .07, edge),
+                             point(length / 2, top - .07, edge), .068, 8)
+                        for u in np.linspace(-length / 2 + .65, length / 2 - .65, round(length / .88)):
+                            tube(piece, frame, point(u, bottom + .21, edge - side * .65),
+                                 point(u, top - .07, edge), .042, 8)
+            mesh = piece.to_geometry()
+            scene.add_geometry(mesh.apply_translation([x, 0, z]))
+        elif shape == "screen":
+            piece = trimesh.Scene()
+            metal_mesh(piece, d, height, (0, 0, 0), spec["frame"], upright=True)
+            panel = piece.to_geometry()
+            panel.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [0, 1, 0]))
+            scene.add_geometry(panel.apply_translation(center))
+        elif shape == "slats":
+            gap = .14
+            pitch = d / 5
+            for row in range(5):
+                box(scene, deck, (x, center[1], z - d / 2 + pitch * (row + .5)), (w, height, pitch - gap), .06,
+                    grain="horizontal")
+        elif shape == "wheel":
+            wheel(scene, x, z, top, frame)
+        else:
+            box(scene, deck if shape == "board" else frame, center, (w, height, d), .035,
+                grain="horizontal" if shape == "board" else None)
+        if shape == "basket":
+            solids.append([x, z, w - 1.3, d - 1.3, bottom, bottom + .24])
+            for side in (-1, 1):
+                solids.append([x + side * (w / 2 - .33), z, .66, d, bottom + .24, top])
+                solids.append([x, z + side * (d / 2 - .33), w, .66, bottom + .24, top])
+        else:
+            solids.append([x, z, w, d, bottom, top])
+    scene.metadata["placement"] = {"solids": solids, "surfaces": spec["surfaces"]}
+    if spec.get("fridgeSupport"):
+        scene.metadata["placement"]["fridgeSupport"] = True
+
+
+def utility_cart(scene, w, h, d):
+    plastic = finish("efefed", .49)
+    tire = finish("242426", .49)
+    solids = []
+    for x in (-1, 1):
+        for z in (-1, 1):
+            wheel(scene, x * (w / 2 - .50), z * (d / 2 - .82), 1.625, tire)
+            tube(scene, plastic, (x * (w / 2 - .46), 1.42, z * (d / 2 - .70)),
+                 (x * (w / 2 - 1.15), 5.9, z * (d / 2 - 1.3)), .44)
+            box(scene, plastic, (x * (w / 2 - 1.15), 16.1, z * (d / 2 - 1.3)), (.88, 23.4, .88), .22)
+            solids.append([x * (w / 2 - 1.15), z * (d / 2 - 1.3), .88, .88, 4.4, 27.8])
+    levels = [h, 19.6, 7.0]
+    for top in levels:
+        shell(scene, plastic, top - 3.05, top, (w - 1.25, d - 1.5), (w, d), .88, rim=.32, wall=.15)
+        solids.append([0, 0, w - 1.25, d - 1.5, top - 3.05, top - 2.91])
+        for side in (-1, 1):
+            solids.append([side * (w / 2 - .4), 0, .8, d, top - 2.91, top])
+            solids.append([0, side * (d / 2 - .45), w, .9, top - 2.91, top])
+    scene.metadata["placement"] = {"solids": solids, "surfaces": [[0, 0, w - 1.55, d - 1.8, y - 2.91] for y in levels]}
+
+
+def hamper(scene, w, h, d):
+    canvas = finish("c8bbad", .93)
+    bamboo = wood(natural=True, tones=("ad8753", "e5c693"))
+    handle = finish("967653", .85)
+    scene.add_geometry(molded([(0, w - .81, d - .81, .82), (.35, w - .53, d - .53, .85),
+                              (h - .65, w, d, .87)], canvas))
+    box(scene, bamboo, (0, h - .39, 0), (w, .60, d), .12, grain="horizontal")
+    for x in (-w / 4, w / 4):
+        box(scene, canvas, (x, h - .04, 0), (w / 2 - .4, .09, d - .64), .03)
+        box(scene, handle, (x, h - .02, d / 2 - 1.03), (1.04, .04, .61), .017)
+
+
+def cloth(color):
+    noise = np.random.default_rng(27).normal(0, 9, (96, 96))
+    rows, columns = np.indices(noise.shape)
+    weave = 225 + noise + 9 * ((rows + columns) % 2)
+    return finish(color, .96, texture=Image.fromarray(np.uint8(np.clip(weave, 0, 255))).convert("RGB"))
+
+
+def futon(scene, w, h, d, color):
+    upholstery = cloth(color)
+    base = finish("45464a", .9)
+    legs = finish("232325", .55)
+    for x in (-w / 2 + 3, 0, w / 2 - 3):
+        for z in (-d / 2 + 3.7, d / 2 - 3.7):
+            foot = molded([(0, 1.06, 1.06, .49), (9.9, 1.65, 1.65, .78)], legs)
+            foot.vertices[:, 0] -= np.sign(x) * foot.vertices[:, 1] * .07
+            foot.vertices[:, 2] -= np.sign(z) * foot.vertices[:, 1] * .06
+            scene.add_geometry(foot.apply_translation([x, 0, z]))
+    box(scene, base, (0, 9.7, 0), (w - .54, 1.4, d - .5), .18)
+    for x in (-w / 4, w / 4):
+        box(scene, upholstery, (x, 12.76, 1.82), (w / 2 - .16, 5, d - 3.64), .45, grain="horizontal")
+        # Keep the thin depressions between the upholstered back panels.
+        panel_w = (w / 2 - .16) / 4
+        back = trimesh.Scene()
+        box(back, upholstery, (0, 7.9, -1), (w / 2 - .16, 15.8, 3.15), .38, grain="vertical")
+        for column in range(4):
+            box(back, upholstery, ((column - 1.5) * panel_w, 7.9, .46),
+                (panel_w + .06, 15.7, 1.25), .26, grain="vertical")
+        lean = trimesh.transformations.rotation_matrix(np.deg2rad(-13), [1, 0, 0])
+        lean[:3, 3] = [x, h - 15.5, -10.1]
+        for mesh in back.geometry.values():
+            scene.add_geometry(mesh.apply_transform(lean))
+
+
+def ottoman(scene, w, h, d, color):
+    cloth_finish = cloth(color)
+    box(scene, cloth_finish, (0, (h - 2.65) / 2, 0), (w - .67, h - 2.65, d - .67), .23, grain="vertical")
+    box(scene, cloth_finish, (0, h - 1.4, 0), (w, 2.8, d), .62, grain="horizontal")
+    # Shallow quilt dimples across the otherwise flat lid.
+    stitch = finish("4f5055", .94)
+    for z, n in ((-3.4, 5), (0, 4), (3.4, 5)):
+        for x in np.linspace(-n * 2.42 + 2.42, n * 2.42 - 2.42, n):
+            box(scene, stitch, (x, h - .015, z), (.18, .036, .18), .02)
+
+
+def saucer(scene, w, h, d, spec):
+    frame = finish(spec["frame"], .38, metallic=.53 if spec.get("chrome") else .17)
+    pillow = cloth(spec["color"])
+    ray = np.linspace(0, 2 * np.pi, 80, endpoint=False)
+    nr = 26
+    tilt = np.deg2rad(42)
+    up = np.array([0, np.cos(tilt), -np.sin(tilt)])
+    normal = np.array([0, np.sin(tilt), np.cos(tilt)])
+    tufts = [(0, 0), *[(.48 * np.cos(a), .48 * np.sin(a)) for a in ray[::16]]]
+    vertices, uv = [], []
+    # Close the padded dish with a thinner underside behind the round front rim.
+    for ratio, front in [(r, True) for r in np.linspace(.008, 1, nr)] + [(r, False) for r in np.linspace(.98, .008, nr)]:
+        s, t = ratio * np.cos(ray), ratio * np.sin(ray)
+        puff = .89 * np.sqrt(1 - ratio**6) if front else -.62 * np.sqrt(1 - ratio**6)
+        groove = sum(.57 * np.exp(-((s - a)**2 + (t - b)**2) / .011) for a, b in tufts) if front else 0
+        cup = 4.1 * ratio**1.8 + puff - groove
+        pts = np.column_stack((s * w / 2, np.full_like(s, 16.2), np.full_like(s, -1.9)))
+        vertices.extend(pts + t[:, None] * 14.4 * up + np.broadcast_to(cup, s.shape)[:, None] * normal)
+        uv.extend(np.column_stack((s * 3.5, t * 3.5)))
+    count = len(ray)
+    faces = []
+    for ring_index in range(nr * 2 - 1):
+        for j in range(count):
+            a, b = ring_index * count + j, ring_index * count + (j + 1) % count
+            faces.extend(((a, b, a + count), (b, b + count, a + count)))
+    for end in (0, (nr * 2 - 1) * count):
+        faces.extend((end, end + j, end + j + 1) for j in range(1, count - 1))
+    mesh = trimesh.Trimesh(vertices=vertices, faces=faces, process=False)
+    for ring_index in (0, nr * 2 - 1):
+        # Closed ends keep the center dimples shaded smoothly.
+        mesh.vertices[ring_index * count:(ring_index + 1) * count, 0] *= .85
+    mesh.fix_normals()
+    mesh.visual = trimesh.visual.TextureVisuals(uv=uv, material=pillow)
+    scene.add_geometry(mesh)
+    for lower_z, upper_z, lower_x, upper_x, upper_y in (
+        (d / 2 - .62, -4.5, w * .34, w * .34, 22.7),
+        (-d / 2 + .62, 6.4, w * .27, w * .325, 11.5),
+    ):
+        points = [(-upper_x, upper_y, upper_z), (-lower_x, 1.08, lower_z - .6 * np.sign(lower_z)),
+                  (-lower_x + .83, .43, lower_z), (lower_x - .83, .43, lower_z),
+                  (lower_x, 1.08, lower_z - .6 * np.sign(lower_z)), (upper_x, upper_y, upper_z)]
+        for start, stop in zip(points, points[1:]):
+            tube(scene, frame, start, stop, .43, 16)
+    fastener = finish("383838", .48, metallic=.35)
+    for side in (-1, 1):
+        x = side * w * .327
+        tube(scene, fastener, (x - .48, 9.75, .13), (x + .48, 9.75, .13), .47, 16)
+
+
 def fit_product(product):
     size = product["dimensionsInches"]
     spec = product["settings"]
@@ -485,7 +716,21 @@ def fit_product(product):
     elif spec["fit"] == "brimnes":
         brimnes(scene, w, h, d)
     elif spec["fit"] == "fabric-drawers":
-        fabric_drawers(scene, w, h, d)
+        fabric_drawers(scene, w, h, d, spec)
+    elif spec["fit"] == "rug":
+        rug(scene, w, h, d, product)
+    elif spec["fit"] == "rack":
+        rack(scene, spec)
+    elif spec["fit"] == "utility-cart":
+        utility_cart(scene, w, h, d)
+    elif spec["fit"] == "hamper":
+        hamper(scene, w, h, d)
+    elif spec["fit"] == "futon":
+        futon(scene, w, h, d, product["colorHex"].lstrip("#"))
+    elif spec["fit"] == "ottoman":
+        ottoman(scene, w, h, d, product["colorHex"].lstrip("#"))
+    elif spec["fit"] == "saucer":
+        saucer(scene, w, h, d, spec)
     elif spec["fit"] == "monitor-stand":
         monitor_stand(scene, w, h, d)
     elif spec["fit"] == "melamine-case":

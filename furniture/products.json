@@ -3244,5 +3244,1418 @@
       "thickness": 0.47
     },
     "provider": "fitted"
+  },
+  "ikea-stoense-30607686": {
+    "name": "STOENSE low pile rug",
+    "retailer": "IKEA",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-beige-30607686/",
+    "category": "rug",
+    "color": "Beige",
+    "colorHex": "#a2967e",
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rug"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 49.99,
+    "reviewReferences": [
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-beige__1405719_pe970550_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-beige__1472331_pe997507_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-beige__1407433_pe971524_s5.jpg"
+    ]
+  },
+  "ikea-stoense-40629145": {
+    "name": "STOENSE low pile rug",
+    "retailer": "IKEA",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-pale-green-40629145/",
+    "category": "rug",
+    "color": "Pale green",
+    "colorHex": "#62766e",
+    "dimensionsInches": {
+      "length": 77,
+      "depth": 52,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rug"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 99.99,
+    "reviewReferences": [
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-pale-green__1492281_pe1004363_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-pale-green__1468823_pe996291_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-pale-green__1468822_pe996292_s5.jpg"
+    ]
+  },
+  "ikea-stoense-00426828": {
+    "name": "STOENSE low pile rug",
+    "retailer": "IKEA",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-medium-gray-00426828/",
+    "category": "rug",
+    "color": "Medium gray",
+    "colorHex": "#747572",
+    "dimensionsInches": {
+      "length": 94,
+      "depth": 67,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rug"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 149.99,
+    "reviewReferences": [
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-medium-gray__0624384_pe691797_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-medium-gray__0719829_pe732224_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/stoense-rug-low-pile-medium-gray__0893639_pe710404_s5.jpg"
+    ]
+  },
+  "ikea-arende-10605075": {
+    "name": "ÄRENDE high pile rug",
+    "retailer": "IKEA",
+    "productUrl": "https://www.ikea.com/us/en/p/aerende-rug-high-pile-off-white-10605075/",
+    "category": "rug",
+    "color": "Off-white",
+    "colorHex": "#dcd6c8",
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 1.25
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rug",
+      "shag": true
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 49.99,
+    "sizeNote": "Height uses the listed 1¼-inch pile length. IKEA does not publish total thickness with the backing.",
+    "reviewReferences": [
+      "https://www.ikea.com/us/en/images/products/aerende-rug-high-pile-off-white__1416048_pe975419_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/aerende-rug-high-pile-off-white__1489187_pe1003671_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/aerende-rug-high-pile-off-white__1416046_pe975418_s5.jpg",
+      "https://www.ikea.com/us/en/images/products/aerende-rug-high-pile-off-white__1416047_pe975420_s5.jpg"
+    ]
+  },
+  "walmart-organize-it-all-322718627": {
+    "name": "Organize It All Metal Mini Fridge and Microwave Stand",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/322718627",
+    "category": "shelving",
+    "color": "Black",
+    "colorHex": "#252628",
+    "dimensionsInches": {
+      "length": 24,
+      "depth": 17.75,
+      "height": 53
+    },
+    "materials": "Powder-coated tubular and wire steel",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "252628",
+      "metal": 0.18,
+      "parts": [
+        [
+          -11.64,
+          -8.515,
+          0.72,
+          0.72,
+          0,
+          53,
+          "post"
+        ],
+        [
+          -11.64,
+          8.515,
+          0.72,
+          0.72,
+          0,
+          53,
+          "post"
+        ],
+        [
+          11.64,
+          -8.515,
+          0.72,
+          0.72,
+          0,
+          53,
+          "post"
+        ],
+        [
+          11.64,
+          8.515,
+          0.72,
+          0.72,
+          0,
+          53,
+          "post"
+        ],
+        [
+          0,
+          0,
+          23.28,
+          17.03,
+          31.759999999999998,
+          32.8,
+          "wire"
+        ],
+        [
+          0,
+          0,
+          23.28,
+          17.03,
+          50.51,
+          51.55,
+          "wire"
+        ],
+        [
+          -11.64,
+          0,
+          0.3,
+          17.03,
+          5.75,
+          6.17,
+          "frame"
+        ],
+        [
+          11.64,
+          0,
+          0.3,
+          17.03,
+          5.75,
+          6.17,
+          "frame"
+        ],
+        [
+          0,
+          -8.515,
+          23.28,
+          0.32,
+          9.4,
+          9.82,
+          "frame"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          22.56,
+          17.03,
+          51.55
+        ],
+        [
+          0,
+          0,
+          22.56,
+          17.03,
+          32.8
+        ]
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 56.8,
+    "sizeNote": "Two adjustable wire shelves. 25 lb per shelf. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "specSources": [
+      "https://www.lowes.com/pd/NEU-Home-Neu-Home-Mini-Fridge-and-Microwave-Stand-in-Black/5001675875",
+      "https://reslife.umd.edu/moving-breaks/before-move"
+    ],
+    "reviewReferences": [
+      "https://i5.walmartimages.com/asr/1a1ab589-4eaf-46ba-8baa-0f23a42e3613.83c8bf9bd34931e64586bbba4b7b6d77.jpeg",
+      "https://i5.walmartimages.com/asr/41320af1-96a1-46c5-a007-b02e610ff869.557d7e9dfe240e5255a1c18590f1a557.jpeg",
+      "https://i5.walmartimages.com/asr/7e6962d2-797a-4eb3-b73a-f426a6f55913.d80426f3f35a0dbd49c51e83723deb1b.jpeg",
+      "https://i5.walmartimages.com/seo/Organize-It-All-Metal-Mini-Fridge-and-Microwave-Stand-in-Black_832c1e0f-87b2-4a4e-b1a9-b491f7d6f620.856b65aa4cd7969d941c40a44c1404b6.jpeg"
+    ]
+  },
+  "walmart-advwin-15198302429": {
+    "name": "Advwin 4-Tier Mini Fridge & Microwave Oven Stand",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/15198302429",
+    "category": "shelving",
+    "color": "Rustic brown",
+    "colorHex": "#5d3724",
+    "dimensionsInches": {
+      "length": 35,
+      "depth": 22,
+      "height": 44.9
+    },
+    "materials": "MDF, laminate and powder-coated steel",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "262525",
+      "woodTones": [
+        "422816",
+        "8e5a39"
+      ],
+      "parts": [
+        [
+          -17.25,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          -17.25,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          -4.95,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          -4.95,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          17.25,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          17.25,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36,
+          "frame"
+        ],
+        [
+          -17.25,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95,
+          "frame"
+        ],
+        [
+          -4.95,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95,
+          "frame"
+        ],
+        [
+          17.25,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95,
+          "frame"
+        ],
+        [
+          -17.25,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35,
+          "frame"
+        ],
+        [
+          -4.95,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35,
+          "frame"
+        ],
+        [
+          17.25,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35,
+          "frame"
+        ],
+        [
+          -17.25,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9,
+          "screen"
+        ],
+        [
+          -4.95,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9,
+          "screen"
+        ],
+        [
+          17.25,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9,
+          "screen"
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          0.35,
+          0.95,
+          "board"
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          17.75,
+          18.35,
+          "board"
+        ],
+        [
+          0,
+          0,
+          35,
+          22,
+          36,
+          36.6,
+          "board"
+        ],
+        [
+          0,
+          -7.05,
+          35,
+          7.9,
+          40.1,
+          40.7,
+          "board"
+        ],
+        [
+          0,
+          -10.7,
+          35,
+          0.6,
+          36.6,
+          44.9,
+          "board"
+        ],
+        [
+          -17.2,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          44.9,
+          "board"
+        ],
+        [
+          17.2,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          44.9,
+          "board"
+        ],
+        [
+          0,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          40.1,
+          "board"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          3.95,
+          35,
+          14.1,
+          36.6
+        ],
+        [
+          0,
+          -6.75,
+          33.8,
+          7.3,
+          40.7
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          18.35
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          0.95
+        ]
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 129.99,
+    "sizeNote": "Fridge bay is 21.7 inches wide. Model shows the fridge bay on the right, as pictured in the dimension diagram. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "specSources": [
+      "https://reslife.umd.edu/moving-breaks/before-move"
+    ],
+    "reviewReferences": [
+      "https://i5.walmartimages.com/asr/6923aa8e-541a-4803-acc3-9912aade9bcf.306c380f2dc860217e2dfc8c90154251.jpeg",
+      "https://i5.walmartimages.com/seo/Advwin-4-Tier-Mini-Fridge-Microwave-Oven-Stand-Adjustable-Kitchen-Bakers-Rack-Industrial-Style-Freestanding-Utility-Storage-Shelf-Living-Room-Dorm-Of_df99bbb1-165d-4da0-bf21-a08ec56c872a.15b59392f45cbd45a06c3de51986620e.jpeg",
+      "https://i5.walmartimages.com/asr/3b61ebf4-6a2a-4921-9a7d-4adc4a866fab.620375656fd8f08fcb842625c7be8aaf.jpeg",
+      "https://i5.walmartimages.com/asr/01dbd19c-7198-450d-a4b9-5f85d7e06677.efb8def431ab2f662f67331d205bf19a.jpeg"
+    ]
+  },
+  "walmart-mainstays-30643682": {
+    "name": "Mainstays Adult Saucer Chair, Super Soft Microsuede",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/30643682",
+    "category": "seating",
+    "color": "Black",
+    "colorHex": "#222226",
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 30,
+      "height": 29
+    },
+    "materials": "Polyester microsuede, metal folding frame",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "saucer",
+      "color": "222226",
+      "frame": "98999c",
+      "chrome": true
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 48,
+    "reviewReferences": [
+      "https://i5.walmartimages.com/asr/10476ba7-d03a-4426-b9f2-5f8ad2cac2f9.df21f0269ccbb06bb03e20657a74eb84.jpeg",
+      "https://i5.walmartimages.com/asr/d115de58-3bc0-4001-9df3-72aaa1897061.ae6fedb5ebd1742f26a6c96b03d47b96.jpeg",
+      "https://i5.walmartimages.com/seo/Mainstays-Adult-Saucer-Chair-Super-Soft-Microsuede-30-in-Black_4068edff-6380-498a-9803-9c02315cad37_1.8963c930686b41be017fdbcf79fefd85.jpeg",
+      "https://i5.walmartimages.com/asr/ce144c76-8499-4317-8546-eaf4f9056a10.e0b9a79abf5d11b3ad93dd08a3824863.jpeg"
+    ]
+  },
+  "walmart-mainstays-3357732624": {
+    "name": "Mainstays Saucer Chair for Kids and Teens",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/3357732624",
+    "category": "seating",
+    "color": "White faux shearling",
+    "colorHex": "#e8e2d9",
+    "dimensionsInches": {
+      "length": 31,
+      "depth": 27.95,
+      "height": 28.74
+    },
+    "materials": "Polyester faux shearling, powder-coated steel",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "saucer",
+      "color": "e8e2d9",
+      "frame": "242423"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 29.97,
+    "reviewReferences": [
+      "https://i5.walmartimages.com/asr/ab86e1ca-c87e-4cd6-a379-0d8ce75270e5.87081ffafe558717ffc56145394d8196.jpeg",
+      "https://i5.walmartimages.com/asr/7a2c75e0-b55d-4b1b-b8ca-c1dba8900d38.4a7ef05ec2218fbe88be963dfb37ac2c.jpeg",
+      "https://i5.walmartimages.com/seo/Mainstays-Saucer-Chair-for-Kids-and-Teens-White-Faux-Shearling_7b5e14d4-39c2-481d-abe7-e1a9a93a1554.b72ebf2997e5ecd04ffd7e2ab4e70a01.jpeg",
+      "https://i5.walmartimages.com/asr/a3213da7-6b34-4dbf-ad63-a190b6b2bbcc.ecb9d06d5f847f7563f853af1d3b41d8.jpeg"
+    ]
+  },
+  "target-brightroom-93209258": {
+    "name": "Brightroom 11″ 6 Cube Organizer",
+    "retailer": "Target",
+    "productUrl": "https://www.target.com/p/-/A-93209258",
+    "category": "shelving",
+    "color": "White",
+    "colorHex": "#e9e7e2",
+    "dimensionsInches": {
+      "length": 24.02,
+      "depth": 11.73,
+      "height": 35.94
+    },
+    "materials": "Particle board, paper laminate and optional back panels",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "e9e7e2",
+      "parts": [
+        [
+          -11.685,
+          0,
+          0.65,
+          11.73,
+          0,
+          35.94,
+          "frame"
+        ],
+        [
+          11.685,
+          0,
+          0.65,
+          11.73,
+          0,
+          35.94,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          0.0,
+          0.65,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          11.76333333,
+          12.41333333,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          23.52666667,
+          24.17666667,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          35.29,
+          35.94,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          0.65,
+          11.73,
+          0.65,
+          35.29,
+          "frame"
+        ],
+        [
+          -5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          0.65,
+          11.76333333,
+          "frame"
+        ],
+        [
+          5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          12.41333333,
+          23.52666667,
+          "frame"
+        ],
+        [
+          -5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          24.17666667,
+          35.29,
+          "frame"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          24.02,
+          11.73,
+          35.94
+        ],
+        [
+          -5.8425,
+          0.075,
+          11.035,
+          11.58,
+          0.65
+        ],
+        [
+          5.8425,
+          0.0,
+          11.035,
+          11.73,
+          0.65
+        ],
+        [
+          -5.8425,
+          0.0,
+          11.035,
+          11.73,
+          12.41333333
+        ],
+        [
+          5.8425,
+          0.075,
+          11.035,
+          11.58,
+          12.41333333
+        ],
+        [
+          -5.8425,
+          0.075,
+          11.035,
+          11.58,
+          24.17666667
+        ],
+        [
+          5.8425,
+          0.0,
+          11.035,
+          11.73,
+          24.17666667
+        ]
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 35,
+    "sizeNote": "Shown upright with three included back panels installed in alternating openings.",
+    "reviewReferences": [
+      "https://target.scene7.com/is/image/Target/GUEST_2f8f55b0-bb07-48c1-badc-0de76711db9c",
+      "https://target.scene7.com/is/image/Target/GUEST_46505a2b-55bf-4688-9af1-7c1eff2cb2da",
+      "https://target.scene7.com/is/image/Target/GUEST_5fae8077-a052-45c3-bcba-7210558188cb",
+      "https://target.scene7.com/is/image/Target/GUEST_c47efc2b-5764-4d33-93c5-5651fec18c1c"
+    ]
+  },
+  "target-brightroom-83500078": {
+    "name": "Brightroom 3 Tier Wide Wire Shelving",
+    "retailer": "Target",
+    "productUrl": "https://www.target.com/p/-/A-83500078",
+    "category": "shelving",
+    "color": "Chrome",
+    "colorHex": "#c1c2c4",
+    "dimensionsInches": {
+      "length": 35.63,
+      "depth": 18,
+      "height": 36.63
+    },
+    "materials": "Chrome-plated steel",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "c1c2c4",
+      "metal": 0.59,
+      "parts": [
+        [
+          -17.315,
+          -8.5,
+          1,
+          1,
+          0,
+          36.63,
+          "post"
+        ],
+        [
+          -17.315,
+          8.5,
+          1,
+          1,
+          0,
+          36.63,
+          "post"
+        ],
+        [
+          17.315,
+          -8.5,
+          1,
+          1,
+          0,
+          36.63,
+          "post"
+        ],
+        [
+          17.315,
+          8.5,
+          1,
+          1,
+          0,
+          36.63,
+          "post"
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          2.71,
+          3.75,
+          "wire"
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          18.560000000000002,
+          19.6,
+          "wire"
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          34.660000000000004,
+          35.7,
+          "wire"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          33.63,
+          17,
+          35.7
+        ],
+        [
+          0,
+          0,
+          33.63,
+          17,
+          19.6
+        ],
+        [
+          0,
+          0,
+          33.63,
+          17,
+          3.75
+        ]
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 45,
+    "reviewReferences": [
+      "https://target.scene7.com/is/image/Target/GUEST_71616bee-6760-4c1d-b9b6-473fb2717dfd",
+      "https://target.scene7.com/is/image/Target/GUEST_5e15b2cc-946a-4032-a305-e9039ce1e005",
+      "https://target.scene7.com/is/image/Target/GUEST_56a5426b-8c83-4bfb-bb7a-ef954af58760"
+    ],
+    "sizeNote": "Adjustable shelves shown at the heights pictured by Target."
+  },
+  "target-brightroom-83756280": {
+    "name": "Brightroom 3 Tier Utility Cart",
+    "retailer": "Target",
+    "productUrl": "https://www.target.com/p/-/A-83756280",
+    "category": "cart",
+    "color": "White",
+    "colorHex": "#efefed",
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 17.625,
+      "height": 32.125
+    },
+    "materials": "Molded plastic trays and frame, plastic casters",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "utility-cart"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 16,
+    "sizeNote": "Assembled height with the four included casters.",
+    "reviewReferences": [
+      "https://target.scene7.com/is/image/Target/GUEST_7e160fcc-d7eb-4b56-9395-3ea833f31e01",
+      "https://target.scene7.com/is/image/Target/GUEST_4d25b051-87d4-4f25-81f6-00516f79311a",
+      "https://target.scene7.com/is/image/Target/GUEST_d5b51fde-ef07-4f73-9785-be4873be9edb",
+      "https://target.scene7.com/is/image/Target/GUEST_7349e479-97a8-46c8-87ff-d580f13f523f"
+    ]
+  },
+  "walmart-mainstays-13840558435": {
+    "name": "Mainstays 3 Drawer Fabric Nightstand with USB",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/13840558435",
+    "category": "nightstand",
+    "color": "Grey",
+    "colorHex": "#4b4a4a",
+    "dimensionsInches": {
+      "length": 17.7,
+      "depth": 13.75,
+      "height": 39
+    },
+    "materials": "Iron frame, particle board, polyester nonwoven fabric",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "fabric-drawers",
+      "count": 3,
+      "openHeight": 9.2,
+      "woodTones": [
+        "262323",
+        "4c4848"
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 54.96,
+    "reviewReferences": [
+      "https://i5.walmartimages.com/seo/Mainstays-3-Drawer-Fabric-Nightstand-with-USB-Grey_017a4527-c6db-4b36-bc7a-47f3ee4c73c1.1cfd411ef7670687e6d4e90a5f439e9c.jpeg",
+      "https://i5.walmartimages.com/asr/d5025d79-b2b9-4d35-aa85-e260b3235ed5.6687a6622b8abe607da74f79229c23e8.jpeg",
+      "https://i5.walmartimages.com/asr/55825376-471b-4770-b013-70f67fa502e4.546bbdbb3b653e7129c1983504cd56d4.jpeg",
+      "https://i5.walmartimages.com/asr/690bdc5e-ddc1-4b54-87af-b0434f230845.564f7c81252cec51fbf9f0fdef30de8a.jpeg"
+    ]
+  },
+  "walmart-sterilite-17876504201": {
+    "name": "Sterilite Wide 3 Drawer Storage Tower",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/17876504201",
+    "category": "drawers",
+    "color": "White / clear",
+    "colorHex": "#f0f1ef",
+    "dimensionsInches": {
+      "length": 21,
+      "depth": 15.625,
+      "height": 25.25
+    },
+    "materials": "Molded plastic frame and translucent drawers",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "drawers",
+      "count": 3,
+      "wideCart": true
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 21.47,
+    "specSources": [
+      "https://www.sterilite.com/product/wide-3-drawer-tower/?variation_sku=45308001S"
+    ],
+    "reviewReferences": [
+      "https://i5.walmartimages.com/asr/50f0a6c4-29c2-4225-b8d1-2037de0c4088.536294825f1091850d669a49a9fcd5f4.jpeg",
+      "https://i5.walmartimages.com/asr/9011f78b-5506-4701-9a15-07d1ed63b132.56eaa5e505d6be7a2b2a022bfec7aced.jpeg",
+      "https://i5.walmartimages.com/seo/Sterilite-Wide-3-Drawer-Tower-Plastic-Storage-Organizer-with-Removable-Clear-Bins-Easy-Assembly-No-Tools-Needed-White_76af7905-807d-42f6-8890-d49290d042be.dcf5cd88eff8f7f219f6593f06fe0cbd.jpeg",
+      "https://i5.walmartimages.com/asr/85e3c674-fe92-4e6f-b08b-2117f1d58f55.243297bc006f7204e59a0dced54e3331.jpeg"
+    ]
+  },
+  "walmart-ottoman-20059870767": {
+    "name": "30″ Folding Storage Ottoman Bench",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/20059870767",
+    "category": "seating",
+    "color": "Grey",
+    "colorHex": "#666569",
+    "dimensionsInches": {
+      "length": 30,
+      "depth": 15,
+      "height": 15
+    },
+    "materials": "Polyester fabric, foam padding, MDF core",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "ottoman"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 31.84,
+    "reviewReferences": [
+      "https://i5.walmartimages.com/seo/30-Storage-Ottoman-Bench-Folding-Storage-Bench-Ottoman-with-Lid-400-lbs-Capacity-Fabric-Footrest-Seat-for-Bedroom-Living-Room-Entryway-Grey_3a02e451-4749-4528-b21e-386882e8862a.aae0bd78ca2dc3c281da62e3fd987106.jpeg",
+      "https://i5.walmartimages.com/asr/9389af88-1e76-47e6-a2e0-6d656de1f16c.e139f727ac10847b3d2464bf84c4b237.jpeg",
+      "https://i5.walmartimages.com/asr/49995778-52cb-4fee-8cc0-187622453c26.6926c58b494bb4d3bd9ab22cf0bc4a5b.jpeg",
+      "https://i5.walmartimages.com/asr/495eb4d5-a5d3-4823-86cb-edef17aa61af.74afb3ebb4a82542fae3e232eebd1573.jpeg"
+    ]
+  },
+  "seville-web714": {
+    "name": "2-Tier Resin Shoe Rack, Aspen",
+    "retailer": "Seville Classics",
+    "productUrl": "https://www.sevilleclassics.com/products/web714",
+    "category": "shelving",
+    "color": "Aspen / black",
+    "colorHex": "#c89b57",
+    "dimensionsInches": {
+      "length": 26.5,
+      "depth": 12.2,
+      "height": 12.5
+    },
+    "materials": "Wood-effect resin slats and steel frame",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "252426",
+      "woodTones": [
+        "a6753e",
+        "e2b86d"
+      ],
+      "parts": [
+        [
+          -12.89,
+          -5.74,
+          0.72,
+          0.72,
+          0,
+          0.17,
+          "post"
+        ],
+        [
+          -12.89,
+          5.74,
+          0.72,
+          0.72,
+          0,
+          0.17,
+          "post"
+        ],
+        [
+          12.89,
+          -5.74,
+          0.72,
+          0.72,
+          0,
+          0.17,
+          "post"
+        ],
+        [
+          12.89,
+          5.74,
+          0.72,
+          0.72,
+          0,
+          0.17,
+          "post"
+        ],
+        [
+          -12.89,
+          -5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5,
+          "frame"
+        ],
+        [
+          -12.89,
+          5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5,
+          "frame"
+        ],
+        [
+          12.89,
+          -5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5,
+          "frame"
+        ],
+        [
+          12.89,
+          5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5,
+          "frame"
+        ],
+        [
+          0,
+          -5.94,
+          26.5,
+          0.32,
+          4.73,
+          5.25,
+          "frame"
+        ],
+        [
+          0,
+          5.94,
+          26.5,
+          0.32,
+          4.73,
+          5.25,
+          "frame"
+        ],
+        [
+          -12.89,
+          0,
+          0.4,
+          11.56,
+          4.73,
+          5.25,
+          "frame"
+        ],
+        [
+          12.89,
+          0,
+          0.4,
+          11.56,
+          4.73,
+          5.25,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          4.82,
+          5.25,
+          "slats"
+        ],
+        [
+          0,
+          -5.94,
+          26.5,
+          0.32,
+          11.860000000000001,
+          12.38,
+          "frame"
+        ],
+        [
+          0,
+          5.94,
+          26.5,
+          0.32,
+          11.860000000000001,
+          12.38,
+          "frame"
+        ],
+        [
+          -12.89,
+          0,
+          0.4,
+          11.56,
+          11.860000000000001,
+          12.38,
+          "frame"
+        ],
+        [
+          12.89,
+          0,
+          0.4,
+          11.56,
+          11.860000000000001,
+          12.38,
+          "frame"
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          11.950000000000001,
+          12.38,
+          "slats"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          12.38
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          5.25
+        ]
+      ]
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 29.99,
+    "reviewReferences": [
+      "https://www.sevilleclassics.com/cdn/shop/products/WEB714_Beauty_Angled_3000_1200x1200.jpg",
+      "https://www.sevilleclassics.com/cdn/shop/files/WEB714_ShoeRack_Lifestyle_Hallway_3360_1200x1200.jpg",
+      "https://www.sevilleclassics.com/cdn/shop/files/WEB714_Beauty_Dimensions_3360_1200x1200.jpg"
+    ]
+  },
+  "target-clevermade-1015584470": {
+    "name": "CleverMade LUXE Lidded Double Laundry Hamper",
+    "retailer": "Target",
+    "productUrl": "https://www.target.com/p/-/A-1015584470",
+    "category": "hamper",
+    "color": "Sandy cream / cream",
+    "colorHex": "#c8bbad",
+    "dimensionsInches": {
+      "length": 22.25,
+      "depth": 14.5,
+      "height": 27
+    },
+    "materials": "Polyester, bamboo trim and frame",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "hamper"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 49.99,
+    "reviewReferences": [
+      "https://target.scene7.com/is/image/Target/GUEST_c386ab96-3179-41a3-a2f4-322434d9709b",
+      "https://target.scene7.com/is/image/Target/GUEST_f5a47a6d-92f5-48b2-a61b-d3bc7e892b7d",
+      "https://target.scene7.com/is/image/Target/GUEST_3393a3b0-7cc1-4446-a588-7be2c0ab492c",
+      "https://target.scene7.com/is/image/Target/GUEST_993f7b3c-c834-47ce-a33a-09508bffc025"
+    ]
+  },
+  "walmart-mainstays-231838007": {
+    "name": "Mainstays Studio 66 in Convertible Futon",
+    "retailer": "Walmart",
+    "productUrl": "https://www.walmart.com/ip/231838007",
+    "category": "seating",
+    "color": "Gray",
+    "colorHex": "#747679",
+    "dimensionsInches": {
+      "length": 66,
+      "depth": 32.5,
+      "height": 29.25
+    },
+    "materials": "Polyester upholstery, high-density foam, solid wood and plywood frame",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "futon"
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 148,
+    "sizeNote": "Dimensions in the upright seating position.",
+    "reviewReferences": [
+      "https://i5.walmartimages.com/seo/Mainstays-66-Studio-Futon-Gray-Linen-Upholstery_9e4981af-2d43-4d66-9862-bb6c041d7d32.03391a8ddea84816c0269a328583e9dc.jpeg",
+      "https://i5.walmartimages.com/asr/76c9fe00-2455-4cdb-8391-dab0d12b9ec6.f0b02c47c12ad278ebb70a5f751affa7.jpeg",
+      "https://i5.walmartimages.com/asr/02319600-3336-46f6-9714-7fdb6cf60174.76f0f4699ce3d4c2a10e3f619e4cb442.jpeg",
+      "https://i5.walmartimages.com/asr/fb4b1ad2-8e2b-4d2f-932e-a411cd3abfb7.e61f66e605868dcaa9883c9d06f5e793.jpeg",
+      "https://i5.walmartimages.com/asr/a9243c82-b3aa-4638-a00d-4e542d825223.0c6257defaf1cb856c1e393777a1444c.jpeg"
+    ]
+  },
+  "wayfair-suprima-w006115585": {
+    "name": "Byourbed Suprima Classic Fridge Stand",
+    "retailer": "Wayfair",
+    "productUrl": "https://www.wayfair.com/Byourbed--Suprima-Classic-Fridge-Stand-G1GM03BK-L136-K~W006115585.html?PiID=1146034627",
+    "category": "shelving",
+    "color": "Black",
+    "colorHex": "#252528",
+    "dimensionsInches": {
+      "length": 24,
+      "depth": 18,
+      "height": 17
+    },
+    "materials": "Black epoxy-coated steel",
+    "license": "Original TerpSpace procedural geometry and materials",
+    "source": "TerpSpace original geometry and textures, checked against retailer references",
+    "commercialUse": true,
+    "settings": {
+      "fit": "rack",
+      "frame": "252528",
+      "metal": 0.12,
+      "parts": [
+        [
+          -11.56,
+          -8.56,
+          0.88,
+          0.88,
+          0,
+          17,
+          "post"
+        ],
+        [
+          -11.56,
+          8.56,
+          0.88,
+          0.88,
+          0,
+          17,
+          "post"
+        ],
+        [
+          11.56,
+          -8.56,
+          0.88,
+          0.88,
+          0,
+          17,
+          "post"
+        ],
+        [
+          11.56,
+          8.56,
+          0.88,
+          0.88,
+          0,
+          17,
+          "post"
+        ],
+        [
+          0,
+          0,
+          23.12,
+          17.8,
+          14.809999999999999,
+          15.85,
+          "wire"
+        ],
+        [
+          0,
+          0,
+          23.12,
+          17.12,
+          2.1,
+          4.7,
+          "basket"
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          22.24,
+          17.8,
+          15.85
+        ],
+        [
+          0,
+          0,
+          21.8,
+          15.8,
+          2.34
+        ]
+      ],
+      "fridgeSupport": true
+    },
+    "provider": "fitted",
+    "regularPriceUsd": 64.99,
+    "sizeNote": "Shown without the included casters at the published 17-inch height. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "specSources": [
+      "https://www.target.com/p/-/A-1011966885",
+      "https://www.macys.com/shop/product/dormco-suprima-classic-fridge-stand?ID=26889620",
+      "https://reslife.umd.edu/moving-breaks/before-move"
+    ],
+    "reviewReferences": [
+      "https://target.scene7.com/is/image/Target/GUEST_f251ec98-33d4-46ee-8f83-818325bfc08b",
+      "https://target.scene7.com/is/image/Target/GUEST_f3f27b17-6ff4-49b1-b909-363cf57b0c98",
+      "https://target.scene7.com/is/image/Target/GUEST_f2d447af-6151-4a14-bc8b-e9f0ad8b5436"
+    ]
+  },
+  "wayfair-big-joe-fr10048-40160728": {
+    "name": "Big Joe Oversized Foam Filled Bean Bag Chair with Soft Removable Cover",
+    "retailer": "Wayfair",
+    "productUrl": "https://www.wayfair.com/furniture/pdp/big-joe-oversized-foam-filled-bean-bag-chair-with-soft-removable-cover-fr10048.html?piid=40160728",
+    "category": "seating",
+    "color": "Cobalt Lenox / Blue Polyester",
+    "colorHex": "#203851",
+    "dimensionsInches": {
+      "length": 38,
+      "depth": 49,
+      "height": 38
+    },
+    "materials": "Woven polyester Lenox cover, shredded foam fill",
+    "license": "OpenAI ImageGen output terms; TripoSR (MIT)",
+    "source": "TerpSpace original OpenAI ImageGen cutout from a text description, converted with TripoSR",
+    "commercialUse": true,
+    "settings": {
+      "roughness": 0.96,
+      "floor": 0.055,
+      "smooth": 24,
+      "swatch": [
+        0.45,
+        0.4,
+        0.47,
+        0.42
+      ],
+      "repeat": 3,
+      "tint": "#22374d"
+    },
+    "image": "fuf.png",
+    "regularPriceUsd": 156.24,
+    "sizeNote": "Expanded footprint. Size varies with settling and use.",
+    "reviewReferences": [
+      "https://assets.wfcdn.com/im/17294811/resize-h800-w800%5Ecompr-r85/2120/212024050/Big%2BJoe%2BFuf%2B5Ft%2BOversized%2BFoam%2BBean%2BBag%2BChair%2Bwith%2BRemovable%2BCover%2Bfor%2BKids%2C%2BTeens%2C%2BAdults%2C%2BCobalt%2BLenox%2C%2BDurable%2BWoven%2BPolyester%2C%2B5%2Bfoot%2BLarge%2BReading%2Band%2BGaming%2BSeat-40160728.jpg",
+      "https://assets.wfcdn.com/im/83398514/resize-h800-w800%5Ecompr-r85/2120/212024048/Big%2BJoe%2BFuf%2B5Ft%2BOversized%2BFoam%2BBean%2BBag%2BChair%2Bwith%2BRemovable%2BCover%2Bfor%2BKids%2C%2BTeens%2C%2BAdults%2C%2BCobalt%2BLenox%2C%2BDurable%2BWoven%2BPolyester%2C%2B5%2Bfoot%2BLarge%2BReading%2Band%2BGaming%2BSeat-40160728.jpg",
+      "https://assets.wfcdn.com/im/59536944/resize-h800-w800%5Ecompr-r85/3118/311865858/Big%2BJoe%2BFuf%2B5Ft%2BOversized%2BFoam%2BBean%2BBag%2BChair%2Bwith%2BRemovable%2BCover%2Bfor%2BKids%2C%2BTeens%2C%2BAdults%2C%2BCobalt%2BLenox%2C%2BDurable%2BWoven%2BPolyester%2C%2B5%2Bfoot%2BLarge%2BReading%2Band%2BGaming%2BSeat-40160728.jpg"
+    ]
   }
 }

@@ -139,7 +139,20 @@ export function settleBedding(items: FurniturePlacement[]) {
 }
 
 export function portable(item: FurniturePlacement) {
-  return isBedding(item) || ["microwave", "lamp", "storage", "appliance", "decor", "monitor-stand", "desk-accessory"].includes(furniture[item.furnitureId].category);
+  return isBedding(item) || ["mini-fridge", "microwave", "lamp", "storage", "appliance", "decor", "monitor-stand", "desk-accessory"].includes(furniture[item.furnitureId].category);
+}
+
+function productSurfaces(item: FurniturePlacement, load: FurniturePlacement) {
+  const def = furniture[item.furnitureId];
+  if (!("placementInches" in def) || !def.placementInches) return;
+  const box = boxFor(item);
+  if (isBedding(load) || (furniture[load.furnitureId].category === "mini-fridge" && !def.placementInches.fridgeSupport)) return [];
+  const surfaces = furniture[load.furnitureId].category === "mini-fridge" ? def.placementInches.surfaces.slice(0, 1) : def.placementInches.surfaces;
+  return surfaces.map(([x, z, width, depth, height]) => {
+    const offset = turn({ x: inches(x), z: inches(z) }, item.rotation);
+    return { ...box, x: box.x + offset.x, z: box.z + offset.z,
+      width: inches(width), depth: inches(depth), elevation: (item.elevation ?? 0) + inches(height) };
+  });
 }
 
 export function surface(item: FurniturePlacement, load: FurniturePlacement) {
@@ -147,6 +160,9 @@ export function surface(item: FurniturePlacement, load: FurniturePlacement) {
   const box = boxFor(item);
   const base = item.elevation ?? 0;
   const category = furniture[load.furnitureId].category;
+  const measured = productSurfaces(item, load);
+  if (measured) return measured[0];
+  if (category === "mini-fridge") return;
   if (isBedding(load)) {
     if (def.model === "bed" && def.mattressId) {
       const mattress = furniture[def.mattressId as FurniturePlacement["furnitureId"]].dimensions;
@@ -173,6 +189,8 @@ export function fitSurface(top: Box & { id: string; elevation: number }, item: F
 }
 
 export function cubbies(base: FurniturePlacement, item: FurniturePlacement) {
+  const measured = productSurfaces(base, item);
+  if (measured) return measured.slice(1);
   const def = furniture[base.furnitureId];
   if (def.category !== "shelving" || def.model.base !== "cube-shelf" || isBedding(item)) return [];
   const box = boxFor(base);
@@ -200,6 +218,10 @@ function solids(item: FurniturePlacement) {
     const offset = turn({ x, z }, item.rotation);
     return { x: item.x + offset.x, z: item.z + offset.z, rotation: item.rotation,
       width, depth, bottom: y + bottom, top: y + top };
+  }
+  if ("placementInches" in def && def.placementInches) {
+    return def.placementInches.solids.map(([x, z, width, depth, bottom, top]) =>
+      part(inches(bottom), inches(top), inches(width), inches(depth), inches(x), inches(z)));
   }
   if (def.category === "chair" || (def.category === "seating" && def.model.base === "chair")) {
     const seat = inches(19), back = inches(def.category === "chair" ? 3 : 4.5);
@@ -235,8 +257,9 @@ function collide(a: FurniturePlacement, b: FurniturePlacement) {
   if ((furniture[a.furnitureId].category === "rug") !== (furniture[b.furnitureId].category === "rug")) return false;
   const ay = a.elevation ?? 0, by = b.elevation ?? 0;
   if (ay >= by + itemHeight(b) - eps || by >= ay + itemHeight(a) - eps || !intersects(boxFor(a), boxFor(b))) return false;
-  if ((furniture[a.furnitureId].category === "shelving" && supports(a, b)) ||
-      (furniture[b.furnitureId].category === "shelving" && supports(b, a))) return false;
+  const aDef = furniture[a.furnitureId], bDef = furniture[b.furnitureId];
+  if ((aDef.category === "shelving" && !("placementInches" in aDef && aDef.placementInches) && supports(a, b)) ||
+      (bDef.category === "shelving" && !("placementInches" in bDef && bDef.placementInches) && supports(b, a))) return false;
   const other = solids(b);
   return solids(a).some(p => other.some(q => p.bottom < q.top - eps && q.bottom < p.top - eps && intersects(p, q)));
 }

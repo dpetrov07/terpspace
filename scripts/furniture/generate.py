@@ -43,10 +43,12 @@ def publish(sku, item, previous, force, shared=None):
         raise ValueError(f"Invalid product ID {sku}")
     if item.get("commercialUse") is not True or not item.get("license") or not item.get("source"):
         raise ValueError(f"{sku} needs a source and commercial-use clearance")
-    image_path = INPUT / "images" / item["image"]
     settings = item.get("settings", {})
     provider = item.get("provider", "triposr")
-    key = sha256(provider.encode() + image_path.read_bytes()).hexdigest()
+    image_path = INPUT / "images" / item["image"] if "image" in item else None
+    if image_path is None and provider != "fitted":
+        raise ValueError(f"{sku} needs a licensed input image")
+    key = sha256(provider.encode() + (image_path.read_bytes() if image_path else b"")).hexdigest()
     inputs = [key, settings, item["dimensionsInches"], item["colorHex"]]
     if shared:
         inputs.append(shared["model"]["src"])
@@ -56,14 +58,18 @@ def publish(sku, item, previous, force, shared=None):
     src = shared["model"]["src"] if shared else f"/product-models/{sku}.glb?v={digest}"
     preview_url = f"/product-thumbnails/{sku}.png?v={digest}"
     rebuild = force or previous.get("thumbnail") != preview_url or not thumbnail.exists()
+    placement = previous.get("placementInches")
     if shared:
         model = PUBLIC / src.split("?")[0].lstrip("/")
         scale = (dimensions(item) / dimensions(shared)).tolist()
     elif rebuild or not glb.exists():
         rebuild = True
-        image = Image.open(image_path).convert("RGBA")
-        image = image.crop(image.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox())
+        image = None
+        if image_path:
+            image = Image.open(image_path).convert("RGBA")
+            image = image.crop(image.getchannel("A").point(lambda a: 255 if a > 200 else 0).getbbox())
         mesh = PROVIDERS[provider](image, key, item)
+        placement = mesh.metadata.get("placement")
         normalize(mesh, dimensions(item))
         model = CACHE / f"{sku}.glb"
         mesh.export(model, include_normals=True)
@@ -84,7 +90,9 @@ def publish(sku, item, previous, force, shared=None):
         thumbnail.write_bytes(preview.read_bytes())
 
     product = {k: item[k] for k in ("name", "category", "retailer", "color", "colorHex",
-               "productUrl", "regularPriceUsd", "affiliateUrl", "dimensionsInches", "sizeNote") if k in item}
+               "productUrl", "regularPriceUsd", "affiliateUrl", "dimensionsInches", "sizeNote", "materials") if k in item}
+    if placement:
+        product["placementInches"] = placement
     product.update(id=sku, thumbnail=preview_url, model={
         "kind": "glb", "src": src, "base": item.get("base", "box"), "representation": "approximate",
         "license": item["license"], "attribution": item["source"],

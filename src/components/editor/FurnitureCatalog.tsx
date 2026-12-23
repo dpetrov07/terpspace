@@ -223,6 +223,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
         </div>
         {detailSize && <p>{detailSize.length}″ W × {detailSize.depth}″ D{detailSize.height != null && ` × ${detailSize.height}″ H`}</p>}
         {detailProduct.color && <p>{detailProduct.color}</p>}
+        {detailProduct.materials && <p>{detailProduct.materials}</p>}
         {detailProduct.sizeNote && <p>{detailProduct.sizeNote}</p>}
         {detailHint && <p className="catalog-detail-hint">{detailHint}</p>}
         <div className="catalog-detail-actions">

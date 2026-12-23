@@ -21,6 +21,12 @@ export type Product = {
   affiliateUrl?: string;
   sizeNote?: string;
   regularPriceUsd?: number;
+  materials?: string;
+  placementInches?: {
+    solids: [x: number, z: number, width: number, depth: number, bottom: number, top: number][];
+    surfaces: [x: number, z: number, width: number, depth: number, height: number][];
+    fridgeSupport?: boolean;
+  };
   model: ProductModel;
   dimensionsInches: { length: number; depth: number; height: number };
   dimensions: { length: number; depth: number; height: number };

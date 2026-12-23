@@ -5,7 +5,7 @@ import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { beddingColors, bedLevels, furniture, type FurnitureId } from "@/data/furniture";
-import { cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
+import { canPlaceFurniture, cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
 import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
@@ -143,13 +143,18 @@ function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: 
     </div>;
   }
   const base = room.defaultLayout.furniture.find(p => p.id === item.supportId);
-  if (!base || furniture[base.furnitureId].category !== "shelving") return null;
+  if (!base) return null;
+  const definition = furniture[base.furnitureId];
+  const measured = "placementInches" in definition && definition.placementInches;
+  if (!measured && definition.category !== "shelving") return null;
   const top = surface(base, item);
   if (!top) return null;
-  const levels = [top, ...cubbies(base, item)].map(cell => fitSurface(cell, { ...item, x: cell.x, z: cell.z })).filter(fit => !!fit);
+  const levels = [top, ...cubbies(base, item)].map(cell => fitSurface(cell, { ...item, x: cell.x, z: cell.z }))
+    .filter(fit => fit !== undefined)
+    .filter(fit => !measured || canPlaceFurniture(room, room.defaultLayout.furniture, fit));
   if (levels.length < 2) return null;
   const index = levels.findIndex(fit => Math.abs(fit.elevation - item.elevation!) < 1e-6 && Math.hypot(fit.x - item.x, fit.z - item.z) < inches(7));
   return <div className="item-options"><select aria-label="Shelf position" value={Math.max(0, index)} onChange={e => editing.place(levels[Number(e.target.value)])}>
-    {levels.map((fit, i) => <option key={i} value={i}>{i ? `Cube ${i}` : "Shelf top"} · {Math.round(fit.elevation / inches(1))}″</option>)}
+    {levels.map((fit, i) => <option key={i} value={i}>{measured ? `Position ${i + 1}` : i ? `Cube ${i}` : "Shelf top"} · {Math.round(fit.elevation / inches(1))}″</option>)}
   </select></div>;
 }

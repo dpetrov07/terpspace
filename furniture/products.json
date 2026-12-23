@@ -1879,21 +1879,12 @@
     },
     "image": "elloven.png",
     "settings": {
-      "rotate": [
-        -18,
-        21,
-        1
-      ],
-      "smooth": 32,
-      "flatTop": true,
-      "faces": 5200,
-      "floor": 0.06,
-      "topTrim": 0.155,
-      "mirror": 1
+      "fit": "monitor-stand"
     },
     "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
-    "commercialUse": true
+    "commercialUse": true,
+    "provider": "fitted"
   },
   "ikea-lackmini-30514791": {
     "name": "LACK small bedside table",
@@ -2400,24 +2391,17 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -14,
-        18,
-        0
+      "fit": "shelving",
+      "style": "steel",
+      "frame": "242426",
+      "levels": [
+        11.5,
+        20.5
       ],
-      "threshold": 19,
-      "floor": 0.045,
-      "flatTop": true,
-      "smooth": 26,
-      "swatch": [
-        0.3,
-        0.14,
-        0.55,
-        0.18
-      ],
-      "tint": "#29292a",
-      "metal": 0.25
-    }
+      "post": 0.75,
+      "thickness": 0.58
+    },
+    "provider": "fitted"
   },
   "target-brightroom-93327184": {
     "name": "Brightroom 41 qt under-bed storage box",
@@ -2493,16 +2477,23 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -17,
-        18,
-        0
+      "fit": "tote",
+      "body": "d9dee1",
+      "opacity": 0.24,
+      "lid": "54575c",
+      "bottom": [
+        21.6,
+        16.2
       ],
-      "threshold": 15,
-      "floor": 0.045,
-      "smooth": 24,
-      "roughness": 0.35
-    }
+      "corner": 1.23,
+      "lidHeight": 0.67,
+      "recess": 0.41,
+      "lip": 1.43,
+      "latch": "4b4d52",
+      "latchDrop": 1.36,
+      "stacker": true
+    },
+    "provider": "fitted"
   },
   "ikea-samla-39440814": {
     "name": "SAMLA 15 gal low storage box with lid",
@@ -2522,16 +2513,22 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -17,
-        18,
-        0
+      "fit": "tote",
+      "body": "e5e9eb",
+      "lid": "eef2f3",
+      "opacity": 0.16,
+      "lidOpacity": 0.29,
+      "bottom": [
+        26.9,
+        18.9
       ],
-      "threshold": 14,
-      "floor": 0.045,
-      "smooth": 25,
-      "roughness": 0.32
-    }
+      "corner": 1.7,
+      "lidHeight": 0.44,
+      "recess": 0.1,
+      "lip": 1.1,
+      "clearRim": true
+    },
+    "provider": "fitted"
   },
   "ikea-brimnes-10234942": {
     "name": "BRIMNES nightstand with drawer and shelf",
@@ -2551,15 +2548,9 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -12,
-        18,
-        0
-      ],
-      "smooth": 26,
-      "floor": 0.022,
-      "flatTop": true
-    }
+      "fit": "brimnes"
+    },
+    "provider": "fitted"
   },
   "ikea-storklinta-90559296": {
     "name": "STORKLINTA 2-drawer bedside chest",
@@ -2579,14 +2570,11 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "fit": "front",
-      "seam": 0.08,
-      "flatTop": true,
-      "floor": 0.02,
-      "mask": true,
-      "smooth": 21
+      "fit": "melamine-case",
+      "drawers": true
     },
-    "sizeNote": "Requires wall anchoring per IKEA."
+    "sizeNote": "Requires wall anchoring per IKEA.",
+    "provider": "fitted"
   },
   "ikea-eket-20333951": {
     "name": "EKET 2-door storage cabinet",
@@ -2633,15 +2621,12 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "fit": "front",
-      "seam": 0.11,
-      "projection": 0.2,
-      "threshold": 15,
-      "flatTop": true,
-      "floor": 0.012,
-      "mask": true,
-      "smooth": 18
-    }
+      "fit": "drawers",
+      "count": 3,
+      "caster": 1.625,
+      "wideCart": true
+    },
+    "provider": "fitted"
   },
   "target-brightroom-84242464": {
     "name": "Brightroom wide 3-drawer rolling cart",
@@ -2717,8 +2702,25 @@
     "source": "TerpSpace original AI cutout (OpenAI ImageGen)",
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
-    "modelFrom": "walmart-sterilite-3174193941",
-    "sizeNote": "For raised beds. Check clearance before buying."
+    "sizeNote": "For raised beds. Check clearance before buying.",
+    "provider": "fitted",
+    "settings": {
+      "fit": "tote",
+      "body": "d9dee1",
+      "opacity": 0.24,
+      "lid": "54575c",
+      "bottom": [
+        20.9,
+        15.5
+      ],
+      "corner": 1.23,
+      "lidHeight": 0.67,
+      "recess": 0.41,
+      "lip": 1.43,
+      "latch": "4b4d52",
+      "latchDrop": 1.36,
+      "stacker": true
+    }
   },
   "target-brightroom-94908628": {
     "name": "Brightroom wide rolling under-bed drawer",
@@ -2864,20 +2866,21 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -15,
-        20,
-        0
+      "fit": "tote",
+      "body": "294875",
+      "lid": "3e5884",
+      "bottom": [
+        17.35,
+        13.59
       ],
-      "threshold": 17,
-      "smooth": 39,
-      "floor": 0.035,
-      "flatTop": true,
-      "roughness": 0.36,
-      "faces": 6000,
-      "topTrim": 0.027
+      "corner": 1.52,
+      "lidHeight": 0.77,
+      "recess": 0.37,
+      "lip": 1.2,
+      "snapHandles": true
     },
-    "sizeNote": "Fits the modeled bed at medium or high settings."
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "provider": "fitted"
   },
   "ikea-smagora-60465529": {
     "name": "SMÅGÖRA shelf unit",
@@ -2897,39 +2900,9 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "fit": "grid",
-      "openings": [
-        [
-          [
-            0.065,
-            0.935
-          ]
-        ],
-        [
-          [
-            0.025,
-            0.312
-          ],
-          [
-            0.335,
-            0.645
-          ],
-          [
-            0.672,
-            0.974
-          ]
-        ]
-      ],
-      "back": 0.03,
-      "swatch": [
-        0.44,
-        0.023,
-        0.6,
-        0.047
-      ],
-      "tint": "#efeee8",
-      "roughness": 0.62
-    }
+      "fit": "melamine-case"
+    },
+    "provider": "fitted"
   },
   "ikea-baggebo-50481172": {
     "name": "BAGGEBO metal shelf unit",
@@ -2949,19 +2922,19 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -13,
-        18,
-        0
+      "fit": "shelving",
+      "style": "mesh",
+      "frame": "eae9e4",
+      "levels": [
+        6.55,
+        19.25,
+        31.95,
+        45.625
       ],
-      "threshold": 13,
-      "smooth": 21,
-      "floor": 0.037,
-      "flatTop": true,
-      "roughness": 0.53,
-      "faces": 7500,
-      "metal": 0.18
-    }
+      "post": 0.75,
+      "thickness": 0.53
+    },
+    "provider": "fitted"
   },
   "ikea-hyllis-30428326": {
     "name": "HYLLIS 3-tier shelf unit",
@@ -2981,19 +2954,18 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -13,
-        18,
-        0
+      "fit": "shelving",
+      "style": "galvanized",
+      "frame": "b3b6b9",
+      "levels": [
+        2.6,
+        15.6,
+        29.125
       ],
-      "threshold": 13,
-      "smooth": 21,
-      "floor": 0.037,
-      "flatTop": true,
-      "roughness": 0.53,
-      "faces": 7500,
-      "metal": 0.38
-    }
+      "post": 1.05,
+      "thickness": 0.73
+    },
+    "provider": "fitted"
   },
   "walmart-mainstays-524813286": {
     "name": "Mainstays 3-shelf bookcase",
@@ -3066,20 +3038,9 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -13,
-        18,
-        0
-      ],
-      "threshold": 13,
-      "smooth": 21,
-      "floor": 0.037,
-      "flatTop": false,
-      "roughness": 0.36,
-      "faces": 7500,
-      "mirror": 1,
-      "metal": 0.22
-    }
+      "fit": "tray"
+    },
+    "provider": "fitted"
   },
   "target-room-essentials-94938840": {
     "name": "Room Essentials modern nightstand with drawer",
@@ -3121,17 +3082,9 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "fit": "front",
-      "threshold": 17,
-      "smooth": 20,
-      "seam": 0.09,
-      "projection": 0.16,
-      "floor": 0.018,
-      "mask": true,
-      "flatTop": true,
-      "roughness": 0.83,
-      "case": "#45454a"
-    }
+      "fit": "fabric-drawers"
+    },
+    "provider": "fitted"
   },
   "ikea-arende-60605073": {
     "name": "ÄRENDE high-pile rug",
@@ -3270,7 +3223,7 @@
     "productUrl": "https://www.amazon.com/dp/B07FKX3H1H",
     "regularPriceUsd": 16.99,
     "dimensionsInches": {
-      "length": 13.4,
+      "length": 13.39,
       "depth": 11.5,
       "height": 22.8
     },
@@ -3279,18 +3232,17 @@
     "license": "OpenAI Terms of Use – output ownership",
     "commercialUse": true,
     "settings": {
-      "rotate": [
-        -12,
-        15,
-        0
+      "fit": "shelving",
+      "style": "walnut",
+      "frame": "242427",
+      "levels": [
+        1.76,
+        12.27,
+        22.8
       ],
-      "threshold": 13,
-      "smooth": 24,
-      "floor": 0.025,
-      "flatTop": true,
-      "topTrim": 0.018,
-      "roughness": 0.65,
-      "faces": 7200
-    }
+      "post": 1.1,
+      "thickness": 0.47
+    },
+    "provider": "fitted"
   }
 }

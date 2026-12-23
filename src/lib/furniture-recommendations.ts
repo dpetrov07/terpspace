@@ -1,5 +1,5 @@
 import { furniture, type FurnitureId } from "@/data/furniture";
-import { isProductId, products, type ProductCategory, type ProductId } from "@/data/products";
+import { products, type ProductCategory, type ProductId } from "@/data/products";
 import type { FurniturePlacement, Point, Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { inches } from "@/data/units";
@@ -93,9 +93,9 @@ function findFit(room: Room, area: Rect & { rotation: number }, item: FurnitureP
   return found ? { bonus: 0 } : undefined;
 }
 
-export type FurnitureRecommendation = { id: FurnitureId; hint?: string };
+export type FurnitureRecommendation = { id: ProductId; hint?: string };
 
-export function recommendFurniture(room: Room, available: readonly FurnitureId[] = []): FurnitureRecommendation[] {
+export function recommendFurniture(room: Room): FurnitureRecommendation[] {
   const bounds = roomBounds({ ...room, attachedSpaces: [] });
   const area = { x: bounds.centerX, z: bounds.centerZ, width: bounds.width, depth: bounds.depth, rotation: 0 };
   const placed = room.defaultLayout.furniture;
@@ -113,16 +113,16 @@ export function recommendFurniture(room: Room, available: readonly FurnitureId[]
   let probeId = "catalog-probe";
   while (placedIds.has(probeId)) probeId += "-";
 
-  const ranked = [...productIds, ...available].map(id => {
-    const product = isProductId(id) ? products[id] : undefined;
+  const ranked = productIds.map(id => {
+    const product = products[id];
     const name = furniture[id].name;
     const group = groupOf(id);
     const { length, depth } = furniture[id].dimensions;
     const fit = findFit(room, area, { id: probeId, furnitureId: id, x: 0, z: 0, rotation: 0 });
-    const price = product?.regularPriceUsd;
+    const price = product.regularPriceUsd;
     const affordability = price == null ? 5 : 12 / (1 + price / 25);
     const floorCost = fit?.hint || furniture[id].category === "rug" ? 0 : Math.min(16, 40 * length * depth / Math.max(.25, freeArea));
-    const score = (product ? usefulness[product.category] ?? 8 : 5) + affordability + (fit?.bonus ?? 0) - floorCost
+    const score = (usefulness[product.category] ?? 8) + affordability + (fit?.bonus ?? 0) - floorCost
       - 4 * (occupied.get(group) ?? 0) - (placedNames.has(name) ? 9 : 0);
     return { id, name, group, score, fits: !!fit, hint: fit ? fit.hint : "No fit found in this layout" };
   });

@@ -3,15 +3,15 @@
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageOps
+from PIL import Image, ImageDraw, ImageOps
 import trimesh
 
 
-def finish(hex_color, roughness, opacity=1, texture=None):
+def finish(hex_color, roughness, opacity=1, texture=None, metallic=0):
     rgb = np.array([int(hex_color[i:i + 2], 16) for i in (0, 2, 4)]) / 255
     return trimesh.visual.material.PBRMaterial(
         baseColorFactor=[*np.rint(255 * rgb**2.2).astype(int), round(255 * opacity)],
-        baseColorTexture=texture, roughnessFactor=roughness, metallicFactor=0,
+        baseColorTexture=texture, roughnessFactor=roughness, metallicFactor=metallic,
         alphaMode="BLEND" if opacity < 1 else "OPAQUE",
     )
 
@@ -25,7 +25,7 @@ def ring(y, w, d, radius):
                             (z[:, None] + radius * np.sin(theta)).ravel()))
 
 
-def molded(profile, material, grain=None):
+def molded(profile, material, grain=None, caps=True):
     rings = [ring(*level) for level in profile]
     n = len(rings[0])
     faces = []
@@ -35,7 +35,7 @@ def molded(profile, material, grain=None):
         faces.extend(np.vstack((np.column_stack((a, b, a + n)),
                                 np.column_stack((b, b + n, a + n)))))
     # The two caps close the profile, including the inside floor of a hollow bin.
-    for k in (0, len(rings) - 1):
+    for k in ((0, len(rings) - 1) if caps else ()):
         first = k * n
         faces.extend((first, first + i, first + i + 1) for i in range(1, n - 1))
     mesh = trimesh.Trimesh(vertices=np.vstack(rings), faces=faces)
@@ -130,12 +130,37 @@ def tote(scene, w, h, d, spec):
                 rib = molded([(0, .70, .39, .17), (np.linalg.norm(top - low), .90, .43, .19)], body)
                 rib.apply_transform(trimesh.geometry.align_vectors([0, 1, 0], top - low))
                 scene.add_geometry(rib.apply_translation(low))
+    if spec.get("stacker"):
+        for x in (-w * .22, w * .22):
+            box(scene, lid, (x, h - recess + .07, 0), (.20, .14, d - 3.2), .035)
+        for side in (-1, 1):
+            for x in (-.34, .34):
+                low = np.array([side * (a / 2 - .08), .28, x * b])
+                high = np.array([side * (w / 2 - .43), h - cap - .14, x * (d - .5)])
+                rib = molded([(0, .26, .53, .095), (np.linalg.norm(high - low), .34, .65, .11)], body)
+                rib.apply_transform(trimesh.geometry.align_vectors([0, 1, 0], high - low))
+                scene.add_geometry(rib.apply_translation(low))
+    if spec.get("snapHandles"):
+        for side in (-1, 1):
+            box(scene, body, (side * (w / 2 - .54), h - cap - .21, 0),
+                (.94, .55, d * .39), .17)
+    if spec.get("clearRim"):
+        top = h - cap
+        scene.add_geometry(molded([
+            (top - .51, w - 1.01, d - 1.01, radius),
+            (top - .47, w - .80, d - .80, radius),
+            (top + .04, w - .54, d - .54, radius),
+            (top + .04, w - .80, d - .80, radius),
+            (top - .51, w - 1.01, d - 1.01, radius),
+        ], finish(spec["body"], .31, .37), caps=False))
     if latch_color := spec.get("latch"):
         latch = finish(latch_color, .38)
+        drop = spec.get("latchDrop", cap * 1.56)
+        offset = drop / 2 + .07 if "latchDrop" in spec else cap * .85
+        width = d * (.29 if spec.get("stacker") else .23)
         for side in (-1, 1):
-            box(scene, latch, (side * (w / 2 - .12), h - cap * .85, 0),
-                (.40, cap * 1.56, d * .23), .12)
-            box(scene, latch, (side * (w / 2 - .42), h - .07, 0), (.78, .14, d * .23), .055)
+            box(scene, latch, (side * (w / 2 - .12), h - offset, 0), (.40, drop, width), .12)
+            box(scene, latch, (side * (w / 2 - .42), h - .07, 0), (.78, .14, width), .055)
     if spec.get("rollers"):
         rollers = finish("4d8790", .33, .88)
         for x in (-w / 2 + 2, w / 2 - 2):
@@ -143,10 +168,10 @@ def tote(scene, w, h, d, spec):
                 wheel(scene, x, z, 1.30, rollers, axle="z")
 
 
-def wood(natural=False):
+def wood(natural=False, tones=None):
     grain = Image.open(Path(__file__).resolve().parents[2] / "public/textures/honey-oak.webp")
     grain = ImageOps.autocontrast(grain.convert("L"), cutoff=2)
-    low, high = ("c6a67b", "eed9b5") if natural else ("202022", "383839")
+    low, high = tones or (("c6a67b", "eed9b5") if natural else ("202022", "383839"))
     grain = ImageOps.colorize(grain, "#" + low, "#" + high)
     grain.thumbnail((512, 512))
     grain.format = "JPEG"
@@ -177,6 +202,10 @@ def drawers(scene, w, h, d, spec):
     frame = finish("f3f1e8" if spec.get("wood") else "f4f5f7", .34)
     plastic = finish("cdd9df", .28, .24 if spec["count"] == 3 else .56)
     face = finish("dbe2e8", .34, .32 if spec["count"] == 3 else .52)
+    wide = spec.get("wideCart")
+    if wide:
+        plastic = finish("e2e5e7", .32, .17)
+        face = finish("e3e7e9", .29, .28)
     tire = finish("222326", .55)
     tire_height = spec.get("caster", 0)
     floor = tire_height + (.17 if tire_height else .20)
@@ -191,8 +220,11 @@ def drawers(scene, w, h, d, spec):
                 box(scene, tire, (x, tire_height * .81, z), (.72, tire_height * .40, .62), .12)
             box(scene, frame, (x, (h - deck + tire_height) / 2, z),
                 (.84, h - deck - tire_height, .94), .09)
-    box(scene, wood(natural=True) if spec.get("wood") else frame, (0, h - deck / 2, 0),
-        (w, deck, d), .10, grain="horizontal" if spec.get("wood") else None)
+    if wide:
+        shell(scene, frame, h - deck, h, (w - .21, d - .21), (w, d), .38, rim=.14, wall=.31)
+    else:
+        box(scene, wood(natural=True) if spec.get("wood") else frame, (0, h - deck / 2, 0),
+            (w, deck, d), .10, grain="horizontal" if spec.get("wood") else None)
     for row in range(count):
         y = floor + row * pitch
         box(scene, frame, (0, y + rail / 2, 0), (w - .20, rail, d - .10), .13)
@@ -210,7 +242,12 @@ def drawers(scene, w, h, d, spec):
             front = (w - .90, top - y - rail - .20, .16)
             box(scene, face, (0, (top + y + rail) / 2, d / 2 - .35), front, .13)
             box(scene, plastic, (0, top - .50, d / 2 - .36), (a + .33, .48, .55), .11)
-            if not spec.get("wood"):
+            if wide:
+                z = d / 2 - .17
+                lighter = finish("e7ebed", .34, .58)
+                box(scene, lighter, (0, top - .65, z - .07), (w - 1.06, 1.10, .32), .13)
+                box(scene, lighter, (0, top - 1.25, z), (w * .31, .42, .33), .15)
+            elif not spec.get("wood"):
                 pull_z = d / 2 - .19
                 # Follow the shallow arch across the front of the molded drawer.
                 xs = np.linspace(-a / 2 + .2, a / 2 - .2, 25)
@@ -227,6 +264,209 @@ def drawers(scene, w, h, d, spec):
                 scene.add_geometry(strip)
 
 
+def metal_mesh(scene, w, d, center, color, upright=False):
+    # Tile open perforations at the same physical pitch on shelves and back panels.
+    texture = Image.new("RGBA", (32, 32), "#ffffff")
+    ImageDraw.Draw(texture).ellipse((6, 6, 25, 25), fill=(255, 255, 255, 0))
+    material = finish(color, .47, texture=texture)
+    material.alphaMode = "MASK"
+    material.alphaCutoff = .5
+    material.doubleSided = True
+    vertices = [(-w / 2, 0, -d / 2), (-w / 2, 0, d / 2),
+                (w / 2, 0, d / 2), (w / 2, 0, -d / 2)]
+    mesh = trimesh.Trimesh(vertices=vertices, faces=[(0, 1, 2), (0, 2, 3)], process=False)
+    mesh.visual = trimesh.visual.TextureVisuals(
+        uv=np.array([(0, 0), (0, d), (w, d), (w, 0)]) / .29, material=material,
+    )
+    if upright:
+        mesh.apply_transform(trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0]))
+    scene.add_geometry(mesh.apply_translation(center))
+
+
+def shelving(scene, w, h, d, spec):
+    style = spec["style"]
+    color = spec["frame"]
+    steel = style == "galvanized"
+    frame = finish(color, .44, metallic=.66 if steel else .12)
+    levels = spec["levels"]
+    post = spec["post"]
+    thickness = spec["thickness"]
+    if style == "walnut":
+        deck = wood(tones=("5e4331", "a28060"))
+    elif steel:
+        rng = np.random.default_rng(30428326)
+        speckle = np.clip(rng.normal(155, 13, (192, 192)), 0, 255).astype("uint8")
+        deck = finish("ededed", .52, texture=Image.fromarray(speckle).convert("RGB"), metallic=.55)
+    else:
+        deck = frame
+    for x in (-w / 2 + post / 2, w / 2 - post / 2):
+        for z in (-d / 2 + post / 2, d / 2 - post / 2):
+            if style == "walnut":
+                x_in, z_in = x * .90, z * .90
+                tube(scene, frame, (x_in, 0, z_in), (x_in, h - .06, z_in), post / 2)
+            elif steel:
+                # Galvanized angle uprights leave the inside of each shelf open.
+                box(scene, frame, (x, (h - .06) / 2, z + np.sign(z) * (post - .09) / 2),
+                    (post, h - .06, .09), .016)
+                box(scene, frame, (x + np.sign(x) * (post - .09) / 2, (h - .06) / 2, z),
+                    (.09, h - .06, post), .016)
+                box(scene, finish("525456", .6), (x, .18, z), (post, .36, post), .05)
+            else:
+                box(scene, frame, (x, (h - .06) / 2, z), (post, h - .06, post), .11)
+    for top in levels:
+        if style == "mesh":
+            for z in (-d / 2 + post / 2, d / 2 - post / 2):
+                box(scene, frame, (0, top - thickness / 2, z), (w - post, thickness, post), .06)
+            for x in (-w / 2 + post / 2, w / 2 - post / 2):
+                box(scene, frame, (x, top - thickness / 2, 0), (post, thickness, d - post), .06)
+            metal_mesh(scene, w - post, d - post, (0, top - .08, 0), color)
+            box(scene, frame, (0, top - thickness / 2, 0),
+                (.35, .30, d - post), .035)
+        else:
+            inset = 0 if style == "walnut" else .09
+            box(scene, deck, (0, top - thickness / 2, 0), (w - inset, thickness, d - inset),
+                .14 if style == "walnut" else .075,
+                grain="horizontal" if style == "walnut" or steel else None)
+    if style == "mesh":
+        z = -d / 2 + post / 2
+        lower, upper = levels[1:3]
+        metal_mesh(scene, w * .32, upper - lower, (0, (lower + upper) / 2, z), color, upright=True)
+        for x in (-w * .16, w * .16):
+            box(scene, frame, (x, (lower + upper) / 2, z),
+                (.14, upper - lower, .10), .02)
+
+
+def tube(scene, material, bottom, top, radius):
+    mesh = trimesh.creation.cylinder(radius=radius, segment=[bottom, top], sections=24)
+    mesh.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(mesh.vertices), 2)), material=material)
+    scene.add_geometry(mesh)
+
+
+def tray_table(scene, w, h, d):
+    steel = finish("252526", .39, metallic=.21)
+    r = w / 2
+    profile = [(0, h - .73), (r - .29, h - .73), (r - .13, h - .64),
+               (r - .05, h - .18), (r, h - .05), (r - .03, h),
+               (r - .11, h - .01), (r - .22, h - .57), (0, h - .57)]
+    tray = trimesh.creation.revolve(profile, sections=96)
+    tray.apply_transform(trimesh.transformations.rotation_matrix(-np.pi / 2, [1, 0, 0]))
+    tray.fix_normals()
+    tray.visual = trimesh.visual.TextureVisuals(uv=np.zeros((len(tray.vertices), 2)), material=steel)
+    scene.add_geometry(tray)
+    s = r * .66
+    for x, z in ((s, s), (-s, -s), (s, -s), (-s, s)):
+        box(scene, steel, (x, (h - .71) / 2, z), (.52, h - .71, .52), .12)
+    for direction in (1, -1):
+        tube(scene, steel, (s, 1.45, direction * s), (-s, 1.45, -direction * s), .13)
+        tube(scene, steel, (s, h - .89, direction * s), (-s, h - .89, -direction * s), .16)
+
+
+def brimnes(scene, w, h, d):
+    white = finish("f1f0ed", .49)
+    glass = finish("e4e8e6", .26)
+    panel = .63
+    for x in (-w / 2 + panel / 2, w / 2 - panel / 2):
+        box(scene, white, (x, (h - panel) / 2, 0), (panel, h - panel, d - .18))
+    box(scene, white, (0, h - panel / 2, 0), (w, panel, d))
+    box(scene, white, (0, h / 2, -d / 2 + .2), (w - 2 * panel, h - 2 * panel, .32))
+    box(scene, white, (0, .83, 0), (w - 2 * panel, panel, d - .24))
+    split = h * .52
+    box(scene, white, (0, split - panel / 2, 0), (w - 2 * panel, panel, d - .22))
+    face_h = split - 1.7
+    face_w = w - 2 * panel - .12
+    z = d / 2 - .45
+    box(scene, white, (0, .99 + face_h / 2, z), (face_w, face_h, .62))
+    box(scene, glass, (0, .99 + face_h / 2, z + .32), (face_w - 1.28, face_h - 1.28, .10))
+    box(scene, white, (0, split - 1.31, d / 2 - .30), (4.6, .51, .57), .15)
+
+
+def fabric_drawers(scene, w, h, d):
+    steel = finish("27282a", .45)
+    laminate = wood()
+    cloth = Image.new("RGB", (12, 12), "#747577")
+    weave = ImageDraw.Draw(cloth)
+    for x in (0, 4, 8):
+        weave.line((x, 0, x, 11), fill="#68696b")
+    for y in (1, 5, 9):
+        weave.line((0, y, 11, y), fill="#828385")
+    weave_tile = Image.fromarray(np.tile(np.asarray(cloth), (80, 80, 1)))
+    fabric = finish("ffffff", .94, texture=weave_tile)
+    for x in (-w / 2 + .30, w / 2 - .30):
+        for z in (-d / 2 + .36, d / 2 - .36):
+            box(scene, steel, (x, h / 2, z), (.60, h, .62), .055)
+        box(scene, steel, (x, h - .30, 0), (.60, .60, d), .05)
+    box(scene, laminate, (0, h - .30, 0), (w - 1.20, .60, d), .05, grain="horizontal")
+    box(scene, steel, (0, 1.48, d / 2 - .35), (w - 1.2, .50, .59), .055)
+    pitch = (h - 2.3) / 2
+    for row in range(2):
+        y = 1.48 + row * pitch
+        for x in (-w / 2 + .48, w / 2 - .48):
+            box(scene, steel, (x, y, 0), (.65, .45, d - .40), .05)
+        box(scene, fabric, (0, y + pitch / 2, -.19), (w - 1.52, pitch - .58, d - .56),
+            .18, grain="horizontal")
+        handle_y = y + pitch * .54
+        for x in (-2.12, 2.12):
+            tube(scene, steel, (x, handle_y, d / 2 - .49), (x, handle_y, d / 2 - .12), .14)
+        tube(scene, steel, (-2.12, handle_y, d / 2 - .12),
+             (2.12, handle_y, d / 2 - .12), .14)
+
+
+def melamine_case(scene, w, h, d, drawers):
+    white = finish("eeede8", .49)
+    panel = .62
+    for side in (-1, 1):
+        box(scene, white, (side * (w - panel) / 2, (h - panel) / 2, 0), (panel, h - panel, d))
+    box(scene, white, (0, h - panel / 2, 0), (w, panel, d))
+    box(scene, white, (0, h / 2, -d / 2 + .20), (w - 2 * panel, h - .65, .26))
+    if drawers:
+        box(scene, white, (0, .43, 0), (w - 2 * panel, .86, d - .33))
+        pitch = (h - panel - .95) / 2
+        for row in range(2):
+            y = .95 + row * pitch
+            # Recess the top finger pull into the full width of each drawer.
+            box(scene, white, (0, y + (pitch - .58) / 2, d / 2 - .43),
+                (w - 2 * panel - .10, pitch - .58, .69))
+            box(scene, white, (0, y + pitch - .35, d / 2 - .82),
+                (w - 2 * panel - .10, .65, .32))
+    else:
+        for top in (.95, 11.57, 22.24):
+            box(scene, white, (0, top - panel / 2, 0), (w - 2 * panel, panel, d - .18))
+
+
+def monitor_stand(scene, w, h, d):
+    steel = finish("eeeee9", .45)
+    bamboo = wood(tones=("ad7e49", "e3bf85"))
+    for side in (-1, 1):
+        x = side * (w / 2 - .043)
+        box(scene, steel, (x, h / 2, 0), (.086, h, d), .027)
+        box(scene, steel, (x - side * .13, 1.93, 0), (.30, .08, d - .40), .018)
+        box(scene, steel, (side * (w / 4 + .45), h - .24, -d / 2 + .075),
+            (w / 2 - .90, .44, .15), .042)
+    box(scene, steel, (0, h - .045, 0), (w - .01, .09, d - .01), .029)
+    box(scene, steel, (0, h - .245, d / 2 - .072), (w - .18, .43, .144), .048)
+
+    top, bottom = h - .54, 2.02
+    drawer_w = w - .24
+    z = d / 2 - .36
+    # The drawer pull is a cutout through the face, with the keyboard bay open below.
+    arc = np.linspace(-1, 1, 21)
+    xs = np.r_[-drawer_w / 2, arc * .35, drawer_w / 2]
+    ys = np.r_[top, top - .53 * np.sqrt(np.maximum(0, 1 - arc**2)), top]
+    vertices = np.vstack((np.column_stack((xs, np.full(len(xs), bottom))), np.column_stack((xs, ys))))
+    n = len(xs)
+    faces = [(a, b, c) for j in range(n - 1)
+             for a, b, c in ((j, j + 1, j + n), (j + 1, j + n + 1, j + n))]
+    front = trimesh.creation.extrude_triangulation(vertices, faces, .28)
+    front.visual = trimesh.visual.TextureVisuals(uv=front.vertices[:, :2] / [19, 12] + .5, material=bamboo)
+    scene.add_geometry(front.apply_translation([0, 0, z]))
+    for x in (-drawer_w / 2 + .12, drawer_w / 2 - .12):
+        box(scene, bamboo, (x, (top + bottom) / 2, -.10),
+            (.24, top - bottom, d - .59), grain="horizontal")
+    box(scene, bamboo, (0, bottom + .10, -.10), (drawer_w - .18, .20, d - .59), grain="horizontal")
+    box(scene, bamboo, (0, (top + bottom) / 2, -d / 2 + .28),
+        (drawer_w - .36, top - bottom, .24), grain="horizontal")
+
+
 def fit_product(product):
     size = product["dimensionsInches"]
     spec = product["settings"]
@@ -238,6 +478,18 @@ def fit_product(product):
         drawers(scene, w, h, d, spec)
     elif spec["fit"] == "nightstand":
         nightstand(scene, w, h, d)
+    elif spec["fit"] == "shelving":
+        shelving(scene, w, h, d, spec)
+    elif spec["fit"] == "tray":
+        tray_table(scene, w, h, d)
+    elif spec["fit"] == "brimnes":
+        brimnes(scene, w, h, d)
+    elif spec["fit"] == "fabric-drawers":
+        fabric_drawers(scene, w, h, d)
+    elif spec["fit"] == "monitor-stand":
+        monitor_stand(scene, w, h, d)
+    elif spec["fit"] == "melamine-case":
+        melamine_case(scene, w, h, d, spec.get("drawers", False))
     else:
         raise ValueError(f"Unknown fitted product shape: {spec['fit']}")
     return scene

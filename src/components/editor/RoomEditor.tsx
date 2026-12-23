@@ -16,7 +16,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
   const [evening, setEvening] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const editor = useRoomEditor(roomId, example);
-  const { room, layout, layouts, placements, selected, invalidId, message, dirty, active, availableFurniture,
+  const { room, layout, layouts, placements, selected, invalidId, message, dirty, active,
     showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, addFurniture, save, reset } = editor;
   if (!room) return <main className="editor-shell">Loading room…</main>;
@@ -84,7 +84,7 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
             <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
           </details>
         </aside>
-        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} available={availableFurniture} add={addFurniture} />
+        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} add={addFurniture} />
       </div>
     </main>
   );

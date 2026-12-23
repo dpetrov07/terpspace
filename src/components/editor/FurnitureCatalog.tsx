@@ -1,10 +1,9 @@
 import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
-import { furniture, type FurnitureId } from "@/data/furniture";
 import type { Room } from "@/data/room";
 import { recommendFurniture } from "@/lib/furniture-recommendations";
 import { Icon } from "../PlanHeader";
 import { FurnitureThumbnail } from "../FurnitureThumbnail";
-import { isProductId, products, type ProductId, type ProductCategory } from "@/data/products";
+import { products, type ProductId, type ProductCategory } from "@/data/products";
 
 const productIds = Object.keys(products) as ProductId[];
 const retailers = [...new Set(productIds.map(id => products[id].retailer))].sort();
@@ -17,8 +16,7 @@ const categories: Record<ProductCategory, string> = {
 };
 const recommended = "Recommended";
 const allFurniture = "All furniture";
-const university = "University furniture";
-const views = [recommended, allFurniture, university, ...[...new Set(Object.values(categories))].sort()];
+const views = [recommended, allFurniture, ...[...new Set(Object.values(categories))].sort()];
 const pageSize = 20;
 const drawerQuery = "(max-width: 1320px)";
 
@@ -30,11 +28,10 @@ type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   room: Room;
-  available: FurnitureId[];
-  add: (id: FurnitureId, pointer?: number) => void;
+  add: (id: ProductId, pointer?: number) => void;
 };
 
-export function FurnitureCatalog({ open, setOpen, room, available, add }: Props) {
+export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
   const panel = useRef<HTMLDialogElement>(null);
   const productDialog = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -43,11 +40,11 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
   const [category, setCategory] = useState(recommended);
   const [retailer, setRetailer] = useState("All");
   const [shop, setShop] = useState(false);
-  const [detailId, setDetailId] = useState<FurnitureId | null>(null);
+  const [detailId, setDetailId] = useState<ProductId | null>(null);
   const [page, setPage] = useState(1);
   const deferredRoom = useDeferredValue(room);
   const showRecommended = open && category === recommended;
-  const suggestions = useMemo(() => showRecommended ? recommendFurniture(deferredRoom, available) : [], [showRecommended, deferredRoom, available]);
+  const suggestions = useMemo(() => showRecommended ? recommendFurniture(deferredRoom) : [], [showRecommended, deferredRoom]);
 
   useLayoutEffect(() => {
     const media = window.matchMedia(drawerQuery);
@@ -71,7 +68,7 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
 
   const press = useRef<PointerEvent<HTMLElement> | null>(null);
   const dragged = useRef(false);
-  function cardDrag(id: FurnitureId) {
+  function cardDrag(id: ProductId) {
     return {
       onPointerDown(e: PointerEvent<HTMLElement>) {
         if (!e.isPrimary || e.button !== 0) return;
@@ -92,7 +89,7 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
     };
   }
 
-  function addItem(id: FurnitureId, pointer?: number) {
+  function addItem(id: ProductId, pointer?: number) {
     add(id, pointer);
     if (drawer) setOpen(false);
   }
@@ -109,15 +106,13 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
   }
 
   const query = searchable(search);
-  const supplied = !shop && retailer === "All" && (category === allFurniture || category === university)
-    ? available.filter(id => searchable(furniture[id].name).includes(query)) : [];
   const matches = productIds.filter(id => {
     const product = products[id];
     const group = categories[product.category];
     return (category === allFurniture || category === group) && (retailer === "All" || retailer === product.retailer) &&
       searchable(`${product.name} ${product.retailer} ${product.category} ${group} ${product.color}`).includes(query);
   });
-  const items = showRecommended ? suggestions.map(item => item.id) : [...supplied, ...matches];
+  const items = showRecommended ? suggestions.map(item => item.id) : matches;
   const pages = Math.max(1, Math.ceil(items.length / pageSize));
   const currentPage = Math.min(page, pages);
   const start = (currentPage - 1) * pageSize;
@@ -131,9 +126,8 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
 
   if (!open) return null;
 
-  const detail = detailId ? furniture[detailId] : undefined;
-  const detailProduct = detailId && isProductId(detailId) ? products[detailId] : undefined;
-  const detailSize = detailProduct?.dimensionsInches ?? (detail && "original" in detail ? detail.original.dimensions : undefined);
+  const detailProduct = detailId ? products[detailId] : undefined;
+  const detailSize = detailProduct?.dimensionsInches;
   const detailHint = suggestions.find(item => item.id === detailId)?.hint;
 
   const content = (
@@ -163,17 +157,17 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
             <select value={category} onChange={event => {
               const value = event.target.value;
               setCategory(value);
-              if (value === recommended || value === university) setRetailer("All");
+              if (value === recommended) setRetailer("All");
               if (value === recommended) setSearch("");
               setPage(1);
             }}>
-              {views.filter(view => !shop || (view !== recommended && view !== university)).map(view => <option key={view}>{view}</option>)}
+              {views.filter(view => !shop || view !== recommended).map(view => <option key={view}>{view}</option>)}
             </select>
           </label>
           <label><Icon name="store" /><span>Retailer</span>
             <select value={retailer} onChange={event => {
               setRetailer(event.target.value);
-              if (category === recommended || category === university) setCategory(allFurniture);
+              if (category === recommended) setCategory(allFurniture);
               setPage(1);
             }}>
               <option value="All">All retailers</option>
@@ -185,8 +179,8 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
       <div className="catalog-results" ref={results} aria-label={category}>
         <div className="product-list">
           {items.slice(start, start + pageSize).map(id => {
-            const { name } = furniture[id];
-            const product = isProductId(id) ? products[id] : undefined;
+            const product = products[id];
+            const { name } = product;
             return <article className="product-card" key={id}>
               <button className="product-open" aria-haspopup="dialog"
                 {...cardDrag(id)} onClick={event => {
@@ -195,8 +189,8 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
                 <span className="product-thumb"><FurnitureThumbnail id={id} /></span>
                 <strong className="product-name" title={name}>{name}</strong>
                 <span className="product-info">
-                  {product?.regularPriceUsd != null && <strong className="product-price">${product.regularPriceUsd.toFixed(2)}</strong>}
-                  <span className="product-retailer">{product?.retailer ?? university}</span>
+                  {product.regularPriceUsd != null && <strong className="product-price">${product.regularPriceUsd.toFixed(2)}</strong>}
+                  <span className="product-retailer">{product.retailer}</span>
                 </span>
               </button>
               <button className="catalog-add" onClick={() => addItem(id)} aria-label={`Add ${name} to room`}>＋ Add</button>
@@ -214,26 +208,26 @@ export function FurnitureCatalog({ open, setOpen, room, available, add }: Props)
         <span className="visually-hidden" aria-live="polite">Page {currentPage} of {pages}</span>
         <button className="catalog-page-step" disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}>Next ›</button>
       </nav>}
-      {detailId && detail && <dialog className="catalog-product-dialog" ref={productDialog}
+      {detailId && detailProduct && <dialog className="catalog-product-dialog" ref={productDialog}
         aria-labelledby="catalog-product-title" onClose={() => setDetailId(null)}
         onCancel={event => event.stopPropagation()}
         onKeyDown={event => { if (event.key === "Escape") event.stopPropagation(); }}>
         <div className="catalog-detail-heading">
-          <h2 id="catalog-product-title">{detail.name}</h2>
+          <h2 id="catalog-product-title">{detailProduct.name}</h2>
           <button className="catalog-close" onClick={() => productDialog.current?.close()} aria-label="Close product details">×</button>
         </div>
         <div className="catalog-detail-image"><FurnitureThumbnail id={detailId} /></div>
         <div className="catalog-detail-price">
-          {detailProduct?.regularPriceUsd != null && <strong>${detailProduct.regularPriceUsd.toFixed(2)}</strong>}
-          <span>{detailProduct?.retailer ?? university}</span>
+          {detailProduct.regularPriceUsd != null && <strong>${detailProduct.regularPriceUsd.toFixed(2)}</strong>}
+          <span>{detailProduct.retailer}</span>
         </div>
         {detailSize && <p>{detailSize.length}″ W × {detailSize.depth}″ D{detailSize.height != null && ` × ${detailSize.height}″ H`}</p>}
-        {detailProduct?.color && <p>{detailProduct.color}</p>}
-        {detailProduct?.sizeNote && <p>{detailProduct.sizeNote}</p>}
+        {detailProduct.color && <p>{detailProduct.color}</p>}
+        {detailProduct.sizeNote && <p>{detailProduct.sizeNote}</p>}
         {detailHint && <p className="catalog-detail-hint">{detailHint}</p>}
         <div className="catalog-detail-actions">
-          {detailProduct && <a className="catalog-page-step" href={detailProduct.affiliateUrl ?? detailProduct.productUrl}
-            target="_blank" rel="noopener noreferrer">View at {detailProduct.retailer} <Icon name="external" /></a>}
+          <a className="catalog-page-step" href={detailProduct.affiliateUrl ?? detailProduct.productUrl}
+            target="_blank" rel="noopener noreferrer">View at {detailProduct.retailer} <Icon name="external" /></a>
           <button className="catalog-add" onClick={() => {
             productDialog.current?.close();
             setDetailId(null);

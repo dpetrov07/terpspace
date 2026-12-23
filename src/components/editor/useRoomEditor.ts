@@ -84,9 +84,6 @@ export function useRoomEditor(roomId: string, example: boolean) {
   const invalidId = edit?.invalidId;
   const pending = edit?.pending;
   const active = !pending ? placements.find(item => item.id === selected) : undefined;
-  const buildingId = room?.buildingId;
-  const availableFurniture = useMemo(() => (Object.keys(furniture) as FurnitureId[]).filter(id =>
-    !isProductId(id) && furniture[id].buildingId === buildingId && furniture[id].category !== "mattress"), [buildingId]);
 
   function update(changes: Partial<Edit>) {
     setEdit(current => current && { ...current, pending: undefined, message: "", ...changes });
@@ -190,7 +187,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
 
   const warning = active && room && clearanceWarning(room, placements, active);
   return { room, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, invalidId, message: invalidId ? `${warning ?? "Invalid placement"}. Move, remove or undo.` : warning || edit?.message || "", dirty: edit?.saved !== placements, active,
-    availableFurniture, showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
+    showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     pending, cancelPlacement, changeLayout, select, place, rotate, duplicate, addFurniture, removeFurniture, save, reset,
     undo, redo, canUndo: !!edit?.past.length, canRedo: !!edit?.future.length };
 }

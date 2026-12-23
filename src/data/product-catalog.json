@@ -1555,10 +1555,10 @@
       "height": 4
     },
     "id": "ikea-elloven-50474770",
-    "thumbnail": "/product-thumbnails/ikea-elloven-50474770.png?v=fb1084b722628307",
+    "thumbnail": "/product-thumbnails/ikea-elloven-50474770.png?v=0933513a65a8eb94",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-elloven-50474770.glb?v=fb1084b722628307",
+      "src": "/product-models/ikea-elloven-50474770.glb?v=0933513a65a8eb94",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -1955,10 +1955,10 @@
       "height": 20.5
     },
     "id": "ikea-knarrevik-20569977",
-    "thumbnail": "/product-thumbnails/ikea-knarrevik-20569977.png?v=80f05453fcfe5eda",
+    "thumbnail": "/product-thumbnails/ikea-knarrevik-20569977.png?v=50b4365005a172af",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-knarrevik-20569977.glb?v=80f05453fcfe5eda",
+      "src": "/product-models/ikea-knarrevik-20569977.glb?v=50b4365005a172af",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2028,10 +2028,10 @@
       "height": 7.25
     },
     "id": "walmart-sterilite-3174193941",
-    "thumbnail": "/product-thumbnails/walmart-sterilite-3174193941.png?v=20cbdbc4e7c1b556",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-3174193941.png?v=96e172a37959c801",
     "model": {
       "kind": "glb",
-      "src": "/product-models/walmart-sterilite-3174193941.glb?v=20cbdbc4e7c1b556",
+      "src": "/product-models/walmart-sterilite-3174193941.glb?v=96e172a37959c801",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2052,10 +2052,10 @@
       "height": 26.125
     },
     "id": "amazon-sterilite-b0grjmpd1t",
-    "thumbnail": "/product-thumbnails/amazon-sterilite-b0grjmpd1t.png?v=0b79ef7c49010e55",
+    "thumbnail": "/product-thumbnails/amazon-sterilite-b0grjmpd1t.png?v=8a55cd5ef4dd771c",
     "model": {
       "kind": "glb",
-      "src": "/product-models/amazon-sterilite-b0grjmpd1t.glb?v=0b79ef7c49010e55",
+      "src": "/product-models/amazon-sterilite-b0grjmpd1t.glb?v=8a55cd5ef4dd771c",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2102,19 +2102,14 @@
     },
     "sizeNote": "For raised beds. Check clearance before buying.",
     "id": "walmart-sterilite-631966786",
-    "thumbnail": "/product-thumbnails/walmart-sterilite-631966786.png?v=05f73610a0a7110f",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-631966786.png?v=2669f256248edfcb",
     "model": {
       "kind": "glb",
-      "src": "/product-models/walmart-sterilite-3174193941.glb?v=20cbdbc4e7c1b556",
+      "src": "/product-models/walmart-sterilite-631966786.glb?v=2669f256248edfcb",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
-      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
-      "scale": [
-        1.0,
-        1.8275862068965516,
-        1.0
-      ]
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
     }
   },
   "ikea-samla-39440814": {
@@ -2131,10 +2126,10 @@
       "height": 7
     },
     "id": "ikea-samla-39440814",
-    "thumbnail": "/product-thumbnails/ikea-samla-39440814.png?v=f02500341d2f1734",
+    "thumbnail": "/product-thumbnails/ikea-samla-39440814.png?v=aee10f91d6300c36",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-samla-39440814.glb?v=f02500341d2f1734",
+      "src": "/product-models/ikea-samla-39440814.glb?v=aee10f91d6300c36",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2155,10 +2150,10 @@
       "height": 20.875
     },
     "id": "ikea-brimnes-10234942",
-    "thumbnail": "/product-thumbnails/ikea-brimnes-10234942.png?v=08db79010db77d6c",
+    "thumbnail": "/product-thumbnails/ikea-brimnes-10234942.png?v=14344276457ee466",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-brimnes-10234942.glb?v=08db79010db77d6c",
+      "src": "/product-models/ikea-brimnes-10234942.glb?v=14344276457ee466",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2180,10 +2175,10 @@
     },
     "sizeNote": "Requires wall anchoring per IKEA.",
     "id": "ikea-storklinta-90559296",
-    "thumbnail": "/product-thumbnails/ikea-storklinta-90559296.png?v=c8fa4089979b5562",
+    "thumbnail": "/product-thumbnails/ikea-storklinta-90559296.png?v=02c59575ef1d90e5",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-storklinta-90559296.glb?v=c8fa4089979b5562",
+      "src": "/product-models/ikea-storklinta-90559296.glb?v=02c59575ef1d90e5",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2354,10 +2349,10 @@
     },
     "sizeNote": "Fits the modeled bed at medium or high settings.",
     "id": "walmart-sterilite-17927557021",
-    "thumbnail": "/product-thumbnails/walmart-sterilite-17927557021.png?v=632630b739c1b82e",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-17927557021.png?v=041717d044eb02d2",
     "model": {
       "kind": "glb",
-      "src": "/product-models/walmart-sterilite-17927557021.glb?v=632630b739c1b82e",
+      "src": "/product-models/walmart-sterilite-17927557021.glb?v=041717d044eb02d2",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2378,10 +2373,10 @@
       "height": 45.625
     },
     "id": "ikea-baggebo-50481172",
-    "thumbnail": "/product-thumbnails/ikea-baggebo-50481172.png?v=f1fd5031e0050eb6",
+    "thumbnail": "/product-thumbnails/ikea-baggebo-50481172.png?v=f89d4e4f727fda22",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-baggebo-50481172.glb?v=f1fd5031e0050eb6",
+      "src": "/product-models/ikea-baggebo-50481172.glb?v=f89d4e4f727fda22",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2402,10 +2397,10 @@
       "height": 29.125
     },
     "id": "ikea-hyllis-30428326",
-    "thumbnail": "/product-thumbnails/ikea-hyllis-30428326.png?v=7750b394ba7a7e96",
+    "thumbnail": "/product-thumbnails/ikea-hyllis-30428326.png?v=6875e7142cd1c922",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-hyllis-30428326.glb?v=7750b394ba7a7e96",
+      "src": "/product-models/ikea-hyllis-30428326.glb?v=6875e7142cd1c922",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2450,10 +2445,10 @@
       "height": 34.625
     },
     "id": "ikea-smagora-60465529",
-    "thumbnail": "/product-thumbnails/ikea-smagora-60465529.png?v=9f23e5824c7652d4",
+    "thumbnail": "/product-thumbnails/ikea-smagora-60465529.png?v=fbe16b6955d9a470",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-smagora-60465529.glb?v=9f23e5824c7652d4",
+      "src": "/product-models/ikea-smagora-60465529.glb?v=fbe16b6955d9a470",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2498,10 +2493,10 @@
       "height": 20.625
     },
     "id": "ikea-gladom-50411990",
-    "thumbnail": "/product-thumbnails/ikea-gladom-50411990.png?v=ddee222a1a590141",
+    "thumbnail": "/product-thumbnails/ikea-gladom-50411990.png?v=33f5475097172d51",
     "model": {
       "kind": "glb",
-      "src": "/product-models/ikea-gladom-50411990.glb?v=ddee222a1a590141",
+      "src": "/product-models/ikea-gladom-50411990.glb?v=33f5475097172d51",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2622,10 +2617,10 @@
       "height": 21
     },
     "id": "walmart-mainstays-5408951480",
-    "thumbnail": "/product-thumbnails/walmart-mainstays-5408951480.png?v=8681af116d4551bf",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-5408951480.png?v=73706ffb29848c4a",
     "model": {
       "kind": "glb",
-      "src": "/product-models/walmart-mainstays-5408951480.glb?v=8681af116d4551bf",
+      "src": "/product-models/walmart-mainstays-5408951480.glb?v=73706ffb29848c4a",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",
@@ -2641,15 +2636,15 @@
     "productUrl": "https://www.amazon.com/dp/B07FKX3H1H",
     "regularPriceUsd": 16.99,
     "dimensionsInches": {
-      "length": 13.4,
+      "length": 13.39,
       "depth": 11.5,
       "height": 22.8
     },
     "id": "amazon-furinno-b07fkx3h1h",
-    "thumbnail": "/product-thumbnails/amazon-furinno-b07fkx3h1h.png?v=0ff76adac27ba333",
+    "thumbnail": "/product-thumbnails/amazon-furinno-b07fkx3h1h.png?v=51521c1d5659468a",
     "model": {
       "kind": "glb",
-      "src": "/product-models/amazon-furinno-b07fkx3h1h.glb?v=0ff76adac27ba333",
+      "src": "/product-models/amazon-furinno-b07fkx3h1h.glb?v=51521c1d5659468a",
       "base": "box",
       "representation": "approximate",
       "license": "OpenAI Terms of Use – output ownership",

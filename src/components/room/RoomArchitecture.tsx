@@ -2,8 +2,10 @@ import type { Opening, Room, Wall } from "@/data/room";
 import { doorSwing } from "@/data/room-geometry";
 import { useFrame } from "@react-three/fiber";
 import { useRef } from "react";
-import { DataTexture, Group, Mesh, MeshStandardMaterial, Path, RepeatWrapping, RGBAFormat, SRGBColorSpace, Shape, Vector2 } from "three";
+import { DataTexture, ExtrudeGeometry, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, MeshStandardMaterial, Path, RepeatWrapping, RGBAFormat, SRGBColorSpace, Shape, Vector2 } from "three";
 import { floorSlabThickness, finishedFloor, inches, interiorWallThickness } from "@/data/units";
+import { traditionalHalls } from "@/data/buildings/traditional";
+import { TraditionalWindow } from "./TraditionalSurfaces";
 import { Casing, Hallway, Sash } from "./Interior";
 import { FixtureModel } from "./FixtureModel";
 import { containsPoint, entranceDoor } from "@/lib/furniture-placement";
@@ -12,6 +14,8 @@ import { BathroomFixtureModel } from "./BathroomFixtures";
 
 const doorHardware = new MeshStandardMaterial({ color: "#777d7a", metalness: 0.72, roughness: 0.35 });
 const baseboardPaint = new MeshStandardMaterial({ color: "#535657", roughness: 0.94 });
+const traditionalBaseboards = Object.fromEntries(Object.entries(traditionalHalls).map(([id, preset]) =>
+  [id, new MeshStandardMaterial({ color: preset.baseboard, roughness: .7 })]));
 const fadedBaseboardPaint = new MeshStandardMaterial({ color: "#535657", roughness: 0.94, transparent: true, opacity: 0.08, depthWrite: false });
 const bathroomFloorEdge = new MeshStandardMaterial({ color: "#dce5e3", roughness: 0.94 });
 const bathroomTile = (() => {
@@ -25,6 +29,10 @@ const bathroomTile = (() => {
   texture.colorSpace = SRGBColorSpace;
   texture.wrapS = texture.wrapT = RepeatWrapping;
   texture.repeat.set(1.6, 1.6);
+  texture.magFilter = LinearFilter;
+  texture.minFilter = LinearMipmapLinearFilter;
+  texture.generateMipmaps = true;
+  texture.anisotropy = 4;
   texture.needsUpdate = true;
   return new MeshStandardMaterial({ map: texture, roughness: 0.92 });
 })();
@@ -47,10 +55,16 @@ function isInteriorWall(room: Room, wall: Wall) {
 }
 
 function wallThickness(room: Room, wall: Wall) {
-  return isInteriorWall(room, wall) ? interiorWallThickness : Math.min(wall.thickness, inches(1.25));
+  if (traditionalHalls[room.buildingId] && room.openings.some(o => o.kind === "window" && o.wallId === wall.id)) {
+    return Math.min(wall.thickness, inches(5.5));
+  }
+  if (!isInteriorWall(room, wall)) return Math.min(wall.thickness, inches(1.25));
+  return room.floorOutline && wall.kind === "interior" ? wall.thickness : interiorWallThickness;
 }
 
 function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = true, wallMode, opaquePaint, transparentPaint, doorPaint, floorPaint, boundary = room.walls }: { room: Room; wall: Wall; nextWall: Wall; nextFilled?: boolean; withBaseboard?: boolean; wallMode: "adaptive" | "transparent" | "inside" | "intro"; opaquePaint: MeshStandardMaterial; transparentPaint: MeshStandardMaterial; doorPaint: MeshStandardMaterial; floorPaint: MeshStandardMaterial; boundary?: Wall[] }) {
+  const preset = traditionalHalls[room.buildingId];
+  const baseboard = traditionalBaseboards[room.buildingId] ?? baseboardPaint;
   const inside = wallMode === "inside" || wallMode === "intro";
   const details = useRef<Group>(null);
   const body = useRef<Mesh[]>([]);
@@ -60,28 +74,64 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
   const length = Math.hypot(dx, dz);
   const nx = -dz / length, nz = dx / length;
   const inward = containsPoint({ walls: boundary }, { x: midpoint.x + nx * inches(2), z: midpoint.z + nz * inches(2) }) ? 1 : -1;
-  const interior = isInteriorWall(room, wall);
+  const measured = room.sources.footprint.status === "verified";
+  const perimeterJoin = measured && wall.kind === "physical";
+  const interior = !perimeterJoin && isInteriorWall(room, wall);
   useFrame(({ camera }) => {
     const facing = ((camera.position.x - midpoint.x) * nx + (camera.position.z - midpoint.z) * nz) * inward < -inches(4);
     const faded = wallMode === "transparent" || (!inside && !interior && facing);
     if (details.current) details.current.visible = !faded;
     for (const mesh of body.current) mesh.material = faded ? transparentPaint : opaquePaint;
-    for (const baseboard of baseboards.current) baseboard.material = faded ? fadedBaseboardPaint : baseboardPaint;
+    for (const strip of baseboards.current) strip.material = faded ? fadedBaseboardPaint : baseboard;
   });
   if (wall.kind === "allocation") return null;
   const height = wall.height ?? room.height;
-  const openings = room.openings.filter((opening) => opening.wallId === wall.id);
-  const visualThickness = wallThickness(room, wall);
+  const openings = room.openings.filter(opening => opening.wallId === wall.id).map(opening => {
+    if (!measured || opening.kind !== "window") return opening;
+    const width = Math.min(length, opening.width);
+    const offset = Math.max(width / 2, Math.min(length - width / 2, opening.offset));
+    return { ...opening, width, offset };
+  });
+  const partition = measured && wall.kind === "interior" && room.interiorWalls?.includes(wall);
+  const visualThickness = partition || perimeterJoin ? wall.thickness : wallThickness(room, wall);
+  const wallBack = partition ? -visualThickness / 2 : -visualThickness;
   const nextDx = nextWall.end.x - nextWall.start.x, nextDz = nextWall.end.z - nextWall.start.z;
-  const endExtension = nextWall.kind !== "allocation" && !nextFilled && dx * nextDz - dz * nextDx > 0.0001
-    ? wallThickness(room, nextWall) : 0;
+  const previous = boundary[(boundary.indexOf(wall) + boundary.length - 1) % boundary.length];
+  const concave = previous && (previous.end.x - previous.start.x) * dz - (previous.end.z - previous.start.z) * dx < -0.0001;
+  const windowStep = preset && room.openings.some(o => o.kind === "window" && o.wallId === nextWall.id);
+  let start = (room.floorOutline || windowStep) && measured && concave && previous.render !== false
+    ? wallThickness(room, previous) : 0;
+  let endExtension = nextWall.kind !== "allocation" && (!nextFilled || (!room.floorOutline && measured))
+    && dx * nextDz - dz * nextDx > 0.0001 ? wallThickness(room, nextWall) : 0;
+  if (room.floorOutline && measured) {
+    // A perimeter connector already spans the width of the partition at its end.
+    if (nextWall.kind === "interior" && room.interiorWalls?.some(join => join.kind === "physical"
+      && Math.hypot(join.start.x - wall.end.x, join.start.z - wall.end.z) < .001)) endExtension = 0;
+
+    // Butt centered partitions against the first wall through a junction.
+    if (partition) {
+      const partitions = room.interiorWalls!;
+      for (const other of partitions) {
+        if (other === wall || other.kind !== "interior") continue;
+        const ox = other.end.x - other.start.x, oz = other.end.z - other.start.z;
+        if (Math.abs(dx * ox + dz * oz) > .0001) continue;
+        const along = ((other.start.x - wall.start.x) * dx + (other.start.z - wall.start.z) * dz) / length;
+        const across = (point: Wall["start"]) => (point.x - wall.start.x) * nx + (point.z - wall.start.z) * nz;
+        const a = across(other.start), b = across(other.end);
+        if (Math.min(a, b) > .001 || Math.max(a, b) < -.001) continue;
+        if (Math.min(Math.abs(a), Math.abs(b)) < .001 && partitions.indexOf(other) > partitions.indexOf(wall)) continue;
+        if (Math.abs(along) < .001) start = other.thickness / 2;
+        if (Math.abs(along - length) < .001) endExtension = -other.thickness / 2;
+      }
+    }
+  }
   const doors = openings.filter((opening) => opening.kind === "door" && opening.bottom === 0).sort((a, b) => a.offset - b.offset);
   const surface = new Shape();
-  surface.moveTo(0, height);
-  surface.lineTo(0, doors.length && doors[0].offset - doors[0].width / 2 < 0.00001 ? doors[0].height : 0);
+  surface.moveTo(start, height);
+  surface.lineTo(start, doors.length && doors[0].offset - doors[0].width / 2 < 0.00001 ? doors[0].height : 0);
   for (const door of doors) {
     const left = door.offset - door.width / 2, right = door.offset + door.width / 2;
-    if (left > 0.00001) surface.lineTo(left, 0);
+    if (left > start + 0.00001) surface.lineTo(left, 0);
     surface.lineTo(left, door.height);
     surface.lineTo(right, door.height);
     if (right < length - 0.00001) surface.lineTo(right, 0);
@@ -89,8 +139,11 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
   if (!doors.length || doors[doors.length - 1].offset + doors[doors.length - 1].width / 2 < length - 0.00001) surface.lineTo(length + endExtension, 0);
   surface.lineTo(length + endExtension, height);
   surface.closePath();
-  const fullWindow = openings.find((opening) => opening.kind === "window" && opening.offset - opening.width / 2 < 0.00001 && opening.offset + opening.width / 2 > length - 0.00001);
-  for (const opening of openings.filter((opening) => (opening.kind !== "door" || opening.bottom > 0) && opening !== fullWindow)) {
+  const fullWindow = openings.find(opening => opening.kind === "window" && opening.offset - opening.width / 2 < 0.00001
+    && opening.offset + opening.width / 2 > length - 0.00001);
+  const atEdge = measured && !fullWindow && openings.find(opening => opening.kind === "window"
+    && (opening.offset - opening.width / 2 < .00001 || opening.offset + opening.width / 2 > length - .00001));
+  for (const opening of openings.filter((opening) => (opening.kind !== "door" || opening.bottom > 0) && opening !== fullWindow && opening !== atEdge)) {
     const left = opening.offset - opening.width / 2, right = opening.offset + opening.width / 2;
     const hole = new Path();
     hole.moveTo(left, opening.bottom);
@@ -100,29 +153,36 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
     hole.closePath();
     surface.holes.push(hole);
   }
-  const rectangle = (bottom: number, top: number) => {
+  const rectangle = (bottom: number, top: number, left = 0, right = length + endExtension) => {
     const shape = new Shape();
-    shape.moveTo(0, bottom);
-    shape.lineTo(length + endExtension, bottom);
-    shape.lineTo(length + endExtension, top);
-    shape.lineTo(0, top);
+    shape.moveTo(left, bottom);
+    shape.lineTo(right, bottom);
+    shape.lineTo(right, top);
+    shape.lineTo(left, top);
     shape.closePath();
     return shape;
   };
-  const surfaces = fullWindow
-    ? [rectangle(0, fullWindow.bottom), rectangle(fullWindow.bottom + fullWindow.height, height)]
+  const edgeWindow = fullWindow || atEdge;
+  const surfaces = edgeWindow
+    ? [rectangle(0, edgeWindow.bottom, start), rectangle(edgeWindow.bottom + edgeWindow.height, height, start)]
     : [surface];
+  if (measured && edgeWindow) {
+    const left = edgeWindow.offset - edgeWindow.width / 2;
+    const right = edgeWindow.offset + edgeWindow.width / 2;
+    if (left > start + .00001) surfaces.push(rectangle(edgeWindow.bottom, edgeWindow.bottom + edgeWindow.height, start, left));
+    if (right < length + endExtension - .00001) surfaces.push(rectangle(edgeWindow.bottom, edgeWindow.bottom + edgeWindow.height, right));
+  }
   const baseSegments = doors.reduce<{ left: number; right: number }[]>((segments, door) => {
     const left = door.offset - door.width / 2, right = door.offset + door.width / 2;
     const last = segments.pop()!;
     if (left > last.left) segments.push({ left: last.left, right: left });
     segments.push({ left: right, right: last.right });
     return segments;
-  }, [{ left: 0, right: length + endExtension }]).filter(({ left, right }) => right > left);
+  }, [{ left: start, right: length + endExtension }]).filter(({ left, right }) => right > left);
 
   return (
     <group position={[wall.start.x, finishedFloor, wall.start.z]} rotation={[0, -Math.atan2(dz, dx), 0]}>
-      {surfaces.map((shape, index) => <mesh castShadow={inside} receiveShadow key={index} ref={(mesh) => { if (mesh) body.current[index] = mesh; }} position={[0, 0, -visualThickness]} material={opaquePaint}>
+      {surfaces.map((shape, index) => <mesh castShadow={inside} receiveShadow key={index} ref={(mesh) => { if (mesh) body.current[index] = mesh; }} position={[0, 0, wallBack]} material={opaquePaint}>
         <extrudeGeometry args={[shape, { depth: visualThickness, bevelEnabled: false }]} />
       </mesh>)}
       {doors.map(door => (
@@ -130,29 +190,36 @@ function WallModel({ room, wall, nextWall, nextFilled = false, withBaseboard = t
           {wallMode === "intro" && door === entranceDoor(room) && boundary === room.walls && <group position={[door.offset, 0, -visualThickness]}>
             <Hallway height={room.height} wood={doorPaint} wall={opaquePaint} />
           </group>}
-          {door === room.openings.find((opening) => opening.kind === "door") && <mesh position={[door.offset, -floorSlabThickness / 2, -visualThickness / 2]} material={floorPaint}>
+          {!room.floorOutline && (door === entranceDoor(room) || (measured && !door.closetDoor)) && <mesh position={[door.offset, -floorSlabThickness / 2, -visualThickness / 2]} material={floorPaint}>
             <boxGeometry args={[door.width, floorSlabThickness, visualThickness]} />
           </mesh>}
         </group>
       ))}
-      <group ref={details}>
-        {doors.map(door => <group key={door.id} position={[door.offset, door.height / 2, 0]}><Casing width={door.width} height={door.height} depth={visualThickness} /></group>)}
-        {openings.filter(o => o.kind === "window").map(opening => <OpeningModel inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
+      <group ref={details} position={[0, 0, partition ? visualThickness / 2 : 0]}>
+        {doors.filter(door => !door.closetDoor).map(door => <group key={door.id} position={[door.offset, door.height / 2, 0]}><Casing width={door.width} height={door.height} depth={visualThickness} /></group>)}
+        {openings.filter(o => o.kind === "window").map(opening => <OpeningModel measured={measured} traditional={!!preset} inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
       </group>
-      {openings.filter(o => o.kind === "door").map((opening) => <OpeningModel closed={wallMode === "inside" && opening === entranceDoor(room)} inside={inside} key={opening.id} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} />)}
-      {withBaseboard && baseSegments.map(({ left, right }, index) => <mesh receiveShadow key={left} ref={(mesh) => { if (mesh) baseboards.current[index] = mesh; }} position={[(left + right) / 2, inches(1.75), inches(.25)]} material={baseboardPaint}>
-          <boxGeometry args={[right - left, inches(3.5), inches(.5)]} />
+      {openings.filter(o => o.kind === "door").map((opening) => {
+        const connected = opening.planSource.status === "verified" && !!room.attachedSpaces?.length;
+        const closed = wallMode === "inside" && opening === entranceDoor(room)
+          && !(connected && room.attachedSpaces?.some(space => space.kind === "other"));
+        return <group key={opening.id} position={[0, 0, partition ? visualThickness / 2 : 0]}><OpeningModel closed={closed} openForWalk={wallMode === "inside" && connected && !opening.closetDoor}
+          inside={inside} opening={opening} wallDepth={visualThickness} inward={inward} doorPaint={doorPaint} /></group>;
+      })}
+      {withBaseboard && baseSegments.map(({ left, right }, index) => <mesh receiveShadow key={left} ref={(mesh) => { if (mesh) baseboards.current[index] = mesh; }} position={[(left + right) / 2, inches(preset ? 2 : 1.75), inches(.25)]} material={baseboard}>
+          <boxGeometry args={[right - left, inches(preset ? 4 : 3.5), inches(.5)]} />
         </mesh>)}
     </group>
   );
 }
 
-function OpeningModel({ closed, inside, opening, wallDepth, inward, doorPaint }: { closed?: boolean; inside: boolean; opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
+function OpeningModel({ measured, traditional, closed, openForWalk, inside, opening, wallDepth, inward, doorPaint }: { measured?: boolean; traditional?: boolean; closed?: boolean; openForWalk?: boolean; inside: boolean; opening: Opening; wallDepth: number; inward: number; doorPaint: MeshStandardMaterial }) {
   const y = opening.bottom + opening.height / 2;
   if (opening.kind === "door") {
-    const { direction, hinge, width: leafWidth } = doorSwing(opening);
+    if (opening.swingUnknown) return null;
+    const { direction, hinge, width: leafWidth, angle: swingAngle } = doorSwing(opening, openForWalk);
     const width = closed ? opening.width : leafWidth;
-    const angle = closed ? 0 : -direction * (opening.doorLeaf?.openAngleDegrees || 90 * inward) * Math.PI / 180;
+    const angle = closed ? 0 : -direction * (swingAngle || 90 * inward) * Math.PI / 180;
     return (
       <group position={[hinge, 0, -wallDepth / 2]} rotation={[0, angle, 0]}>
         <mesh castShadow receiveShadow position={[direction * width / 2, y, 0]} material={doorPaint}>
@@ -167,14 +234,17 @@ function OpeningModel({ closed, inside, opening, wallDepth, inward, doorPaint }:
       </group>
     );
   }
+  if (traditional) return <group position={[opening.offset, y, 0]}>
+    <TraditionalWindow opening={opening} depth={wallDepth} />
+  </group>;
   const jamb = Math.max(inches(0.7), (opening.width - (opening.innerWidth ?? opening.width - inches(2))) / 2);
   const glassWidth = opening.width - jamb * 2;
   const rail = Math.min(inches(1.25), opening.height / 12);
   const glassHeight = opening.height - rail * 2;
   return (
     <group position={[opening.offset, y, 0]}>
-      <Sash width={opening.width} height={opening.height} depth={wallDepth} />
-      {!inside && <mesh position={[0, 0, -wallDepth * 0.7]}>
+      <Sash width={measured ? glassWidth : opening.width} height={opening.height} depth={wallDepth} fitted={measured} />
+      {(!inside || measured) && <mesh position={[0, 0, -wallDepth * 0.7]}>
         <boxGeometry args={[glassWidth, glassHeight, inches(0.2)]} />
         <meshPhysicalMaterial color="#91bbc4" roughness={0.16} metalness={0.05} transparent opacity={0.24} depthWrite={false} />
       </mesh>}
@@ -276,15 +346,48 @@ function coveredByMainWall(wall: Wall, mainWalls: Wall[]) {
   return spans.length > 0 && covered >= length - wall.thickness * 2;
 }
 
+// Suite finishes reach the outer edge, so they cannot be triangulated as enclosed holes.
+function floorSections(outline: NonNullable<Room["floorOutline"]>, spaces: NonNullable<Room["attachedSpaces"]>) {
+  const boundary = { walls: outline.map((start, i) => ({ start, end: outline[(i + 1) % outline.length], thickness: 0, id: "" })) };
+  const points = [...outline, ...spaces.flatMap(space => space.walls.map(wall => wall.start))];
+  const cuts = (axis: "x" | "z") => [...new Set(points.map(p => p[axis]))].sort((a, b) => a - b);
+  const xs = cuts("x"), zs = cuts("z");
+  const sections: Shape[][] = [[], [], []];
+  for (let i = 1; i < xs.length; i++) {
+    for (let j = 1; j < zs.length; j++) {
+      const left = xs[i - 1], right = xs[i], top = zs[j - 1], bottom = zs[j];
+      const center = { x: (left + right) / 2, z: (top + bottom) / 2 };
+      if (!containsPoint(boundary, center)) continue;
+      const space = spaces.find(space => containsPoint(space, center));
+      const finish = !space ? 0 : space.kind === "bathroom" ? 1 : 2;
+      sections[finish].push(new Shape([new Vector2(left, -top), new Vector2(right, -top),
+        new Vector2(right, -bottom), new Vector2(left, -bottom)]));
+    }
+  }
+  return sections;
+}
+
 export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wallMode: "adaptive" | "transparent" | "inside" | "intro"; surfaces: { floor: MeshStandardMaterial; opaqueWall: MeshStandardMaterial; transparentWall: MeshStandardMaterial; door: MeshStandardMaterial } }) {
-  const floor = new Shape(room.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z)));
-  const closetFills = closetWallFills(room);
+  const outline = room.floorOutline ?? room.walls.map(wall => wall.start);
+  const floor = new Shape(outline.map(point => new Vector2(point.x, -point.z)));
+  const measured = room.sources.footprint.status === "verified";
+  const finishes = room.floorOutline && room.attachedSpaces?.filter(space => space.kind !== "bedroom");
+  const sections = finishes?.length ? floorSections(outline, finishes) : null;
+  const closetFills = measured ? [] : closetWallFills(room);
   const filledWallIds = new Set(closetFills.flatMap((fill) => fill.wallIds));
   return <group>
       <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, finishedFloor - floorSlabThickness, 0]} material={surfaces.floor}>
-        <extrudeGeometry args={[floor, { depth: floorSlabThickness, bevelEnabled: false }]} />
-
+        <extrudeGeometry args={[floor, { depth: floorSlabThickness, bevelEnabled: false }]} onUpdate={(geometry: ExtrudeGeometry) => {
+          // The finish meshes replace the top cap. Keep the slab's exterior sides.
+          if (sections) geometry.setDrawRange(geometry.groups[1].start, geometry.groups[1].count);
+        }} />
       </mesh>
+      {sections?.map((shapes, index) => shapes.length > 0 && <mesh key={index} receiveShadow
+        rotation={[-Math.PI / 2, 0, 0]} position={[0, finishedFloor, 0]}
+        material={index === 0 ? surfaces.floor : index === 1 ? bathroomTile : undefined}>
+        <shapeGeometry args={[shapes]} />
+        {index === 2 && <meshStandardMaterial color="#c9d8db" />}
+      </mesh>)}
       {room.walls.map((wall, index) => filledWallIds.has(wall.id) ? null : <WallModel key={wall.id} room={room} wall={wall} nextWall={room.walls[(index + 1) % room.walls.length]} nextFilled={filledWallIds.has(room.walls[(index + 1) % room.walls.length].id)} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={surfaces.floor} />)}
       {room.interiorWalls?.map((wall) => <WallModel key={wall.id} room={room} wall={wall} nextWall={wall} withBaseboard={false} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={surfaces.floor} />)}
       {closetFills.map((fill) => <mesh key={fill.id} position={[fill.x, room.height / 2, fill.z]} material={wallMode === "transparent" ? surfaces.transparentWall : surfaces.opaqueWall}>
@@ -294,11 +397,11 @@ export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wal
       {room.attachedSpaces?.map((space) => {
         const bathroom = space.kind === "bathroom" ? bathroomPlacement(space) : null;
         return <group key={space.roomNumber}>
-          <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, finishedFloor - floorSlabThickness, 0]} material={bathroom ? [bathroomTile, bathroomFloorEdge] : undefined}>
+          {!room.floorOutline && <mesh receiveShadow rotation={[-Math.PI / 2, 0, 0]} position={[0, finishedFloor - floorSlabThickness, 0]} material={bathroom ? [bathroomTile, bathroomFloorEdge] : space.kind === "bedroom" ? surfaces.floor : undefined}>
             <extrudeGeometry args={[new Shape(space.walls.map((wall) => new Vector2(wall.start.x, -wall.start.z))), { depth: floorSlabThickness, bevelEnabled: false }]} />
-            {!bathroom && <meshStandardMaterial color="#c9d8db" />}
-          </mesh>
-          {space.walls.map((wall, index) => wall.render === false || coveredByMainWall(wall, room.walls) ? null : <WallModel key={wall.id} room={room} wall={wall} nextWall={space.walls[(index + 1) % space.walls.length]} nextFilled={space.walls[(index + 1) % space.walls.length].render === false || coveredByMainWall(space.walls[(index + 1) % space.walls.length], room.walls)} withBaseboard={space.kind !== "bathroom"} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={bathroom ? bathroomTile : surfaces.floor} boundary={space.walls} />)}
+            {!bathroom && space.kind !== "bedroom" && <meshStandardMaterial color="#c9d8db" />}
+          </mesh>}
+          {space.walls.map((wall, index) => wall.render === false || (!measured && coveredByMainWall(wall, room.walls)) ? null : <WallModel key={wall.id} room={room} wall={wall} nextWall={space.walls[(index + 1) % space.walls.length]} nextFilled={space.walls[(index + 1) % space.walls.length].render === false || (!measured && coveredByMainWall(space.walls[(index + 1) % space.walls.length], room.walls))} withBaseboard={space.kind !== "bathroom"} wallMode={wallMode} opaquePaint={surfaces.opaqueWall} transparentPaint={surfaces.transparentWall} doorPaint={surfaces.door} floorPaint={bathroom ? bathroomTile : surfaces.floor} boundary={space.walls} />)}
           {bathroom?.partition && <mesh position={[bathroom.partition.x, finishedFloor + room.height / 2, bathroom.partition.z]}>
             <boxGeometry args={[bathroom.partition.width, room.height, bathroom.partition.depth]} />
             <meshPhysicalMaterial color="#b9ced0" roughness={0.22} metalness={0.05} transparent opacity={0.42} depthWrite={false} />
@@ -311,8 +414,8 @@ export function RoomArchitecture({ room, wallMode, surfaces }: { room: Room; wal
             <boxGeometry args={[bathroom.partition.width > bathroom.partition.depth ? inches(0.25) : bathroom.partition.width, room.height, bathroom.partition.depth > bathroom.partition.width ? inches(0.25) : bathroom.partition.depth]} />
             <meshStandardMaterial color="#a9b8b9" metalness={0.5} roughness={0.45} />
           </mesh>}
-          {bathroom?.fixtures.map((fixture) => <BathroomFixtureModel key={fixture.kind} fixture={fixture} />)}
-          {!bathroom && space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={room} />)}
+          {bathroom?.fixtures.map((fixture) => <BathroomFixtureModel key={`${fixture.kind}-${fixture.x}-${fixture.z}`} fixture={fixture} />)}
+          {!bathroom && space.fixtures.map((fixture) => <FixtureModel key={fixture.id} fixture={fixture} room={{ ...room, walls: space.walls }} />)}
         </group>;
       })}
   </group>;

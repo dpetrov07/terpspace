@@ -1,10 +1,12 @@
 import { fromPyonChenCatalog } from "@/data/buildings/pyon-chen/rooms";
 import { fromGeneratedCatalog } from "@/data/buildings/johnson-whittle/rooms";
+import * as publicCatalog from "@/data/examples";
 import { normalizeRoomGeometry } from "@/data/normalize-room-geometry";
 
 export const exactRooms = true;
-export const residenceHalls: typeof import("@/data/examples").residenceHalls =
-  require("./room-data/index.json").buildings;
+const privateHalls: typeof publicCatalog.residenceHalls = require("./room-data/index.json").buildings;
+const publicHalls = publicCatalog.residenceHalls.filter(hall => !privateHalls.some(item => item.id === hall.id));
+export const residenceHalls = [...privateHalls, ...publicHalls];
 type Hall = typeof residenceHalls[number];
 type Catalog = { families: Record<string, any>; rooms: Array<{ id: string; family: string; openings: any[]; reportedArea?: any; attachedRoomNumbers?: string[]; notes: any }> };
 
@@ -13,6 +15,7 @@ async function loadCatalog(buildingId: string): Promise<Catalog> {
 }
 
 export async function representativeRooms(hall: Hall) {
+  if (publicHalls.includes(hall)) return publicCatalog.representativeRooms(hall);
   const { rooms } = await loadCatalog(hall.id);
   const counts = new Map<string, number>();
   for (const room of rooms) counts.set(room.family, (counts.get(room.family) ?? 0) + 1);
@@ -29,6 +32,7 @@ export async function representativeRooms(hall: Hall) {
 
 export async function readRoom(buildingId: string, roomId: string) {
   const hall = residenceHalls.find(h => h.id === buildingId)!;
+  if (publicHalls.includes(hall)) return publicCatalog.readRoom(buildingId, roomId);
   const data = await loadCatalog(buildingId);
   const entry = data.rooms.find((room) => room.id === roomId)!;
   const family = data.families[entry.family];

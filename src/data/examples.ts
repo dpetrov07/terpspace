@@ -1,5 +1,6 @@
 import halls from "./public-halls.json";
-import type { Room, SourceInfo, Wall } from "./room";
+import { traditionalHalls } from "./buildings/traditional";
+import type { AttachedSpace, FixtureFootprint, Opening, Room, SourceInfo, Wall } from "./room";
 import { inches } from "./units";
 
 type RoomDimensions = {
@@ -12,11 +13,31 @@ type RoomDimensions = {
   closets: { side: number; innerX: number; frontZ: number; partition?: number; depth?: number }[];
 };
 
+type RoomType = "double" | "single";
+type MeasuredFixture = Omit<FixtureFootprint, "source">;
+type Representative = {
+  description: string;
+  walls: Wall[];
+  interiorWalls?: Wall[];
+  floorOutline?: Room["floorOutline"];
+  openings: Omit<Opening, "planSource" | "verticalSource">[];
+  fixtures: MeasuredFixture[];
+  attachedSpaces?: (Omit<AttachedSpace, "source" | "fixtures"> & { fixtures: MeasuredFixture[] })[];
+};
+type PublicHall = { id: string; name: string } & (
+  { double: RoomDimensions; single: RoomDimensions; representatives?: never }
+  | { representatives: Partial<Record<RoomType, Representative>> }
+);
+const publicHalls = halls as PublicHall[];
+const roomTypes = ["double", "single"] as const;
+const labels = { double: "Double", single: "Single" };
+
 export const exactRooms = false;
-export const residenceHalls = halls.map(({ id, name }) => ({
-  id, name, featuredRoomId: `${id}-double`,
-  rooms: ["Double", "Single"].map(number => ({ id: `${id}-${number.toLowerCase()}`, number, floor: "" })),
-}));
+export const residenceHalls = publicHalls.map(hall => {
+  const rooms = roomTypes.filter(type => !hall.representatives || hall.representatives[type])
+    .map(type => ({ id: `${hall.id}-${type}`, number: labels[type], floor: "" }));
+  return { id: hall.id, name: hall.name, featuredRoomId: rooms[0].id, rooms };
+});
 
 export async function representativeRooms(hall: typeof residenceHalls[number]) {
   return hall.rooms.map(room => room.id);
@@ -26,9 +47,35 @@ const source: SourceInfo = { status: "estimated", description: "Representative g
 const verticalSource: SourceInfo = { status: "placeholder", description: "Heights and sill levels are estimates." };
 
 export async function readRoom(buildingId: string, roomId: string): Promise<Room> {
-  const hall = halls.find(h => h.id === buildingId)!;
-  const double = roomId === `${buildingId}-double`;
-  const spec: RoomDimensions = double ? hall.double : hall.single;
+  const hall = publicHalls.find(h => h.id === buildingId)!;
+  const type = roomId === `${buildingId}-double` ? "double" : "single";
+  const double = type === "double";
+  const identity = { id: roomId, buildingId, floor: "", name: `${hall.name} · ${labels[type]} Room`,
+    intendedOccupancy: double ? 2 as const : 1 as const, height: inches(96) };
+  if (hall.representatives) {
+    const model = hall.representatives[type]!;
+    const measured: SourceInfo = { status: "verified", description: "Horizontal geometry measured on the architectural plan." };
+    const window = traditionalHalls[buildingId] && model.openings.find(o => o.kind === "window");
+    const wall = window && model.walls.find(w => w.id === window.wallId);
+    const fixture = (item: MeasuredFixture) => ({
+      ...item, source: measured,
+      x: item.kind === "hvac" && window && wall ? wall.start.x + window.offset : item.x,
+    });
+    return {
+      ...identity, ...model,
+      sources: { footprint: measured, height: verticalSource, wallThickness: measured },
+      openings: model.openings.map(opening => {
+        const dimensions = traditionalHalls[buildingId] && opening.kind === "window"
+          ? { bottom: inches(31), height: Math.min(opening.width * 1.17, inches(58)) }
+          : {};
+        return { ...opening, ...dimensions, planSource: measured, verticalSource };
+      }),
+      fixtures: model.fixtures.map(fixture),
+      attachedSpaces: model.attachedSpaces?.map(space => ({ ...space, source: measured, fixtures: space.fixtures.map(fixture) })),
+      defaultLayout: { source: verticalSource, furniture: [] },
+    };
+  }
+  const spec = hall[type];
   const { halfWidth: x, halfDepth: z, wallThickness, door, window, closets } = spec;
   const walls: Wall[] = [];
   const interiorWalls: Wall[] = [];
@@ -64,8 +111,7 @@ export async function readRoom(buildingId: string, roomId: string): Promise<Room
   }
 
   return {
-    id: roomId, buildingId, floor: "", name: `${hall.name} · ${double ? "Double" : "Single"} Room`,
-    intendedOccupancy: double ? 2 : 1, height: inches(96),
+    ...identity,
     sources: { footprint: source, height: verticalSource, wallThickness: source },
     walls, interiorWalls,
     openings: [

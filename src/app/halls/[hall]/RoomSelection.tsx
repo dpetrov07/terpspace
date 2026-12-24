@@ -26,11 +26,16 @@ function roomInfo(room: Room) {
 }
 
 function RoomType({ room }: { room: Room }) {
-  const { bounds: b, area, dimensions } = roomInfo(room);
+  const { area, dimensions } = roomInfo(room);
+  const b = roomBounds(room);
+  const attached = room.attachedSpaces ?? [];
+  const suite = attached.some(space => space.kind === "bedroom");
   return <>
     <svg aria-hidden="true" viewBox={`${b.centerX - b.width / 2 - .1} ${b.centerZ - b.depth / 2 - .1} ${b.width + .2} ${b.depth + .2}`}>
+      {attached.map(space => <polygon key={space.roomNumber} points={space.walls.map(({ start }) => `${start.x},${start.z}`).join(" ")}
+        fill={space.kind === "bathroom" ? "#c4d0d0" : "#e7d9c8"} stroke="#897869" strokeWidth=".09" />)}
       <polygon points={room.walls.map(({ start }) => `${start.x},${start.z}`).join(" ")} fill="#e7d9c8" stroke="#897869" strokeWidth=".09" />
-      {room.fixtures.map(closet => <rect key={closet.id} x={closet.x - closet.width / 2} y={closet.z - closet.depth / 2}
+      {[...room.fixtures, ...attached.flatMap(space => space.fixtures)].map(closet => <rect key={closet.id} x={closet.x - closet.width / 2} y={closet.z - closet.depth / 2}
         width={closet.width} height={closet.depth} fill="#cdbda9" stroke="#897869" strokeWidth=".035" />)}
       {room.interiorWalls?.map(wall => <line key={wall.id} x1={wall.start.x} y1={wall.start.z} x2={wall.end.x} y2={wall.end.z} stroke="#897869" strokeWidth=".09" />)}
       {room.defaultLayout.furniture.map(item => {
@@ -39,13 +44,14 @@ function RoomType({ room }: { room: Room }) {
           fill={furniture[item.furnitureId].category === "bed" ? "#fffdf7" : "#cd904c"} stroke="#a87748" strokeWidth=".04" />;
       })}
     </svg>
-    <span><strong>{roomTypeLabel(room)}</strong>≈ {dimensions}<br />≈ {area} sq ft</span>
+    <span><strong>{roomTypeLabel(room)}</strong>≈ {dimensions}<br />≈ {area} sq ft{suite && <> per bedroom<br />Two bedrooms with shared bathroom access</>}</span>
   </>;
 }
 
 export function RoomSelection({ hallId, room, example }: { hallId: string; room?: string; example?: string }) {
   const hall = residenceHalls.find(item => item.id === hallId)!;
-  const [exact, setExact] = useState(exactRooms && hall.rooms.some(item => item.id === room));
+  const hasNumberedRooms = exactRooms && hall.rooms.some(item => item.floor);
+  const [exact, setExact] = useState(hasNumberedRooms && hall.rooms.some(item => item.id === room));
   const [roomId, setRoomId] = useState(room ?? hall.featuredRoomId);
   const [exampleId, setExampleId] = useState(example);
   const [types, setTypes] = useState<Room[]>();
@@ -53,9 +59,9 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
     if (exact || types) return;
     representativeRooms(hall).then(ids => Promise.all(ids.map(loadRoom))).then(results => {
       setTypes(results.map(result => result.room));
-      if (exactRooms && !results.length) setExact(true);
+      if (hasNumberedRooms && !results.length) setExact(true);
     });
-  }, [hall, exact, types]);
+  }, [hall, exact, types, hasNumberedRooms]);
 
   const selected = hall.rooms.find(item => item.id === roomId) ?? hall.rooms[0];
   const floors = [...new Set(hall.rooms.map(item => item.floor))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
@@ -78,7 +84,7 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
           <h1>{hall.name}</h1>
           <HallPhoto hall={hall} />
         </div>
-        {exactRooms && <div className="choice-pair">
+        {hasNumberedRooms && <div className="choice-pair">
           <button disabled={types?.length === 0} aria-pressed={!exact} onClick={() => setExact(false)}><Icon name="design" /><strong>Explore Room Types</strong></button>
           <button aria-pressed={exact} onClick={() => setExact(true)}><Icon name="search" /><strong>Find My Room</strong></button>
         </div>}

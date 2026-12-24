@@ -15,6 +15,8 @@ export type Opening = {
   bottom: number;
   height: number;
   innerWidth?: number;
+  swingUnknown?: boolean;
+  closetDoor?: boolean;
   doorLeaf?: { width: number; hingeOffset: number; extendsTowardStart: boolean; openAngleDegrees: number };
   planSource: SourceInfo;
   verticalSource: SourceInfo;
@@ -54,7 +56,7 @@ export type FurniturePlacement = {
 export type FixtureFootprint = {
   id: string;
   name: string;
-  kind?: "sink" | "toilet" | "shower";
+  kind?: "sink" | "toilet" | "shower" | "hvac";
   x: number;
   z: number;
   width: number;
@@ -65,7 +67,7 @@ export type FixtureFootprint = {
 
 export type AttachedSpace = {
   roomNumber: string;
-  kind: "bathroom" | "closet" | "other";
+  kind: "bathroom" | "bedroom" | "closet" | "other";
   notes?: string;
   walls: Wall[];
   fixtures: FixtureFootprint[];
@@ -93,6 +95,7 @@ export type Room = {
   height: number;
   walls: Wall[];
   interiorWalls?: Wall[];
+  floorOutline?: Point[];
   sources: { footprint: SourceInfo; height: SourceInfo; wallThickness: SourceInfo };
   openings: Opening[];
   fixtures: FixtureFootprint[];
@@ -104,6 +107,7 @@ export type Room = {
 export type PlanGeometry = {
   walls: Wall[];
   interiorWalls?: Wall[];
+  floorOutline?: Point[];
   openings: Omit<Opening, "planSource" | "verticalSource">[];
   fixtures: Omit<FixtureFootprint, "source">[];
   attachedSpaces?: {

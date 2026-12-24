@@ -3,6 +3,8 @@ import { furniture } from "@/data/furniture";
 import { Edges, Shadow, useTexture } from "@react-three/drei";
 import { memo, useEffect, useMemo, type Ref } from "react";
 import { type Group, type Texture, MeshPhysicalMaterial, MeshStandardMaterial, RepeatWrapping, SRGBColorSpace, Vector2 } from "three";
+import { traditionalHalls } from "@/data/buildings/traditional";
+import { institutionalTexture } from "./room/TraditionalSurfaces";
 import { inches } from "@/data/units";
 import { bedLift, entranceDoor } from "@/lib/furniture-placement";
 import { DormDecor, type Decor } from "./room/DormDecor";
@@ -34,6 +36,7 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   decor?: Decor; selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
 }) {
   const [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough] = useTexture(roomTextures);
+  const preset = traditionalHalls[room.buildingId];
   const entrance = entranceDoor(room);
   const entranceWall = room.walls.find((wall) => wall.id === entrance?.wallId);
   const floorRotation = entranceWall ? Math.atan2(entranceWall.end.z - entranceWall.start.z, entranceWall.end.x - entranceWall.start.x) : 0;
@@ -56,13 +59,20 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
       upright: new MeshPhysicalMaterial(veneer(.72, .55, Math.PI / 2)),
       metal: new MeshStandardMaterial({ color: "#353734", metalness: .58, roughness: .57 }),
     };
-    const paint = { color: "#f1eee7", roughness: .96, normalMap: tiled(plasterNormal, 1, 1, 0), normalScale: new Vector2(.12, .12) };
+    const wallMap = preset?.blocks ? institutionalTexture(true) : undefined;
+    const paint = {
+      color: preset?.wall ?? "#f1eee7", roughness: .96,
+      normalMap: tiled(plasterNormal, 1, 1, 0), normalScale: new Vector2(.12, .12),
+      ...(wallMap && { map: wallMap, bumpMap: wallMap, bumpScale: .012 }),
+    };
     // Slab UVs are in metres. One tile contains 16 staggered 19 cm planks.
     const floorMap = (map: Texture, color = false) => tiled(map, 1 / 3.04, 1 / 4.2, floorRotation, color);
     const surfaces = {
       opaqueWall: new MeshStandardMaterial(paint),
       transparentWall: new MeshStandardMaterial({ ...paint, transparent: true, opacity: .24, depthWrite: false }),
-      floor: new MeshStandardMaterial({
+      floor: preset ? new MeshPhysicalMaterial({
+        map: institutionalTexture(false), color: preset.tile, roughness: .42, clearcoat: .22, clearcoatRoughness: .34,
+      }) : new MeshStandardMaterial({
         map: floorMap(laminateColor, true), normalMap: floorMap(laminateNormal), normalScale: new Vector2(.42, .42),
         roughnessMap: floorMap(laminateRough), roughness: 1,
       }),
@@ -70,7 +80,7 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
     };
     const maps = new Set(Object.values({ ...wood, ...surfaces }).flatMap(m => [m.map, m.normalMap, m.roughnessMap]));
     return { wood, surfaces, maps };
-  }, [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, floorRotation]);
+  }, [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, floorRotation, preset]);
   useEffect(() => () => {
     maps.forEach(map => map?.dispose());
     Object.values({ ...wood, ...surfaces }).forEach(material => material.dispose());
@@ -78,7 +88,7 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   return (
     <group>
       <Architecture room={room} wallMode={wallMode} surfaces={surfaces} />
-      {showFurniture && decor && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside" || wallMode === "intro"} />}
+      {showFurniture && decor && !preset && <DormDecor {...decor} room={room} items={items} inside={wallMode === "inside" || wallMode === "intro"} />}
       <group ref={models}>
         {showFurniture && items.map(item => {
           const def = furniture[item.furnitureId];

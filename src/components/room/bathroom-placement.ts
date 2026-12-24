@@ -6,7 +6,10 @@ export type BathroomFixture = { kind: "sink" | "toilet" | "shower"; x: number; z
 export type ShowerPartition = { x: number; z: number; width: number; depth: number };
 
 export function bathroomPlacement(space: AttachedSpace): { fixtures: BathroomFixture[]; partition?: ShowerPartition } {
-  const symbols = space.fixtures.filter((fixture): fixture is FixtureFootprint & { kind: BathroomFixture["kind"] } => !!fixture.kind);
+  const symbols = space.fixtures.filter((fixture): fixture is FixtureFootprint & { kind: BathroomFixture["kind"] } => !!fixture.kind && fixture.kind !== "hvac");
+  if (space.source.status === "verified") {
+    return { fixtures: symbols.map((fixture) => ({ ...fixture, front: fixture.front ?? "z+" })) };
+  }
   const xs = space.walls.flatMap((wall) => [wall.start.x, wall.end.x]);
   const zs = space.walls.flatMap((wall) => [wall.start.z, wall.end.z]);
   const bounds = { "x-": Math.min(...xs), "x+": Math.max(...xs), "z-": Math.min(...zs), "z+": Math.max(...zs) };

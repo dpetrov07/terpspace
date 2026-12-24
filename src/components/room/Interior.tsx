@@ -140,17 +140,17 @@ export function Casing({ width, height, depth }: { width: number; height: number
   </>;
 }
 
-export function Sash({ width, height, depth }: { width: number; height: number; depth: number }) {
+export function Sash({ width, height, depth, fitted }: { width: number; height: number; depth: number; fitted?: boolean }) {
   const count = Math.max(4, Math.round(height * 10));
   return <>
-    <mesh material={enamel} position={[0, -height / 2, .055]} castShadow receiveShadow><boxGeometry args={[width + .13, .04, .21]} /></mesh>
+    <mesh material={enamel} position={[0, -height / 2, .055]} castShadow receiveShadow><boxGeometry args={[width + (fitted ? 0 : .13), .04, .21]} /></mesh>
     {[-1, 0, 1].map(side => <mesh key={side} material={trim} position={[side * (width / 2 - .019), 0, 0]} castShadow receiveShadow>
-      <boxGeometry args={[.038, height, depth + .026]} />
+      <boxGeometry args={[.038, height, fitted ? .06 : depth + .026]} />
     </mesh>)}
     <mesh material={trim} castShadow receiveShadow><boxGeometry args={[width, .039, .061]} /></mesh>
-    <mesh material={enamel} position={[0, height / 2, .052]} castShadow receiveShadow><boxGeometry args={[width + .09, .06, .072]} /></mesh>
+    <mesh material={enamel} position={[0, height / 2, .052]} castShadow receiveShadow><boxGeometry args={[width + (fitted ? 0 : .09), .06, .072]} /></mesh>
     {Array.from({ length: count }, (_, i) => <mesh key={i} material={enamel} position={[0, height / 2 - .05 - i * .027, .055]} rotation={[.46, 0, 0]} castShadow receiveShadow>
-      <boxGeometry args={[width + .055, .003, .039]} />
+      <boxGeometry args={[width + (fitted ? 0 : .055), .003, .039]} />
     </mesh>)}
     {[-1, 1].map(side => <mesh key={side} material={trim} position={[side * width * .37, height / 2 - .025 - count * .0135, .073]}>
       <cylinderGeometry args={[.0016, .0016, count * .027 + .03, 6]} />

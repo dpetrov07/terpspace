@@ -1,13 +1,15 @@
 import type { Opening, Room } from "./room";
 import { inches } from "./units";
 
-export function doorSwing(opening: Opening) {
+export function doorSwing(opening: Opening, openForWalk = false) {
   const leaf = opening.doorLeaf;
   const direction = leaf && leaf.hingeOffset > opening.offset ? -1 : 1;
   return {
     direction,
-    hinge: opening.offset - direction * opening.width / 2,
+    hinge: opening.planSource.status === "verified" && leaf ? leaf.hingeOffset : opening.offset - direction * opening.width / 2,
     width: leaf?.width ?? opening.width - inches(2),
+    angle: openForWalk && leaf && Math.abs(leaf.openAngleDegrees) < 30
+      ? Math.sign(leaf.openAngleDegrees) * 90 : leaf?.openAngleDegrees,
   };
 }
 

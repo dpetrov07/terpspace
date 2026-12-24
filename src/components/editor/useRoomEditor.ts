@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import type { View } from "../RoomViewer";
-import { furniture, type FurnitureId } from "@/data/furniture";
+import { furniture, furniturePresets, type FurnitureId } from "@/data/furniture";
 import { isProductId } from "@/data/products";
 import { loadRoom, roomTypeLabel } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
@@ -33,12 +33,15 @@ function readSaved(room: Room, key: string) {
     if (!data || typeof data !== "object") return null;
     const saved = data as { version?: unknown; layoutId?: unknown; furniture?: unknown };
     if (saved.version !== 1 || typeof saved.layoutId !== "string" || !Array.isArray(saved.furniture)) return null;
+    const building = furniturePresets[room.buildingId]?.buildingId ?? room.buildingId;
     const items = (saved.furniture as FurniturePlacement[]).filter(item => !retiredAccessories.has(item?.furnitureId)).map(item =>
-      item && retiredBeds.has(item.furnitureId)
+      building === "traditional" && /^(suite|pyon-chen)-(adjustable-bed|bed|desk|dresser|chair)$/.test(item?.furnitureId)
+        ? { ...item, furnitureId: item.furnitureId.replace(/^(suite|pyon-chen)-/, "traditional-").replace("adjustable-bed", "bed") as FurnitureId }
+        : item && retiredBeds.has(item.furnitureId)
         ? { ...item, furnitureId: "pyon-chen-adjustable-bed" as const, bedHeight: "low" as const } : item);
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
       item && typeof item.id === "string" && typeof item.furnitureId === "string" && item.furnitureId in furniture &&
-      furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || furniture[item.furnitureId].buildingId === room.buildingId) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
+      furniture[item.furnitureId].category !== "mattress" && (isProductId(item.furnitureId) || furniture[item.furnitureId].buildingId === building) && Number.isFinite(item.x) && Number.isFinite(item.z) &&
       Number.isFinite(item.rotation) && item.rotation >= 0 && item.rotation < 360)) return null;
     for (const item of items) {
       if (!item.elevation) continue;

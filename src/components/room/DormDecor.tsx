@@ -168,6 +168,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
     </>}
     {items.map(item => {
       const definition = furniture[item.furnitureId];
+      if ("buildingId" in definition && definition.buildingId === "traditional") return null;
       const model = definition.model;
       if (model !== "bed" && model !== "desk" && model !== "dresser") return null;
       if (items.some(other => supports(item, other))) return null;

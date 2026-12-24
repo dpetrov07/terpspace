@@ -1,13 +1,23 @@
+import { traditionalFurniture } from "./buildings/traditional";
 import { furniture as pyonChenFurniture } from "./buildings/pyon-chen/furniture";
 import { furniture as johnsonWhittleFurniture } from "./buildings/johnson-whittle/furniture";
 import { products } from "./products";
 import { inches } from "./units";
-export const furniture = { ...pyonChenFurniture, ...johnsonWhittleFurniture, ...products };
+export const furniture = { ...pyonChenFurniture, ...johnsonWhittleFurniture, ...traditionalFurniture, ...products };
+// Furniture and layout choices are independent of the room's architectural finishes.
+const standard = { buildingId: "traditional", layout: "standard" } as const;
+const fitted = { buildingId: "traditional", layout: "fitted" } as const;
+export const furniturePresets: Record<string, { buildingId: string; layout: "standard" | "fitted" }> = {
+  cumberland: standard, easton: standard, centreville: standard, hagerstown: standard,
+  oakland: fitted, "prince-frederick": fitted,
+};
+
 export type FurnitureId = keyof typeof furniture;
 export type { FurnitureDefinition } from "./furniture-definition";
 
 // The adjustable GLB's mattress and rails move together. Lower settings are estimates.
 export const bedLevels = { low: 12, medium: 21, high: 30 } as const;
+export const traditionalBedLevels = { low: 14, medium: 21, high: 30 } as const;
 export const beddingColors = ["#f2ede2", "#98a88a", "#778dab", "#c27a66", "#b7a3cc", "#3c4151"];
 
 export function shelfGrid(width: number, height: number) {

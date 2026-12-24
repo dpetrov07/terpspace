@@ -4,7 +4,7 @@ import { Component, Suspense, useRef, type Ref } from "react";
 import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
-import { beddingColors, bedLevels, furniture, type FurnitureId } from "@/data/furniture";
+import { beddingColors, bedLevels, traditionalBedLevels, furniture, type FurnitureId } from "@/data/furniture";
 import { canPlaceFurniture, cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
 import { inches } from "@/data/units";
 import { roomBounds } from "@/data/room-geometry";
@@ -115,13 +115,23 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
 function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: Room; editing: Editing }) {
   const def = furniture[item.furnitureId];
   if (def.model === "bed") {
+    const traditional = item.furnitureId === "traditional-bed";
+    const levels = traditional ? traditionalBedLevels : bedLevels;
     const level = item.bedHeight ?? "high";
     return <div className="item-options">
       <select aria-label="Bed height" value={level} onChange={e => editing.place({ ...item, bedHeight: e.target.value as keyof typeof bedLevels })}>
-        <option value="low">Low (est.)</option><option value="medium">Medium (est.)</option><option value="high">High</option>
+        <option value="low">Low{traditional ? "" : " (est.)"}</option><option value="medium">Medium (est.)</option><option value="high">High{traditional ? " (est.)" : ""}</option>
       </select>
-      <span>Mattress {bedLevels[level] + 6}″<br />Rail clearance {bedLevels[level] - 2.75}″</span>
+      <span>Mattress {levels[level] + 6}″{traditional ? " (est.)" : ""}<br />
+        Rail clearance {levels[level] - (traditional ? 3 : 2.75)}″</span>
     </div>;
+  }
+  const traditional = "buildingId" in def && def.buildingId === "traditional";
+  if (traditional && def.category === "chair") {
+    return <span className="item-options">19 × 21 × 32″ (est.)<br />Seat 18″ (est.)</span>;
+  }
+  if (traditional && def.category === "desk") {
+    return <span className="item-options">42 × 26 × 56″<br />Shelf depth 12″ (est.)</span>;
   }
   if (isBedding(item)) {
     const variants = (Object.keys(furniture) as FurnitureId[]).filter(id => furniture[id].category === def.category);

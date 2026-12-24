@@ -55,3 +55,13 @@ For the standard agent-assisted batch workflow, `scripts/building_pipeline.py CO
 Run `npm run generate:rooms` for Pyon-Chen or `npm run generate:johnson` for Johnson-Whittle after changing that hall’s source data. Preserve stable room IDs and back up the shared index with both catalogs. Keep all plans, traces and numbered catalogs outside `public/`.
 
 Use `npm run dev:private` to review the local catalogs. Public room types are rebuilt from the standalone measurements in [public-halls.json](../src/data/public-halls.json). Publishing them does not run the private generator or expose its inputs. No Next.js command performs extraction.
+
+## Publishing representative types from a single floor
+
+Set `generation: "representative"` and list only the reviewed types in `representatives` in the private building config. Each type points to one trace in `reviewed/`, including any connected bedroom, vestibule, or bathroom. Use the trace's `preserveOpenings` option to retain measured spans and swings. When the drawings omit the door leaf, mark `swingUnknown` and preserve the jambs. Compare closet bays, room size, and layout before assigning an occupancy type. Keep ambiguous candidates and the source room labels in private files.
+
+For a simplified traditional room, set `rectangle` to the reviewed outer faces in PDF points and `openWardrobe` to true for a single open bay. The publisher projects the measured openings to those faces and builds full-depth dividers using the existing walls for the other sides. Keep the original plan trace for comparison.
+
+For connected units, trace the continuous slab in `floorOutline` using displayed PDF points. Retain each room's usable-face boundary for measurements and furniture placement. Share partitions between adjacent rooms and mark a duplicate wall face with `render: false`. Short perimeter joins are closed during publication. Use `closetDoor: true` for a wardrobe leaf on an interior partition. The publisher keeps the measured jambs and leaves the closet open without a header or threshold.
+
+Run `scripts/building_pipeline.py CONFIG --publish` to update that hall in `src/data/public-halls.json`. Publication copies the measured geometry and generic descriptions, with anonymous IDs for rooms and attached spaces. Next.js reads the public catalog directly. The private planner also offers these generic types alongside the existing numbered catalogs.

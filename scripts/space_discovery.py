@@ -28,11 +28,11 @@ def facilities(path):
     return data.get('squareFeetByRoom', data)
 
 
-def drawing_lines(page, minimum_length=8):
+def drawing_lines(page, minimum_length=8, maximum_stroke=0.1):
     """Long, thin, axis-aligned CAD strokes; glyphs and fixtures are mostly shorter."""
     horizontal, vertical = defaultdict(list), defaultdict(list)
     for drawing in page.get_drawings():
-        if drawing['width'] is None or drawing['width'] > 0.1:
+        if drawing['width'] is None or drawing['width'] > maximum_stroke:
             continue
         for item in drawing['items']:
             if item[0] != 'l':
@@ -72,9 +72,9 @@ def bridge_gaps(graph, maximum_gap):
             used.update((a, b))
 
 
-def plan_faces(page, minimum_length=3, minimum_area=120, maximum_gap=18, maximum_area=15000):
+def plan_faces(page, minimum_length=3, minimum_area=120, maximum_gap=18, maximum_area=15000, maximum_stroke=0.1):
     """Polygonize orthogonal linework. Open or angled spaces remain review items."""
-    horizontal, vertical = drawing_lines(page, minimum_length)
+    horizontal, vertical = drawing_lines(page, minimum_length, maximum_stroke)
     graph = defaultdict(set)
     for y, intervals in horizontal.items():
         cuts = set(value for span in intervals for value in span)
@@ -151,7 +151,7 @@ def discover(config):
             raise ValueError(f"{source['pdf']}: PDF changed; review discovery configuration")
         page = pymupdf.open(source['pdf'])[source.get('page', 1) - 1]
         faces = plan_faces(page, source.get('minimumLinePoints', 3), source.get('minimumAreaPointsSquared', 120),
-                           source.get('maximumGapPoints', 18), source.get('maximumAreaPointsSquared', 15000))
+                           source.get('maximumGapPoints', 18), source.get('maximumAreaPointsSquared', 15000), source.get('maximumStrokePoints', 0.1))
         bounds = source.get('planBounds')
         if bounds:
             faces = [face for face in faces if contains(bounds, face['center'])]

@@ -213,7 +213,7 @@ def convert(args):
     page = fitz.open(pdf)[trace['page'] - 1]
     calibration = trace['scale']
     if 'pointsPerFoot' in calibration:
-        if calibration['pointsPerFoot'] <= 0 or calibration['label'] not in page.get_text():
+        if calibration['pointsPerFoot'] <= 0 or ('label' in calibration and calibration['label'] not in page.get_text()):
             raise ValueError('Printed scale differs; review the calibration')
         scale = 0.3048 / calibration['pointsPerFoot']
     else:
@@ -222,6 +222,35 @@ def convert(args):
     drawings = page.get_drawings()
     if 'boundaryPaths' in trace:
         trace['boundary'] = selected_boundary(trace, scale, page, drawings)
+    rectangle = getattr(args, 'rectangle', None)
+    if rectangle:
+        # Representative outlines use the dominant wall faces, retaining the measured openings.
+        x0, y0, x1, y1 = rectangle
+        corners = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        original = trace['boundary']
+        trace['boundary'] = []
+        for i, p in enumerate(corners):
+            axis = 1 - i % 2
+            parallel = [wall for wall, other in zip(original, original[1:] + original[:1])
+                        if wall['point'][axis] == other['point'][axis]]
+            face = min(parallel, key=lambda wall: abs(wall['point'][axis] - p[axis]))
+            trace['boundary'].append({**face, 'point': p, 'wallId': f'wall-{i}'})
+        for opening in trace['openings']:
+            axis = 1 if opening['span'][0][1] == opening['span'][1][1] else 0
+            edge = min((0, 2) if axis == 1 else (1, 3),
+                       key=lambda i: abs(corners[i][axis] - opening['span'][0][axis]))
+            opening['wallId'] = f'wall-{edge}'
+            for p in opening['span']:
+                p[axis] = corners[edge][axis]
+        for fixture in trace['fixtures']:
+            a, b = fixture['corners']
+            if fixture.get('kind') == 'hvac':
+                a[1] = y0
+            elif fixture['front'] == 'z-':
+                if a[0] - x0 < x1 - b[0]:
+                    a[0] = x0
+                else:
+                    b[0] = x1
     if 'origin' not in trace:
         xs, ys = zip(*(v['point'] for v in trace['boundary']))
         trace['origin'] = [(min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2]
@@ -252,39 +281,7 @@ def convert(args):
                       **({'height': None} if v.get('heightUnknown') else {}),
                       **({'kind': v['kind']} if v.get('kind') in ('interior', 'allocation') else {})})
     interior_walls = [{'id': wall['id'], 'start': point(wall['span'][0]), 'end': point(wall['span'][1]),
-                       'thickness': 5 * 0.0254, 'kind': 'interior'} for wall in trace.get('interiorWalls', [])]
-    by_id = {w['id']: w for w in walls}
-    openings = []
-    for o in trace['openings']:
-        wall = by_id[o['wallId']]
-        start, end = wall['start'], wall['end']
-        length = math.hypot(end['x'] - start['x'], end['z'] - start['z'])
-
-        def along(p):
-            p = point(p)
-            return ((p['x'] - start['x']) * (end['x'] - start['x']) + (p['z'] - start['z']) * (end['z'] - start['z'])) / length
-
-        offsets = sorted(along(p) for p in span(o))
-        if not (0 <= offsets[0] < offsets[1] <= length + 1e-5):
-            raise ValueError(f"Opening {o['id']} falls outside its wall")
-        opening = {'id': o['id'], 'kind': o['kind'], 'wallId': o['wallId'],
-                   'offset': round(sum(offsets) / 2, 6), 'width': round(offsets[1] - offsets[0], 6),
-                   'bottom': o['bottomInches'] * 0.0254, 'height': o['heightInches'] * 0.0254}
-        leaf = o.get('leaf') or (inferred_door_leaf(span(o), drawings, page) if o['kind'] == 'door' else None)
-        if o['kind'] == 'door' and not leaf:
-            raise ValueError(f"Door {o['id']} has no identifiable PDF leaf; record its hinge and span in the trace")
-        if leaf:
-            leaf_span = span(leaf)
-            hinge = point(leaf['hinge'])
-            tip = point(max(leaf_span, key=lambda p: math.dist(p, leaf['hinge'])))
-            swing = (tip['x'] - hinge['x']) * -(end['z'] - start['z']) / length + (tip['z'] - hinge['z']) * (end['x'] - start['x']) / length
-            opening['doorLeaf'] = {'width': round(math.dist(*leaf_span) * scale, 6),
-                                   'hingeOffset': round(along(leaf['hinge']), 6),
-                                   'extendsTowardStart': along(leaf['hinge']) > sum(offsets) / 2,
-                                   'openAngleDegrees': 90 if swing > 0 else -90}
-        if 'innerSpan' in o:
-            opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)
-        openings.append(centered_opening(opening, wall))
+                       'thickness': round(wall['thicknessPoints'] * scale, 6) if 'thicknessPoints' in wall else 5 * 0.0254, 'kind': 'interior'} for wall in trace.get('interiorWalls', [])]
     def convert_fixture(f):
         lo, hi = point(f['corners'][0]), point(f['corners'][1])
         return {'id': f['id'], 'name': f['name'], **({'kind': f['kind']} if 'kind' in f else {}),
@@ -303,7 +300,8 @@ def convert(args):
         validate_floor(space_polygon, space['roomNumber'])
         space_walls = [{'id': v['wallId'], 'start': vertices[i], 'end': vertices[(i + 1) % len(vertices)],
                         'thickness': round(v.get('thicknessPoints', trace.get('wallThicknessInches', 3) * 0.0254 / scale) * scale, 6),
-                        **({'kind': v['kind']} if 'kind' in v else {})}
+                        **({'kind': v['kind']} if 'kind' in v else {}),
+                        **({'render': False} if v.get('render') is False else {})}
                        for i, v in enumerate(boundary)]
         for wall in space_walls:
             if covered_by_main_wall(wall, walls):
@@ -314,6 +312,46 @@ def convert(args):
         if 'reportedArea' in space:
             result['reportedArea'] = space['reportedArea']
         attached.append(result)
+    by_id = {w['id']: w for w in [wall for space in attached for wall in space['walls']] + interior_walls + walls}
+    openings = []
+    for o in trace['openings']:
+        wall = by_id[o['wallId']]
+        start, end = wall['start'], wall['end']
+        length = math.hypot(end['x'] - start['x'], end['z'] - start['z'])
+
+        def along(p):
+            p = point(p)
+            return ((p['x'] - start['x']) * (end['x'] - start['x']) + (p['z'] - start['z']) * (end['z'] - start['z'])) / length
+
+        offsets = sorted(along(p) for p in span(o))
+        if not (-1e-5 <= offsets[0] < offsets[1] <= length + 1e-5):
+            raise ValueError(f"Opening {o['id']} falls outside its wall")
+        opening = {'id': o['id'], 'kind': o['kind'], 'wallId': o['wallId'],
+                   'offset': round(sum(offsets) / 2, 6), 'width': round(offsets[1] - offsets[0], 6),
+                   'bottom': o['bottomInches'] * 0.0254, 'height': o['heightInches'] * 0.0254}
+        leaf = o.get('leaf') or (inferred_door_leaf(span(o), drawings, page) if o['kind'] == 'door' and not o.get('swingUnknown') else None)
+        if o['kind'] == 'door' and not leaf and not o.get('swingUnknown'):
+            raise ValueError(f"Door {o['id']} has no identifiable PDF leaf; record its hinge and span in the trace")
+        if leaf:
+            leaf_span = span(leaf)
+            hinge = point(leaf['hinge'])
+            tip = point(max(leaf_span, key=lambda p: math.dist(p, leaf['hinge'])))
+            swing = (tip['x'] - hinge['x']) * -(end['z'] - start['z']) / length + (tip['z'] - hinge['z']) * (end['x'] - start['x']) / length
+            opening['doorLeaf'] = {'width': round(math.dist(*leaf_span) * scale, 6),
+                                   'hingeOffset': round(along(leaf['hinge']), 6),
+                                   'extendsTowardStart': along(leaf['hinge']) > sum(offsets) / 2,
+                                   'openAngleDegrees': 90 if swing > 0 else -90}
+        if o.get('closetDoor'):
+            opening['closetDoor'] = True
+        if o.get('swingUnknown'):
+            opening['swingUnknown'] = True
+        if leaf and trace.get('preserveOpenings'):
+            forward = ((tip['x'] - hinge['x']) * (end['x'] - start['x']) + (tip['z'] - hinge['z']) * (end['z'] - start['z'])) / length
+            direction = -1 if opening['doorLeaf']['extendsTowardStart'] else 1
+            opening['doorLeaf']['openAngleDegrees'] = round(math.degrees(math.atan2(swing, forward * direction)), 2)
+        if 'innerSpan' in o:
+            opening['innerWidth'] = round(math.dist(*o['innerSpan']) * scale, 6)
+        openings.append(opening if trace.get('preserveOpenings') else centered_opening(opening, wall))
     # Area comparison is a report only. It never changes coordinates or calibration.
     sqft = area(polygon) / 0.3048 ** 2
     envelope = (max(p[0] for p in polygon) - min(p[0] for p in polygon)) * (max(p[1] for p in polygon) - min(p[1] for p in polygon)) / 0.3048 ** 2
@@ -324,6 +362,13 @@ def convert(args):
                        'differencePercent': round((sqft - reported) / reported * 100, 4)})
     geometry = {'walls': walls, 'openings': openings, 'fixtures': fixtures, 'areaCheck': report.copy(),
                 'pdfSha256': digest, 'metersPerPoint': scale}
+    if trace.get('floorOutline'):
+        outline = [point(p) for p in trace['floorOutline']]
+        polygon = [[p['x'], p['z']] for p in outline]
+        validate_floor(polygon, trace['roomLabel'] + ' slab')
+        if area(polygon) <= 0:
+            raise ValueError('Floor outline must have positive winding')
+        geometry['floorOutline'] = outline
     if interior_walls:
         geometry['interiorWalls'] = interior_walls
     if attached:
@@ -333,8 +378,8 @@ def convert(args):
                                     for space in attached]
     if 'reportedArea' in trace:
         geometry['reportedArea'] = trace['reportedArea']
-    output = Path(args.out)
-    write_geometry(output, geometry)
+    if args.out:
+        write_geometry(args.out, geometry)
     if args.preview:
         source_edges = {}
         for v, nxt in zip(trace['boundary'], trace['boundary'][1:] + trace['boundary'][:1]):
@@ -343,6 +388,13 @@ def convert(args):
                            fitz.Point(nxt['point']) * page.derotation_matrix,
                            color=(0.5, 0.5, 0.5) if v.get('kind') == 'allocation' else (0, 0.6, 0.25),
                            dashes='[2 2]' if v.get('kind') == 'allocation' else None, width=0.25)
+        source_edges.update({wall['id']: wall['span'] for wall in trace.get('interiorWalls', [])})
+        for space in trace.get('attachedSpaces', []):
+            boundary = space['boundary']
+            for v, nxt in zip(boundary, boundary[1:] + boundary[:1]):
+                source_edges.setdefault(v['wallId'], (v['point'], nxt['point']))
+                page.draw_line(*(fitz.Point(p) * page.derotation_matrix for p in (v['point'], nxt['point'])),
+                               color=(0.55, 0.2, 0.75), width=0.4)
         for opening in openings:
             a, b = source_edges[opening['wallId']]
             length = math.dist(a, b) * scale
@@ -350,15 +402,11 @@ def convert(args):
                       for offset in (opening['offset'] - opening['width'] / 2, opening['offset'] + opening['width'] / 2)]
             page.draw_line(*(p * page.derotation_matrix for p in points),
                            color=(0.9, 0.4, 0) if opening['kind'] == 'door' else (0, 0.35, 0.95), width=0.5)
-        for space in trace.get('attachedSpaces', []):
-            boundary = space['boundary']
-            for v, nxt in zip(boundary, boundary[1:] + boundary[:1]):
-                page.draw_line(*(fitz.Point(p) * page.derotation_matrix for p in (v['point'], nxt['point'])),
-                               color=(0.55, 0.2, 0.75), dashes='[2 2]' if v.get('kind') == 'allocation' else None, width=0.4)
         Path(args.preview).parent.mkdir(parents=True, exist_ok=True)
         page.get_pixmap(matrix=fitz.Matrix(8, 8), clip=fitz.Rect(trace['crop'])).save(args.preview)
     print(json.dumps(report, indent=2))
-    print(f'Wrote {output}')
+    if args.out:
+        print(f'Wrote {args.out}')
     return geometry
 
 

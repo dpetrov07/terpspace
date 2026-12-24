@@ -49,7 +49,9 @@ def main():
         return
     from space_discovery import discover
     output.parent.mkdir(parents=True, exist_ok=True)
-    sources = [path, Path(config['facilities']), Path('scripts/space_discovery.py'), Path('scripts/vector_labels.py')]
+    sources = [path, Path('scripts/space_discovery.py'), Path('scripts/vector_labels.py')]
+    if config.get('facilities'):
+        sources.append(Path(config['facilities']))
     sources += [Path(floor['pdf']) for floor in config['floors']]
     if config.get('vectorFontSamples'):
         sources.append(Path(config['vectorFontSamples']))
@@ -66,6 +68,10 @@ def main():
     print(f"{config['buildingId']}: {enclosed} enclosures, {len(candidates)} bedroom leads, "
           f"{len(ledger['facilitiesWithoutPlanLabel'])} Facilities IDs without a plan label, "
           f"{len(ledger['facilitiesWithoutEnclosure'])} without a closed region; {'cached' if cached else 'updated'} ledger: {output}")
+    if args.publish and config.get('generation') == 'representative':
+        from publish_representative_rooms import publish
+        publish(config, path)
+        return
     if args.publish and config.get('generation') == 'assisted':
         subprocess.run([sys.executable, 'scripts/generate_auto_rooms.py', str(path), '--floors', *config['catalogFloors']], check=True)
         return

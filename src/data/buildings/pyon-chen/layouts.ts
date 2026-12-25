@@ -183,7 +183,9 @@ function alongWalls(room: Room, f: Frame, sets: 1 | 2, traditional?: "traditiona
   const groups: { side: number; kinds: ("bed" | "desk" | "dresser")[] }[] = sets === 2
     ? [{ side: 0, kinds: ["bed", "desk", "dresser"] }, { side: 1, kinds: ["bed", "desk", "dresser"] }]
     : [{ side: 1, kinds: ["bed"] }, { side: 0, kinds: ["desk", "dresser"] }];
-  for (const [step, margin, gap] of [[inches(3), inches(1), inches(2)], [inches(2), inches(0.5), 0]]) {
+  const spacing = traditional === "suite" ? [[inches(1), inches(.5), 0]]
+    : [[inches(3), inches(1), inches(2)], [inches(2), inches(0.5), 0]];
+  for (const [step, margin, gap] of spacing) {
     for (let bedOffset = 0; bedOffset <= inches(24); bedOffset += inches(traditional ? 1 : 6)) {
       const items: FurniturePlacement[] = [];
       for (const { side, kinds } of groups) {

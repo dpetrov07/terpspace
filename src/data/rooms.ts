@@ -23,8 +23,8 @@ function representativeLayout(room: Room): FurnitureLayout[] {
   const opposite = room.attachedSpaces?.find(s => s.kind === "bedroom")?.fixtures.find(f => f.kind === "counter");
   if (counter && opposite && room.buildingId === "prince-frederick") {
     const items = ([
-      ["bed", 1, -47, -53, 0], ["desk", 1, 18, -73, 0], ["dresser", 1, 58, -73, 0], ["chair", 1, 18, -49.5, 180],
-      ["bed", 2, -47, 12, 180], ["desk", 2, 90, -9, 270], ["dresser", 2, 90, -47, 270], ["chair", 2, 66.5, -9, 90],
+      ["bed", 1, -64.4, -53.9, 0], ["desk", 1, -2.9, -73.4, 0], ["dresser", 1, 34.6, -73.4, 0], ["chair", 1, -2.9, -49.9, 180],
+      ["bed", 2, -64.4, 12.5, 180], ["desk", 2, 91.4, -9.5, 270], ["dresser", 2, 91.4, -47, 270], ["chair", 2, 67.9, -9.5, 90],
     ] as const).map(([kind, index, x, z, rotation]) => ({
       id: `${kind === "chair" ? "chair-desk" : kind}-${index}`, furnitureId: `suite-${kind}` as const,
       x: counter.x + inches(x), z: counter.z + counter.depth / 2 + inches(z - 59.1), rotation,

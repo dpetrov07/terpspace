@@ -281,7 +281,8 @@ def convert(args):
                       **({'height': None} if v.get('heightUnknown') else {}),
                       **({'kind': v['kind']} if v.get('kind') in ('interior', 'allocation') else {})})
     interior_walls = [{'id': wall['id'], 'start': point(wall['span'][0]), 'end': point(wall['span'][1]),
-                       'thickness': round(wall['thicknessPoints'] * scale, 6) if 'thicknessPoints' in wall else 5 * 0.0254, 'kind': 'interior'} for wall in trace.get('interiorWalls', [])]
+                       'thickness': round(wall['thicknessPoints'] * scale, 6) if 'thicknessPoints' in wall else 5 * 0.0254,
+                       'kind': wall.get('kind', 'interior')} for wall in trace.get('interiorWalls', [])]
     def convert_fixture(f):
         lo, hi = point(f['corners'][0]), point(f['corners'][1])
         return {'id': f['id'], 'name': f['name'], **({'kind': f['kind']} if 'kind' in f else {}),

@@ -88,6 +88,7 @@ def close_perimeter(geometry):
              for wall in space['walls'] if wall.get('render') is not False]
     # Keep openings on the parent walls, and close only the short runs between faces.
     joins = geometry.setdefault('interiorWalls', [])
+    walls.extend(wall for wall in joins if wall.get('kind') == 'physical')
     for index, (a, b) in enumerate(zip(outline, outline[1:] + outline[:1])):
         axis, cross = ('x', 'z') if a['z'] == b['z'] else ('z', 'x')
         low, high = sorted((a[axis], b[axis]))
@@ -95,6 +96,20 @@ def close_perimeter(geometry):
         for wall in walls:
             start, end = wall['start'], wall['end']
             if start[cross] != a[cross] or end[cross] != a[cross]:
+                # A perpendicular interior return at the perimeter already fills its thickness.
+                if (wall.get('kind') == 'interior' and start[axis] == end[axis]
+                        and low <= start[axis] <= high
+                        and min(start[cross], end[cross]) <= a[cross] <= max(start[cross], end[cross])):
+                    direction = (1 if end[cross] > start[cross] else -1) * (1 if axis == 'x' else -1)
+                    edge = max(low, min(high, start[axis] + direction * wall['thickness']))
+                    # The adjacent face meets this return in the renderer. Don't add a second strip.
+                    for neighbor in walls:
+                        if neighbor['start'][cross] != a[cross] or neighbor['end'][cross] != a[cross]:
+                            continue
+                        for point in (neighbor['start'], neighbor['end']):
+                            if 0 < direction * (point[axis] - edge) < .03175:
+                                edge = point[axis]
+                    spans.append(tuple(sorted((start[axis], edge))))
                 continue
             left, right = sorted((start[axis], end[axis]))
             if right > low and left < high:
@@ -102,11 +117,14 @@ def close_perimeter(geometry):
         cursor = low
         for left, right in sorted(spans) + [(high, high)]:
             if left - cursor > .001:
-                # A documented service shaft can be wider than a normal wall joint.
-                if left - cursor > .4 and not any(
+                # A service shaft can already cover the whole break at the slab edge.
+                if any(
                         w['thickness'] >= left - cursor - .001 and
                         min(w['start'][cross], w['end'][cross]) <= a[cross] <= max(w['start'][cross], w['end'][cross]) and
                         abs(w['start'][axis] - (cursor + left) / 2) < .001 for w in joins):
+                    cursor = max(cursor, right)
+                    continue
+                if left - cursor > .4:
                     raise ValueError('Missing suite perimeter wall; review the slab outline')
                 start, end = (cursor, left) if a[axis] < b[axis] else (left, cursor)
                 joins.append({

@@ -132,13 +132,14 @@ function Toilet({ depth: d }: BathroomFixture) {
   </>;
 }
 
-function Shower({ width: w, depth: d, inside, left, right }: BathroomFixture & {
-  inside: boolean; left: number; right: number;
+function Shower({ width: w, depth: d, inside, left, right, builtInHeight }: BathroomFixture & {
+  inside: boolean; left: number; right: number; builtInHeight?: number;
 }) {
   const span = w + left + right;
   const center = (right - left) / 2;
   const side = .056;
   const opening = w - 2 * side;
+  const panelHeight = builtInHeight ? builtInHeight - .09 : 2.328;
   const rod = 2.02;
   const curtain = opening * .38;
   function pleat(geometry: PlaneGeometry) {
@@ -153,19 +154,25 @@ function Shower({ width: w, depth: d, inside, left, right }: BathroomFixture & {
   return <>
     <Panel at={[center, .045, 0]} size={[span, .09, d]} />
     <Panel at={[0, .12, d / 2 - .035]} size={[opening, .06, .07]} paint={trim} />
-    <Panel at={[0, 1.254, .03 - d / 2]} size={[opening, 2.328, .06]} />
+    {!builtInHeight && <mesh position={[0, 1.254, .03 - d / 2]} material={[cream, cream, cream, cream, cream, yellow]} castShadow receiveShadow>
+      <boxGeometry args={[opening, 2.328, .06]} />
+    </mesh>}
     {[-1, 1].map(sign => {
-      const thickness = side + (sign < 0 ? left : right);
+      const gap = sign < 0 ? left : right;
+      const thickness = side + gap;
       const edge = sign * opening / 2;
       return <group key={sign} position={[edge, 0, 0]}>
-        <Panel at={[sign * thickness / 2, 1.254, 0]} size={[thickness, 2.328, d]} paint={yellow} />
+        {(!builtInHeight || gap > .001) && <mesh position={[sign * thickness / 2, .09 + panelHeight / 2, 0]} castShadow receiveShadow
+          material={[sign > 0 ? yellow : cream, sign < 0 ? yellow : cream, cream, cream, yellow, yellow]}>
+          <boxGeometry args={[thickness, panelHeight, d]} />
+        </mesh>}
         <Panel at={[sign * side / 2, 1.254, d / 2 + .005]} size={[side, 2.328, .01]} paint={trim} />
         <Pipe at={[0, rod, d / 2 - .08]} length={.02} axis="x" radius={.035} />
       </group>;
     })}
-    <Panel at={[center, 2.428, d / 2 - .03]} size={[span, .02, .06]} paint={yellow} />
+    <Panel at={[builtInHeight ? 0 : center, 2.428, d / 2 - .03]} size={[builtInHeight ? opening : span, .02, .06]} paint={yellow} />
     <Panel at={[0, 2.41, d / 2 + .005]} size={[w, side, .01]} paint={trim} />
-    {inside && <Panel at={[0, 2.428, -.03]} size={[opening, .02, d - .06]} />}
+    {inside && <Panel at={[0, 2.428, builtInHeight ? 0 : -.03]} size={[opening, .02, builtInHeight ? d : d - .06]} />}
     <Pipe at={[0, .094, 0]} length={.008} radius={.047} />
     {[-1, 0, 1].map(i => <mesh key={i} position={[i * .019, .099, 0]}>
       <boxGeometry args={[.008, .002, .052]} /><meshStandardMaterial color="#555657" />
@@ -192,8 +199,20 @@ function Shower({ width: w, depth: d, inside, left, right }: BathroomFixture & {
   </>;
 }
 
-export function SuiteBathroomFixture({ fixture, space, partitions, inside }: {
-  fixture: BathroomFixture; space: AttachedSpace; partitions: Wall[]; inside: boolean;
+export function oaklandShowerBounds(space: AttachedSpace, partitions: Wall[]) {
+  const shower = space.fixtures.find(f => f.kind === "shower")!;
+  const { x, z, width, depth } = shower;
+  const points = space.walls.map(w => w.start);
+  if (shower.front === "x-") {
+    const backing = partitions.find(w => w.id === "vanity-back");
+    return { left: x - width / 2, right: x + width / 2, top: Math.min(...points.map(p => p.z)),
+      bottom: backing?.start.z ?? z + depth / 2 };
+  }
+  return { left: Math.min(...points.map(p => p.x)), right: x + width / 2, top: z - depth / 2, bottom: z + depth / 2 };
+}
+
+export function SuiteBathroomFixture({ fixture, space, partitions, inside, builtInHeight }: {
+  fixture: BathroomFixture; space: AttachedSpace; partitions: Wall[]; inside: boolean; builtInHeight?: number;
 }) {
   const { front, kind } = fixture;
   const sinks = space.fixtures.filter(f => f.kind === "sink" && f.front === front);
@@ -222,13 +241,19 @@ export function SuiteBathroomFixture({ fixture, space, partitions, inside }: {
   const shift = extension / 2 || (gap < .06 ? gap : 0);
   const size = { ...fixture, width: sideways ? depth : width, depth: localDepth + extension };
   const rightDirection = sideways ? -sign : sign;
+  const enclosure = builtInHeight && kind === "shower" ? oaklandShowerBounds(space, partitions) : undefined;
   function sideGap(direction: number) {
+    if (enclosure) {
+      const edge = sideways ? (direction < 0 ? enclosure.top : enclosure.bottom)
+        : (direction < 0 ? enclosure.left : enclosure.right);
+      return Math.max(0, direction * (edge - fixture[along]) - size.width / 2);
+    }
     const distance = wallGap(along, direction, size.width);
     // A distant partition can sit beyond the vanity rather than beside the shower.
     return distance <= size.width / 2 ? Math.max(0, distance) : 0;
   }
   return <group position={[fixture.x - (sideways ? sign * shift : 0), 0, z - (sideways ? 0 : sign * shift)]} rotation={[0, angles[front], 0]}>
     {kind === "sink" ? <Vanity {...size} centers={centers} inside={inside} /> : kind === "toilet" ? <Toilet {...size} /> :
-      <Shower {...size} inside={inside} left={sideGap(-rightDirection)} right={sideGap(rightDirection)} />}
+      <Shower {...size} inside={inside} builtInHeight={builtInHeight} left={sideGap(-rightDirection)} right={sideGap(rightDirection)} />}
   </group>;
 }

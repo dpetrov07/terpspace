@@ -38,7 +38,8 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
   decor?: Decor; selectedId?: string | null; invalid?: boolean; models?: Ref<Group>;
 }) {
   const [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, weave] = useTexture(roomTextures);
-  const preset = traditionalHalls[room.buildingId] ?? suiteHalls[room.buildingId];
+  const traditional = traditionalHalls[room.buildingId];
+  const preset = traditional ?? suiteHalls[room.buildingId];
   const doorColor = entrancePreset(room.buildingId)?.color ?? "#ddc6b5";
   const entrance = entranceDoor(room);
   const entranceWall = room.walls.find((wall) => wall.id === entrance?.wallId);
@@ -88,11 +89,16 @@ export function RoomModel({ room, items = room.defaultLayout.furniture, showFurn
         map: floorMap(laminateColor, true), normalMap: floorMap(laminateNormal), normalScale: new Vector2(.42, .42),
         roughnessMap: floorMap(laminateRough), roughness: 1,
       }),
-      door: new MeshPhysicalMaterial({ ...veneer(1.5, 1.1, Math.PI / 2), color: doorColor, clearcoat: .08 }),
+      door: new MeshPhysicalMaterial({
+        ...veneer(1.5, 1.1, Math.PI / 2), color: doorColor,
+        ...(traditional
+          ? { normalScale: new Vector2(.16, .16), roughness: .64, clearcoat: .12, clearcoatRoughness: .4 }
+          : { clearcoat: .08 }),
+      }),
     };
     const maps = new Set(Object.values({ ...wood, ...surfaces }).flatMap(m => [m.map, m.normalMap, m.roughnessMap, m.bumpMap]));
     return { wood, surfaces, maps };
-  }, [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, weave, floorRotation, preset, doorColor]);
+  }, [oak, oakNormal, oakRough, plasterNormal, laminateColor, laminateNormal, laminateRough, weave, floorRotation, preset, traditional, doorColor]);
   useEffect(() => () => {
     maps.forEach(map => map?.dispose());
     Object.values({ ...wood, ...surfaces }).forEach(material => material.dispose());

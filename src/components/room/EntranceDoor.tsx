@@ -6,7 +6,7 @@ import { suiteHalls } from "@/data/buildings/suite";
 import type { Opening } from "@/data/room";
 import { doorSwing } from "@/data/room-geometry";
 
-const mirrored = { color: "#c58953", mirror: true };
+const mirrored = { color: "#a795a1", mirror: true };
 const plain = { color: "#694136", mirror: false };
 const frame = new MeshStandardMaterial({ color: "#f5f1e6", roughness: .65 });
 const metalFrame = new MeshStandardMaterial({ color: "#aca69c", metalness: .35, roughness: .48 });
@@ -54,14 +54,16 @@ export function EntranceDoor({ opening, paint, mirror, closed, openForWalk, dept
   opening: Opening; paint: MeshStandardMaterial; mirror: boolean; closed: boolean; openForWalk: boolean; depth: number;
 }) {
   const { direction, angle } = doorSwing(opening, openForWalk);
-  const width = opening.width - 2 * (jamb + .002);
-  const height = opening.height - jamb - .012;
+  const flush = closed && !opening.closetDoor;
+  const bottom = flush ? .006 : .012;
+  const width = opening.width - 2 * (jamb + (flush ? 0 : .002));
+  const height = opening.height - jamb - bottom;
   const hinge = opening.offset - direction * width / 2;
   const rotation = closed ? 0 : -direction * (angle ?? 90) * Math.PI / 180;
   const thickness = Math.min(.04, depth);
   const reverse = (angle ?? 90) < 0;
   const faceZ = reverse ? thickness : 0;
-  return <group position={[hinge, .012, reverse ? -depth : 0]} rotation={[0, rotation, 0]}>
+  return <group position={[hinge, bottom, reverse ? -depth : 0]} rotation={[0, rotation, 0]}>
     <mesh castShadow receiveShadow material={paint} position={[direction * width / 2, height / 2, faceZ - thickness / 2]}>
       <boxGeometry args={[width, height, thickness]} />
     </mesh>

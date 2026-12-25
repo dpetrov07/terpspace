@@ -214,9 +214,9 @@
         "walls": [
           {"id": "wall-0", "start": {"x": 1.2192, "z": 2.4384}, "end": {"x": -0.6096, "z": 2.4384}, "thickness": 0.154432},
           {"id": "wall-1", "start": {"x": -0.6096, "z": 2.4384}, "end": {"x": -0.6096, "z": 1.267968}, "thickness": 0.154432},
-          {"id": "wall-2", "start": {"x": -0.6096, "z": 1.267968}, "end": {"x": 0.105664, "z": 1.267968}, "thickness": 0.154432},
-          {"id": "wall-3", "start": {"x": 0.105664, "z": 1.267968}, "end": {"x": 0.105664, "z": 1.121664}, "thickness": 0.154432},
-          {"id": "wall-4", "start": {"x": 0.105664, "z": 1.121664}, "end": {"x": -1.2192, "z": 1.121664}, "thickness": 0.154432},
+          {"id": "wall-2", "start": {"x": -0.6096, "z": 1.267968}, "end": {"x": 0.105664, "z": 1.267968}, "thickness": 0.154432, "kind": "allocation"},
+          {"id": "wall-3", "start": {"x": 0.105664, "z": 1.267968}, "end": {"x": 0.105664, "z": 1.121664}, "thickness": 0.154432, "kind": "allocation"},
+          {"id": "wall-4", "start": {"x": 0.105664, "z": 1.121664}, "end": {"x": -1.2192, "z": 1.121664}, "thickness": 0.154432, "kind": "allocation"},
           {"id": "wall-5", "start": {"x": -1.2192, "z": 1.121664}, "end": {"x": -1.2192, "z": -2.4384}, "thickness": 0.154432},
           {"id": "wall-6", "start": {"x": -1.2192, "z": -2.4384}, "end": {"x": 1.2192, "z": -2.4384}, "thickness": 0.300736},
           {"id": "wall-7", "start": {"x": 1.2192, "z": -2.4384}, "end": {"x": 1.2192, "z": 2.4384}, "thickness": 0.154432}
@@ -229,7 +229,9 @@
           {"id": "closet-1", "name": "Closet", "front": "x+", "x": -0.329184, "z": 1.853184, "width": 0.560832, "depth": 1.170432},
           {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": -0.479552, "z": -2.320544, "width": 1.2192, "depth": 0.235712}
         ],
-        "interiorWalls": []
+        "interiorWalls": [
+          {"id": "closet-partition", "start": {"x": -1.25095, "z": 1.194816}, "end": {"x": 0.105664, "z": 1.194816}, "thickness": 0.146304, "kind": "interior"}
+        ]
       }
     }
   },
@@ -243,18 +245,19 @@
           {"id": "wall-0", "start": {"x": -2.66446, "z": -1.87706}, "end": {"x": -1.7653, "z": -1.87706}, "thickness": 0.09652},
           {"id": "wall-1", "start": {"x": -1.7653, "z": -1.87706}, "end": {"x": -1.7653, "z": -2.20726}, "thickness": 0.09652},
           {"id": "wall-2", "start": {"x": -1.7653, "z": -2.20726}, "end": {"x": 2.66446, "z": -2.20726}, "thickness": 0.09652},
-          {"id": "wall-3", "start": {"x": 2.66446, "z": -2.20726}, "end": {"x": 2.66446, "z": 1.50114}, "thickness": 0.11176, "kind": "interior"},
+          {"id": "shower-side", "start": {"x": 2.66446, "z": -2.20726}, "end": {"x": 2.66446, "z": 0.25654}, "thickness": 0.11176, "kind": "interior"},
+          {"id": "wall-3", "start": {"x": 2.66446, "z": 0.25654}, "end": {"x": 2.66446, "z": 1.50114}, "thickness": 0.11176, "kind": "interior"},
           {"id": "wall-4", "start": {"x": 2.66446, "z": 1.50114}, "end": {"x": 1.65862, "z": 1.50114}, "thickness": 0.09652, "kind": "interior"},
           {"id": "wall-5", "start": {"x": 1.65862, "z": 1.50114}, "end": {"x": 1.65862, "z": 2.20726}, "thickness": 0.09652, "kind": "interior"},
-          {"id": "wall-6", "start": {"x": 1.65862, "z": 2.20726}, "end": {"x": 0.74422, "z": 2.20726}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "wall-6", "start": {"x": 1.65862, "z": 2.20726}, "end": {"x": 0.74422, "z": 2.20726}, "thickness": 0.09144, "kind": "interior"},
           {"id": "wall-7", "start": {"x": 0.74422, "z": 2.20726}, "end": {"x": 0.74422, "z": 1.50114}, "thickness": 0.09652, "kind": "interior"},
           {"id": "wall-8", "start": {"x": 0.74422, "z": 1.50114}, "end": {"x": -1.75006, "z": 1.50114}, "thickness": 0.09652, "kind": "interior"},
           {"id": "wall-9", "start": {"x": -1.75006, "z": 1.50114}, "end": {"x": -1.75006, "z": 2.20726}, "thickness": 0.09652, "kind": "interior"},
-          {"id": "wall-10", "start": {"x": -1.75006, "z": 2.20726}, "end": {"x": -2.66446, "z": 2.20726}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "wall-10", "start": {"x": -1.75006, "z": 2.20726}, "end": {"x": -2.66446, "z": 2.20726}, "thickness": 0.09144, "kind": "interior"},
           {"id": "wall-11", "start": {"x": -2.66446, "z": 2.20726}, "end": {"x": -2.66446, "z": -1.87706}, "thickness": 0.32512}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-3", "offset": 3.1496, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.912394, "hingeOffset": 3.6068, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
+          {"id": "door", "kind": "door", "wallId": "wall-3", "offset": 0.6858, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.912394, "hingeOffset": 1.143, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
           {"id": "window", "kind": "window", "wallId": "wall-11", "offset": 2.0828, "width": 1.524, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 0.94996},
           {"id": "closet-door-1", "kind": "door", "wallId": "partition-1", "offset": 0.4572, "width": 0.762, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.761695, "hingeOffset": 0.0762, "extendsTowardStart": false, "openAngleDegrees": -19.89}, "closetDoor": true},
           {"id": "closet-door-2", "kind": "door", "wallId": "partition-2", "offset": 0.4572, "width": 0.762, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.761695, "hingeOffset": 0.8382, "extendsTowardStart": true, "openAngleDegrees": -19.89}, "closetDoor": true},
@@ -265,8 +268,8 @@
           {"id": "unit-door", "kind": "door", "wallId": "vestibule-1", "offset": 1.61036, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.90932, "hingeOffset": 1.15316, "extendsTowardStart": false, "openAngleDegrees": 90.0}},
           {"id": "shower-room-door", "kind": "door", "wallId": "shower-2", "offset": 2.25044, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.914471, "hingeOffset": 1.79324, "extendsTowardStart": false, "openAngleDegrees": -20.15}},
           {"id": "toilet-room-door", "kind": "door", "wallId": "toilet-0", "offset": 0.57404, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.914471, "hingeOffset": 1.03124, "extendsTowardStart": true, "openAngleDegrees": -20.15}},
-          {"id": "vestibule-closet-1", "kind": "door", "wallId": "partition-5", "offset": 0.86868, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.914471, "hingeOffset": 1.32588, "extendsTowardStart": true, "openAngleDegrees": 20.15}, "closetDoor": true},
-          {"id": "vestibule-closet-2", "kind": "door", "wallId": "partition-6", "offset": 0.86868, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.912733, "hingeOffset": 1.32588, "extendsTowardStart": true, "openAngleDegrees": -19.85}, "closetDoor": true},
+          {"id": "vestibule-closet-1", "kind": "door", "wallId": "partition-5", "offset": 0.77216, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.914471, "hingeOffset": 1.22936, "extendsTowardStart": true, "openAngleDegrees": 20.15}, "closetDoor": true},
+          {"id": "vestibule-closet-2", "kind": "door", "wallId": "partition-6", "offset": 0.77216, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.912733, "hingeOffset": 1.22936, "extendsTowardStart": true, "openAngleDegrees": -19.85}, "closetDoor": true},
           {"id": "shower-vanity-door", "kind": "door", "wallId": "shower-vanity", "offset": 1.83896, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.90932, "hingeOffset": 1.38176, "extendsTowardStart": false, "openAngleDegrees": 90.0}},
           {"id": "toilet-vanity-door", "kind": "door", "wallId": "toilet-vanity", "offset": 0.508, "width": 0.9144, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.9144, "hingeOffset": 0.9652, "extendsTowardStart": true, "openAngleDegrees": 90.0}}
         ],
@@ -276,23 +279,17 @@
           {"id": "counter-z-", "name": "Built-in counter", "kind": "counter", "front": "z-", "x": 0.0, "z": 1.24968, "width": 1.2954, "depth": 0.50292}
         ],
         "interiorWalls": [
-          {"id": "partition-1", "start": {"x": -2.66446, "z": 1.54686}, "end": {"x": -1.75006, "z": 1.54686}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-2", "start": {"x": 0.74422, "z": 1.54686}, "end": {"x": 1.65862, "z": 1.54686}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-3", "start": {"x": -1.65354, "z": 2.25298}, "end": {"x": -0.73914, "z": 2.25298}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-4", "start": {"x": 1.75514, "z": 2.25298}, "end": {"x": 2.66446, "z": 2.25298}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-5", "start": {"x": 3.9751, "z": 0.92202}, "end": {"x": 5.59054, "z": 0.92202}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-6", "start": {"x": 3.9751, "z": 2.8067}, "end": {"x": 5.59054, "z": 2.8067}, "thickness": 0.09144, "kind": "interior"},
-          {"id": "partition-7", "start": {"x": 3.9751, "z": 0.25654}, "end": {"x": 3.9751, "z": 0.92202}, "thickness": 0.0762, "kind": "interior"},
-          {"id": "partition-8", "start": {"x": 3.9751, "z": 2.8067}, "end": {"x": 3.9751, "z": 3.47726}, "thickness": 0.0762, "kind": "interior"},
-          {"id": "shower-vanity", "start": {"x": 3.90398, "z": -2.20726}, "end": {"x": 3.90398, "z": 0.16002}, "thickness": 0.10668, "kind": "interior"},
-          {"id": "toilet-vanity", "start": {"x": 3.90906, "z": 3.57378}, "end": {"x": 3.90906, "z": 5.6515}, "thickness": 0.10668, "kind": "interior"},
-          {"id": "vestibule-return", "start": {"x": 2.7051, "z": 1.50114}, "end": {"x": 2.7051, "z": 1.59766}, "thickness": 0.08128, "kind": "interior"},
-          {"id": "service-core", "start": {"x": -0.73914, "z": 1.94818}, "end": {"x": 0.74422, "z": 1.94818}, "thickness": 0.70104, "kind": "interior"},
-          {"id": "join-2-12", "start": {"x": 2.66446, "z": -2.20726}, "end": {"x": 2.77622, "z": -2.20726}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-3-13", "start": {"x": 5.59054, "z": 0.16002}, "end": {"x": 5.59054, "z": 0.25654}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-3-14", "start": {"x": 5.59054, "z": 3.47726}, "end": {"x": 5.59054, "z": 3.57378}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-4-15", "start": {"x": 2.77622, "z": 5.6515}, "end": {"x": 2.66446, "z": 5.6515}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-9-16", "start": {"x": -2.66446, "z": 2.2987}, "end": {"x": -2.66446, "z": 2.20726}, "kind": "physical", "thickness": 0.03175}
+          {"id": "partition-1", "start": {"x": -2.66446, "z": 1.5494}, "end": {"x": -1.75006, "z": 1.5494}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-2", "start": {"x": 0.74422, "z": 1.5494}, "end": {"x": 1.65862, "z": 1.5494}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-3", "start": {"x": -1.65354, "z": 2.25552}, "end": {"x": -0.73914, "z": 2.25552}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-4", "start": {"x": 1.75514, "z": 2.25552}, "end": {"x": 2.66446, "z": 2.25552}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-5", "start": {"x": 4.07162, "z": 0.90932}, "end": {"x": 5.59054, "z": 0.90932}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-6", "start": {"x": 4.07162, "z": 2.82448}, "end": {"x": 5.59054, "z": 2.82448}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-7", "start": {"x": 4.02336, "z": 0.25654}, "end": {"x": 4.02336, "z": 0.95758}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "partition-8", "start": {"x": 4.02336, "z": 2.77622}, "end": {"x": 4.02336, "z": 3.47726}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "shower-vanity", "start": {"x": 3.90398, "z": -2.20726}, "end": {"x": 3.90398, "z": 0.16002}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "toilet-vanity", "start": {"x": 3.90398, "z": 3.57378}, "end": {"x": 3.90398, "z": 5.6515}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "service-core", "start": {"x": -0.04572, "z": 1.59766}, "end": {"x": -0.04572, "z": 2.2987}, "thickness": 1.38684, "kind": "interior"}
         ],
         "floorOutline": [
           {
@@ -348,7 +345,8 @@
               {"id": "companion-4", "start": {"x": -0.73914, "z": 2.2987}, "end": {"x": 1.75514, "z": 2.2987}, "thickness": 0.09144, "kind": "interior", "render": false},
               {"id": "companion-5", "start": {"x": 1.75514, "z": 2.2987}, "end": {"x": 1.75514, "z": 1.59766}, "thickness": 0.11176, "kind": "interior", "render": false},
               {"id": "companion-6", "start": {"x": 1.75514, "z": 1.59766}, "end": {"x": 2.66446, "z": 1.59766}, "thickness": 0.11176, "kind": "interior", "render": false},
-              {"id": "companion-7", "start": {"x": 2.66446, "z": 1.59766}, "end": {"x": 2.66446, "z": 6.0071}, "thickness": 0.11176, "kind": "interior"},
+              {"id": "companion-7", "start": {"x": 2.66446, "z": 1.59766}, "end": {"x": 2.66446, "z": 3.47726}, "thickness": 0.11176, "kind": "interior"},
+              {"id": "toilet-side", "start": {"x": 2.66446, "z": 3.47726}, "end": {"x": 2.66446, "z": 6.0071}, "thickness": 0.11176, "kind": "interior"},
               {"id": "companion-8", "start": {"x": 2.66446, "z": 6.0071}, "end": {"x": -1.9939, "z": 6.0071}, "thickness": 0.11176},
               {"id": "companion-9", "start": {"x": -1.9939, "z": 6.0071}, "end": {"x": -1.9939, "z": 5.79882}, "thickness": 0.11176},
               {"id": "companion-10", "start": {"x": -1.9939, "z": 5.79882}, "end": {"x": -2.66446, "z": 5.79882}, "thickness": 0.11176},
@@ -366,13 +364,13 @@
             "kind": "other",
             "walls": [
               {"id": "vestibule-0", "start": {"x": 2.74574, "z": 0.25654}, "end": {"x": 5.59054, "z": 0.25654}, "thickness": 0.127, "render": false},
-              {"id": "vestibule-1", "start": {"x": 5.59054, "z": 0.25654}, "end": {"x": 5.59054, "z": 3.47726}, "thickness": 0.127},
+              {"id": "vestibule-1", "start": {"x": 5.59054, "z": 0.25654}, "end": {"x": 5.59054, "z": 3.47726}, "thickness": 0.09652},
               {"id": "vestibule-2", "start": {"x": 5.59054, "z": 3.47726}, "end": {"x": 2.74574, "z": 3.47726}, "thickness": 0.127, "render": false},
-              {"id": "vestibule-3", "start": {"x": 2.74574, "z": 3.47726}, "end": {"x": 2.74574, "z": 0.25654}, "thickness": 0.127, "render": false}
+              {"id": "vestibule-3", "start": {"x": 2.74574, "z": 3.47726}, "end": {"x": 2.74574, "z": 0.25654}, "thickness": 0.08128, "render": false}
             ],
             "fixtures": [
               {"id": "closet-5", "name": "Closet", "front": "z+", "x": 4.83108, "z": 0.5588, "width": 1.51892, "depth": 0.60452},
-              {"id": "closet-6", "name": "Closet", "front": "z-", "x": 4.83108, "z": 3.17246, "width": 1.51892, "depth": 0.6096}
+              {"id": "closet-6", "name": "Closet", "front": "z-", "x": 4.83108, "z": 3.175, "width": 1.51892, "depth": 0.60452}
             ],
             "tracedSquareFeet": 98.6222
           },
@@ -381,13 +379,13 @@
             "kind": "bathroom",
             "walls": [
               {"id": "shower-0", "start": {"x": 2.77622, "z": -2.20726}, "end": {"x": 5.59054, "z": -2.20726}, "thickness": 0.11176},
-              {"id": "shower-1", "start": {"x": 5.59054, "z": -2.20726}, "end": {"x": 5.59054, "z": 0.16002}, "thickness": 0.11176},
-              {"id": "shower-2", "start": {"x": 5.59054, "z": 0.16002}, "end": {"x": 2.77622, "z": 0.16002}, "thickness": 0.11176, "kind": "interior"},
-              {"id": "shower-3", "start": {"x": 2.77622, "z": 0.16002}, "end": {"x": 2.77622, "z": -2.20726}, "thickness": 0.11176, "render": false}
+              {"id": "shower-1", "start": {"x": 5.59054, "z": -2.20726}, "end": {"x": 5.59054, "z": 0.16002}, "thickness": 0.09652},
+              {"id": "shower-2", "start": {"x": 5.59054, "z": 0.16002}, "end": {"x": 2.77622, "z": 0.16002}, "thickness": 0.09652, "kind": "interior"},
+              {"id": "shower-3", "start": {"x": 2.77622, "z": 0.16002}, "end": {"x": 2.77622, "z": -2.20726}, "thickness": 0.11176, "kind": "interior", "render": false}
             ],
             "fixtures": [
               {"id": "shower", "name": "Shower", "kind": "shower", "front": "z+", "x": 4.78536, "z": -1.4097, "width": 1.05156, "depth": 1.016},
-              {"id": "sink-shower", "name": "Sink", "kind": "sink", "front": "z+", "x": 3.32486, "z": -1.69418, "width": 1.016, "depth": 0.58928}
+              {"id": "sink-shower", "name": "Sink", "kind": "sink", "front": "z+", "x": 3.32486, "z": -1.91262, "width": 1.016, "depth": 0.58928}
             ],
             "tracedSquareFeet": 71.7122
           },
@@ -395,10 +393,10 @@
             "roomNumber": "bathroom-4",
             "kind": "bathroom",
             "walls": [
-              {"id": "toilet-0", "start": {"x": 2.77622, "z": 3.57378}, "end": {"x": 5.59054, "z": 3.57378}, "thickness": 0.11176, "kind": "interior"},
-              {"id": "toilet-1", "start": {"x": 5.59054, "z": 3.57378}, "end": {"x": 5.59054, "z": 5.6515}, "thickness": 0.11176},
+              {"id": "toilet-0", "start": {"x": 2.77622, "z": 3.57378}, "end": {"x": 5.59054, "z": 3.57378}, "thickness": 0.09652, "kind": "interior"},
+              {"id": "toilet-1", "start": {"x": 5.59054, "z": 3.57378}, "end": {"x": 5.59054, "z": 5.6515}, "thickness": 0.09652},
               {"id": "toilet-2", "start": {"x": 5.59054, "z": 5.6515}, "end": {"x": 2.77622, "z": 5.6515}, "thickness": 0.11176},
-              {"id": "toilet-3", "start": {"x": 2.77622, "z": 5.6515}, "end": {"x": 2.77622, "z": 3.57378}, "thickness": 0.11176, "render": false}
+              {"id": "toilet-3", "start": {"x": 2.77622, "z": 5.6515}, "end": {"x": 2.77622, "z": 3.57378}, "thickness": 0.11176, "kind": "interior", "render": false}
             ],
             "fixtures": [
               {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "z-", "x": 5.1435, "z": 5.28574, "width": 0.508, "depth": 0.73152},
@@ -415,11 +413,11 @@
           {"id": "wall-1", "start": {"x": 1.36652, "z": -3.0099}, "end": {"x": 1.36652, "z": 2.6289}, "thickness": 0.09652},
           {"id": "wall-4", "start": {"x": 1.36652, "z": 2.6289}, "end": {"x": 0.75692, "z": 2.6289}, "thickness": 0.09652},
           {"id": "wall-5", "start": {"x": 0.75692, "z": 2.6289}, "end": {"x": 0.75692, "z": 3.0099}, "thickness": 0.09652},
-          {"id": "wall-6", "start": {"x": 0.75692, "z": 3.0099}, "end": {"x": -1.36652, "z": 3.0099}, "thickness": 0.127},
+          {"id": "wall-6", "start": {"x": 0.75692, "z": 3.0099}, "end": {"x": -1.36652, "z": 3.0099}, "thickness": 0.09652, "kind": "interior"},
           {"id": "wall-7", "start": {"x": -1.36652, "z": 3.0099}, "end": {"x": -1.36652, "z": 1.4859}, "thickness": 0.09652},
-          {"id": "wall-8", "start": {"x": -1.36652, "z": 1.4859}, "end": {"x": -0.6604, "z": 1.4859}, "thickness": 0.09652},
-          {"id": "wall-9", "start": {"x": -0.6604, "z": 1.4859}, "end": {"x": -0.6604, "z": 0.63754}, "thickness": 0.09652},
-          {"id": "wall-10", "start": {"x": -0.6604, "z": 0.63754}, "end": {"x": -1.36652, "z": 0.63754}, "thickness": 0.09652},
+          {"id": "wall-8", "start": {"x": -1.36652, "z": 1.4859}, "end": {"x": -0.6604, "z": 1.4859}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "wall-9", "start": {"x": -0.6604, "z": 1.4859}, "end": {"x": -0.6604, "z": 0.63754}, "thickness": 0.09652, "kind": "interior"},
+          {"id": "wall-10", "start": {"x": -0.6604, "z": 0.63754}, "end": {"x": -1.36652, "z": 0.63754}, "thickness": 0.09652, "kind": "interior"},
           {"id": "wall-11", "start": {"x": -1.36652, "z": 0.63754}, "end": {"x": -1.36652, "z": -3.0099}, "thickness": 0.09652}
         ],
         "openings": [
@@ -431,7 +429,7 @@
           {"id": "closet-1", "name": "Closet", "front": "x+", "x": -1.06172, "z": 2.2479, "width": 0.6096, "depth": 1.524}
         ],
         "interiorWalls": [
-          {"id": "partition-1", "start": {"x": -0.6604, "z": 1.4859}, "end": {"x": -0.6604, "z": 3.0099}, "thickness": 0.09652, "kind": "interior"}
+          {"id": "partition-1", "start": {"x": -0.70866, "z": 1.4859}, "end": {"x": -0.70866, "z": 3.0099}, "thickness": 0.09652, "kind": "interior"}
         ]
       }
     }
@@ -443,82 +441,63 @@
       "double": {
         "description": "Each side has two built-in closets. Both bedrooms connect directly to a shared bathroom with a separate toilet compartment.",
         "walls": [
-          {"id": "wall-0", "start": {"x": -1.908302, "z": -3.447796}, "end": {"x": 1.125982, "z": -3.447796}, "thickness": 0.324104},
-          {"id": "wall-1", "start": {"x": 1.125982, "z": -3.447796}, "end": {"x": 1.125982, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-2", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.908302, "z": 2.436368}, "thickness": 0.106172},
-          {"id": "wall-3", "start": {"x": 1.908302, "z": 2.436368}, "end": {"x": 1.908302, "z": 3.447796}, "thickness": 0.106172},
-          {"id": "wall-4", "start": {"x": 1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": 3.447796}, "thickness": 0.1397},
-          {"id": "wall-5", "start": {"x": -1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": -3.447796}, "thickness": 0.106172}
+          {"id": "wall-0", "start": {"x": -1.860804, "z": -3.447796}, "end": {"x": 1.17348, "z": -3.447796}, "thickness": 0.324104},
+          {"id": "wall-1", "start": {"x": 1.17348, "z": -3.447796}, "end": {"x": 1.17348, "z": 2.531364}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-2", "start": {"x": 1.17348, "z": 2.531364}, "end": {"x": 1.860804, "z": 2.531364}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-3", "start": {"x": 1.860804, "z": 2.531364}, "end": {"x": 1.860804, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-4", "start": {"x": 1.860804, "z": 3.447796}, "end": {"x": -1.860804, "z": 3.447796}, "thickness": 0.094996},
+          {"id": "wall-5", "start": {"x": -1.860804, "z": 3.447796}, "end": {"x": -1.860804, "z": -3.447796}, "thickness": 0.106172}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-4", "offset": 1.315974, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 0.86614, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
+          {"id": "door", "kind": "door", "wallId": "wall-4", "offset": 1.220978, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 0.771144, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
           {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.212596, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
           {"id": "bathroom-door", "kind": "door", "wallId": "wall-1", "offset": 4.056888, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 4.487164, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
           {"id": "door-companion", "kind": "door", "wallId": "companion-2", "offset": 2.50063, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 2.950464, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
           {"id": "window-companion", "kind": "window", "wallId": "companion-0", "offset": 1.31318, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
-          {"id": "bathroom-door-companion", "kind": "door", "wallId": "companion-5", "offset": 1.827276, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 1.397, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
+          {"id": "bathroom-door-companion", "kind": "door", "wallId": "companion-5", "offset": 1.922272, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 1.491996, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
           {"id": "bathroom-toilet-door", "kind": "door", "wallId": "partition-7", "offset": 0.505714, "width": 0.86614, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 0.072644, "extendsTowardStart": false, "openAngleDegrees": -45.0}},
           {"id": "window-bathroom", "kind": "window", "wallId": "bath-0", "offset": 0.519684, "width": 0.61468, "bottom": 0.8635999999999999, "height": 1.2191999999999998},
-          {"id": "closet-door-1", "kind": "door", "wallId": "partition-14", "offset": 0.550418, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.605776, "hingeOffset": 0.854964, "extendsTowardStart": true, "openAngleDegrees": -37.5}, "closetDoor": true},
-          {"id": "closet-door-2", "kind": "door", "wallId": "partition-15", "offset": 0.550418, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.854964, "extendsTowardStart": true, "openAngleDegrees": 45.0}, "closetDoor": true},
-          {"id": "closet-door-3", "kind": "door", "wallId": "partition-16", "offset": 0.550418, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.605776, "hingeOffset": 0.854964, "extendsTowardStart": true, "openAngleDegrees": 37.5}, "closetDoor": true},
-          {"id": "closet-door-4", "kind": "door", "wallId": "partition-17", "offset": 0.550418, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.854964, "extendsTowardStart": true, "openAngleDegrees": -45.0}, "closetDoor": true}
+          {"id": "closet-door-1", "kind": "door", "wallId": "partition-14", "offset": 0.455422, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.605776, "hingeOffset": 0.759968, "extendsTowardStart": true, "openAngleDegrees": -37.5}, "closetDoor": true},
+          {"id": "closet-door-2", "kind": "door", "wallId": "partition-15", "offset": 0.455422, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.759968, "extendsTowardStart": true, "openAngleDegrees": 45.0}, "closetDoor": true},
+          {"id": "closet-door-3", "kind": "door", "wallId": "partition-16", "offset": 0.455422, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.605776, "hingeOffset": 0.759968, "extendsTowardStart": true, "openAngleDegrees": 37.5}, "closetDoor": true},
+          {"id": "closet-door-4", "kind": "door", "wallId": "partition-17", "offset": 0.455422, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.759968, "extendsTowardStart": true, "openAngleDegrees": -45.0}, "closetDoor": true}
         ],
         "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "x+", "x": -0.441452, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-          {"id": "closet-2", "name": "Closet", "front": "x-", "x": 1.525524, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-          {"id": "counter-1", "name": "Recessed counter", "kind": "counter", "front": "z-", "x": -1.398397, "z": 2.78003, "width": 1.01981, "depth": 0.631444}
+          {"id": "closet-1", "name": "Closet", "front": "x+", "x": -0.338074, "z": 2.98958, "width": 0.592328, "depth": 0.916432},
+          {"id": "closet-2", "name": "Closet", "front": "x-", "x": 1.56464, "z": 2.98958, "width": 0.592328, "depth": 0.916432},
+          {"id": "counter-1", "name": "Recessed counter", "kind": "counter", "front": "z-", "x": -1.295019, "z": 2.78003, "width": 1.13157, "depth": 0.631444}
         ],
         "interiorWalls": [
-          {"id": "partition-1", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.840994, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-2", "start": {"x": -0.840994, "z": 2.436368}, "end": {"x": -0.840994, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-7", "start": {"x": 1.220978, "z": 1.139952}, "end": {"x": 3.176778, "z": 1.139952}, "thickness": 0.05588, "kind": "interior"},
-          {"id": "partition-8", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 5.23875, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-9", "start": {"x": 5.23875, "z": 2.436368}, "end": {"x": 5.23875, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-14", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.04191, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-16", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 4.439666, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "service-core", "start": {"x": 2.198878, "z": 2.436368}, "end": {"x": 2.198878, "z": 3.447796}, "thickness": 0.581152, "kind": "interior"},
-          {"id": "partition-15", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.125982, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-17", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "counter-back-1", "start": {"x": -1.908302, "z": 3.271774}, "end": {"x": -0.888492, "z": 3.271774}, "thickness": 0.352044, "kind": "interior"},
-          {"id": "counter-back-2", "start": {"x": 5.286248, "z": 3.271774}, "end": {"x": 6.306058, "z": 3.271774}, "thickness": 0.352044, "kind": "interior"},
-          {"id": "vanity-back", "start": {"x": 3.08737, "z": -1.799336}, "end": {"x": 3.08737, "z": -0.122936}, "thickness": 0.178816, "kind": "interior"},
-          {"id": "toilet-back", "start": {"x": 3.048254, "z": 1.139952}, "end": {"x": 3.048254, "z": 2.436368}, "thickness": 0.257048, "kind": "interior"},
-          {"id": "join-2-14", "start": {"x": 1.125982, "z": -3.397504}, "end": {"x": 1.220978, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-2-15", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.271774, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-6-16", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 1.908302, "z": 3.447796}, "kind": "physical", "thickness": 0.03175}
+          {"id": "partition-1", "start": {"x": 0.053086, "z": 2.483866}, "end": {"x": -0.729234, "z": 2.483866}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-2", "start": {"x": -0.681736, "z": 2.531364}, "end": {"x": -0.681736, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-7", "start": {"x": 1.268476, "z": 1.139952}, "end": {"x": 2.967228, "z": 1.139952}, "thickness": 0.05588, "kind": "interior"},
+          {"id": "partition-8", "start": {"x": 4.439666, "z": 2.483866}, "end": {"x": 5.221986, "z": 2.483866}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-9", "start": {"x": 5.174488, "z": 2.531364}, "end": {"x": 5.174488, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-14", "start": {"x": 0.005588, "z": 2.531364}, "end": {"x": 0.005588, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-16", "start": {"x": 4.487164, "z": 2.531364}, "end": {"x": 4.487164, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "front-exterior", "start": {"x": 2.536952, "z": 3.447796}, "end": {"x": 1.9558, "z": 3.447796}, "thickness": 0.03175, "kind": "physical"},
+          {"id": "partition-15", "start": {"x": 1.220978, "z": 2.531364}, "end": {"x": 1.220978, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-17", "start": {"x": 3.271774, "z": 2.531364}, "end": {"x": 3.271774, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "counter-back-1", "start": {"x": -1.860804, "z": 3.271774}, "end": {"x": -0.729234, "z": 3.271774}, "thickness": 0.352044, "kind": "interior"},
+          {"id": "counter-back-2", "start": {"x": 6.353556, "z": 3.271774}, "end": {"x": 5.221986, "z": 3.271774}, "thickness": 0.352044, "kind": "interior"},
+          {"id": "vanity-back", "start": {"x": 3.134868, "z": -1.799336}, "end": {"x": 3.134868, "z": -0.122936}, "thickness": 0.178816, "kind": "interior"},
+          {"id": "toilet-back", "start": {"x": 3.095752, "z": 1.112012}, "end": {"x": 3.095752, "z": 2.436368}, "thickness": 0.257048, "kind": "interior"}
         ],
         "floorOutline": [
           {
-            "x": -1.908302,
+            "x": -1.860804,
             "z": -3.447796
           },
           {
-            "x": 1.125982,
+            "x": 6.353556,
             "z": -3.447796
           },
           {
-            "x": 1.125982,
-            "z": -3.397504
-          },
-          {
-            "x": 3.271774,
-            "z": -3.397504
-          },
-          {
-            "x": 3.271774,
-            "z": -3.447796
-          },
-          {
-            "x": 6.306058,
-            "z": -3.447796
-          },
-          {
-            "x": 6.306058,
+            "x": 6.353556,
             "z": 3.447796
           },
           {
-            "x": -1.908302,
+            "x": -1.860804,
             "z": 3.447796
           }
         ],
@@ -527,36 +506,38 @@
             "roomNumber": "bathroom-1",
             "kind": "bathroom",
             "walls": [
-              {"id": "bath-0", "start": {"x": 1.220978, "z": -3.397504}, "end": {"x": 3.176778, "z": -3.397504}, "thickness": 0.374396},
-              {"id": "bath-1", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.176778, "z": 2.436368}, "thickness": 0.094996, "render": false},
-              {"id": "bath-2", "start": {"x": 3.176778, "z": 2.436368}, "end": {"x": 1.220978, "z": 2.436368}, "thickness": 0.094996},
-              {"id": "bath-3", "start": {"x": 1.220978, "z": 2.436368}, "end": {"x": 1.220978, "z": -3.397504}, "thickness": 0.094996, "render": false}
+              {"id": "bath-0", "start": {"x": 1.268476, "z": -3.447796}, "end": {"x": 3.224276, "z": -3.447796}, "thickness": 0.374396},
+              {"id": "bath-1", "start": {"x": 3.224276, "z": -3.447796}, "end": {"x": 3.224276, "z": 2.436368}, "thickness": 0.094996, "render": false},
+              {"id": "bath-right", "start": {"x": 3.224276, "z": 2.436368}, "end": {"x": 2.536952, "z": 2.436368}, "thickness": 0.094996, "kind": "interior", "render": false},
+              {"id": "bath-2", "start": {"x": 2.536952, "z": 2.436368}, "end": {"x": 1.9558, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
+              {"id": "bath-left", "start": {"x": 1.9558, "z": 2.436368}, "end": {"x": 1.268476, "z": 2.436368}, "thickness": 0.094996, "kind": "interior", "render": false},
+              {"id": "bath-3", "start": {"x": 1.268476, "z": 2.436368}, "end": {"x": 1.268476, "z": -3.447796}, "thickness": 0.094996, "render": false}
             ],
             "fixtures": [
-              {"id": "shower", "name": "Shower", "kind": "shower", "front": "x-", "x": 2.66827, "z": -2.43078, "width": 1.017016, "depth": 1.017016},
-              {"id": "sink-1", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -1.366266, "width": 0.609092, "depth": 0.86614},
-              {"id": "sink-2", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -0.528066, "width": 0.609092, "depth": 0.81026},
-              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "x-", "x": 2.587244, "z": 1.930654, "width": 0.664972, "depth": 0.463804}
+              {"id": "shower", "name": "Shower", "kind": "shower", "front": "x-", "x": 2.715768, "z": -2.43078, "width": 1.017016, "depth": 1.017016},
+              {"id": "sink-1", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.740914, "z": -1.366266, "width": 0.609092, "depth": 0.86614},
+              {"id": "sink-2", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.740914, "z": -0.528066, "width": 0.609092, "depth": 0.81026},
+              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "x-", "x": 2.634742, "z": 1.930654, "width": 0.664972, "depth": 0.463804}
             ],
-            "tracedSquareFeet": 122.815
+            "tracedSquareFeet": 123.8737
           },
           {
             "roomNumber": "bedroom-2",
             "kind": "bedroom",
             "walls": [
-              {"id": "companion-0", "start": {"x": 3.271774, "z": -3.447796}, "end": {"x": 6.306058, "z": -3.447796}, "thickness": 0.324104},
-              {"id": "companion-1", "start": {"x": 6.306058, "z": -3.447796}, "end": {"x": 6.306058, "z": 3.447796}, "thickness": 0.11176},
-              {"id": "companion-2", "start": {"x": 6.306058, "z": 3.447796}, "end": {"x": 2.489454, "z": 3.447796}, "thickness": 0.1397},
-              {"id": "companion-3", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 2.489454, "z": 2.436368}, "thickness": 0.11176},
-              {"id": "companion-4", "start": {"x": 2.489454, "z": 2.436368}, "end": {"x": 3.271774, "z": 2.436368}, "thickness": 0.11176},
-              {"id": "companion-5", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": -3.447796}, "thickness": 0.094996, "kind": "interior"}
+              {"id": "companion-0", "start": {"x": 3.319272, "z": -3.447796}, "end": {"x": 6.353556, "z": -3.447796}, "thickness": 0.324104},
+              {"id": "companion-1", "start": {"x": 6.353556, "z": -3.447796}, "end": {"x": 6.353556, "z": 3.447796}, "thickness": 0.11176},
+              {"id": "companion-2", "start": {"x": 6.353556, "z": 3.447796}, "end": {"x": 2.631948, "z": 3.447796}, "thickness": 0.094996},
+              {"id": "companion-3", "start": {"x": 2.631948, "z": 3.447796}, "end": {"x": 2.631948, "z": 2.531364}, "thickness": 0.094996, "kind": "interior"},
+              {"id": "companion-4", "start": {"x": 2.631948, "z": 2.531364}, "end": {"x": 3.319272, "z": 2.531364}, "thickness": 0.094996, "kind": "interior"},
+              {"id": "companion-5", "start": {"x": 3.319272, "z": 2.531364}, "end": {"x": 3.319272, "z": -3.447796}, "thickness": 0.094996, "kind": "interior"}
             ],
             "fixtures": [
-              {"id": "closet-3", "name": "Closet", "front": "x-", "x": 4.839208, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-              {"id": "closet-4", "name": "Closet", "front": "x+", "x": 2.872232, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-              {"id": "counter-2", "name": "Recessed counter", "kind": "counter", "front": "z-", "x": 5.796153, "z": 2.78003, "width": 1.01981, "depth": 0.631444}
+              {"id": "closet-3", "name": "Closet", "front": "x-", "x": 4.830826, "z": 2.98958, "width": 0.592328, "depth": 0.916432},
+              {"id": "closet-4", "name": "Closet", "front": "x+", "x": 2.928112, "z": 2.98958, "width": 0.592328, "depth": 0.916432},
+              {"id": "counter-2", "name": "Recessed counter", "kind": "counter", "front": "z-", "x": 5.787771, "z": 2.78003, "width": 1.13157, "depth": 0.631444}
             ],
-            "tracedSquareFeet": 233.7323
+            "tracedSquareFeet": 231.9953
           }
         ]
       },
@@ -570,24 +551,22 @@
           {"id": "wall-8", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -0.508508, "z": -0.212344}, "thickness": 0.094996, "kind": "interior"},
           {"id": "wall-9", "start": {"x": -0.508508, "z": -0.212344}, "end": {"x": -0.508508, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
           {"id": "wall-10", "start": {"x": -0.508508, "z": -1.419352}, "end": {"x": 0.407924, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-11", "start": {"x": 0.407924, "z": -1.419352}, "end": {"x": 0.407924, "z": -3.447796}, "thickness": 0.122936, "kind": "interior"}
+          {"id": "wall-11", "start": {"x": 0.407924, "z": -1.419352}, "end": {"x": 0.407924, "z": -3.447796}, "thickness": 0.094996, "kind": "interior"}
         ],
         "openings": [
           {"id": "door", "kind": "door", "wallId": "wall-0", "offset": 0.581152, "width": 0.916432, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 1.00584, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
           {"id": "window", "kind": "window", "wallId": "wall-6", "offset": 1.01981, "width": 1.42494, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.324356},
           {"id": "bathroom-door", "kind": "door", "wallId": "wall-11", "offset": 0.53086, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.865347, "hingeOffset": 0.100584, "extendsTowardStart": false, "openAngleDegrees": 45.26}},
-          {"id": "closet-door-1", "kind": "door", "wallId": "closet-jamb-1", "offset": 0.5588, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.863346, "extendsTowardStart": true, "openAngleDegrees": -45.0}, "closetDoor": true}
+          {"id": "closet-door-1", "kind": "door", "wallId": "closet-jamb-1", "offset": 0.511302, "width": 0.609092, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.608502, "hingeOffset": 0.815848, "extendsTowardStart": true, "openAngleDegrees": -45.0}, "closetDoor": true}
         ],
         "fixtures": [
           {"id": "closet-1", "name": "Closet", "front": "x+", "x": 0.29337, "z": -0.815848, "width": 0.609092, "depth": 1.017016}
         ],
         "interiorWalls": [
-          {"id": "closet-backing", "start": {"x": -0.259842, "z": -1.419352}, "end": {"x": -0.259842, "z": -0.212344}, "thickness": 0.497332, "kind": "interior"},
-          {"id": "closet-top", "start": {"x": -0.011176, "z": -1.371854}, "end": {"x": 0.645414, "z": -1.371854}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "closet-bottom", "start": {"x": -0.011176, "z": -0.259842}, "end": {"x": 0.645414, "z": -0.259842}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "closet-jamb-1", "start": {"x": 0.645414, "z": -1.371854}, "end": {"x": 0.645414, "z": -0.259842}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "join-0-4", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.407924, "z": -3.095752}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-5-5", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -1.626108, "z": -0.30734}, "kind": "physical", "thickness": 0.03175}
+          {"id": "closet-backing", "start": {"x": -0.259842, "z": -1.324356}, "end": {"x": -0.259842, "z": -0.30734}, "thickness": 0.497332, "kind": "interior"},
+          {"id": "closet-top", "start": {"x": -0.508508, "z": -1.371854}, "end": {"x": 0.692912, "z": -1.371854}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "closet-bottom", "start": {"x": -0.508508, "z": -0.259842}, "end": {"x": 0.692912, "z": -0.259842}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "closet-jamb-1", "start": {"x": 0.645414, "z": -1.324356}, "end": {"x": 0.645414, "z": -0.30734}, "thickness": 0.094996, "kind": "interior"}
         ],
         "floorOutline": [
           {
@@ -620,7 +599,7 @@
             "roomNumber": "bathroom-1",
             "kind": "bathroom",
             "walls": [
-              {"id": "bath-0", "start": {"x": -1.626108, "z": -3.095752}, "end": {"x": 0.284988, "z": -3.095752}, "thickness": 0.094996},
+              {"id": "bath-0", "start": {"x": -1.626108, "z": -3.095752}, "end": {"x": 0.284988, "z": -3.095752}, "thickness": 0.352044},
               {"id": "bath-1", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.284988, "z": -1.419352}, "thickness": 0.094996, "render": false},
               {"id": "bath-2", "start": {"x": 0.284988, "z": -1.419352}, "end": {"x": -0.603504, "z": -1.419352}, "thickness": 0.094996, "render": false},
               {"id": "bath-3", "start": {"x": -0.603504, "z": -1.419352}, "end": {"x": -0.603504, "z": -0.30734}, "thickness": 0.094996, "render": false},
@@ -630,7 +609,7 @@
             "fixtures": [
               {"id": "sink", "name": "Sink", "kind": "sink", "front": "z+", "x": -0.19558, "z": -2.791206, "width": 0.961136, "depth": 0.609092},
               {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "z+", "x": -1.188381, "z": -2.76606, "width": 0.409787, "depth": 0.659384},
-              {"id": "shower", "name": "Shower", "kind": "shower", "front": "z-", "x": -1.050544, "z": -0.793496, "width": 0.882904, "depth": 0.905256}
+              {"id": "shower", "name": "Shower", "kind": "shower", "front": "z-", "x": -1.04775, "z": -0.776732, "width": 0.888492, "depth": 0.938784}
             ],
             "tracedSquareFeet": 46.7252
           }

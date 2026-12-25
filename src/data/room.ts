@@ -56,7 +56,7 @@ export type FurniturePlacement = {
 export type FixtureFootprint = {
   id: string;
   name: string;
-  kind?: "sink" | "toilet" | "shower" | "hvac";
+  kind?: "sink" | "toilet" | "shower" | "hvac" | "counter";
   x: number;
   z: number;
   width: number;

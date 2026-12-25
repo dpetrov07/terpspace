@@ -8,7 +8,7 @@ function missingImage(event: React.SyntheticEvent<HTMLImageElement>) {
 export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
   if (isProductId(id)) return <img onError={missingImage} src={products[id].thumbnail} loading="lazy" alt="" />;
   const { category, model } = furniture[id];
-  if (model === "chair" && furniture[id].buildingId === "traditional") return (
+  if (model === "chair" && ["traditional", "suite"].includes(furniture[id].buildingId)) return (
     <svg viewBox="0 0 96 76" aria-hidden="true" stroke="#bb864d" strokeWidth="4">
       <path d="M33 72 40 38 31 9M65 72 59 39 65 9M35 48H62" fill="none" />
       <rect x="31" y="6" width="34" height="25" rx="5" fill="#595859" />
@@ -21,7 +21,7 @@ export function FurnitureThumbnail({ id }: { id: FurnitureId }) {
       {category === "dresser" ? <>
         <path d="M20 13 39 6l37 5-18 8Z" fill="#f3cf96" />
         <path d="M58 19 76 11v51l-18 9Z" fill="#b97e43" />
-        {(furniture[id].buildingId === "traditional" ? [0, 10, 20, 30, 40] : [0, 13, 26, 39]).map(y => <g key={y} transform={`translate(0 ${y})`}>
+        {(furniture[id].buildingId === "suite" ? [0, 17, 34] : furniture[id].buildingId === "traditional" ? [0, 10, 20, 30, 40] : [0, 13, 26, 39]).map(y => <g key={y} transform={`translate(0 ${y})`}>
           <path d="M20 13 58 19v13l-38-6Z" /><path d="m35 21 9 1" strokeWidth="2" />
         </g>)}
       </> : category === "desk" ? <>

@@ -1,4 +1,6 @@
 import { RoundedBox } from "@react-three/drei";
+import { useEffect, useMemo } from "react";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
 import type { MeshStandardMaterial } from "three";
 import { furniture, type FurnitureDefinition } from "@/data/furniture";
 import { inches } from "@/data/units";
@@ -7,8 +9,23 @@ import type { WoodMaterials } from "./FurnitureModel";
 type Triple = [number, number, number];
 
 function Board({ at, size, material, tilt = 0 }: { at: Triple; size: Triple; material: MeshStandardMaterial; tilt?: number }) {
+  const [x, y, z] = size;
+  const offset = at[0] * .13 + at[1] * .37 + at[2] * .21;
+  const geometry = useMemo(() => {
+    const radius = inches(Math.min(.08, x / 4, y / 4, z / 4));
+    const box = new RoundedBoxGeometry(inches(x), inches(y), inches(z), 1, radius);
+    // Match the university models' metre-based UVs, with a different cut for each board.
+    const uv = box.attributes.uv;
+    const faceSize = [[z, y], [z, y], [x, z], [x, z], [x, y], [x, y]];
+    for (let i = 0; i < uv.count; i++) {
+      const [width, height] = faceSize[Math.floor(i * 6 / uv.count)];
+      uv.setXY(i, inches(uv.getX(i) * width + offset), inches(uv.getY(i) * height + offset));
+    }
+    return box;
+  }, [x, y, z, offset]);
+  useEffect(() => () => geometry.dispose(), [geometry]);
   return <mesh castShadow receiveShadow material={material} position={at.map(inches) as Triple} rotation={[tilt, 0, 0]}>
-    <boxGeometry args={size.map(inches) as Triple} />
+    <primitive attach="geometry" object={geometry} />
   </mesh>;
 }
 
@@ -16,6 +33,7 @@ export function TraditionalFurniture({ item, wood, lift }: { item: FurnitureDefi
   const { length: w, depth: d, height: h } = item.original.dimensions;
   const { light, upright, warm, metal } = wood;
   const half = w / 2;
+  const suite = item.buildingId === "suite";
   if (item.category === "bed") {
     const top = item.original.measurements.supportHeight + lift / inches(1);
     const mattress = furniture["traditional-mattress"].dimensions;
@@ -32,14 +50,13 @@ export function TraditionalFurniture({ item, wood, lift }: { item: FurnitureDefi
         })}
       </group>)}
       <Board at={[half - 1, h! - 2.5, 0]} size={[1, 5, d - 4]} material={light} />
-      <Board at={[-half + 1, 21, 0]} size={[1, 4, d - 4]} material={light} />
+      <Board at={[-half + 1, item.original.measurements.footboardHeight - 2, 0]} size={[1, 4, d - 4]} material={light} />
       <Board at={[0, top - .5, 0]} size={[w - 4, 1, d - 2]} material={metal} />
-      <RoundedBox castShadow receiveShadow args={[mattress.length, thickness, mattress.depth]} position={[0, inches(top) + thickness / 2, 0]} radius={inches(1.25)} smoothness={3}>
-        <meshPhysicalMaterial color="#192942" roughness={.68} sheen={.35} sheenColor="#51637c" />
+      <RoundedBox castShadow receiveShadow args={[mattress.length, thickness, mattress.depth]} position={[0, inches(top) + thickness / 2, 0]} radius={inches(1.55)} smoothness={4} material={wood.fabric} />
+      <RoundedBox receiveShadow args={[mattress.length + .002, inches(.13), mattress.depth + .002]}
+        position={[0, inches(top + 1.65), 0]} radius={inches(.06)} smoothness={1} bevelSegments={1}>
+        <meshStandardMaterial color="#4b5870" roughness={.83} />
       </RoundedBox>
-      {[-1, 1].map(side => <mesh key={side} position={[0, inches(top + 1), inches(side * 17.95)]}>
-        <boxGeometry args={[inches(73), inches(.22), inches(.12)]} /><meshStandardMaterial color="#2e4059" />
-      </mesh>)}
     </>;
   }
   if (item.category === "desk") {
@@ -56,19 +73,21 @@ export function TraditionalFurniture({ item, wood, lift }: { item: FurnitureDefi
       <Board at={[0, h! - 1.8, -d / 2 + .5]} size={[w - 2, 3.6, 1]} material={light} />
       <Board at={[0, top + 17, rear]} size={[w - 2, 1, shelf]} material={light} />
       <Board at={[0, top + 12, -d / 2 + .4]} size={[w - 2, 24, .5]} material={warm} />
-      {[top + 3, top + 14, top + 20].map(y => <mesh key={y} position={[inches(-half + 4), inches(y), inches(-d / 2 + .75)]} rotation={[Math.PI / 2, 0, 0]}>
+      {[top + 3, top + 14, top + 20].map(y => <mesh castShadow receiveShadow key={y} position={[inches(-half + 4), inches(y), inches(-d / 2 + .75)]} rotation={[Math.PI / 2, 0, 0]}>
         <cylinderGeometry args={[inches(1.1), inches(1.1), inches(.3), 24]} /><meshStandardMaterial color="#282827" />
       </mesh>)}
     </>;
   }
   if (item.category === "dresser") {
-    const row = (h! - 3) / 5;
+    const drawers = suite ? 3 : 5;
+    const row = (h! - 3) / drawers;
     return <>
       <Board at={[0, (h! - 1) / 2, -1]} size={[w - 1, h! - 1, d - 2]} material={warm} />
       <Board at={[0, h! - .5, 0]} size={[w, 1, d]} material={light} />
       {[-1, 1].map(s => <Board key={s} at={[s * (half - .58), (h! - 1) / 2, 0]} size={[.85, h! - 1, d - .5]} material={upright} />)}
-      {[0, 1, 2, 3, 4].map(i => <group key={i}>
+      {Array.from({ length: drawers }, (_, i) => <group key={i}>
         <Board at={[0, 2 + (i + .5) * row, d / 2 - .7]} size={[w - 2.2, row - .46, 1]} material={light} />
+        <Board at={[0, 2 + (i + 1) * row - .96, d / 2 - .18]} size={[w - 2.2, .2, .12]} material={metal} />
         <Board at={[0, 2 + (i + 1) * row - .5, d / 2 - .12]} size={[w - 2, .7, .24]} material={warm} />
       </group>)}
     </>;
@@ -76,7 +95,7 @@ export function TraditionalFurniture({ item, wood, lift }: { item: FurnitureDefi
   const seat = item.original.measurements.seatHeight;
   return <>
     {[-1, 1].map(side => <group key={side}>
-      {[-1, 1].map(end => <Board key={end} at={[side * (half - 1), (seat - 2) / 2, end * 7.5]} size={[1.3, seat - 2, 1.5]} tilt={-end * .18} material={upright} />)}
+      {[-1, 1].map(end => <Board key={end} at={[side * (half - 1), (seat - 2) / 2, end * 7.5]} size={[1.3, (seat - 2) / Math.cos(.18), 1.5]} tilt={-end * .18} material={upright} />)}
       <Board at={[side * (half - 1), seat - 3, 0]} size={[1.25, 2.5, d - 3]} material={light} />
       <Board at={[side * (half - 1), (h! + seat) / 2, -8.5]} size={[1.35, h! - seat, 1.4]} tilt={-.12} material={upright} />
     </group>)}

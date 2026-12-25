@@ -1,13 +1,14 @@
 import { traditionalFurniture } from "./buildings/traditional";
+import { suiteFurniture } from "./buildings/suite";
 import { furniture as pyonChenFurniture } from "./buildings/pyon-chen/furniture";
 import { furniture as johnsonWhittleFurniture } from "./buildings/johnson-whittle/furniture";
 import { products } from "./products";
 import { inches } from "./units";
-export const furniture = { ...pyonChenFurniture, ...johnsonWhittleFurniture, ...traditionalFurniture, ...products };
+export const furniture = { ...pyonChenFurniture, ...johnsonWhittleFurniture, ...traditionalFurniture, ...suiteFurniture, ...products };
 // Furniture and layout choices are independent of the room's architectural finishes.
 const standard = { buildingId: "traditional", layout: "standard" } as const;
-const fitted = { buildingId: "traditional", layout: "fitted" } as const;
-export const furniturePresets: Record<string, { buildingId: string; layout: "standard" | "fitted" }> = {
+const fitted = { buildingId: "suite", layout: "fitted" } as const;
+export const furniturePresets: Record<string, typeof standard | typeof fitted> = {
   cumberland: standard, easton: standard, centreville: standard, hagerstown: standard,
   oakland: fitted, "prince-frederick": fitted,
 };

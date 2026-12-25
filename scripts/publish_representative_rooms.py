@@ -123,7 +123,8 @@ def publish(config, config_path):
     for room_type, spec in config['representatives'].items():
         trace_path = config_path.parent / 'reviewed' / spec['trace']
         geometry = convert(SimpleNamespace(trace=trace_path, out=None, preview=None, rectangle=spec.get("rectangle")))
-        open_closets(geometry)
+        if not config.get('closetDoors'):
+            open_closets(geometry)
         if spec.get('openWardrobe'):
             open_wardrobe(geometry)
         close_perimeter(geometry)

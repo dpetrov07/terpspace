@@ -7,12 +7,12 @@ import { DeskModel } from "./DeskModel";
 import { DresserModel } from "./DresserModel";
 import { FurnitureAsset, ProductModel } from "./ProductModel";
 
-export type WoodMaterials = { light: MeshStandardMaterial; dresser: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial };
+export type WoodMaterials = { light: MeshStandardMaterial; dresser: MeshStandardMaterial; warm: MeshStandardMaterial; upright: MeshStandardMaterial; metal: MeshStandardMaterial; fabric: MeshStandardMaterial };
 
 export function FurnitureModel({ furnitureId, wood, lift = 0, color }: { furnitureId: FurnitureId; wood: WoodMaterials; lift?: number; color?: string }) {
   if (isProductId(furnitureId)) return <ProductModel product={products[furnitureId]} color={color} />;
   const item = furniture[furnitureId];
-  if (item.buildingId === "traditional") return <TraditionalFurniture item={item} wood={wood} lift={lift} />;
+  if (item.buildingId === "traditional" || item.buildingId === "suite") return <TraditionalFurniture item={item} wood={wood} lift={lift} />;
   const adjusted = lift ? { ...item, measurements: { ...item.measurements, supportHeight: item.measurements.supportHeight + lift } } : item;
   const fallback = <ProceduralFurniture item={adjusted} wood={wood} />;
   if (!item.model) return fallback;

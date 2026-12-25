@@ -32,7 +32,7 @@ function storage(room: Room, f: Frame) {
   const closetBuffer = inches(12);
   const bodies: Rect[] = room.fixtures.map((fixture) => ({ ...local(f, fixture), width: Math.abs(f.u.x) < 0.5 ? fixture.depth : fixture.width, depth: Math.abs(f.u.x) < 0.5 ? fixture.width : fixture.depth }));
   const fixtureClearance: Rect[] = room.fixtures.map((fixture) => {
-    const front = closetFront(fixture, room), extra = fixture.kind === "hvac" ? 0 : closetBuffer;
+    const front = fixture.front ?? closetFront(fixture, room), extra = fixture.kind ? 0 : closetBuffer;
     return { x: fixture.x + (front === "x-" ? -extra / 2 : front === "x+" ? extra / 2 : 0),
       z: fixture.z + (front === "z-" ? -extra / 2 : front === "z+" ? extra / 2 : 0),
       width: fixture.width + (front.startsWith("x") ? extra : 0), depth: fixture.depth + (front.startsWith("z") ? extra : 0) };
@@ -75,10 +75,10 @@ export function validateFurnitureLayout(room: Room, items: FurniturePlacement[])
     if (!footprintInside(room, { ...r, width: r.width + inches(1), depth: r.depth + inches(1) })) errors.push(`${items[i].id}: outside floor or too close to a notch`);
     if (reserved.some((zone) => overlaps(r, zone))) errors.push(`${items[i].id}: door or storage clearance`);
     if (footprints.slice(0, i).some((other, j) => overlaps(r, other)
-      && !(items[i].furnitureId === "traditional-chair" && items[i].id === `chair-${items[j].id}`
+      && !(furniture[items[i].furnitureId].category === "chair" && items[i].id === `chair-${items[j].id}`
         && canPlaceFurniture(room, [items[j]], items[i])))) errors.push(`${items[i].id}: furniture overlap`);
     for (const o of room.openings.filter((o) => o.kind === "window")) {
-      const lowBed = items[i].furnitureId === "traditional-bed" && items[i].bedHeight === "low";
+      const lowBed = furniture[items[i].furnitureId].category === "bed" && items[i].bedHeight === "low";
       if (!lowBed && overlaps(r, openingRect(room, o.id, inches(18), inches(1)))) errors.push(`${items[i].id}: window clearance`);
     }
   });
@@ -167,7 +167,7 @@ function compactSingle(room: Room, f: Frame, initial: FurniturePlacement[]): Fur
   return validateFurnitureLayout(room, items).length ? initial : items;
 }
 
-function alongWalls(room: Room, f: Frame, sets: 1 | 2, traditional = false): FurniturePlacement[] | null {
+function alongWalls(room: Room, f: Frame, sets: 1 | 2, traditional?: "traditional" | "suite"): FurniturePlacement[] | null {
   const entry = room.openings.find((opening) => opening.id === "door")!;
   const entryWall = room.walls.find((wall) => wall.id === entry.wallId)!;
   const backAtZero = local(f, entryWall.start).z > f.depth / 2;
@@ -189,7 +189,7 @@ function alongWalls(room: Room, f: Frame, sets: 1 | 2, traditional = false): Fur
       for (const { side, kinds } of groups) {
         let after = kinds[0] === "bed" ? bedOffset : 0;
         for (const kind of kinds) {
-          const furnitureId = traditional ? `traditional-${kind}` as const : { bed, desk, dresser }[kind];
+          const furnitureId = traditional ? `${traditional}-${kind}` as const : { bed, desk, dresser }[kind];
           const dimensions = furniture[furnitureId].dimensions;
           const width = dimensions.depth, depth = dimensions.length;
           const rotation = (f.angle + (kind === "bed" ? backAtZero ? 90 : 270 : side === 0 ? 90 : 270) + 360) % 360;
@@ -222,8 +222,8 @@ function alongWalls(room: Room, f: Frame, sets: 1 | 2, traditional = false): Fur
 function completeFallback(room: Room, sets: number, includeDressers = true): FurniturePlacement[] | null {
   const xs = room.walls.map((wall) => wall.start.x), zs = room.walls.map((wall) => wall.start.z);
   const minX = Math.min(...xs), maxX = Math.max(...xs), minZ = Math.min(...zs), maxZ = Math.max(...zs);
-  const traditional = furniturePresets[room.buildingId]?.buildingId === "traditional";
-  const ids = traditional ? { bed: "traditional-bed", desk: "traditional-desk", dresser: "traditional-dresser" } as const : { bed, desk, dresser };
+  const traditional = furniturePresets[room.buildingId]?.buildingId;
+  const ids = traditional ? { bed: `${traditional}-bed`, desk: `${traditional}-desk`, dresser: `${traditional}-dresser` } as const : { bed, desk, dresser };
   type Kind = keyof typeof ids;
   const candidates = {} as Record<Kind, FurniturePlacement[]>;
   for (const kind of Object.keys(ids) as Kind[]) {
@@ -282,7 +282,7 @@ function completeFallback(room: Room, sets: number, includeDressers = true): Fur
 
 export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2): FurnitureLayout[] {
   const f = frameFor(room), layouts: FurnitureLayout[] = [];
-  const traditional = furniturePresets[room.buildingId]?.buildingId === "traditional";
+  const traditional = furniturePresets[room.buildingId]?.buildingId;
   const wardrobes = room.fixtures.filter((fixture) => !fixture.kind).length;
   const sets = room.intendedOccupancy ?? illustrativeSets ?? (wardrobes >= 2 ? 2 : 1);
   const source: SourceInfo = { status: "placeholder", description: room.intendedOccupancy
@@ -333,7 +333,7 @@ export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2):
     for (let x = Math.min(...xs) + 0.2; x < Math.max(...xs) - 0.2 && !checkedBed; x += 0.15) {
       for (let z = Math.min(...zs) + 0.2; z < Math.max(...zs) - 0.2 && !checkedBed; z += 0.15) {
         for (const rotation of [0, 90, 180, 270]) {
-          const candidate = { id: "bed-1", furnitureId: traditional ? "traditional-bed" as const : bed, x, z, rotation };
+          const candidate = { id: "bed-1", furnitureId: traditional ? `${traditional}-bed` as const : bed, x, z, rotation };
           if (!validateFurnitureLayout(room, [candidate]).length) { checkedBed = candidate; break; }
         }
       }
@@ -353,8 +353,8 @@ export function createIllustrativeLayouts(room: Room, illustrativeSets?: 1 | 2):
     return Math.cos(angle) * (item.x - doorway.x) - Math.sin(angle) * (item.z - doorway.z) < 0
       ? { ...item, rotation: (item.rotation + 180) % 360 } : item;
   });
-  const chair = traditional ? "traditional-chair" : "pyon-chen-chair";
-  const deskId = traditional ? "traditional-desk" : desk;
+  const chair = traditional ? `${traditional}-chair` as const : "pyon-chen-chair";
+  const deskId = traditional ? `${traditional}-desk` as const : desk;
   const distance = (furniture[deskId].dimensions.depth + furniture[chair].dimensions.depth) / 2;
   for (const layout of layouts) {
     for (const item of layout.furniture.filter(item => item.furnitureId === deskId)) {

@@ -1,12 +1,12 @@
 import { defineFurniture } from "../furniture-definition";
 
 // The four hall listings link to UMD's standard room furnishings sheet.
-const traditional = { wall: "#f5f2e9", baseboard: "#414344", tile: "#e1e2df", blocks: true };
+const traditional = { wall: "#f5f2e9", baseboard: "#414344", tile: "gray" as const, blocks: true };
 export const traditionalHalls: Record<string, typeof traditional> = {
   centreville: traditional,
-  easton: { ...traditional, wall: "#f6f3e9", baseboard: "#827a6b", tile: "#e6e5df" },
-  hagerstown: { ...traditional, wall: "#f2efe6", tile: "#dcdfde" },
-  cumberland: { ...traditional, wall: "#f5f1e5", baseboard: "#68665f", tile: "#e3e4df" },
+  easton: { ...traditional, wall: "#f6f3e9", baseboard: "#827a6b" },
+  hagerstown: { ...traditional, wall: "#f2efe6" },
+  cumberland: { ...traditional, wall: "#f5f1e5", baseboard: "#68665f" },
 };
 
 const confidence = { length: "verified", depth: "verified", height: "verified" } as const;

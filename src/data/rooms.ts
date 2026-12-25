@@ -17,6 +17,24 @@ export function roomTypeLabel(room: Room) {
 }
 
 function representativeLayout(room: Room): FurnitureLayout[] {
+  // The two bedrooms face opposite sides of the counter wall. Keep the aisles
+  // to the adjoining closets clear by placing the second desk on the entry wall.
+  const counter = room.fixtures.find(f => f.kind === "counter");
+  const opposite = room.attachedSpaces?.find(s => s.kind === "bedroom")?.fixtures.find(f => f.kind === "counter");
+  if (counter && opposite && room.buildingId === "prince-frederick") {
+    const items = ([
+      ["bed", 1, -47, -53, 0], ["desk", 1, 18, -73, 0], ["dresser", 1, 58, -73, 0], ["chair", 1, 18, -49.5, 180],
+      ["bed", 2, -47, 12, 180], ["desk", 2, 90, -9, 270], ["dresser", 2, 90, -47, 270], ["chair", 2, 66.5, -9, 90],
+    ] as const).map(([kind, index, x, z, rotation]) => ({
+      id: `${kind === "chair" ? "chair-desk" : kind}-${index}`, furnitureId: `suite-${kind}` as const,
+      x: counter.x + inches(x), z: counter.z + counter.depth / 2 + inches(z - 59.1), rotation,
+      ...(kind === "bed" ? { bedHeight: "low" as const } : {}),
+    }));
+    const axis = counter.z + counter.depth / 2 + opposite.z - opposite.depth / 2;
+    return [{ id: "two-sets", name: "Two furnished bedrooms · illustrative", notes: [],
+      source: { status: "estimated", description: "Illustrative arrangement around the built-in counters." },
+      furniture: [...items, ...items.map(item => ({ ...item, id: item.id + "-companion", z: axis - item.z, rotation: (540 - item.rotation) % 360 }))] }];
+  }
   const fit = (bedroom: Room) => createIllustrativeLayouts(bedroom).find(layout =>
     layout.furniture.filter(item => furniture[item.furnitureId].category === "bed").length === room.intendedOccupancy);
   const bedroom = ({ walls, fixtures }: Pick<Room, "walls" | "fixtures">): Room => ({

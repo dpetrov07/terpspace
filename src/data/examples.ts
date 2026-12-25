@@ -65,6 +65,19 @@ export async function readRoom(buildingId: string, roomId: string): Promise<Room
       ...identity, ...model,
       sources: { footprint: measured, height: verticalSource, wallThickness: measured },
       openings: model.openings.map(opening => {
+        if (traditionalHalls[buildingId] && opening.id === "door" && opening.swingUnknown) {
+          // The plans omit swing arcs. Hinge at the jamb nearest the side wall.
+          const entry = model.walls.find(w => w.id === opening.wallId)!;
+          const xs = model.walls.map(w => w.start.x);
+          const extendsTowardStart = entry.start.x - opening.offset < (Math.min(...xs) + Math.max(...xs)) / 2;
+          return {
+            ...opening, swingUnknown: false, planSource: measured, verticalSource,
+            doorLeaf: {
+              width: opening.width, extendsTowardStart, openAngleDegrees: 90,
+              hingeOffset: opening.offset + (extendsTowardStart ? 1 : -1) * opening.width / 2,
+            },
+          };
+        }
         const dimensions = traditionalHalls[buildingId] && opening.kind === "window"
           ? { bottom: inches(31), height: Math.min(opening.width * 1.17, inches(58)) }
           : {};

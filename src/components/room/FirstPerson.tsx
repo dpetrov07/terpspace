@@ -10,13 +10,13 @@ export type WalkOptions = {
   onEnter: () => void;
 };
 
-export function FirstPerson({ room, showFurniture, tour }: { tour?: WalkOptions; room: Room; showFurniture: boolean }) {
+export function FirstPerson({ room, showFurniture, tour, stallAngles }: { stallAngles: Record<string, number>; tour?: WalkOptions; room: Room; showFurniture: boolean }) {
   const { intro, onEnter } = tour ?? {};
   const home = !!tour;
   const { camera, gl, size, invalidate } = useThree();
   const keys = useRef(new Set<string>());
   const elapsed = useRef(0);
-  const clear = useMemo(() => walkingClearance(room, showFurniture), [room.walls, room.defaultLayout.furniture, showFurniture]);
+  const clear = useMemo(() => walkingClearance(room, showFurniture, stallAngles), [room.walls, room.defaultLayout.furniture, showFurniture, stallAngles]);
   const path = useMemo(() => {
     const door = room.openings.find(o => o.id === "door") ?? room.openings.find(o => o.kind === "door")!;
     const threshold = openingRect(room, door.id, 0);

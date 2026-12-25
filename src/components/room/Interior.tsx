@@ -2,48 +2,67 @@ import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { useProgress, useTexture } from "@react-three/drei";
 import { DirectionalLight, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from "three";
-import { SSAOPass } from "three/examples/jsm/postprocessing/SSAOPass.js";
+import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
+import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
 import type { Room } from "@/data/room";
 import { roomBounds } from "@/data/room-geometry";
 import { openingRect } from "@/lib/furniture-placement";
+import { traditionalHalls } from "@/data/buildings/traditional";
+import { suiteHalls } from "@/data/buildings/suite";
 
-function Occlusion({ inside }: { inside: boolean }) {
+function Occlusion({ closeContact }: { closeContact: boolean }) {
   const { camera, scene, size, gl, performance } = useThree();
   const slow = useRef(0);
   const pass = useMemo(() => {
     if (!gl.extensions.has("EXT_color_buffer_float")) return null;
-    const ao = new SSAOPass(scene, camera, 1, 1, 12);
-    ao.kernelRadius = .32;
-    ao.minDistance = .006 / camera.far;
-    ao.maxDistance = .5 / camera.far;
-    ao.renderToScreen = true;
-    return ao;
-  }, [camera, gl, scene]);
+    const ao = new GTAOPass(scene, camera, 1, 1);
+    ao.updateGtaoMaterial({ radius: closeContact ? .17 : .28, thickness: closeContact ? .12 : .21, samples: 12 });
+    ao.updatePdMaterial({ radius: 3, depthPhi: closeContact ? .036 : .055, normalPhi: 4, samples: 8 });
+    // Default output copies the composer's color buffer. We render color directly to the canvas.
+    ao.output = GTAOPass.OUTPUT.Off;
+    ao.blendMaterial.uniforms.intensity.value = .72;
+    ao.blendMaterial.uniforms.tDiffuse.value = ao.gtaoMap;
+    return { ao, blend: new FullScreenQuad(ao.blendMaterial) };
+  }, [camera, gl, scene, closeContact]);
   useLayoutEffect(() => {
     const scale = Math.min(.75, 1100 / size.width);
-    pass?.setSize(Math.ceil(size.width * scale), Math.ceil(size.height * scale));
-  }, [pass, size, inside]);
+    pass?.ao.setSize(Math.ceil(size.width * scale), Math.ceil(size.height * scale));
+  }, [pass, size]);
   useEffect(() => () => {
-    pass?.ssaoMaterial.dispose();
-    pass?.noiseTexture.dispose();
-    pass?.dispose();
+    pass?.ao.gtaoMaterial.dispose();
+    pass?.ao.blendMaterial.dispose();
+    pass?.ao.dispose();
   }, [pass]);
   useFrame((state, dt) => {
     slow.current = dt > .031 && dt < .15 ? slow.current + 1 : 0;
     if (slow.current >= 6) performance.regress();
-    gl.render(scene, camera);
-    if (!pass || state.performance.current < 1) return;
+    if (!pass || state.performance.current < 1) {
+      gl.render(scene, camera);
+      return;
+    }
     // The normal pass overrides materials. Exclude faded walls, contact decals and selection overlays.
     const hidden: Mesh[] = [];
     scene.traverseVisible(node => {
-      if (node instanceof Mesh && node.material.transparent) hidden.push(node);
+      if (node instanceof Mesh && (node.material.transparent || "isReflector" in node)) hidden.push(node);
     });
     for (const mesh of hidden) mesh.visible = false;
-    const auto = gl.shadowMap.autoUpdate;
+    const autoShadow = gl.shadowMap.autoUpdate;
     gl.shadowMap.autoUpdate = false;
-    pass.render(gl, pass.ssaoRenderTarget, pass.blurRenderTarget, dt, false);
-    gl.shadowMap.autoUpdate = auto;
-    for (const mesh of hidden) mesh.visible = true;
+    try {
+      pass.ao.render(gl, pass.ao.gtaoRenderTarget, pass.ao.pdRenderTarget, dt, false);
+    } finally {
+      gl.setRenderTarget(null);
+      gl.shadowMap.autoUpdate = autoShadow;
+      for (const mesh of hidden) mesh.visible = true;
+    }
+    gl.render(scene, camera);
+    const autoClear = gl.autoClear;
+    gl.autoClear = false;
+    try {
+      pass.blend.render(gl);
+    } finally {
+      gl.autoClear = autoClear;
+    }
   }, 1);
   return null;
 }
@@ -54,7 +73,7 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
   const shadowSize = size.width < 850 ? 1024 : 2048;
   useLayoutEffect(() => {
     const exposure = gl.toneMappingExposure;
-    gl.toneMappingExposure = evening ? .94 : 1.08;
+    gl.toneMappingExposure = evening ? .94 : 1.02;
     return () => { gl.toneMappingExposure = exposure; };
   }, [gl, evening]);
   const sun = useRef<DirectionalLight>(null);
@@ -78,16 +97,19 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
     invalidate();
   }, [invalidate, loaded, room.defaultLayout.furniture, showFurniture, decorated, shadowSize, evening, inside]);
   const reach = span * .85;
+  const distance = position.distanceTo(new Vector3(b.centerX, 1, b.centerZ));
+  const texel = 2 * reach / shadowSize;
   return <>
-    {size.width >= 760 && <Occlusion inside={inside} />}
+    <Occlusion closeContact={!!(traditionalHalls[room.buildingId] || suiteHalls[room.buildingId])} />
     <color attach="background" args={[evening ? "#343047" : "#e3e3e7"]} />
     <hemisphereLight args={[evening ? "#aaa4de" : "#fff7ee", "#c2a98e", evening ? .68 : 1.22]} />
-    <directionalLight key={shadowSize} ref={sun} position={position} color={evening ? "#b5c5ff" : "#ffe5b8"} intensity={inside ? (evening ? .05 : 8) : (evening ? .65 : 1.32)}
-      castShadow={!inside || !evening} shadow-autoUpdate={!inside} shadow-mapSize={[shadowSize, shadowSize]} shadow-radius={inside ? 3 : 5} shadow-bias={-.00015} shadow-normalBias={.006}
+    <directionalLight key={shadowSize} ref={sun} position={position} color={evening ? "#b5c5ff" : "#ffe5b8"} intensity={inside ? (evening ? .15 : 5.4) : (evening ? .65 : 1.32)}
+      castShadow={!inside || !evening} shadow-autoUpdate={!inside} shadow-mapSize={[shadowSize, shadowSize]}
+      shadow-radius={3} shadow-bias={-.0002} shadow-normalBias={texel * 1.2}
       shadow-camera-left={-reach} shadow-camera-right={reach} shadow-camera-top={reach} shadow-camera-bottom={-reach}
-      shadow-camera-near={.1} shadow-camera-far={span * 4} />
+      shadow-camera-near={distance - span} shadow-camera-far={distance + span} />
     {window && pane && light && <>
-      <pointLight position={[light.x, window.bottom + window.height * .57, light.z]} intensity={evening ? .72 : 3.3} color={evening ? "#809aff" : "#fff6e4"} distance={6} decay={1.65} />
+      <pointLight position={[light.x, window.bottom + window.height * .57, light.z]} intensity={evening ? .72 : 2.6} color={evening ? "#809aff" : "#fff6e4"} distance={6} decay={1.65} />
       {inside && <group position={[pane.x + direction.x * .55, window.bottom + window.height / 2, pane.z + direction.z * .55]}
         rotation={[0, Math.atan2(-direction.x, -direction.z), 0]}>
         <Backdrop evening={evening} />

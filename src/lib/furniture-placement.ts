@@ -1,6 +1,8 @@
 import { furniture, bedLevels, traditionalBedLevels, shelfGrid } from "@/data/furniture";
 import type { FixtureFootprint, FurniturePlacement, Point, Room } from "@/data/room";
-import { doorSwing } from "@/data/room-geometry";
+import { doorSwing, isStall, stallGeometry } from "@/data/room-geometry";
+import { suiteHalls } from "@/data/buildings/suite";
+import { counterGeometry, roomCounters } from "@/data/buildings/counters";
 import { inches } from "@/data/units";
 
 export type Rect = { x: number; z: number; width: number; depth: number };
@@ -149,6 +151,12 @@ export function portable(item: FurniturePlacement) {
   return isBedding(item) || ["mini-fridge", "microwave", "lamp", "storage", "appliance", "decor", "monitor-stand", "desk-accessory"].includes(furniture[item.furnitureId].category);
 }
 
+export function counterSurfaces(room: Room, item: FurniturePlacement) {
+  const category = furniture[item.furnitureId].category;
+  if (isBedding(item) || category === "mini-fridge" || (!portable(item) && !["bin", "drawers", "underbed"].includes(category))) return [];
+  return roomCounters(room).flatMap(fixture => counterGeometry(fixture, room.buildingId === "prince-frederick").tops);
+}
+
 function productSurfaces(item: FurniturePlacement, load: FurniturePlacement) {
   const def = furniture[item.furnitureId];
   if (!("placementInches" in def) || !def.placementInches) return;
@@ -230,8 +238,8 @@ function solids(item: FurniturePlacement) {
     return def.placementInches.solids.map(([x, z, width, depth, bottom, top]) =>
       part(inches(bottom), inches(top), inches(width), inches(depth), inches(x), inches(z)));
   }
-  if (item.furnitureId === "traditional-chair") {
-    const seat = furniture["traditional-chair"].measurements.seatHeight;
+  if (item.furnitureId === "traditional-chair" || item.furnitureId === "suite-chair") {
+    const seat = furniture[item.furnitureId].measurements.seatHeight;
     return [part(0, seat), part(seat, h, box.width, inches(4), 0, -box.depth / 2 + inches(2))];
   }
   if (def.category === "chair" || (def.category === "seating" && def.model.base === "chair")) {
@@ -240,7 +248,7 @@ function solids(item: FurniturePlacement) {
   }
   if ("measurements" in def && def.category === "desk") {
     const { worktopHeight: top, hutchDepth } = def.measurements;
-    if (item.furnitureId === "traditional-desk") {
+    if (item.furnitureId === "traditional-desk" || item.furnitureId === "suite-desk") {
       return [
         part(top - inches(1), top),
         part(top, h, box.width, hutchDepth, 0, (hutchDepth - box.depth) / 2),
@@ -258,15 +266,15 @@ function solids(item: FurniturePlacement) {
   }
   if ("measurements" in def && def.category === "bed") {
     const support = def.measurements.supportHeight + bedLift(item);
-    if (item.furnitureId === "traditional-bed") {
+    if (item.furnitureId === "traditional-bed" || item.furnitureId === "suite-bed") {
       const end = box.width / 2 - inches(1);
       return [
         part(support - inches(3), support, box.width - inches(4), box.depth),
         part(support, mattressTop(item), furniture["traditional-mattress"].dimensions.length, furniture["traditional-mattress"].dimensions.depth),
         ...[-1, 1].map(side => part(0, h, inches(2), inches(2), end, side * (box.depth / 2 - inches(1)))),
-        ...[-1, 1].map(side => part(0, inches(23), inches(2), inches(2), -end, side * (box.depth / 2 - inches(1)))),
-        part(inches(33), h, inches(1), box.depth, end),
-        part(inches(19), inches(23), inches(1), box.depth, -end),
+        ...[-1, 1].map(side => part(0, def.measurements.footboardHeight, inches(2), inches(2), -end, side * (box.depth / 2 - inches(1)))),
+        part(h - inches(5), h, inches(1), box.depth, end),
+        part(def.measurements.footboardHeight - inches(4), def.measurements.footboardHeight, inches(1), box.depth, -end),
       ];
     }
     const span = box.width - inches(4);
@@ -300,7 +308,9 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
   if (!Number.isFinite(y) || y < 0 || y + itemHeight(candidate) > room.height + eps) return false;
   if (y) {
     const base = items.find(item => supports(item, candidate));
-    if (!base || (isBedding(candidate) && Math.abs(layerHeight(base, candidate, items) - y) > eps)) return false;
+    if (!base && !counterSurfaces(room, candidate).some(top => top.id === candidate.supportId &&
+      Math.abs(top.elevation - y) < eps && fitSurface(top, candidate))) return false;
+    if (base && isBedding(candidate) && Math.abs(layerHeight(base, candidate, items) - y) > eps) return false;
   }
   const bedroom = containsPoint(room, candidate) ? room
     : room.attachedSpaces?.find(space => space.kind === "bedroom" && containsPoint(space, candidate));
@@ -314,7 +324,21 @@ export function canPlaceFurniture(room: Room, items: FurniturePlacement[], candi
         width: Math.hypot(dx, dz), depth: 0, rotation: -Math.atan2(dz, dx) * 180 / Math.PI })) return false;
     }
   }
-  if (bedroom.fixtures.some(f => intersects(box, { ...f, rotation: 0 }))) return false;
+  if (bedroom.fixtures.some(f => {
+    if (f.kind !== "counter") return intersects(box, { ...f, rotation: 0 });
+    const { rotation, panels } = counterGeometry(f, room.buildingId === "prince-frederick");
+    return panels.some(panel => {
+      if (panel.top <= y + eps || panel.bottom >= y + itemHeight(candidate) - eps) return false;
+      const offset = turn(panel, rotation);
+      return intersects(box, { ...panel, x: f.x + offset.x, z: f.z + offset.z, rotation });
+    });
+  })) return false;
+  if (suiteHalls[room.buildingId] && room.interiorWalls?.some(w => {
+    if (w.kind !== "interior") return false;
+    const dx = w.end.x - w.start.x, dz = w.end.z - w.start.z;
+    return intersects(box, { x: (w.start.x + w.end.x) / 2, z: (w.start.z + w.end.z) / 2,
+      width: Math.hypot(dx, dz), depth: w.thickness, rotation: -Math.atan2(dz, dx) * 180 / Math.PI });
+  })) return false;
   if (room.openings.some(o => o.kind === "door" && !o.closetDoor && intersects(box, { ...doorClearance(room, o), rotation: 0 }))) return false;
   return items.every(item => item.id === candidate.id || !collide(item, candidate));
 }
@@ -331,7 +355,7 @@ export function clearanceWarning(room: Room, items: FurniturePlacement[], item: 
   for (const fixture of [...room.fixtures, ...room.attachedSpaces?.filter(space => space.kind === "bedroom").flatMap(space => space.fixtures) ?? []]) {
     if (fixture.kind) continue;
     if (intersects(box, { ...fixture, rotation: 0 })) return "Closet blocked";
-    const front = closetRackFront(fixture, room);
+    const front = fixture.front ?? closetRackFront(fixture, room);
     const axis = front.startsWith("x") ? "x" : "z", size = axis === "x" ? "width" : "depth";
     const reach = inches(12);
     const access = { ...fixture, rotation: 0, [size]: reach,
@@ -368,11 +392,12 @@ export function entranceDoor(room: Room) {
   return room.openings.find(o => o.id === "door") ?? room.openings.find(o => o.kind === "door");
 }
 
-export function walkingClearance(room: Room, furnished: boolean) {
+export function walkingClearance(room: Room, furnished: boolean, stallAngles: Record<string, number> = {}) {
   const radius = .19;
   const connected = room.sources.footprint.status === "verified" ? room.attachedSpaces ?? [] : [];
   const spaces = [room, ...connected];
   const obstacles: Box[] = spaces.flatMap(space => space.fixtures.map(f => ({ ...f, rotation: 0 })));
+  const moving: { id: string; box: Box; pivot: Point; angle: number; center: Point }[] = [];
   const crossings: Box[] = [];
   if (furnished) obstacles.push(...room.defaultLayout.furniture.filter(item => !item.elevation && furniture[item.furnitureId].category !== "rug").map(boxFor));
   const walls = [...spaces.flatMap(space => space.walls), ...room.interiorWalls ?? []].filter(wall => wall.render !== false);
@@ -396,17 +421,35 @@ export function walkingClearance(room: Room, furnished: boolean) {
   for (const door of room.openings.filter(o => o.kind === "door" && !o.closetDoor && !o.swingUnknown && o !== entrance)) {
     const wall = walls.find(w => w.id === door.wallId);
     if (!wall) continue;
+    if (isStall(room, door)) {
+      const stall = stallGeometry(wall, door);
+      const angle = stall.rotation * 180 / Math.PI;
+      const offset = turn({ x: stall.hinge, z: stall.pivot }, angle);
+      const pivot = { x: wall.start.x + offset.x, z: wall.start.z + offset.z };
+      const box = { ...pivot, width: stall.width, depth: stall.depth, rotation: angle };
+      obstacles.push(box);
+      moving.push({ id: door.id, box, pivot, angle, center: { x: stall.center, z: -stall.pivot } });
+      continue;
+    }
     const angle = -Math.atan2(wall.end.z - wall.start.z, wall.end.x - wall.start.x) * 180 / Math.PI;
     const { hinge, direction: side, width, angle: swingAngle } = doorSwing(door, connected.length > 0);
     const rotation = angle - side * (swingAngle || 90);
     const pivot = turn({ x: hinge, z: 0 }, angle), offset = turn({ x: side * width / 2, z: 0 }, rotation);
     obstacles.push({ x: wall.start.x + pivot.x + offset.x, z: wall.start.z + pivot.z + offset.z, width, depth: .045, rotation });
   }
-  return (point: Point) => (spaces.some(space => containsPoint(space, point)) || crossings.some(box => {
-    const p = local(box, point);
-    return Math.abs(p.x) < box.width / 2 - radius && Math.abs(p.z) < box.depth / 2;
-  })) && !obstacles.some(box => {
-    const p = local(box, point);
-    return Math.hypot(Math.max(0, Math.abs(p.x) - box.width / 2), Math.max(0, Math.abs(p.z) - box.depth / 2)) < radius;
-  });
+  return (point: Point) => {
+    for (const { id, box, pivot, angle, center } of moving) {
+      box.rotation = angle + (stallAngles[id] ?? 0) * 180 / Math.PI;
+      const offset = turn(center, box.rotation);
+      box.x = pivot.x + offset.x;
+      box.z = pivot.z + offset.z;
+    }
+    return (spaces.some(space => containsPoint(space, point)) || crossings.some(box => {
+      const p = local(box, point);
+      return Math.abs(p.x) < box.width / 2 - radius && Math.abs(p.z) < box.depth / 2;
+    })) && !obstacles.some(box => {
+      const p = local(box, point);
+      return Math.hypot(Math.max(0, Math.abs(p.x) - box.width / 2), Math.max(0, Math.abs(p.z) - box.depth / 2)) < radius;
+    });
+  };
 }

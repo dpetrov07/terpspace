@@ -1,13 +1,14 @@
 "use client";
 
-import { Component, Suspense, useRef, type Ref } from "react";
+import { Component, Suspense, useMemo, useRef, type Ref } from "react";
 import { Canvas } from "@react-three/fiber";
 import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { beddingColors, bedLevels, traditionalBedLevels, furniture, type FurnitureId } from "@/data/furniture";
-import { canPlaceFurniture, cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
+import { canPlaceFurniture, counterSurfaces, cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
 import { inches } from "@/data/units";
-import { roomBounds } from "@/data/room-geometry";
+import { isStall, roomBounds } from "@/data/room-geometry";
+import { BathroomStall } from "./room/BathroomStall";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
 import { Interior } from "./room/Interior";
 import { FurnitureThumbnail } from "./FurnitureThumbnail";
@@ -65,12 +66,13 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
   const active = showFurniture && editing?.active;
   const scene = { room, showFurniture, wallMode, decor: decorated ? { home: !!tour, evening } : undefined };
   const walking = view === "walk";
+  const stallAngles = useMemo<Record<string, number>>(() => ({}), [room.id]);
   return <>
     <Canvas ref={canvasRef} shadows="percentage" performance={{ min: .75, debounce: 500 }} frameloop="demand" dpr={[1, 1.5]}
-      style={{ touchAction: "none", cursor: "grab" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
+      style={{ touchAction: "none", cursor: "grab", background: evening ? "#343047" : "#e3e3e7" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
       <Suspense fallback={<Html center><span role="status" className="scene-loading">Loading 3D room…</span></Html>}>
         {walking ? <>
-          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} />
+          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} stallAngles={stallAngles} />
           <RoomModel {...scene} wallMode={tour?.intro ? "intro" : "inside"} selectedId={editing?.invalidId} invalid={!!editing?.invalidId} />
         </> : <>
           <FitCamera fitOnResize={!editing} room={room} view={view} resetKey={resetViewKey} padding={editing ? 1.05 : 1.13} />
@@ -78,6 +80,9 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
           <OrbitControls makeDefault key={`${room.id}-${view}-${resetViewKey}`} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
         </>}
         <AdaptiveDpr />
+        {room.openings.filter(opening => isStall(room, opening)).map(opening =>
+          <BathroomStall key={`${room.id}-${opening.id}`} opening={opening} wall={room.interiorWalls!.find(w => w.id === opening.wallId)!}
+            angles={stallAngles} walking={walking} disabled={!!editing?.pending} />)}
         <Interior room={room} evening={evening} showFurniture={showFurniture} decorated={decorated} inside={walking} />
       </Suspense>
     </Canvas>
@@ -126,12 +131,12 @@ function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: 
         Rail clearance {levels[level] - (traditional ? 3 : 2.75)}″</span>
     </div>;
   }
-  const traditional = "buildingId" in def && def.buildingId === "traditional";
+  const traditional = "buildingId" in def && ["traditional", "suite"].includes(def.buildingId);
   if (traditional && def.category === "chair") {
     return <span className="item-options">19 × 21 × 32″ (est.)<br />Seat 18″ (est.)</span>;
   }
   if (traditional && def.category === "desk") {
-    return <span className="item-options">42 × 26 × 56″<br />Shelf depth 12″ (est.)</span>;
+    return <span className="item-options">42 × 26 × 56″<br />Shelf depth 12″{def.buildingId === "traditional" && " (est.)"}</span>;
   }
   if (isBedding(item)) {
     const variants = (Object.keys(furniture) as FurnitureId[]).filter(id => furniture[id].category === def.category);
@@ -153,7 +158,22 @@ function ItemOptions({ item, room, editing }: { item: FurniturePlacement; room: 
     </div>;
   }
   const base = room.defaultLayout.furniture.find(p => p.id === item.supportId);
-  if (!base) return null;
+  if (!base) {
+    const levels = counterSurfaces(room, item).filter(top => top.id === item.supportId);
+    if (!levels.length) return null;
+    return <div className="item-options"><select aria-label="Counter or shelf position" value={item.elevation} onChange={e => {
+      const top = levels.find(top => top.elevation === Number(e.target.value))!;
+      const fit = fitSurface(top, item, top.depth);
+      if (fit) editing.place(fit);
+    }}>
+      {levels.map((top, i) => {
+        const fit = fitSurface(top, item, top.depth);
+        return <option key={top.elevation} value={top.elevation} disabled={!fit || !canPlaceFurniture(room, room.defaultLayout.furniture, fit)}>
+          {["Counter", "Lower shelf", "Upper shelf"][i]} · {Math.round(top.elevation / inches(1))}″
+        </option>;
+      })}
+    </select></div>;
+  }
   const definition = furniture[base.furnitureId];
   const measured = "placementInches" in definition && definition.placementInches;
   if (!measured && definition.category !== "shelving") return null;

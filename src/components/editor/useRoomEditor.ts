@@ -9,7 +9,7 @@ import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
 import { rotatePlacement } from "@/lib/furniture-snapping";
 import { roomBounds } from "@/data/room-geometry";
-import { clearanceWarning, isBedding, settleBedding, canPlaceFurniture, fitSurface, moveStack, portable, supports, surface } from "@/lib/furniture-placement";
+import { clearanceWarning, counterSurfaces, isBedding, settleBedding, canPlaceFurniture, fitSurface, moveStack, portable, supports, surface } from "@/lib/furniture-placement";
 import type { FurniturePlacement, Room } from "@/data/room";
 
 type Snapshot = { layoutId: string; furniture: FurniturePlacement[]; selected: string | null; invalidId?: string };
@@ -35,8 +35,8 @@ function readSaved(room: Room, key: string) {
     if (saved.version !== 1 || typeof saved.layoutId !== "string" || !Array.isArray(saved.furniture)) return null;
     const building = furniturePresets[room.buildingId]?.buildingId ?? room.buildingId;
     const items = (saved.furniture as FurniturePlacement[]).filter(item => !retiredAccessories.has(item?.furnitureId)).map(item =>
-      building === "traditional" && /^(suite|pyon-chen)-(adjustable-bed|bed|desk|dresser|chair)$/.test(item?.furnitureId)
-        ? { ...item, furnitureId: item.furnitureId.replace(/^(suite|pyon-chen)-/, "traditional-").replace("adjustable-bed", "bed") as FurnitureId }
+      (building === "traditional" || building === "suite") && /^(traditional|suite|pyon-chen)-(adjustable-bed|bed|desk|dresser|chair)$/.test(item?.furnitureId)
+        ? { ...item, furnitureId: item.furnitureId.replace(/^(traditional|suite|pyon-chen)-/, building + "-").replace("adjustable-bed", "bed") as FurnitureId }
         : item && retiredBeds.has(item.furnitureId)
         ? { ...item, furnitureId: "pyon-chen-adjustable-bed" as const, bedHeight: "low" as const } : item);
     if (new Set(items.map((item) => item?.id)).size !== items.length || !items.every((item) =>
@@ -147,6 +147,10 @@ export function useRoomEditor(roomId: string, example: boolean) {
     const candidates: FurniturePlacement[] = [];
     const id = `added-${crypto.randomUUID()}`;
     const seed = { ...active, id, elevation: 0, supportId: undefined };
+    for (const top of counterSurfaces(room!, seed)) {
+      const fit = fitSurface(top, { ...seed, x: top.x, z: top.z });
+      if (fit) candidates.push(fit);
+    }
     if (portable(seed)) for (const base of placements) {
       const top = surface(base, seed);
       const fit = top && fitSurface(top, { ...seed, x: top.x, z: top.z });

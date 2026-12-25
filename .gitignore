@@ -19,6 +19,7 @@ credentials.json
 .DS_Store
 
 # Keep the private loader, never its local inputs or archived assets.
+/private/furniture-inventory.json
 /private/*
 !/private/catalog.ts
 /floor_plans/

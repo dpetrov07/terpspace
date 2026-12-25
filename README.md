@@ -1,51 +1,56 @@
-# TerpSpace
+# <img src="public/terpspace.svg" alt="" width="40"> TerpSpace
 
-TerpSpace is a 3D dorm room planner for University of Maryland students. The source is maintained in [dpetrov07/terpspace](https://github.com/dpetrov07/terpspace).
+**Plan your UMD dorm room in 3D before move-in.**
 
-## Room planner
+[Open TerpSpace](https://terpspace.vercel.app/)
 
-- Preview a representative single or double in **Pyon-Chen Hall** or **Johnson-Whittle Hall**.
-- Arrange beds, desks, chairs and dressers. Rotate furniture, adjust bed height, stack compatible items, customize colors and undo or redo edits.
-- Browse [78 products across 22 categories](src/data/product-catalog.json), including shelving, lighting, bedding and appliances. Retailer links are direct and prices may change.
-- Use **Save Layout** to keep a layout in this browser’s localStorage. **Reset Layout** removes the current save. No account is required.
+## Overview
 
-A desktop browser with WebGL works best for editing. **Feedback** opens the feedback form. FormSubmit forwards the displayed fields to [Daniel Petrov](mailto:danielpetrovmd@gmail.com). Saved layouts stay on the device. See **Privacy** and **Credits** in the app.
+Will a mini fridge fit beside your desk? How much storage can you fit under a raised bed? TerpSpace helps University of Maryland students try out arrangements before buying furniture or packing for campus.
 
-## Development
+Choose your residence hall and a single or double. Each example uses measured room dimensions and shows where the doors, windows and closets are. Your assigned room may differ.
 
-The app uses Next.js App Router, React, TypeScript and Three.js with React Three Fiber and Drei. Use Node.js 22 and npm.
+## Features
+
+- **Interactive 3D planning** — Drag and rotate furniture in perspective or switch to a top-down view to compare arrangements.
+- **Furniture customization** — Adjust bed height, change colors and stack compatible pieces.
+- **Real products** — Try 137 items from retailers including IKEA, Target and Walmart. Check dimensions, prices and links to product listings.
+- **Collision detection** — The planner checks for overlapping furniture as you place items.
+- **First-person exploration** — Walk through the room with WASD and drag to look around.
+- **Saved layouts** — Select **Save Layout** to reopen your design in the same browser on the same device. No account required.
+
+## Supported Residence Halls
+
+Each hall has one representative single and one representative double.
+
+- Centreville Hall
+- Cumberland Hall
+- Easton Hall
+- Hagerstown Hall
+- Johnson-Whittle Hall
+- Oakland Hall
+- Prince Frederick Hall
+- Pyon-Chen Hall
+
+## Technology Stack
+
+- **Web app** — Next.js, React and TypeScript power the interface. Three.js, React Three Fiber and Drei render the interactive rooms.
+- **[Floor plan processing](docs/BUILDING_PIPELINE.md)** — Python and PyMuPDF extract geometry from vector PDFs. Reviewed measurements become room layouts with walls, openings and closets.
+- **[3D furniture generation](docs/FURNITURE_GENERATION.md)** — TripoSR estimates shapes from product photos. Blender fits models to product dimensions and exports GLB files. Campus furniture is modeled from measurements.
+
+## Getting Started
+
+Clone the repository and run these commands from its root with Node.js 22 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). Run `npm run typecheck` for a quick check or `npm run build` followed by `npm start` to preview production. No environment file, API keys, Python or generation services are required.
+Open [localhost:3000](http://localhost:3000). The public examples work without API keys or generation tools.
 
-### Room modes
+**Private development** requires authorized room catalogs supplied separately. Restore the catalog index and hall files under `private/room-data/`, then run `npm run dev:private` instead of `npm run dev`. Open [127.0.0.1:3000](http://127.0.0.1:3000). The public repository excludes these catalogs and the source floor plans.
 
-**Public** is the default for development and the only production mode. [public-halls.json](src/data/public-halls.json) lists the published halls and measured horizontal dimensions for one typical single and double per hall. [examples.ts](src/data/examples.ts) rebuilds their footprints, closets and openings from those measurements. Numbered room mappings, source plans and full catalogs stay private.
+## Project Status
 
-**Private** is for authorized local development. Restore these Git-ignored files from a private backup, then run `npm run dev:private` and open [127.0.0.1:3000](http://127.0.0.1:3000).
-
-```text
-private/room-data/
-  index.json
-  pyon-chen.json
-  johnson-whittle.json
-```
-
-The command sets `PRIVATE_ROOMS=1`, binds to loopback and uses a separate `.next-private/` cache. It loads 271 Pyon-Chen and 273 Johnson-Whittle rooms without regeneration. Keep this server local. Back up ignored catalogs and source files separately before cleaning a checkout.
-
-### Optional generation
-
-- **Rooms** — Restore the complete private `floor_plans/` tree, including vector samples, hall configurations, PDFs, Facilities records and reviewed traces. With Python 3 available, run `npm run generate:rooms` for Pyon-Chen or `npm run generate:johnson` for Johnson-Whittle. Each updates the private hall catalog and shared index. See the [building pipeline](docs/BUILDING_PIPELINE.md) and [room conventions](docs/ROOM_MODEL_CONVENTIONS.md).
-- **Furniture** — Follow the [offline workflow](docs/FURNITURE_GENERATION.md) to publish approved models, thumbnails and catalog entries. Set `BLENDER_PYTHON` only if Blender uses a separate interpreter. Check the [asset inventory](docs/ASSET_LICENSES.md) and retain the [license notices](public/THIRD-PARTY-NOTICES.txt).
-
-## Vercel deployment
-
-1. Keep the original repository private. Its history contains plans and numbered catalogs. For a public repository, initialize a new Git history from a reviewed source snapshot without the original `.git/` directory.
-2. Use the existing Vercel project linked to [dpetrov07/terpspace](https://github.com/dpetrov07/terpspace), with `main` as the production branch. Keep Next.js, Node.js 22, `npm ci` and `npm run build`. Leave the output directory at its default and `PRIVATE_ROOMS` unset.
-3. Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` or, as a fallback, `VERCEL_URL` for social metadata. Local builds fall back to `http://localhost:3000`.
-4. Enable [Web Analytics](https://vercel.com/docs/analytics/quickstart#enable-web-analytics-in-vercel) in the Vercel project before the production deployment. The root layout includes Web Analytics and Speed Insights on production Vercel deployments. Check both dashboards after the first visits.
-5. Complete the [launch checks](PROJECT_ROADMAP.md) on a preview before promoting to production.
+TerpSpace currently offers 16 example rooms across eight halls. The [roadmap](PROJECT_ROADMAP.md) includes expanding hall and furniture coverage, refining room details and improving mobile performance.

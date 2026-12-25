@@ -9,7 +9,7 @@ const productIds = Object.keys(products) as ProductId[];
 const retailers = [...new Set(productIds.map(id => products[id].retailer))].sort();
 const categories: Record<ProductCategory, string> = {
   nightstand: "Nightstands", underbed: "Under-bed storage", storage: "Storage containers",
-  shelving: "Shelving", drawers: "Drawer units and carts", cart: "Drawer units and carts", rug: "Rugs",
+  shelving: "Shelving", table: "Tables", drawers: "Drawer units and carts", cart: "Drawer units and carts", rug: "Rugs",
   seating: "Seating", lamp: "Lighting", bedding: "Bedding", pillow: "Bedding", topper: "Bedding", blanket: "Bedding",
   decor: "Decor", bin: "Decor", hamper: "Storage containers", "monitor-stand": "Desk accessories", "desk-accessory": "Desk accessories",
   "mini-fridge": "Appliances", microwave: "Appliances", appliance: "Appliances", "tower-fan": "Appliances",

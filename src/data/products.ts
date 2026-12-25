@@ -1,7 +1,7 @@
 import catalog from "./product-catalog.json";
 import { inches } from "./units";
 
-export type ProductCategory = "mini-fridge" | "microwave" | "appliance" | "shelving" | "cart" | "seating" | "lamp"
+export type ProductCategory = "mini-fridge" | "microwave" | "appliance" | "shelving" | "table" | "cart" | "seating" | "lamp"
   | "storage" | "drawers" | "underbed" | "pillow" | "topper" | "decor" | "rug" | "bedding"
   | "nightstand" | "monitor-stand" | "desk-accessory" | "bin" | "tower-fan" | "hamper" | "blanket";
 export type ProductModel = { base: "fridge" | "microwave" | "cube-shelf" | "cart" | "chair" | "box" } & (

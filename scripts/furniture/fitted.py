@@ -525,6 +525,13 @@ def rack(scene, spec):
         center = (x, (top + bottom) / 2, z)
         if shape == "post":
             tube(scene, frame, (x, bottom, z), (x, top, z), w / 2, 16)
+        elif shape == "rail":
+            rail = finish(spec["railColor"], .38, metallic=.2) if "railColor" in spec else frame
+            tube(scene, rail, (x - w / 2, center[1], z), (x + w / 2, center[1], z), d / 2, 16)
+        elif shape == "glass":
+            box(scene, finish("c5e0db", .16, opacity=.34), center, (w, height, d))
+        elif shape == "tray":
+            shell(scene, frame, bottom, top, (w, d), (w, d), d / 2)
         elif shape in ("wire", "basket"):
             piece = trimesh.Scene()
             if shape == "wire":
@@ -558,8 +565,20 @@ def rack(scene, spec):
         elif shape == "wheel":
             wheel(scene, x, z, top, frame)
         else:
-            box(scene, deck if shape == "board" else frame, center, (w, height, d), .035,
-                grain="horizontal" if shape == "board" else None)
+            box(scene, deck if shape in ("board", "upright") else frame, center, (w, height, d), .035,
+                grain="vertical" if shape == "upright" else "horizontal" if shape == "board" else None)
+        if shape == "tray":
+            solids.append([x, z, w - d, d, bottom, bottom + .14])
+            for side in (-1, 1):
+                solids.append([x, z + side * (d / 2 - .1), w - d, .2, bottom + .14, top])
+                for start, end in zip(np.linspace(0, np.pi / 2, 7)[:-1], np.linspace(0, np.pi / 2, 7)[1:]):
+                    inner, outer = d / 2 * np.sin([start, end])
+                    near, far = d / 2 * np.cos([end, start])
+                    cx = x + side * (w / 2 - d / 2 + (inner + outer) / 2)
+                    solids.append([cx, z, outer - inner, far * 2, bottom, bottom + .14])
+                    for edge in (-1, 1):
+                        solids.append([cx, z + edge * (near + far) / 2, outer - inner, far - near + .2, bottom + .14, top])
+            continue
         if shape == "basket":
             solids.append([x, z, w - 1.3, d - 1.3, bottom, bottom + .24])
             for side in (-1, 1):
@@ -610,6 +629,49 @@ def cloth(color):
     rows, columns = np.indices(noise.shape)
     weave = 225 + noise + 9 * ((rows + columns) % 2)
     return finish(color, .96, texture=Image.fromarray(np.uint8(np.clip(weave, 0, 255))).convert("RGB"))
+
+
+def skubb(scene, w, h, d, color):
+    fabric = cloth(color)
+    binding = finish(color, .94)
+    thread = finish("bdbbb5" if color == "efeee9" else "363639", .9)
+    zipper = finish("a9a8a4" if color == "efeee9" else "303034", .65)
+    depth = d - .22
+    center = -.11
+    side_handle = w == 25.5
+    if side_handle:
+        w -= .22
+    box(scene, fabric, (0, (h - .18) / 2, center), (w, h - .18, depth), .16, "horizontal")
+    box(scene, fabric, (0, h - .11, center), (w - .7, .22, depth - .7), .12, "horizontal")
+    box(scene, binding, (0, h - .16, center), (w - .08, .22, depth - .08), .12)
+    for panel in scene.geometry.values():
+        panel.visual.uv *= 6
+    for y in (.18, .72, h - .92, h - .25):
+        scene.add_geometry(molded([
+            (y - .035, w - .04, depth - .04, .24),
+            (y, w + .015, depth + .015, .25),
+            (y + .035, w - .04, depth - .04, .24),
+        ], thread, caps=False).apply_translation([0, 0, center]))
+    # Recessed zipper tape and a pull at each end of the lid.
+    for inset in (.36, .56):
+        scene.add_geometry(molded([
+            (h - .09, w - inset, depth - inset, .42),
+            (h, w - inset - .06, depth - inset - .06, .39),
+            (h - .09, w - inset - .12, depth - inset - .12, .36),
+        ], zipper, caps=False).apply_translation([0, 0, center]))
+    for side in (-1, 1):
+        x = side * (w / 2 - .35)
+        box(scene, zipper, (x, h - .08, -d / 2 + 1), (.32, .16, .58), .05)
+        box(scene, binding, (x, h - .055, -d / 2 + 1.55), (.22, .08, .65))
+    for x in ([-w / 4, w / 4] if w > 30 else [0]):
+        box(scene, fabric, (x, h / 2, d / 2 - .065), (1.4, h - 1.5, .13), .04, "vertical")
+        for side in (-1, 1):
+            box(scene, thread, (x + side * .58, h / 2, d / 2 - .01), (.035, h - 1.6, .02))
+            box(scene, binding, (x, h / 2 + side * (h - 1.9) / 2, d / 2 - .14), (1.4, .4, .16))
+    if side_handle:
+        box(scene, binding, (w / 2 + .055, h / 2, center), (.13, h - 1.5, 1.4), .04)
+        for side in (-1, 1):
+            box(scene, thread, (w / 2 + .12, h / 2, center + side * .58), (.02, h - 1.6, .035))
 
 
 def futon(scene, w, h, d, color):
@@ -703,7 +765,9 @@ def fit_product(product):
     spec = product["settings"]
     scene = trimesh.Scene()
     w, h, d = (size[key] for key in ("length", "height", "depth"))
-    if spec["fit"] == "tote":
+    if spec["fit"] == "skubb":
+        skubb(scene, w, h, d, product["colorHex"].lstrip("#"))
+    elif spec["fit"] == "tote":
         tote(scene, w, h, d, spec)
     elif spec["fit"] == "drawers":
         drawers(scene, w, h, d, spec)

@@ -11,7 +11,7 @@ import {
 const productIds = Object.keys(products) as ProductId[];
 
 const usefulness: Partial<Record<ProductCategory, number>> = {
-  underbed: 16, storage: 14, "mini-fridge": 20, lamp: 14, shelving: 15,
+  underbed: 16, storage: 14, "mini-fridge": 20, lamp: 14, shelving: 15, table: 13,
   drawers: 13, nightstand: 13, "desk-accessory": 13, "tower-fan": 12, hamper: 12,
   microwave: 11, rug: 11, topper: 10, bin: 10, "monitor-stand": 10, decor: 4,
 };

@@ -46,47 +46,47 @@
     }
   },
   {
-    "id": "centreville",
-    "name": "Centreville Hall",
+    "id": "cumberland",
+    "name": "Cumberland Hall",
     "representatives": {
       "double": {
         "description": "A wide shared closet bay and the repeated rectangular bedroom suggest a double. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
         "walls": [
-          {"id": "wall-0", "start": {"x": -1.8288, "z": -2.320544}, "end": {"x": 1.8288, "z": -2.320544}, "thickness": 0.438912},
-          {"id": "wall-1", "start": {"x": 1.8288, "z": -2.320544}, "end": {"x": 1.8288, "z": 2.320544}, "thickness": 0.154432},
-          {"id": "wall-2", "start": {"x": 1.8288, "z": 2.320544}, "end": {"x": -1.8288, "z": 2.320544}, "thickness": 0.154432},
-          {"id": "wall-3", "start": {"x": -1.8288, "z": 2.320544}, "end": {"x": -1.8288, "z": -2.320544}, "thickness": 0.154432}
+          {"id": "wall-0", "start": {"x": -1.751584, "z": -2.442464}, "end": {"x": 1.751584, "z": -2.442464}, "thickness": 0.308864},
+          {"id": "wall-1", "start": {"x": 1.751584, "z": -2.442464}, "end": {"x": 1.751584, "z": 2.442464}, "thickness": 0.154432},
+          {"id": "wall-2", "start": {"x": 1.751584, "z": 2.442464}, "end": {"x": -1.751584, "z": 2.442464}, "thickness": 0.154432},
+          {"id": "wall-3", "start": {"x": -1.751584, "z": 2.442464}, "end": {"x": -1.751584, "z": -2.442464}, "thickness": 0.154432}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 3.121152, "width": 0.910336, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
-          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.674368, "width": 1.2192, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.146048}
+          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 0.52832, "width": 0.764032, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
+          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.796288, "width": 1.2192, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.154176}
         ],
         "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "z-", "x": 0.6096, "z": 2.015744, "width": 2.4384, "depth": 0.6096},
-          {"id": "hvac", "name": "Fan coil", "kind": "hvac", "front": "z+", "x": -0.158496, "z": -2.292096, "width": 1.146048, "depth": 0.056896}
+          {"id": "closet-1", "name": "Closet", "front": "z-", "x": -0.621792, "z": 2.137664, "width": 2.259584, "depth": 0.6096},
+          {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": 0.028448, "z": -2.373376, "width": 1.154176, "depth": 0.138176}
         ],
         "interiorWalls": [
-          {"id": "wardrobe-left", "kind": "interior", "thickness": 0.127, "start": {"z": 2.320544, "x": -0.6731}, "end": {"z": 1.710944, "x": -0.6731}}
+          {"id": "wardrobe-right", "kind": "interior", "thickness": 0.127, "start": {"z": 2.442464, "x": 0.5715}, "end": {"z": 1.832864, "x": 0.5715}}
         ]
       },
       "single": {
-        "description": "One narrow closet bay and the smaller bedroom footprint suggest a single. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
+        "description": "The narrower room and single wardrobe bay suggest a single. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
         "walls": [
-          {"id": "wall-0", "start": {"x": -1.373632, "z": -2.369312}, "end": {"x": 1.373632, "z": -2.369312}, "thickness": 0.154432},
-          {"id": "wall-1", "start": {"x": 1.373632, "z": -2.369312}, "end": {"x": 1.373632, "z": 2.369312}, "thickness": 0.154432},
-          {"id": "wall-2", "start": {"x": 1.373632, "z": 2.369312}, "end": {"x": -1.373632, "z": 2.369312}, "thickness": 0.154432},
-          {"id": "wall-3", "start": {"x": -1.373632, "z": 2.369312}, "end": {"x": -1.373632, "z": -2.369312}, "thickness": 0.154432}
+          {"id": "wall-0", "start": {"x": -1.373632, "z": -2.596896}, "end": {"x": 1.373632, "z": -2.596896}, "thickness": 0.300736},
+          {"id": "wall-1", "start": {"x": 1.373632, "z": -2.596896}, "end": {"x": 1.373632, "z": 2.596896}, "thickness": 0.154432},
+          {"id": "wall-2", "start": {"x": 1.373632, "z": 2.596896}, "end": {"x": -1.373632, "z": 2.596896}, "thickness": 0.154432},
+          {"id": "wall-3", "start": {"x": -1.373632, "z": 2.596896}, "end": {"x": -1.373632, "z": -2.596896}, "thickness": 0.154432}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 2.032, "width": 0.910336, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
-          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.426464, "width": 1.324864, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.146048}
+          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 0.532384, "width": 0.755904, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
+          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 0.99568, "width": 1.324864, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.154176}
         ],
         "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "z-", "x": 0.699008, "z": 2.064512, "width": 1.349248, "depth": 0.6096},
-          {"id": "hvac", "name": "Fan coil", "kind": "hvac", "front": "z+", "x": 0.052832, "z": -2.25552, "width": 1.146048, "depth": 0.227584}
+          {"id": "closet-1", "name": "Closet", "front": "z-", "x": -0.621792, "z": 2.292096, "width": 1.50368, "depth": 0.6096},
+          {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": -0.390144, "z": -2.523744, "width": 1.154176, "depth": 0.146304}
         ],
         "interiorWalls": [
-          {"id": "wardrobe-left", "kind": "interior", "thickness": 0.127, "start": {"z": 2.369312, "x": -0.039116}, "end": {"z": 1.759712, "x": -0.039116}}
+          {"id": "wardrobe-right", "kind": "interior", "thickness": 0.127, "start": {"z": 2.596896, "x": 0.193548}, "end": {"z": 1.987296, "x": 0.193548}}
         ]
       }
     }
@@ -140,6 +140,52 @@
     }
   },
   {
+    "id": "centreville",
+    "name": "Centreville Hall",
+    "representatives": {
+      "double": {
+        "description": "A wide shared closet bay and the repeated rectangular bedroom suggest a double. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
+        "walls": [
+          {"id": "wall-0", "start": {"x": -1.8288, "z": -2.320544}, "end": {"x": 1.8288, "z": -2.320544}, "thickness": 0.438912},
+          {"id": "wall-1", "start": {"x": 1.8288, "z": -2.320544}, "end": {"x": 1.8288, "z": 2.320544}, "thickness": 0.154432},
+          {"id": "wall-2", "start": {"x": 1.8288, "z": 2.320544}, "end": {"x": -1.8288, "z": 2.320544}, "thickness": 0.154432},
+          {"id": "wall-3", "start": {"x": -1.8288, "z": 2.320544}, "end": {"x": -1.8288, "z": -2.320544}, "thickness": 0.154432}
+        ],
+        "openings": [
+          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 3.121152, "width": 0.910336, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
+          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.674368, "width": 1.2192, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.146048}
+        ],
+        "fixtures": [
+          {"id": "closet-1", "name": "Closet", "front": "z-", "x": 0.6096, "z": 2.015744, "width": 2.4384, "depth": 0.6096},
+          {"id": "hvac", "name": "Fan coil", "kind": "hvac", "front": "z+", "x": -0.158496, "z": -2.292096, "width": 1.146048, "depth": 0.056896}
+        ],
+        "interiorWalls": [
+          {"id": "wardrobe-left", "kind": "interior", "thickness": 0.127, "start": {"z": 2.320544, "x": -0.6731}, "end": {"z": 1.710944, "x": -0.6731}}
+        ]
+      },
+      "single": {
+        "description": "One narrow closet bay and the smaller bedroom footprint suggest a single. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
+        "walls": [
+          {"id": "wall-0", "start": {"x": -1.373632, "z": -2.369312}, "end": {"x": 1.373632, "z": -2.369312}, "thickness": 0.154432},
+          {"id": "wall-1", "start": {"x": 1.373632, "z": -2.369312}, "end": {"x": 1.373632, "z": 2.369312}, "thickness": 0.154432},
+          {"id": "wall-2", "start": {"x": 1.373632, "z": 2.369312}, "end": {"x": -1.373632, "z": 2.369312}, "thickness": 0.154432},
+          {"id": "wall-3", "start": {"x": -1.373632, "z": 2.369312}, "end": {"x": -1.373632, "z": -2.369312}, "thickness": 0.154432}
+        ],
+        "openings": [
+          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 2.032, "width": 0.910336, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
+          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.426464, "width": 1.324864, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.146048}
+        ],
+        "fixtures": [
+          {"id": "closet-1", "name": "Closet", "front": "z-", "x": 0.699008, "z": 2.064512, "width": 1.349248, "depth": 0.6096},
+          {"id": "hvac", "name": "Fan coil", "kind": "hvac", "front": "z+", "x": 0.052832, "z": -2.25552, "width": 1.146048, "depth": 0.227584}
+        ],
+        "interiorWalls": [
+          {"id": "wardrobe-left", "kind": "interior", "thickness": 0.127, "start": {"z": 2.369312, "x": -0.039116}, "end": {"z": 1.759712, "x": -0.039116}}
+        ]
+      }
+    }
+  },
+  {
     "id": "hagerstown",
     "name": "Hagerstown Hall",
     "representatives": {
@@ -184,202 +230,6 @@
           {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": -0.479552, "z": -2.320544, "width": 1.2192, "depth": 0.235712}
         ],
         "interiorWalls": []
-      }
-    }
-  },
-  {
-    "id": "oakland",
-    "name": "Oakland Hall",
-    "representatives": {
-      "double": {
-        "description": "Each side has two built-in closets. Both bedrooms connect directly to a shared bathroom with a separate toilet compartment.",
-        "walls": [
-          {"id": "wall-0", "start": {"x": -1.908302, "z": -3.447796}, "end": {"x": 1.125982, "z": -3.447796}, "thickness": 0.324104},
-          {"id": "wall-1", "start": {"x": 1.125982, "z": -3.447796}, "end": {"x": 1.125982, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-2", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.908302, "z": 2.436368}, "thickness": 0.106172},
-          {"id": "wall-3", "start": {"x": 1.908302, "z": 2.436368}, "end": {"x": 1.908302, "z": 3.447796}, "thickness": 0.106172},
-          {"id": "wall-4", "start": {"x": 1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": 3.447796}, "thickness": 0.1397},
-          {"id": "wall-5", "start": {"x": -1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": -3.447796}, "thickness": 0.106172}
-        ],
-        "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-4", "offset": 1.315974, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 0.86614, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
-          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.212596, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
-          {"id": "bathroom-door", "kind": "door", "wallId": "wall-1", "offset": 4.056888, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 4.487164, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
-          {"id": "door-companion", "kind": "door", "wallId": "companion-2", "offset": 2.50063, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 2.950464, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
-          {"id": "window-companion", "kind": "window", "wallId": "companion-0", "offset": 1.31318, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
-          {"id": "bathroom-door-companion", "kind": "door", "wallId": "companion-5", "offset": 1.827276, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 1.397, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
-          {"id": "bathroom-toilet-door", "kind": "door", "wallId": "partition-7", "offset": 0.505714, "width": 0.86614, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 0.072644, "extendsTowardStart": false, "openAngleDegrees": -45.0}},
-          {"id": "window-bathroom", "kind": "window", "wallId": "bath-0", "offset": 0.519684, "width": 0.61468, "bottom": 0.8635999999999999, "height": 1.2191999999999998}
-        ],
-        "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "x+", "x": -0.441452, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-          {"id": "closet-2", "name": "Closet", "front": "x-", "x": 1.525524, "z": 2.970022, "width": 0.609092, "depth": 0.877316}
-        ],
-        "interiorWalls": [
-          {"id": "partition-1", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.840994, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-2", "start": {"x": -0.840994, "z": 2.436368}, "end": {"x": -0.840994, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-3", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.04191, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-4", "start": {"x": -0.04191, "z": 3.291332}, "end": {"x": -0.04191, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-5", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.125982, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-6", "start": {"x": 1.125982, "z": 3.291332}, "end": {"x": 1.125982, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-7", "start": {"x": 1.220978, "z": 1.139952}, "end": {"x": 3.176778, "z": 1.139952}, "thickness": 0.05588, "kind": "interior"},
-          {"id": "partition-8", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 5.23875, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-9", "start": {"x": 5.23875, "z": 2.436368}, "end": {"x": 5.23875, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-10", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 4.439666, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-11", "start": {"x": 4.439666, "z": 3.291332}, "end": {"x": 4.439666, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-12", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "partition-13", "start": {"x": 3.271774, "z": 3.291332}, "end": {"x": 3.271774, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "service-core", "start": {"x": 2.198878, "z": 2.436368}, "end": {"x": 2.198878, "z": 3.447796}, "thickness": 0.581152, "kind": "interior"},
-          {"id": "join-2-14", "start": {"x": 1.125982, "z": -3.397504}, "end": {"x": 1.220978, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-2-15", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.271774, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-6-16", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 1.908302, "z": 3.447796}, "kind": "physical", "thickness": 0.03175}
-        ],
-        "floorOutline": [
-          {
-            "x": -1.908302,
-            "z": -3.447796
-          },
-          {
-            "x": 1.125982,
-            "z": -3.447796
-          },
-          {
-            "x": 1.125982,
-            "z": -3.397504
-          },
-          {
-            "x": 3.271774,
-            "z": -3.397504
-          },
-          {
-            "x": 3.271774,
-            "z": -3.447796
-          },
-          {
-            "x": 6.306058,
-            "z": -3.447796
-          },
-          {
-            "x": 6.306058,
-            "z": 3.447796
-          },
-          {
-            "x": -1.908302,
-            "z": 3.447796
-          }
-        ],
-        "attachedSpaces": [
-          {
-            "roomNumber": "bathroom-1",
-            "kind": "bathroom",
-            "walls": [
-              {"id": "bath-0", "start": {"x": 1.220978, "z": -3.397504}, "end": {"x": 3.176778, "z": -3.397504}, "thickness": 0.374396},
-              {"id": "bath-1", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.176778, "z": 2.436368}, "thickness": 0.094996, "render": false},
-              {"id": "bath-2", "start": {"x": 3.176778, "z": 2.436368}, "end": {"x": 1.220978, "z": 2.436368}, "thickness": 0.094996},
-              {"id": "bath-3", "start": {"x": 1.220978, "z": 2.436368}, "end": {"x": 1.220978, "z": -3.397504}, "thickness": 0.094996, "render": false}
-            ],
-            "fixtures": [
-              {"id": "shower", "name": "Shower", "kind": "shower", "front": "x-", "x": 2.690622, "z": -2.43078, "width": 0.905256, "depth": 0.94996},
-              {"id": "sink-1", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -1.34112, "width": 0.609092, "depth": 0.815848},
-              {"id": "sink-2", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -0.528066, "width": 0.609092, "depth": 0.81026},
-              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "x-", "x": 2.587244, "z": 1.930654, "width": 0.664972, "depth": 0.463804}
-            ],
-            "tracedSquareFeet": 122.815
-          },
-          {
-            "roomNumber": "bedroom-2",
-            "kind": "bedroom",
-            "walls": [
-              {"id": "companion-0", "start": {"x": 3.271774, "z": -3.447796}, "end": {"x": 6.306058, "z": -3.447796}, "thickness": 0.324104},
-              {"id": "companion-1", "start": {"x": 6.306058, "z": -3.447796}, "end": {"x": 6.306058, "z": 3.447796}, "thickness": 0.11176},
-              {"id": "companion-2", "start": {"x": 6.306058, "z": 3.447796}, "end": {"x": 2.489454, "z": 3.447796}, "thickness": 0.1397},
-              {"id": "companion-3", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 2.489454, "z": 2.436368}, "thickness": 0.11176},
-              {"id": "companion-4", "start": {"x": 2.489454, "z": 2.436368}, "end": {"x": 3.271774, "z": 2.436368}, "thickness": 0.11176},
-              {"id": "companion-5", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": -3.447796}, "thickness": 0.094996, "kind": "interior"}
-            ],
-            "fixtures": [
-              {"id": "closet-3", "name": "Closet", "front": "x-", "x": 4.839208, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
-              {"id": "closet-4", "name": "Closet", "front": "x+", "x": 2.872232, "z": 2.970022, "width": 0.609092, "depth": 0.877316}
-            ],
-            "tracedSquareFeet": 233.7323
-          }
-        ]
-      },
-      "single": {
-        "description": "One built-in closet suggests a single. The bedroom opens directly into its own bathroom.",
-        "walls": [
-          {"id": "wall-0", "start": {"x": 0.407924, "z": -3.447796}, "end": {"x": 1.626108, "z": -3.447796}, "thickness": 0.145288},
-          {"id": "wall-1", "start": {"x": 1.626108, "z": -3.447796}, "end": {"x": 1.626108, "z": 3.447796}, "thickness": 0.106172},
-          {"id": "wall-6", "start": {"x": 1.626108, "z": 3.447796}, "end": {"x": -1.626108, "z": 3.447796}, "thickness": 0.324104},
-          {"id": "wall-7", "start": {"x": -1.626108, "z": 3.447796}, "end": {"x": -1.626108, "z": -0.212344}, "thickness": 0.106172},
-          {"id": "wall-8", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -0.508508, "z": -0.212344}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-9", "start": {"x": -0.508508, "z": -0.212344}, "end": {"x": -0.508508, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-10", "start": {"x": -0.508508, "z": -1.419352}, "end": {"x": 0.407924, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "wall-11", "start": {"x": 0.407924, "z": -1.419352}, "end": {"x": 0.407924, "z": -3.447796}, "thickness": 0.122936, "kind": "interior"}
-        ],
-        "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-0", "offset": 0.581152, "width": 0.916432, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 1.00584, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
-          {"id": "window", "kind": "window", "wallId": "wall-6", "offset": 1.01981, "width": 1.42494, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.324356},
-          {"id": "bathroom-door", "kind": "door", "wallId": "wall-11", "offset": 0.53086, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.865347, "hingeOffset": 0.100584, "extendsTowardStart": false, "openAngleDegrees": 45.26}}
-        ],
-        "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "x+", "x": 0.29337, "z": -0.815848, "width": 0.609092, "depth": 1.017016}
-        ],
-        "interiorWalls": [
-          {"id": "closet-backing", "start": {"x": -0.259842, "z": -1.419352}, "end": {"x": -0.259842, "z": -0.212344}, "thickness": 0.497332, "kind": "interior"},
-          {"id": "closet-top", "start": {"x": -0.011176, "z": -1.371854}, "end": {"x": 0.692912, "z": -1.371854}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "closet-bottom", "start": {"x": -0.011176, "z": -0.259842}, "end": {"x": 0.692912, "z": -0.259842}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "closet-jamb-1", "start": {"x": 0.645414, "z": -1.324356}, "end": {"x": 0.645414, "z": -1.1176}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "closet-jamb-2", "start": {"x": 0.645414, "z": -0.508508}, "end": {"x": 0.645414, "z": -0.30734}, "thickness": 0.094996, "kind": "interior"},
-          {"id": "join-0-5", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.407924, "z": -3.095752}, "kind": "physical", "thickness": 0.03175},
-          {"id": "join-5-6", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -1.626108, "z": -0.30734}, "kind": "physical", "thickness": 0.03175}
-        ],
-        "floorOutline": [
-          {
-            "x": -1.626108,
-            "z": -3.095752
-          },
-          {
-            "x": 0.407924,
-            "z": -3.095752
-          },
-          {
-            "x": 0.407924,
-            "z": -3.447796
-          },
-          {
-            "x": 1.626108,
-            "z": -3.447796
-          },
-          {
-            "x": 1.626108,
-            "z": 3.447796
-          },
-          {
-            "x": -1.626108,
-            "z": 3.447796
-          }
-        ],
-        "attachedSpaces": [
-          {
-            "roomNumber": "bathroom-1",
-            "kind": "bathroom",
-            "walls": [
-              {"id": "bath-0", "start": {"x": -1.626108, "z": -3.095752}, "end": {"x": 0.284988, "z": -3.095752}, "thickness": 0.094996},
-              {"id": "bath-1", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.284988, "z": -1.419352}, "thickness": 0.094996, "render": false},
-              {"id": "bath-2", "start": {"x": 0.284988, "z": -1.419352}, "end": {"x": -0.603504, "z": -1.419352}, "thickness": 0.094996, "render": false},
-              {"id": "bath-3", "start": {"x": -0.603504, "z": -1.419352}, "end": {"x": -0.603504, "z": -0.30734}, "thickness": 0.094996, "render": false},
-              {"id": "bath-4", "start": {"x": -0.603504, "z": -0.30734}, "end": {"x": -1.626108, "z": -0.30734}, "thickness": 0.094996, "render": false},
-              {"id": "bath-5", "start": {"x": -1.626108, "z": -0.30734}, "end": {"x": -1.626108, "z": -3.095752}, "thickness": 0.094996}
-            ],
-            "fixtures": [
-              {"id": "sink", "name": "Sink", "kind": "sink", "front": "z+", "x": -0.19558, "z": -2.791206, "width": 0.961136, "depth": 0.609092},
-              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "z+", "x": -1.188381, "z": -2.76606, "width": 0.409787, "depth": 0.659384},
-              {"id": "shower", "name": "Shower", "kind": "shower", "front": "z-", "x": -1.050544, "z": -0.793496, "width": 0.882904, "depth": 0.905256}
-            ],
-            "tracedSquareFeet": 46.7252
-          }
-        ]
       }
     }
   },
@@ -585,47 +435,197 @@
     }
   },
   {
-    "id": "cumberland",
-    "name": "Cumberland Hall",
+    "id": "oakland",
+    "name": "Oakland Hall",
     "representatives": {
       "double": {
-        "description": "A wide shared closet bay and the repeated rectangular bedroom suggest a double. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
+        "description": "Each side has two built-in closets. Both bedrooms connect directly to a shared bathroom with a separate toilet compartment.",
         "walls": [
-          {"id": "wall-0", "start": {"x": -1.751584, "z": -2.442464}, "end": {"x": 1.751584, "z": -2.442464}, "thickness": 0.308864},
-          {"id": "wall-1", "start": {"x": 1.751584, "z": -2.442464}, "end": {"x": 1.751584, "z": 2.442464}, "thickness": 0.154432},
-          {"id": "wall-2", "start": {"x": 1.751584, "z": 2.442464}, "end": {"x": -1.751584, "z": 2.442464}, "thickness": 0.154432},
-          {"id": "wall-3", "start": {"x": -1.751584, "z": 2.442464}, "end": {"x": -1.751584, "z": -2.442464}, "thickness": 0.154432}
+          {"id": "wall-0", "start": {"x": -1.908302, "z": -3.447796}, "end": {"x": 1.125982, "z": -3.447796}, "thickness": 0.324104},
+          {"id": "wall-1", "start": {"x": 1.125982, "z": -3.447796}, "end": {"x": 1.125982, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-2", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.908302, "z": 2.436368}, "thickness": 0.106172},
+          {"id": "wall-3", "start": {"x": 1.908302, "z": 2.436368}, "end": {"x": 1.908302, "z": 3.447796}, "thickness": 0.106172},
+          {"id": "wall-4", "start": {"x": 1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": 3.447796}, "thickness": 0.1397},
+          {"id": "wall-5", "start": {"x": -1.908302, "z": 3.447796}, "end": {"x": -1.908302, "z": -3.447796}, "thickness": 0.106172}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 0.52832, "width": 0.764032, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
-          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.796288, "width": 1.2192, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.154176}
+          {"id": "door", "kind": "door", "wallId": "wall-4", "offset": 1.315974, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 0.86614, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
+          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 1.212596, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
+          {"id": "bathroom-door", "kind": "door", "wallId": "wall-1", "offset": 4.056888, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 4.487164, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
+          {"id": "door-companion", "kind": "door", "wallId": "companion-2", "offset": 2.50063, "width": 0.910844, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 2.950464, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
+          {"id": "window-companion", "kind": "window", "wallId": "companion-0", "offset": 1.31318, "width": 1.441704, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.318768},
+          {"id": "bathroom-door-companion", "kind": "door", "wallId": "companion-5", "offset": 1.827276, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 1.397, "extendsTowardStart": false, "openAngleDegrees": 45.0}},
+          {"id": "bathroom-toilet-door", "kind": "door", "wallId": "partition-7", "offset": 0.505714, "width": 0.86614, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.861386, "hingeOffset": 0.072644, "extendsTowardStart": false, "openAngleDegrees": -45.0}},
+          {"id": "window-bathroom", "kind": "window", "wallId": "bath-0", "offset": 0.519684, "width": 0.61468, "bottom": 0.8635999999999999, "height": 1.2191999999999998}
         ],
         "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "z-", "x": -0.621792, "z": 2.137664, "width": 2.259584, "depth": 0.6096},
-          {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": 0.028448, "z": -2.373376, "width": 1.154176, "depth": 0.138176}
+          {"id": "closet-1", "name": "Closet", "front": "x+", "x": -0.441452, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
+          {"id": "closet-2", "name": "Closet", "front": "x-", "x": 1.525524, "z": 2.970022, "width": 0.609092, "depth": 0.877316}
         ],
         "interiorWalls": [
-          {"id": "wardrobe-right", "kind": "interior", "thickness": 0.127, "start": {"z": 2.442464, "x": 0.5715}, "end": {"z": 1.832864, "x": 0.5715}}
+          {"id": "partition-1", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.840994, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-2", "start": {"x": -0.840994, "z": 2.436368}, "end": {"x": -0.840994, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-3", "start": {"x": -0.04191, "z": 2.436368}, "end": {"x": -0.04191, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-4", "start": {"x": -0.04191, "z": 3.291332}, "end": {"x": -0.04191, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-5", "start": {"x": 1.125982, "z": 2.436368}, "end": {"x": 1.125982, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-6", "start": {"x": 1.125982, "z": 3.291332}, "end": {"x": 1.125982, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-7", "start": {"x": 1.220978, "z": 1.139952}, "end": {"x": 3.176778, "z": 1.139952}, "thickness": 0.05588, "kind": "interior"},
+          {"id": "partition-8", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 5.23875, "z": 2.436368}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-9", "start": {"x": 5.23875, "z": 2.436368}, "end": {"x": 5.23875, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-10", "start": {"x": 4.439666, "z": 2.436368}, "end": {"x": 4.439666, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-11", "start": {"x": 4.439666, "z": 3.291332}, "end": {"x": 4.439666, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-12", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": 2.68224}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "partition-13", "start": {"x": 3.271774, "z": 3.291332}, "end": {"x": 3.271774, "z": 3.447796}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "service-core", "start": {"x": 2.198878, "z": 2.436368}, "end": {"x": 2.198878, "z": 3.447796}, "thickness": 0.581152, "kind": "interior"},
+          {"id": "join-2-14", "start": {"x": 1.125982, "z": -3.397504}, "end": {"x": 1.220978, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
+          {"id": "join-2-15", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.271774, "z": -3.397504}, "kind": "physical", "thickness": 0.03175},
+          {"id": "join-6-16", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 1.908302, "z": 3.447796}, "kind": "physical", "thickness": 0.03175}
+        ],
+        "floorOutline": [
+          {
+            "x": -1.908302,
+            "z": -3.447796
+          },
+          {
+            "x": 1.125982,
+            "z": -3.447796
+          },
+          {
+            "x": 1.125982,
+            "z": -3.397504
+          },
+          {
+            "x": 3.271774,
+            "z": -3.397504
+          },
+          {
+            "x": 3.271774,
+            "z": -3.447796
+          },
+          {
+            "x": 6.306058,
+            "z": -3.447796
+          },
+          {
+            "x": 6.306058,
+            "z": 3.447796
+          },
+          {
+            "x": -1.908302,
+            "z": 3.447796
+          }
+        ],
+        "attachedSpaces": [
+          {
+            "roomNumber": "bathroom-1",
+            "kind": "bathroom",
+            "walls": [
+              {"id": "bath-0", "start": {"x": 1.220978, "z": -3.397504}, "end": {"x": 3.176778, "z": -3.397504}, "thickness": 0.374396},
+              {"id": "bath-1", "start": {"x": 3.176778, "z": -3.397504}, "end": {"x": 3.176778, "z": 2.436368}, "thickness": 0.094996, "render": false},
+              {"id": "bath-2", "start": {"x": 3.176778, "z": 2.436368}, "end": {"x": 1.220978, "z": 2.436368}, "thickness": 0.094996},
+              {"id": "bath-3", "start": {"x": 1.220978, "z": 2.436368}, "end": {"x": 1.220978, "z": -3.397504}, "thickness": 0.094996, "render": false}
+            ],
+            "fixtures": [
+              {"id": "shower", "name": "Shower", "kind": "shower", "front": "x-", "x": 2.690622, "z": -2.43078, "width": 0.905256, "depth": 0.94996},
+              {"id": "sink-1", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -1.34112, "width": 0.609092, "depth": 0.815848},
+              {"id": "sink-2", "name": "Sink", "kind": "sink", "front": "x-", "x": 2.693416, "z": -0.528066, "width": 0.609092, "depth": 0.81026},
+              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "x-", "x": 2.587244, "z": 1.930654, "width": 0.664972, "depth": 0.463804}
+            ],
+            "tracedSquareFeet": 122.815
+          },
+          {
+            "roomNumber": "bedroom-2",
+            "kind": "bedroom",
+            "walls": [
+              {"id": "companion-0", "start": {"x": 3.271774, "z": -3.447796}, "end": {"x": 6.306058, "z": -3.447796}, "thickness": 0.324104},
+              {"id": "companion-1", "start": {"x": 6.306058, "z": -3.447796}, "end": {"x": 6.306058, "z": 3.447796}, "thickness": 0.11176},
+              {"id": "companion-2", "start": {"x": 6.306058, "z": 3.447796}, "end": {"x": 2.489454, "z": 3.447796}, "thickness": 0.1397},
+              {"id": "companion-3", "start": {"x": 2.489454, "z": 3.447796}, "end": {"x": 2.489454, "z": 2.436368}, "thickness": 0.11176},
+              {"id": "companion-4", "start": {"x": 2.489454, "z": 2.436368}, "end": {"x": 3.271774, "z": 2.436368}, "thickness": 0.11176},
+              {"id": "companion-5", "start": {"x": 3.271774, "z": 2.436368}, "end": {"x": 3.271774, "z": -3.447796}, "thickness": 0.094996, "kind": "interior"}
+            ],
+            "fixtures": [
+              {"id": "closet-3", "name": "Closet", "front": "x-", "x": 4.839208, "z": 2.970022, "width": 0.609092, "depth": 0.877316},
+              {"id": "closet-4", "name": "Closet", "front": "x+", "x": 2.872232, "z": 2.970022, "width": 0.609092, "depth": 0.877316}
+            ],
+            "tracedSquareFeet": 233.7323
+          }
         ]
       },
       "single": {
-        "description": "The narrower room and single wardrobe bay suggest a single. The floor plan shows corridor access to community bathrooms. The doorway is shown on the plan without a swing arc.",
+        "description": "One built-in closet suggests a single. The bedroom opens directly into its own bathroom.",
         "walls": [
-          {"id": "wall-0", "start": {"x": -1.373632, "z": -2.596896}, "end": {"x": 1.373632, "z": -2.596896}, "thickness": 0.300736},
-          {"id": "wall-1", "start": {"x": 1.373632, "z": -2.596896}, "end": {"x": 1.373632, "z": 2.596896}, "thickness": 0.154432},
-          {"id": "wall-2", "start": {"x": 1.373632, "z": 2.596896}, "end": {"x": -1.373632, "z": 2.596896}, "thickness": 0.154432},
-          {"id": "wall-3", "start": {"x": -1.373632, "z": 2.596896}, "end": {"x": -1.373632, "z": -2.596896}, "thickness": 0.154432}
+          {"id": "wall-0", "start": {"x": 0.407924, "z": -3.447796}, "end": {"x": 1.626108, "z": -3.447796}, "thickness": 0.145288},
+          {"id": "wall-1", "start": {"x": 1.626108, "z": -3.447796}, "end": {"x": 1.626108, "z": 3.447796}, "thickness": 0.106172},
+          {"id": "wall-6", "start": {"x": 1.626108, "z": 3.447796}, "end": {"x": -1.626108, "z": 3.447796}, "thickness": 0.324104},
+          {"id": "wall-7", "start": {"x": -1.626108, "z": 3.447796}, "end": {"x": -1.626108, "z": -0.212344}, "thickness": 0.106172},
+          {"id": "wall-8", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -0.508508, "z": -0.212344}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-9", "start": {"x": -0.508508, "z": -0.212344}, "end": {"x": -0.508508, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-10", "start": {"x": -0.508508, "z": -1.419352}, "end": {"x": 0.407924, "z": -1.419352}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "wall-11", "start": {"x": 0.407924, "z": -1.419352}, "end": {"x": 0.407924, "z": -3.447796}, "thickness": 0.122936, "kind": "interior"}
         ],
         "openings": [
-          {"id": "door", "kind": "door", "wallId": "wall-2", "offset": 0.532384, "width": 0.755904, "bottom": 0.0, "height": 2.032, "swingUnknown": true},
-          {"id": "window", "kind": "window", "wallId": "wall-0", "offset": 0.99568, "width": 1.324864, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.154176}
+          {"id": "door", "kind": "door", "wallId": "wall-0", "offset": 0.581152, "width": 0.916432, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.900899, "hingeOffset": 1.00584, "extendsTowardStart": true, "openAngleDegrees": 45.0}},
+          {"id": "window", "kind": "window", "wallId": "wall-6", "offset": 1.01981, "width": 1.42494, "bottom": 0.8635999999999999, "height": 1.2191999999999998, "innerWidth": 1.324356},
+          {"id": "bathroom-door", "kind": "door", "wallId": "wall-11", "offset": 0.53086, "width": 0.860552, "bottom": 0.0, "height": 2.032, "doorLeaf": {"width": 0.865347, "hingeOffset": 0.100584, "extendsTowardStart": false, "openAngleDegrees": 45.26}}
         ],
         "fixtures": [
-          {"id": "closet-1", "name": "Closet", "front": "z-", "x": -0.621792, "z": 2.292096, "width": 1.50368, "depth": 0.6096},
-          {"id": "hvac", "name": "Convector", "kind": "hvac", "front": "z+", "x": -0.390144, "z": -2.523744, "width": 1.154176, "depth": 0.146304}
+          {"id": "closet-1", "name": "Closet", "front": "x+", "x": 0.29337, "z": -0.815848, "width": 0.609092, "depth": 1.017016}
         ],
         "interiorWalls": [
-          {"id": "wardrobe-right", "kind": "interior", "thickness": 0.127, "start": {"z": 2.596896, "x": 0.193548}, "end": {"z": 1.987296, "x": 0.193548}}
+          {"id": "closet-backing", "start": {"x": -0.259842, "z": -1.419352}, "end": {"x": -0.259842, "z": -0.212344}, "thickness": 0.497332, "kind": "interior"},
+          {"id": "closet-top", "start": {"x": -0.011176, "z": -1.371854}, "end": {"x": 0.692912, "z": -1.371854}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "closet-bottom", "start": {"x": -0.011176, "z": -0.259842}, "end": {"x": 0.692912, "z": -0.259842}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "closet-jamb-1", "start": {"x": 0.645414, "z": -1.324356}, "end": {"x": 0.645414, "z": -1.1176}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "closet-jamb-2", "start": {"x": 0.645414, "z": -0.508508}, "end": {"x": 0.645414, "z": -0.30734}, "thickness": 0.094996, "kind": "interior"},
+          {"id": "join-0-5", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.407924, "z": -3.095752}, "kind": "physical", "thickness": 0.03175},
+          {"id": "join-5-6", "start": {"x": -1.626108, "z": -0.212344}, "end": {"x": -1.626108, "z": -0.30734}, "kind": "physical", "thickness": 0.03175}
+        ],
+        "floorOutline": [
+          {
+            "x": -1.626108,
+            "z": -3.095752
+          },
+          {
+            "x": 0.407924,
+            "z": -3.095752
+          },
+          {
+            "x": 0.407924,
+            "z": -3.447796
+          },
+          {
+            "x": 1.626108,
+            "z": -3.447796
+          },
+          {
+            "x": 1.626108,
+            "z": 3.447796
+          },
+          {
+            "x": -1.626108,
+            "z": 3.447796
+          }
+        ],
+        "attachedSpaces": [
+          {
+            "roomNumber": "bathroom-1",
+            "kind": "bathroom",
+            "walls": [
+              {"id": "bath-0", "start": {"x": -1.626108, "z": -3.095752}, "end": {"x": 0.284988, "z": -3.095752}, "thickness": 0.094996},
+              {"id": "bath-1", "start": {"x": 0.284988, "z": -3.095752}, "end": {"x": 0.284988, "z": -1.419352}, "thickness": 0.094996, "render": false},
+              {"id": "bath-2", "start": {"x": 0.284988, "z": -1.419352}, "end": {"x": -0.603504, "z": -1.419352}, "thickness": 0.094996, "render": false},
+              {"id": "bath-3", "start": {"x": -0.603504, "z": -1.419352}, "end": {"x": -0.603504, "z": -0.30734}, "thickness": 0.094996, "render": false},
+              {"id": "bath-4", "start": {"x": -0.603504, "z": -0.30734}, "end": {"x": -1.626108, "z": -0.30734}, "thickness": 0.094996, "render": false},
+              {"id": "bath-5", "start": {"x": -1.626108, "z": -0.30734}, "end": {"x": -1.626108, "z": -3.095752}, "thickness": 0.094996}
+            ],
+            "fixtures": [
+              {"id": "sink", "name": "Sink", "kind": "sink", "front": "z+", "x": -0.19558, "z": -2.791206, "width": 0.961136, "depth": 0.609092},
+              {"id": "toilet", "name": "Toilet", "kind": "toilet", "front": "z+", "x": -1.188381, "z": -2.76606, "width": 0.409787, "depth": 0.659384},
+              {"id": "shower", "name": "Shower", "kind": "shower", "front": "z-", "x": -1.050544, "z": -0.793496, "width": 0.882904, "depth": 0.905256}
+            ],
+            "tracedSquareFeet": 46.7252
+          }
         ]
       }
     }

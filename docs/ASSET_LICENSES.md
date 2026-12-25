@@ -4,6 +4,7 @@
 
 | Material | Basis and obligations |
 | --- | --- |
+| Residence hall exteriors | The photographer supplied the originals for Cumberland, Easton, Centreville, Hagerstown, Prince Frederick and Oakland halls directly to TerpSpace. The [hall photos](../public/hall-photos/) are optimized WebP copies. No attribution required. |
 | Four representative rooms | [Public dimensions](../src/data/public-halls.json) contain factual measurements for one single and double per hall. The planner reconstructs walls, closets and openings in its own coordinate system. Numbered room mappings, source PDFs, traces and full catalogs stay private. |
 | Product GLBs and previews | [Catalog source records](../furniture/products.json) identify the geometry, license, and relevant listing for each product. [Prompted cutouts](../furniture/prompts.json) document ImageGen inputs to TripoSR. Procedural assets use original geometry and textures or the CC0 oak finish listed below. Trimesh exports have no external resources. Blender renders the previews. Retailer photos and diagrams are used for visual review and kept out of distributed assets. |
 | University furniture | Four original [scripted models](../scripts/furniture/umd.py) based on [measurements](PYON_CHEN_FURNITURE_SPECS.md), with a project-rendered chair thumbnail and original SVG silhouettes. Reference photos and diagrams are excluded. |

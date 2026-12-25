@@ -164,15 +164,29 @@ a { color: inherit; }
 .home-start span { font-size: 1.35em; font-weight: 400; }
 .home-preview > button { position: absolute; right: 16px; border-radius: 14px; background: #fffaffed; box-shadow: 0 5px 18px #35216019; bottom: 16px; border: 0; color: inherit; font-size: 24px; padding: 6px 12px; }
 .home-preview > [role=status] { position: absolute; top: 50%; left: 42%; }
-.hall-grid { display: grid; gap: clamp(14px, 1.5vw, 26px); }
+.hall-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: 1fr;
+  gap: clamp(14px, 1.5vw, 24px);
+}
+@media (min-width: 600px) {
+  .hall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .hall-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (min-width: 1180px) {
+  .hall-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
 .hall-card, .choice-pair > button, .search-menu > button, .search-options { border: 1px solid var(--line); border-radius: 18px; background: #fffcffa8; box-shadow: 0 3px 8px #26174408; }
 .hall-directory { padding: var(--edge); }
 .hall-directory > p { font-size: 18px; }
-.hall-search { width: min(100%, 560px); margin: 32px 0; padding: 0 14px; border: 1px solid #cdbde5; border-radius: 15px; background: #ffffff9c; }
+.hall-search { width: min(100%, 560px); margin: 24px 0; padding: 0 14px; border: 1px solid #cdbde5; border-radius: 15px; background: #ffffff9c; }
 .hall-search input { width: 100%; padding: 13px 4px; background: transparent; border: 0; color: inherit; }
-.hall-grid { grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); max-width: 880px; margin-bottom: 26px; }
 .hall-card { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
-.hall-card-label { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 18px; }
+.hall-card-label { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 8px; padding: 12px 14px; }
+.hall-card h2 { font-size: clamp(18px, 1.45vw, 24px); }
 .hall-card:hover h2 { text-decoration: underline; text-underline-offset: .16em; }
 .hall-photo { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; background: var(--home-lilac); }
 .hall-photo img { object-fit: cover; }

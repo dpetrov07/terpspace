@@ -1,4 +1,4 @@
-import halls from "./public-halls.json";
+import halls from "./hall-index.json";
 import { traditionalHalls } from "./buildings/traditional";
 import type { AttachedSpace, FixtureFootprint, Opening, Room, SourceInfo, Wall } from "./room";
 import { inches } from "./units";
@@ -28,13 +28,29 @@ type PublicHall = { id: string; name: string } & (
   { double: RoomDimensions; single: RoomDimensions; representatives?: never }
   | { representatives: Partial<Record<RoomType, Representative>> }
 );
-const publicHalls = halls as PublicHall[];
+const publicHalls = new Map<string, Promise<PublicHall>>();
+
+function loadHall(id: string) {
+  const cached = publicHalls.get(id);
+  if (cached) return cached;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 15000);
+  const request = fetch(`/geometry/${id}`, { signal: controller.signal }).then(response => {
+    if (!response.ok) throw new Error("Room geometry unavailable");
+    return response.json() as Promise<PublicHall>;
+  }).catch(error => {
+    publicHalls.delete(id);
+    throw error;
+  }).finally(() => clearTimeout(timer));
+  publicHalls.set(id, request);
+  return request;
+}
 const roomTypes = ["double", "single"] as const;
 const labels = { double: "Double", single: "Single" };
 
 export const exactRooms = false;
-export const residenceHalls = publicHalls.map(hall => {
-  const rooms = roomTypes.filter(type => !hall.representatives || hall.representatives[type])
+export const residenceHalls = halls.map(hall => {
+  const rooms = roomTypes.filter(type => hall.types.includes(type))
     .map(type => ({ id: `${hall.id}-${type}`, number: labels[type], floor: "" }));
   return { id: hall.id, name: hall.name, featuredRoomId: rooms[0].id, rooms };
 });
@@ -47,7 +63,7 @@ const source: SourceInfo = { status: "estimated", description: "Representative g
 const verticalSource: SourceInfo = { status: "placeholder", description: "Heights and sill levels are estimates." };
 
 export async function readRoom(buildingId: string, roomId: string): Promise<Room> {
-  const hall = publicHalls.find(h => h.id === buildingId)!;
+  const hall = await loadHall(buildingId);
   const type = roomId === `${buildingId}-double` ? "double" : "single";
   const double = type === "double";
   const identity = { id: roomId, buildingId, floor: "", name: `${hall.name} · ${labels[type]} Room`,

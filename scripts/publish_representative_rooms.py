@@ -169,3 +169,7 @@ def publish(config, config_path):
         cursor = end
     entries[hall['id']] = format_geometry(hall, level=1)
     catalog_path.write_text('[\n  ' + ',\n  '.join(entries.values()) + '\n]\n')
+
+    index = [{'id': h['id'], 'name': h['name'], 'types': list(h.get('representatives', ['double', 'single']))}
+             for h in json.loads(catalog_path.read_text())]
+    catalog_path.with_name('hall-index.json').write_text(json.dumps(index, ensure_ascii=False, indent=2) + '\n')

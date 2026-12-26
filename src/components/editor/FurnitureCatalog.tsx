@@ -1,8 +1,10 @@
-import { useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
+import { track } from "@/lib/analytics";
+import { useEffect, useDeferredValue, useLayoutEffect, useMemo, useRef, useState, type PointerEvent } from "react";
 import type { Room } from "@/data/room";
 import { recommendFurniture } from "@/lib/furniture-recommendations";
 import { Icon } from "../PlanHeader";
 import { FurnitureThumbnail } from "../FurnitureThumbnail";
+import { ShoppingList } from "./ShoppingList";
 import { products, type ProductId, type ProductCategory } from "@/data/products";
 
 const productIds = Object.keys(products) as ProductId[];
@@ -30,10 +32,11 @@ type Props = {
   open: boolean;
   setOpen: (open: boolean) => void;
   room: Room;
-  add: (id: ProductId, pointer?: number) => void;
+  shoppingKey: string;
+  add?: (id: ProductId, pointer?: number) => void;
 };
 
-export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
+export function FurnitureCatalog({ compact, open, setOpen, room, shoppingKey, add }: Props) {
   const panel = useRef<HTMLDialogElement>(null);
   const productDialog = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
@@ -46,11 +49,11 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(recommended);
   const [retailer, setRetailer] = useState("All");
-  const [shop, setShop] = useState(false);
+  const [shopping, setShopping] = useState(false);
   const [detailId, setDetailId] = useState<ProductId | null>(null);
   const [offset, setOffset] = useState(0);
   const deferredRoom = useDeferredValue(room);
-  const showRecommended = open && category === recommended;
+  const showRecommended = open && !shopping && category === recommended;
   const suggestions = useMemo(() => showRecommended ? recommendFurniture(deferredRoom) : [], [showRecommended, deferredRoom]);
 
   useLayoutEffect(() => {
@@ -63,7 +66,11 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
 
   useLayoutEffect(() => {
     const dialog = panel.current;
-    if (!open || !dialog) return;
+    if (!open) {
+      setShopping(false);
+      return;
+    }
+    if (!dialog) return;
     setExpanded(false);
     dialog.showModal();
     return () => dialog.close();
@@ -81,7 +88,7 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
       onPointerDown(e: PointerEvent<HTMLElement>) {
         if (!e.isPrimary || e.button !== 0) return;
         dragged.current = false;
-        if (e.pointerType === "touch") return;
+        if (!add || e.pointerType === "touch") return;
         e.currentTarget.setPointerCapture(e.pointerId);
         press.current = e;
       },
@@ -98,23 +105,13 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
   }
 
   function addItem(id: ProductId, pointer?: number) {
+    if (!add) return;
     add(id, pointer);
     if (drawer) setOpen(false);
   }
 
-  function changeTab(value: boolean) {
-    if (value === shop) return;
-    setShop(value);
-    setCategory(value ? allFurniture : recommended);
-    if (!value) {
-      setSearch("");
-      setRetailer("All");
-    }
-    setOffset(0);
-  }
-
   const query = searchable(search);
-  const matches = productIds.filter(id => {
+  const matches = !open || shopping || showRecommended ? [] : productIds.filter(id => {
     const product = products[id];
     const group = categories[product.category];
     return (category === allFurniture || category === group) && (retailer === "All" || retailer === product.retailer) &&
@@ -130,7 +127,19 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
   useLayoutEffect(() => {
     results.current?.scrollTo(0, 0);
     panel.current?.scrollTo(0, 0);
-  }, [search, category, retailer, start]);
+  }, [search, category, retailer, start, shopping]);
+
+  useEffect(() => {
+    if (!open || shopping || !query) return;
+    const timer = setTimeout(() => track("furniture_search", { results: matches.length, category, retailer }), 650);
+    return () => clearTimeout(timer);
+  }, [open, shopping, query, matches.length, category, retailer]);
+
+  function changePage(page: number) {
+    if (page === currentPage) return;
+    track("catalog_page", { page });
+    setOffset((page - 1) * pageSize);
+  }
 
   if (!open) return null;
 
@@ -158,11 +167,12 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
         }} />}
       <div className="catalog-heading">
         <div className="catalog-tabs" role="group" aria-label="Furniture panel view">
-          <button aria-pressed={!shop} onClick={() => changeTab(false)}><Icon name="add" /> Add Furniture</button>
-          <button aria-pressed={shop} onClick={() => changeTab(true)}><Icon name="shop" /> Shop Furniture</button>
+          <button aria-pressed={!shopping} onClick={() => setShopping(false)}><Icon name="add" /> Add Furniture</button>
+          <button aria-pressed={shopping} onClick={() => setShopping(true)}><Icon name="list" /> Shopping List</button>
         </div>
         <button className="catalog-close" aria-label="Close furniture catalog" title="Close catalog" onClick={() => setOpen(false)}>×</button>
       </div>
+      {shopping ? <ShoppingList key={shoppingKey} storageKey={shoppingKey} items={room.defaultLayout.furniture} /> : <>
       {showRecommended && <div className="catalog-intro">
         <span><Icon name="sparkles" /></span>
         <h2>Recommended</h2>
@@ -180,16 +190,18 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
           <label><Icon name="tag" /><span>Category</span>
             <select value={category} onChange={event => {
               const value = event.target.value;
+              track("furniture_filter", { category: value });
               setCategory(value);
               if (value === recommended) setRetailer("All");
               if (value === recommended) setSearch("");
               setOffset(0);
             }}>
-              {views.filter(view => !shop || view !== recommended).map(view => <option key={view}>{view}</option>)}
+              {views.map(view => <option key={view}>{view}</option>)}
             </select>
           </label>
           <label><Icon name="store" /><span>Retailer</span>
             <select value={retailer} onChange={event => {
+              track("furniture_filter", { retailer: event.target.value });
               setRetailer(event.target.value);
               if (category === recommended) setCategory(allFurniture);
               setOffset(0);
@@ -208,7 +220,10 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
             return <article className="product-card" key={id}>
               <button className="product-open" aria-haspopup="dialog"
                 {...cardDrag(id)} onClick={event => {
-                  if (!event.detail || !dragged.current) setDetailId(id);
+                  if (!event.detail || !dragged.current) {
+                    track("product_view", { product: id, category: product.category, retailer: product.retailer });
+                    setDetailId(id);
+                  }
                 }}>
                 <span className="product-thumb"><FurnitureThumbnail id={id} /></span>
                 <strong className="product-name" title={name}>{name}</strong>
@@ -217,20 +232,20 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
                   <span className="product-retailer">{product.retailer}</span>
                 </span>
               </button>
-              <button className="catalog-add" onClick={() => addItem(id)} aria-label={`Add ${name} to room`}>＋ Add</button>
+              <button className="catalog-add" disabled={!add} title={add ? undefined : "Requires a 3D view"} onClick={() => addItem(id)} aria-label={`Add ${name} to room`}>＋ Add</button>
             </article>;
           })}
         </div>
         {!items.length && <p role="status">No matching furniture. Try another search or filter.</p>}
       </div>
       {items.length > 0 && <nav className="catalog-pagination" aria-label="Furniture results pages">
-        <button className="catalog-page-step" disabled={currentPage === 1} onClick={() => setOffset(start - pageSize)}>‹ Previous</button>
+        <button className="catalog-page-step" disabled={currentPage === 1} onClick={() => changePage(currentPage - 1)}>‹ Previous</button>
         <div className="catalog-page-numbers">
           {pageNumbers.map(number => <button key={number} aria-label={`Page ${number}`}
-            aria-current={number === currentPage ? "page" : undefined} onClick={() => setOffset((number - 1) * pageSize)}>{number}</button>)}
+            aria-current={number === currentPage ? "page" : undefined} onClick={() => changePage(number)}>{number}</button>)}
         </div>
         <span className="visually-hidden" aria-live="polite">Page {currentPage} of {pages}</span>
-        <button className="catalog-page-step" disabled={currentPage === pages} onClick={() => setOffset(start + pageSize)}>Next ›</button>
+        <button className="catalog-page-step" disabled={currentPage === pages} onClick={() => changePage(currentPage + 1)}>Next ›</button>
       </nav>}
       {detailId && detailProduct && <dialog className="catalog-product-dialog" ref={productDialog}
         aria-labelledby="catalog-product-title" onClose={() => setDetailId(null)}
@@ -251,15 +266,17 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
         {detailProduct.sizeNote && <p>{detailProduct.sizeNote}</p>}
         {detailHint && <p className="catalog-detail-hint">{detailHint}</p>}
         <div className="catalog-detail-actions">
-          <a className="catalog-page-step" href={detailProduct.affiliateUrl ?? detailProduct.productUrl}
+          <a className="catalog-page-step" onClick={() => track("retailer_click", { source: "detail", product: detailId, category: detailProduct.category, retailer: detailProduct.retailer })}
+            href={detailProduct.affiliateUrl ?? detailProduct.productUrl}
             target="_blank" rel="noopener noreferrer">View at {detailProduct.retailer} <Icon name="external" /></a>
-          <button className="catalog-add" onClick={() => {
+          <button className="catalog-add" disabled={!add} title={add ? undefined : "Requires a 3D view"} onClick={() => {
             productDialog.current?.close();
             setDetailId(null);
             addItem(detailId);
           }}>＋ Add to room</button>
         </div>
       </dialog>}
+      </>}
     </>
   );
 

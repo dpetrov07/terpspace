@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
-import { useTexture } from "@react-three/drei";
+import { useMaps } from "./maps";
 import { Color, DoubleSide, InstancedMesh, Object3D, PlaneGeometry, RepeatWrapping, SRGBColorSpace, type Texture } from "three";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { furniture } from "@/data/furniture";
@@ -125,14 +125,14 @@ function Print({ picture, at, width, height, tilt = 0 }: { picture: Texture; at:
 
 export type Decor = { home: boolean; evening: boolean };
 
-export function DormDecor({ room, items, evening, home, inside }: Decor & { room: Room; items: FurniturePlacement[]; inside: boolean }) {
-  const images = useTexture([
-    "/textures/weave.svg", "/textures/study-notes.webp", "/textures/mckeldin-mall.webp",
+export function DormDecor({ room, items, evening, home, inside, weave }: Decor & { weave: Texture; room: Room; items: FurniturePlacement[]; inside: boolean }) {
+  const images = useMaps([
+    "/textures/study-notes.webp", "/textures/mckeldin-mall.webp",
     ...(home ? ["/textures/after-hours.webp", "/textures/mckeldin.jpg", "/textures/maryland-flag.svg",
       "/textures/black-eyed-susan.webp", "/textures/chesapeake-chart.webp"] : []),
   ]);
   const textures = useMemo(() => {
-    const maps = images.map(image => {
+    const maps = [weave, ...images].map(image => {
       const texture = image.clone();
       texture.colorSpace = SRGBColorSpace;
       texture.needsUpdate = true;
@@ -150,7 +150,7 @@ export function DormDecor({ room, items, evening, home, inside }: Decor & { room
       library.offset.x = (1 - library.repeat.x) / 2;
     }
     return maps;
-  }, [images]);
+  }, [images, weave]);
   useEffect(() => () => textures.forEach(t => t.dispose()), [textures]);
   const [knit, study, scenic, radio, library, flag, botanical, chart] = textures;
   const back = home && room.walls.find(w => w.id === "exterior");

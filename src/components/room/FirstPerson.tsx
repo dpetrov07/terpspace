@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { MathUtils, PerspectiveCamera, Vector3 } from "three";
@@ -7,11 +8,13 @@ import { openingRect, walkingClearance } from "@/lib/furniture-placement";
 
 export type WalkOptions = {
   intro: boolean;
+  playing: boolean;
   onEnter: () => void;
+  onFallback: () => void;
 };
 
 export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake }: { keys: RefObject<Set<string>>; wake: RefObject<(() => void) | null>; stallAngles: Record<string, number>; tour?: WalkOptions; room: Room; showFurniture: boolean }) {
-  const { intro, onEnter } = tour ?? {};
+  const { intro, playing = true, onEnter } = tour ?? {};
   const home = !!tour;
   const { camera, gl, size, invalidate } = useThree();
   useLayoutEffect(() => { wake.current = invalidate; }, [wake, invalidate]);
@@ -58,10 +61,21 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
     invalidate();
   }, [camera, path, intro, invalidate]);
 
+  useLayoutEffect(() => {
+    if (home && playing) invalidate();
+  }, [home, playing, invalidate]);
+
   useEffect(() => {
-    if (intro) return;
+    if (intro || !playing) return;
     const canvas = gl.domElement;
     let drag: PointerEvent | undefined;
+    let used = false;
+    function engage(input: "keyboard" | "look") {
+      if (used) return;
+      if (home) track("home_look", {});
+      else track("walk_used", { input });
+      used = true;
+    }
     function down(e: PointerEvent) {
       if (!e.isPrimary || e.button !== 0) return;
       canvas.setPointerCapture(e.pointerId);
@@ -69,6 +83,7 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
     }
     function move(e: PointerEvent) {
       if (drag?.pointerId !== e.pointerId || !canvas.hasPointerCapture(e.pointerId)) return;
+      engage("look");
       const speed = 1.8 / Math.max(320, canvas.clientWidth);
       camera.rotation.y += (e.clientX - drag.clientX) * speed;
       if (home) camera.rotation.y = MathUtils.clamp(camera.rotation.y, path.yaw - .48, path.yaw + .48);
@@ -81,6 +96,7 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
       if (e.type === "keyup") return void keys.current.delete(e.code);
       if (!/^Key[WASD]$/.test(e.code) || e.ctrlKey || e.metaKey || e.altKey ||
           (e.target instanceof HTMLElement && e.target.closest("input,select,textarea,dialog,[contenteditable]"))) return;
+      engage("keyboard");
       keys.current.add(e.code);
       invalidate();
     }
@@ -90,6 +106,7 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
     window.addEventListener("keydown", key);
     window.addEventListener("keyup", key);
     window.addEventListener("blur", stop);
+    document.addEventListener("visibilitychange", stop);
     return () => {
       stop();
       canvas.removeEventListener("pointerdown", down);
@@ -97,10 +114,12 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
       window.removeEventListener("keydown", key);
       window.removeEventListener("keyup", key);
       window.removeEventListener("blur", stop);
+      document.removeEventListener("visibilitychange", stop);
     };
-  }, [camera, gl, intro, home, path.yaw, invalidate]);
+  }, [camera, gl, intro, playing, home, path.yaw, invalidate]);
 
-  useFrame((_, dt) => {
+  useFrame(({ frameloop }, dt) => {
+    if (frameloop === "never" || !playing) return;
     if (intro) {
       elapsed.current += Math.min(dt, .08);
       const t = MathUtils.smootherstep(elapsed.current, 0, 2.65);
@@ -119,9 +138,10 @@ export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake
     const p = camera.position;
     const nx = p.x + (x * c + z * s) * step, nz = p.z + (z * c - x * s) * step;
     if (home && Math.hypot(nx - path.end.x, nz - path.end.z) > .55) return;
+    const previousX = p.x, previousZ = p.z;
     if (clear({ x: nx, z: p.z })) p.x = nx;
     if (clear({ x: p.x, z: nz })) p.z = nz;
-    invalidate();
+    if (p.x !== previousX || p.z !== previousZ) invalidate();
   });
   return null;
 }

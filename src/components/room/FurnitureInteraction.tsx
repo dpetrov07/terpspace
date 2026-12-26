@@ -304,7 +304,7 @@ export function FurnitureInteraction(props: Props) {
       } else if (!active || !showFurniture) return;
       else if (k === "escape") editing.select(null);
       else if (k === "delete" || k === "backspace") editing.removeFurniture();
-      else if (k === "r") editing.rotate(e.shiftKey ? 90 : -90, !e.altKey);
+      else if (k === "r") editing.rotate(e.shiftKey ? 90 : -90, !e.altKey, e.repeat);
       else if (k.startsWith("arrow")) {
         const right = new Vector3(1, 0, 0).applyQuaternion(camera.quaternion);
         const dx = k === "arrowright" ? 1 : k === "arrowleft" ? -1 : 0;
@@ -313,7 +313,7 @@ export function FurnitureInteraction(props: Props) {
         const x = active.x + (right.x * dx - right.z * dz) * step;
         const z = active.z + (right.z * dx + right.x * dz) * step;
         const result = dragPlacement(current.current.room, active, elevation => ({ ...active, x, z, elevation }), false);
-        if (result) editing.place(result.item);
+        if (result) editing.place(result.item, e.repeat);
       } else return;
       e.preventDefault();
     }

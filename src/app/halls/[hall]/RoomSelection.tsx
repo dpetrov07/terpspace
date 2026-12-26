@@ -1,5 +1,6 @@
 "use client";
 
+import { track, roomContext } from "@/lib/analytics";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { HallPhoto } from "@/components/HallPhoto";
@@ -54,27 +55,40 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
   const [exact, setExact] = useState(hasNumberedRooms && hall.rooms.some(item => item.id === room));
   const [roomId, setRoomId] = useState(room ?? hall.featuredRoomId);
   const [exampleId, setExampleId] = useState(example);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [types, setTypes] = useState<Room[]>();
   useEffect(() => {
     if (exact || types) return;
+    let active = true;
+    setFailed(false);
     representativeRooms(hall).then(ids => Promise.all(ids.map(loadRoom))).then(results => {
+      if (!active) return;
       setTypes(results.map(result => result.room));
       if (hasNumberedRooms && !results.length) setExact(true);
-    });
-  }, [hall, exact, types, hasNumberedRooms]);
+    }).catch(() => { if (active) setFailed(true); });
+    return () => { active = false; };
+  }, [hall, exact, types, hasNumberedRooms, attempt]);
 
   const selected = hall.rooms.find(item => item.id === roomId) ?? hall.rooms[0];
   const floors = [...new Set(hall.rooms.map(item => item.floor))].sort((a, b) => a.localeCompare(b, "en", { numeric: true }));
   const onFloor = (floor: string) => hall.rooms.filter(item => item.floor === floor).sort((a, b) => a.number.localeCompare(b.number));
   const rooms = onFloor(selected.floor);
   const sample = types?.find(item => item.id === exampleId) ?? types?.[0];
-  const actual = usePreview(exact ? selected.id : undefined);
+  const { room: actual, failed: exactFailed } = usePreview(exact ? selected.id : undefined, attempt);
   const preview = exact ? (actual?.id === selected.id ? actual : undefined) : sample;
   const query = exact ? `room=${encodeURIComponent(selected.id)}` : `example=${encodeURIComponent(sample?.id ?? hall.featuredRoomId)}`;
   const planner = `/rooms?${query}`;
   useEffect(() => {
     if (preview && window.location.search !== `?${query}`) window.history.replaceState(null, "", `?${query}`);
   }, [preview, query]);
+
+  useEffect(() => {
+    if (failed || exactFailed) track("load_failure", { stage: "preview", hall: hallId });
+  }, [failed, exactFailed, hallId]);
+  useEffect(() => {
+    if (sample && !exampleId && !exact) track("room_type", { ...roomContext(sample, roomTypeLabel(sample)), source: "default" });
+  }, [sample, exampleId, exact]);
 
   return <main className="home-shell">
     <PlanHeader planner={planner} backHref="/halls" />
@@ -96,13 +110,17 @@ export function RoomSelection({ hallId, room, example }: { hallId: string; room?
           {preview && <p>≈ {roomInfo(preview).dimensions}</p>}
         </section> : <section>
           <h2>Room type</h2>
+          <p>These examples represent typical rooms. Your room’s dimensions and furnishings may vary.</p>
           <div className="choice-pair room-types">
-            {types?.map(type => <button key={type.id} aria-pressed={type.id === sample?.id} onClick={() => setExampleId(type.id)}><RoomType room={type} /></button>)}
+            {types?.map(type => <button key={type.id} aria-pressed={type.id === sample?.id} onClick={() => {
+              if (type.id !== sample?.id) track("room_type", { ...roomContext(type, roomTypeLabel(type)), source: "selected" });
+              setExampleId(type.id);
+            }}><RoomType room={type} /></button>)}
           </div>
         </section>}
-        {preview && <Link className="home-start" href={planner}>Start Planning <span aria-hidden="true">→</span></Link>}
+        {preview && <Link className="home-start" href={planner} onClick={() => track("editor_launch", { source: "hall", ...roomContext(preview, roomTypeLabel(preview)) })}>Start Planning <span aria-hidden="true">→</span></Link>}
       </section>
-      <RoomPreview room={preview ?? actual} />
+      <RoomPreview room={preview} retry={(exact ? exactFailed : failed) ? () => { track("retry", { stage: "preview", hall: hallId }); setAttempt(n => n + 1); } : undefined} />
     </div>
   </main>;
 }

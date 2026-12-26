@@ -1,3 +1,4 @@
+import { track } from "@/lib/analytics";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/Brand";
@@ -14,7 +15,8 @@ const paths = {
   arrow: "M3 12h18m-7-7 7 7-7 7",
   campus: "M1 21h22M3 21V11h4m10 0h4v10M7 21V7l5-5 5 5v14M10 21v-5h4v5M10 8v1m4-1v1m-4 3v1m4-1v1",
   design: "M12 2 2 7v10l10 5 10-5V7L12 2Zm0 10v10M2 7l10 5 10-5",
-  shop: "M2 3h3l3 13h11l3-9H6M9 20h.1m9 0h.1",
+  list: "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM7 9h1m4 0h5M7 15h1m4 0h5",
+  copy: "M9 8h11a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2ZM17 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2",
   search: "M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6",
   bed: "M2 5v15m0-4h20v4M5 13V9h4v4m2 0V9h8a3 3 0 0 1 3 3v1H2",
   add: "M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2ZM8 12h8m-4-4v8",
@@ -55,10 +57,10 @@ export function PlanHeader({ home, planner, backHref }: { home?: boolean; planne
       <Icon name={open ? "close" : "menu"} />
     </button>}
     <nav id="plan-navigation" className="home-nav" aria-label="Main navigation" data-open={open} onClick={() => setOpen(false)}>
-      <Link aria-current={home ? "page" : undefined} href="/">Home</Link>
-      <Link aria-current={!home ? "location" : undefined} href="/halls">Residence Halls</Link>
-      <Link href={planner} prefetch={false}>Planner</Link>
+      <Link aria-current={home ? "page" : undefined} href="/" onClick={() => track("navigation", { target: "home" })}>Home</Link>
+      <Link aria-current={!home ? "location" : undefined} href="/halls" onClick={() => track("navigation", { target: "halls" })}>Residence Halls</Link>
+      <Link href={planner} onClick={() => track("editor_launch", { source: "planner" })} prefetch={false}>Planner</Link>
     </nav>
-    {backHref && <Link className="page-back" href={backHref}><span aria-hidden="true">←</span> Back</Link>}
+    {backHref && <Link className="page-back" href={backHref} onClick={() => track("navigation", { target: "back" })}><span aria-hidden="true">←</span> Back</Link>}
   </header>;
 }

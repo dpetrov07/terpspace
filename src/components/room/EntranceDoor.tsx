@@ -1,4 +1,5 @@
-import { useEffect, useMemo } from "react";
+import { useContext, useEffect, useMemo } from "react";
+import { Graphics } from "./graphics";
 import { MeshStandardMaterial, PlaneGeometry } from "three";
 import { Reflector } from "three/examples/jsm/objects/Reflector.js";
 import { traditionalHalls } from "@/data/buildings/traditional";
@@ -19,18 +20,20 @@ export function entrancePreset(buildingId: string) {
 }
 
 export function WallMirror({ width, height }: { width: number; height: number }) {
-  const reflector = useMemo(() => new Reflector(new PlaneGeometry(width, height), {
+  const { tier } = useContext(Graphics);
+  const high = tier === "High";
+  const reflector = useMemo(() => high ? new Reflector(new PlaneGeometry(width, height), {
     color: 0x85898b, textureWidth: 256, textureHeight: 256, multisample: 0,
-  }), [width, height]);
+  }) : null, [width, height, high]);
   useEffect(() => () => {
-    reflector.geometry.dispose();
-    reflector.dispose();
+    reflector?.geometry.dispose();
+    reflector?.dispose();
   }, [reflector]);
   return <>
     <mesh material={silver} position={[0, 0, .003]}>
       <boxGeometry args={[width + .006, height + .006, .006]} />
     </mesh>
-    <primitive object={reflector} position={[0, 0, .007]} />
+    {reflector && <primitive object={reflector} position={[0, 0, .007]} />}
   </>;
 }
 

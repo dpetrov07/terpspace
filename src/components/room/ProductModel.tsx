@@ -1,6 +1,7 @@
 import { BufferAttribute, type BufferGeometry, Mesh, type MeshStandardMaterial } from "three";
-import { Component, Suspense, useEffect, useMemo, type ReactNode } from "react";
+import { Component, Suspense, useContext, useEffect, useMemo, type ReactNode } from "react";
 import { Clone, useGLTF } from "@react-three/drei";
+import { Graphics } from "./graphics";
 import { shelfGrid } from "@/data/furniture";
 import { inches } from "@/data/units";
 import type { Product } from "@/data/products";
@@ -46,10 +47,31 @@ function ProceduralProduct({ product }: { product: Product }) {
   </group>;
 }
 
-class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode }> {
+class ModelBoundary extends Component<{ children: ReactNode; fallback: ReactNode; src: string }> {
+  static contextType = Graphics;
+  declare context: React.ContextType<typeof Graphics>;
   state = { failed: false };
   static getDerivedStateFromError() { return { failed: true }; }
-  render() { return this.state.failed ? this.props.fallback : this.props.children; }
+  componentDidCatch() { this.fail(); }
+  fail = () => {
+    useGLTF.clear(this.props.src);
+    this.context.modelFailed?.();
+    this.setState({ failed: true });
+  };
+  render() {
+    if (this.state.failed) return this.props.fallback;
+    return <Suspense fallback={<PendingModel fail={this.fail}>{this.props.fallback}</PendingModel>}>
+      {this.props.children}
+    </Suspense>;
+  }
+}
+
+function PendingModel({ fail, children }: { fail: () => void; children: ReactNode }) {
+  useEffect(() => {
+    const timeout = setTimeout(fail, 15000);
+    return () => clearTimeout(timeout);
+  }, [fail]);
+  return children;
 }
 
 // Bake the recessed grip shadow once per shared dresser mesh. Dimensions follow umd.py.
@@ -69,8 +91,30 @@ function shadeDrawerPulls(geometry: BufferGeometry) {
   geometry.setAttribute("color", tint);
 }
 
+// Clones share the loader's geometry and materials. Release them after the last
+// instance leaves, allowing a quick room or camera switch to reuse the model.
+const users = new Map<string, number>();
+
 function ImportedGLB({ src, lift, oak, color }: { color?: string; src: string; lift: number; oak?: MeshStandardMaterial }) {
   const { scene } = useGLTF(src, false);
+  useEffect(() => {
+    users.set(src, (users.get(src) ?? 0) + 1);
+    return () => {
+      users.set(src, users.get(src)! - 1);
+      if (users.get(src)) return;
+      setTimeout(() => {
+        if (users.get(src) !== 0) return;
+        users.delete(src);
+        useGLTF.clear(src);
+        scene.traverse(node => {
+          if (!(node instanceof Mesh)) return;
+          node.geometry.dispose();
+          node.material.map?.dispose();
+          node.material.dispose();
+        });
+      }, 30000);
+    };
+  }, [src, scene]);
   const model = useMemo(() => {
     if (!lift && !oak && !color) return scene;
     const copy = scene.clone();
@@ -95,9 +139,10 @@ function ImportedGLB({ src, lift, oak, color }: { color?: string; src: string; l
 }
 
 export function FurnitureAsset({ src, lift = 0, oak, fallback, scale, color }: { color?: string; src: string; scale?: [number, number, number]; lift?: number; oak?: MeshStandardMaterial; fallback: ReactNode }) {
-  return <ModelBoundary key={src} fallback={fallback}>
-    <Suspense fallback={fallback}><group scale={scale}><ImportedGLB color={color} oak={oak} src={src} lift={lift} /></group></Suspense>
-  </ModelBoundary>;
+  const { tour, attempt } = useContext(Graphics);
+  const model = <group scale={scale}><ImportedGLB color={color} oak={oak} src={src} lift={lift} /></group>;
+  if (tour) return model;
+  return <ModelBoundary key={src + attempt} src={src} fallback={fallback}>{model}</ModelBoundary>;
 }
 
 function CubeShelf({ product }: { product: Product }) {

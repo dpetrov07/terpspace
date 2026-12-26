@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { residenceHalls } from "@/data/rooms";
+import { residenceHalls } from "@catalog";
 import { RoomSelection } from "./RoomSelection";
 
 export async function generateMetadata({ params }: { params: Promise<{ hall: string }> }) {

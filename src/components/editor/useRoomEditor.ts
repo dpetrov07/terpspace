@@ -1,9 +1,11 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { track, roomContext } from "@/lib/analytics";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { preference } from "../room/graphics";
 import type { View } from "../RoomViewer";
 import { furniture, furniturePresets, type FurnitureId } from "@/data/furniture";
-import { isProductId } from "@/data/products";
+import { isProductId, products } from "@/data/products";
 import { loadRoom, roomTypeLabel } from "@/data/rooms";
 import type { FurnitureLayout } from "@/data/buildings/pyon-chen/layouts";
 import { inches } from "@/data/units";
@@ -18,12 +20,18 @@ type Edit = Snapshot & {
   roomId: string;
   message: string;
   saved: FurniturePlacement[];
+  hasSave: boolean;
   past: Snapshot[];
   future: Snapshot[];
 };
 
 const retiredAccessories = new Set(["sheet", "comforter", "blanket", "poster", "mirror", "print", "mat"]);
 const retiredBeds = new Set<string>(["pyon-chen-single-bed-diagram", "pyon-chen-bunk-bed"]);
+
+function itemInfo(id: FurnitureId) {
+  if (isProductId(id)) return { product: id, category: products[id].category, retailer: products[id].retailer };
+  return { category: furniture[id].category };
+}
 
 function readSaved(room: Room, key: string) {
   try {
@@ -60,22 +68,26 @@ export function useRoomEditor(roomId: string, example: boolean) {
   const [wallMode, setWallMode] = useState<"adaptive" | "transparent">("adaptive");
   const [resetViewKey, setResetViewKey] = useState(0);
   const [edit, setEdit] = useState<Edit | null>(null);
+  const [failed, setFailed] = useState(false);
+  const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState<{ room: Room; layouts: FurnitureLayout[] } | null>(null);
 
   useEffect(() => {
     let active = true;
+    setFailed(false);
     loadRoom(roomId).then(result => {
       if (!active) return;
       const saved = readSaved(result.room, key);
       const layout = result.layouts.find(l => l.id === saved?.layoutId) ?? result.layouts[0];
       const items = saved?.furniture ?? layout.furniture;
       const invalidId = saved ? items.find(item => !canPlaceFurniture(result.room, items, item))?.id : undefined;
+      track("editor_loaded", { ...roomContext(result.room, roomTypeLabel(result.room), preference()), saved: !!saved, invalid: !!invalidId });
       setLoaded(result);
       setEdit({ roomId, layoutId: layout.id, furniture: items, selected: invalidId ?? null, invalidId, message: saved ? "Saved layout loaded." : "",
-        saved: items, past: [], future: [] });
-    });
+        saved: items, hasSave: !!saved, past: [], future: [] });
+    }).catch(() => { if (active) { track("load_failure", { stage: "room" }); setFailed(true); } });
     return () => { active = false; };
-  }, [roomId, key]);
+  }, [roomId, key, attempt]);
 
   const layouts = loaded?.layouts ?? [];
   const layout = layouts.find(candidate => candidate.id === edit?.layoutId) ?? layouts[0];
@@ -98,12 +110,17 @@ export function useRoomEditor(roomId: string, example: boolean) {
     update({ layoutId, furniture: items, selected: invalidId ?? id, invalidId, message, past: [...edit!.past.slice(-99), snapshot()], future: [] });
   }
   function undo() {
-    if (edit?.past.length) update({ ...edit.past.at(-1)!, past: edit.past.slice(0, -1), future: [...edit.future, snapshot()] });
+    if (!edit?.past.length) return;
+    track("layout_action", { action: "undo" });
+    update({ ...edit.past.at(-1)!, past: edit.past.slice(0, -1), future: [...edit.future, snapshot()] });
   }
   function redo() {
-    if (edit?.future.length) update({ ...edit.future.at(-1)!, future: edit.future.slice(0, -1), past: [...edit.past, snapshot()] });
+    if (!edit?.future.length) return;
+    track("layout_action", { action: "redo" });
+    update({ ...edit.future.at(-1)!, future: edit.future.slice(0, -1), past: [...edit.past, snapshot()] });
   }
   function changeLayout(id: string) {
+    track("layout_action", { action: "preset" });
     commit(layouts.find(candidate => candidate.id === id)!.furniture, null, "Starting layout selected.", id);
   }
   function select(id: string | null) {
@@ -115,29 +132,43 @@ export function useRoomEditor(roomId: string, example: boolean) {
     if (changed) return movedId ?? changed.id;
     return invalidId && items.find(invalid)?.id;
   }
-  function place(item: FurniturePlacement) {
+  const lastNudge = useRef(0);
+  function place(item: FurniturePlacement, repeating = false) {
     if (invalidId && item.id !== invalidId) return;
+    const previous = placements.find(p => p.id === item.id);
     const items = moveStack(placements, item);
     const blocked = invalidPlacement(items, item.id);
-    if (blocked && item.bedHeight !== placements.find(p => p.id === item.id)?.bedHeight) {
+    const action = !previous ? "add" : item.bedHeight !== previous.bedHeight ? "height" :
+      item.color !== previous.color || item.furnitureId !== previous.furnitureId ? "customize" :
+      item.rotation !== previous.rotation ? "rotate" :
+      item.x !== previous.x || item.z !== previous.z ? "move" : "shelf";
+    const changed = action !== "shelf" || item.elevation !== previous?.elevation || item.supportId !== previous?.supportId;
+    if (changed && (!repeating || performance.now() - lastNudge.current >= 1000)) {
+      lastNudge.current = performance.now();
+      track("furniture_edit", { ...itemInfo(item.furnitureId), action, blocked: !!blocked, height: item.bedHeight });
+    }
+    if (blocked && action === "height") {
       return update({ message: "There isn’t enough clearance at that bed height." });
     }
     commit(items, item.id, "", layout.id, blocked);
   }
-  function rotate(degrees: number, align = true) {
-    if (active) place(rotatePlacement(room!, active, active.rotation + degrees, align).item);
+  function rotate(degrees: number, align = true, repeating = false) {
+    if (active) place(rotatePlacement(room!, active, active.rotation + degrees, align).item, repeating);
   }
   function addFurniture(furnitureId: FurnitureId, pointer?: number) {
     if (invalidId) return;
     if (view === "walk") setView("perspective");
     setShowFurniture(true);
+    track("placement_start", { ...itemInfo(furnitureId), method: pointer === undefined ? "button" : "drag" });
     update({ pending: { item: { id: `added-${crypto.randomUUID()}`, furnitureId, rotation: 0, x: 0, z: 0 }, pointer } });
   }
   function cancelPlacement() {
+    if (pending) track("placement_cancel", itemInfo(pending.item.furnitureId));
     update({ pending: undefined });
   }
   function duplicate() {
     if (!active || invalidId) return;
+    track("furniture_edit", { ...itemInfo(active.furnitureId), action: "duplicate" });
     if (isBedding(active)) {
       update({ pending: { item: { ...active, id: `added-${crypto.randomUUID()}`, supportId: undefined } } });
       return;
@@ -171,6 +202,7 @@ export function useRoomEditor(roomId: string, example: boolean) {
   }
   function removeFurniture() {
     if (!active) return;
+    track("furniture_edit", { ...itemInfo(active.furnitureId), action: "remove" });
     let items = placements.filter(item => item !== active);
     for (const item of items.filter(item => supports(active, item))) {
       const lowered = { ...item, elevation: active.elevation ?? 0, supportId: active.supportId };
@@ -183,17 +215,27 @@ export function useRoomEditor(roomId: string, example: boolean) {
     if (invalidId) return;
     try {
       localStorage.setItem(key, JSON.stringify({ version: 1, layoutId: layout.id, furniture: placements }));
-      update({ message: "Layout saved on this device.", saved: placements });
-    } catch { update({ message: "Could not save on this device." }); }
+      track("layout_action", { action: "save", success: true });
+      update({ message: "Saved in this browser. Reopen it from My Rooms.", saved: placements, hasSave: true });
+    } catch {
+      track("layout_action", { action: "save", success: false });
+      update({ message: "Could not save. Allow browser storage and try again." });
+    }
   }
   function reset() {
-    try { localStorage.removeItem(key); } catch { return update({ message: "Could not reset the saved layout on this device." }); }
+    try {
+      localStorage.removeItem(key);
+    } catch {
+      track("layout_action", { action: "reset", success: false });
+      return update({ message: "Could not reset the saved layout on this device." });
+    }
+    track("layout_action", { action: "reset", success: true });
     commit(layout.furniture, null, "Starting layout restored.");
-    update({ saved: layout.furniture, message: "Starting layout restored." });
+    update({ saved: layout.furniture, hasSave: false, message: "Starting layout restored." });
   }
 
   const warning = active && room && clearanceWarning(room, placements, active);
-  return { room, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, invalidId, message: invalidId ? `${warning ?? "Invalid placement"}. Move, remove or undo.` : warning || edit?.message || "", dirty: edit?.saved !== placements, active,
+  return { room, failed, retry: () => { track("retry", { stage: "room" }); setAttempt(n => n + 1); }, exampleTitle: example && loaded ? roomTypeLabel(loaded.room) : undefined, layout, layouts, placements, selected, invalidId, message: invalidId ? `${warning ?? "Invalid placement"}. Move, remove or undo.` : warning || edit?.message || "", hasSave: !!edit?.hasSave, dirty: edit?.saved !== placements, active,
     showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     pending, cancelPlacement, changeLayout, select, place, rotate, duplicate, addFurniture, removeFurniture, save, reset,
     undo, redo, canUndo: !!edit?.past.length, canRedo: !!edit?.future.length };

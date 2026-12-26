@@ -1,12 +1,15 @@
-import { useMemo } from "react";
+import { useContext, useMemo } from "react";
+import { Graphics } from "./graphics";
 import { DoubleSide, PlaneGeometry, SphereGeometry, type Texture } from "three";
 
 const { cos, sin, abs, max, sign, pow } = Math;
 
 // Bend a continuous sheet over the mattress edges and gather the hanging fabric.
 function Cover({ knit, throwLayer, color, side }: { knit: Texture; throwLayer?: boolean; color: string; side: number }) {
+  const { tier } = useContext(Graphics);
+  const high = tier === "High";
   const geometry = useMemo(() => {
-    const sheet = new PlaneGeometry(throwLayer ? .46 : 2.31, 1.52, throwLayer ? 32 : 96, 80);
+    const sheet = new PlaneGeometry(throwLayer ? .46 : 2.31, 1.52, high ? (throwLayer ? 32 : 96) : (throwLayer ? 16 : 48), high ? 80 : 40);
     const { position, uv } = sheet.attributes;
     for (let i = 0; i < position.count; i++) {
       const u = position.getX(i) + (throwLayer ? .65 : .155);
@@ -25,15 +28,16 @@ function Cover({ knit, throwLayer, color, side }: { knit: Texture; throwLayer?: 
     }
     sheet.computeVertexNormals();
     return sheet;
-  }, [throwLayer, side]);
+  }, [throwLayer, side, high]);
   return <mesh geometry={geometry} castShadow receiveShadow>
     <meshStandardMaterial color={color} map={throwLayer ? knit : null} bumpMap={knit} bumpScale={throwLayer ? .0016 : .0006} roughness={.94} side={DoubleSide} />
   </mesh>;
 }
 
 function Pillow({ knit, color, accent = false }: { knit: Texture; color: string; accent?: boolean }) {
+  const high = useContext(Graphics).tier === "High";
   const puff = useMemo(() => {
-    const shape = new SphereGeometry(1, 48, 32);
+    const shape = new SphereGeometry(1, high ? 48 : 24, high ? 32 : 16);
     const p = shape.attributes.position;
     const soften = (n: number) => sign(n) * pow(abs(n), .52);
     for (let i = 0; i < p.count; i++) {
@@ -43,7 +47,7 @@ function Pillow({ knit, color, accent = false }: { knit: Texture; color: string;
     }
     shape.computeVertexNormals();
     return shape;
-  }, []);
+  }, [high]);
   return <mesh geometry={puff} scale={accent ? [.8,.75,.65] : 1} castShadow receiveShadow>
     <meshStandardMaterial color={color} roughness={1} map={accent ? knit : null} bumpMap={knit} bumpScale={.0008} />
   </mesh>;

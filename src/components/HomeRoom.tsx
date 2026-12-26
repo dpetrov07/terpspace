@@ -1,26 +1,39 @@
 import { useEffect, useState } from "react";
-import { useGLTF, useTexture } from "@react-three/drei";
+import { useGLTF } from "@react-three/drei";
+import { furniture } from "@/data/furniture";
+import { clearMaps } from "./room/maps";
 import type { Room } from "@/data/room";
 import { loadRoom } from "@/data/rooms";
-import { roomTextures } from "./RoomModel";
 import { RoomViewer } from "./RoomViewer";
-import { eveningWindowView } from "./room/Interior";
 import type { WalkOptions } from "./room/FirstPerson";
 
-const assets = ["bed", "chair", "desk", "dresser"].map(name => `/university-models/${name}.glb`);
-assets.forEach(src => useGLTF.preload(src, false));
-useTexture.preload(eveningWindowView);
-useTexture.preload(roomTextures);
-
-export default function HomeRoom({ id, reset, ...tour }: WalkOptions & {
-  id: string; reset: number;
+export default function HomeRoom({ id, reset, onReady, ...tour }: WalkOptions & {
+  id: string; reset: number; onReady: () => void;
 }) {
   const [room, setRoom] = useState<Room>();
   const [error, setError] = useState<Error>();
   useEffect(() => {
-    loadRoom(id).then(result => setRoom(result.room), setError);
+    let active = true;
+    const assets = new Set<string>();
+    loadRoom(id).then(result => {
+      if (!active) return;
+      for (const item of result.room.defaultLayout.furniture) {
+        const model = furniture[item.furnitureId].model;
+        if (typeof model === "string") assets.add(`/university-models/${model}.glb`);
+      }
+      assets.forEach(src => useGLTF.preload(src, false));
+      setRoom(result.room);
+    }, error => {
+      if (active) setError(error);
+    });
+    return () => {
+      active = false;
+      if (!assets.size) return;
+      assets.forEach(src => useGLTF.clear(src));
+      clearMaps();
+    };
   }, [id]);
   if (error) throw error;
   if (!room) return null;
-  return <RoomViewer room={room} tour={tour} evening decorated view="walk" resetViewKey={reset} />;
+  return <RoomViewer onReady={onReady} room={room} tour={tour} evening decorated view="walk" resetViewKey={reset} />;
 }

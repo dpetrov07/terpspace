@@ -1,8 +1,9 @@
 "use client";
 
-import { Component, Suspense, useMemo, useRef, type Ref } from "react";
+import { track } from "@/lib/analytics";
+import { Component, Suspense, useEffect, useMemo, useRef, useState, type Ref } from "react";
 import { Canvas } from "@react-three/fiber";
-import { AdaptiveDpr, Html, OrbitControls, useTexture } from "@react-three/drei";
+import { Html, OrbitControls } from "@react-three/drei";
 import type { FurniturePlacement, Room } from "@/data/room";
 import { beddingColors, bedLevels, traditionalBedLevels, furniture, type FurnitureId } from "@/data/furniture";
 import { canPlaceFurniture, counterSurfaces, cubbies, fitSurface, isBedding, surface } from "@/lib/furniture-placement";
@@ -12,14 +13,20 @@ import { BathroomStall } from "./room/BathroomStall";
 import { FirstPerson, type WalkOptions } from "./room/FirstPerson";
 import { Interior } from "./room/Interior";
 import { FurnitureThumbnail } from "./FurnitureThumbnail";
-import { RoomModel, roomTextures } from "./RoomModel";
+import { RoomModel } from "./RoomModel";
 import { FitCamera } from "./room/RoomCamera";
 import { FurnitureInteraction, type Editing } from "./room/FurnitureInteraction";
+
+import { clearMaps } from "./room/maps";
+import { Graphics, initialTier, preference, usePaused, type Quality, type Tier } from "./room/graphics";
 
 export type View = "perspective" | "top" | "walk";
 
 type Props = {
   room: Room;
+  quality?: Quality;
+  onReady?: () => void;
+  onAvailabilityChange?: (available: boolean) => void;
   showFurniture?: boolean;
   wallMode?: "adaptive" | "transparent";
   editing?: Editing;
@@ -32,11 +39,24 @@ type Props = {
 
 export class RoomViewer extends Component<Props> {
   state = { failed: false };
+  fail = () => this.setState({ failed: true });
+  private webglFailure?: string;
+  componentDidCatch() { clearMaps(); }
+  componentDidUpdate(_: Props, previous: { failed: boolean }) {
+    if (this.state.failed && !previous.failed) {
+      track("load_failure", { stage: this.webglFailure ? "webgl" : "viewer", reason: this.webglFailure, hall: this.props.room.buildingId });
+      this.webglFailure = undefined;
+    }
+  }
   static getDerivedStateFromError() { return { failed: true }; }
 
   watchCanvas = (canvas: HTMLCanvasElement | null) => {
     if (!canvas) return;
-    const fail = () => this.setState({ failed: true });
+    const fail = (issue: Event) => {
+      this.webglFailure = issue.type;
+      if (this.props.tour) track("load_failure", { stage: "webgl", reason: issue.type });
+      this.fail();
+    };
     canvas.addEventListener("webglcontextcreationerror", fail);
     canvas.addEventListener("webglcontextlost", fail);
     return () => {
@@ -46,20 +66,54 @@ export class RoomViewer extends Component<Props> {
   };
 
   render() {
-    if (!this.state.failed) return <Viewer {...this.props} canvasRef={this.watchCanvas} />;
+    if (!this.state.failed && typeof WebGL2RenderingContext !== "undefined") {
+      return <Viewer key={this.props.quality} {...this.props} canvasRef={this.watchCanvas} fail={this.fail} />;
+    }
     if (this.props.tour) throw new Error("3D tour unavailable");
     return <div className="viewer-error" role="alert">
       <strong>3D view unavailable</strong>
       <span>Check your connection and try again. Use a browser with WebGL 2 and hardware acceleration enabled.</span>
-      <button onClick={() => { useTexture.clear(roomTextures); this.setState({ failed: false }); }}>Retry 3D view</button>
+      <button onClick={() => { track("retry", { stage: "viewer" }); this.setState({ failed: false }); }}>Retry 3D view</button>
     </div>;
   }
 }
 
-function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props & { canvasRef: Ref<HTMLCanvasElement> }) {
+function Viewer({ canvasRef, fail, quality = preference(), onReady, onAvailabilityChange, room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props & { canvasRef: Ref<HTMLCanvasElement>; fail: () => void }) {
+  const [tier, setTier] = useState(() => initialTier(quality));
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (!ready || !onAvailabilityChange) return;
+    track("editor_ready", { tier });
+    onAvailabilityChange(true);
+    return () => onAvailabilityChange(false);
+  }, [ready, onAvailabilityChange]);
+  const [missing, setMissing] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const paused = usePaused();
+  const high = tier === "High";
+  const low = tier === "Low";
+  const graphics = useMemo(() => ({
+    tier, attempt, tour: !!tour, modelFailed: () => setMissing(true),
+  }), [tier, attempt, !!tour]);
+  const keys = useRef(new Set<string>());
+  useEffect(() => {
+    if (paused) keys.current.clear();
+  }, [paused]);
+  useEffect(() => {
+    if (ready || paused) return;
+    const timeout = setTimeout(() => { clearMaps(); fail(); }, 20000);
+    return () => clearTimeout(timeout);
+  }, [ready, paused, fail]);
+  useEffect(() => {
+    if (missing) track("load_failure", { stage: "models", hall: room.buildingId });
+  }, [missing, room.buildingId]);
+  function retryModels() {
+    track("retry", { stage: "models", hall: room.buildingId });
+    setMissing(false);
+    setAttempt(n => n + 1);
+  }
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
-  const keys = useRef(new Set<string>());
   const invalidate = useRef<() => void>(null);
   const toolbar = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
@@ -70,9 +124,11 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
   const walking = view === "walk";
   const stallAngles = useMemo<Record<string, number>>(() => ({}), [room.id]);
   return <>
-    <Canvas ref={canvasRef} shadows="percentage" performance={{ min: .75, debounce: 500 }} frameloop="demand" dpr={[1, 1.5]}
+    <Canvas ref={canvasRef} shadows={low ? false : "percentage"} frameloop={paused ? "never" : "demand"}
+      dpr={high ? [1, 1.5] : low ? .75 : 1} gl={{ antialias: high }}
       style={{ touchAction: "none", cursor: "grab", background: evening ? "#343047" : "#e3e3e7" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
-      <Suspense fallback={<Html center><span role="status" className="scene-loading">Loading 3D room…</span></Html>}>
+      <Graphics.Provider value={graphics}>
+      <Suspense fallback={tour ? null : <Html center><span role="status" className="scene-loading">Loading 3D room…</span></Html>}>
         {walking ? <>
           <FirstPerson keys={keys} wake={invalidate} key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} stallAngles={stallAngles} />
           <RoomModel {...scene} wallMode={tour?.intro ? "intro" : "inside"} selectedId={editing?.invalidId} invalid={!!editing?.invalidId} />
@@ -81,13 +137,19 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
           {editing ? <FurnitureInteraction {...scene} editing={editing} toolbar={toolbar} cursor={cursor} ring={ring} status={status} /> : <RoomModel {...scene} />}
           <OrbitControls makeDefault key={`${room.id}-${view}-${resetViewKey}`} target={[bounds.centerX, room.height * 0.4, bounds.centerZ]} enablePan enableZoom minDistance={Math.max(distance * 0.35, 1)} maxDistance={distance * 4} minPolarAngle={0} maxPolarAngle={view === "top" ? 0 : Math.PI / 2 - 0.05} />
         </>}
-        <AdaptiveDpr />
+
         {room.openings.filter(opening => isStall(room, opening)).map(opening =>
           <BathroomStall key={`${room.id}-${opening.id}`} opening={opening} wall={room.interiorWalls!.find(w => w.id === opening.wallId)!}
             angles={stallAngles} walking={walking} disabled={!!editing?.pending} />)}
-        <Interior room={room} evening={evening} showFurniture={showFurniture} decorated={decorated} inside={walking} />
+        <Interior room={room} auto={quality === "Auto"} setTier={next => {
+          track("graphics", { quality, tier: next, hall: room.buildingId });
+          setTier(next);
+        }} fail={tour?.onFallback ?? fail}
+          onReady={() => { setReady(true); onReady?.(); }} evening={evening} showFurniture={showFurniture} decorated={decorated} inside={walking} />
       </Suspense>
+      </Graphics.Provider>
     </Canvas>
+    {missing && <button className="model-retry" onClick={retryModels}>Some models unavailable · Retry</button>}
     {editing && walking && <div className="walk-controls" role="group" aria-label="Walk">
       {(["W", "A", "S", "D"] as const).map((key, index) => {
         const code = "Key" + key;

@@ -1,6 +1,7 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useContext, useEffect, useLayoutEffect, useMemo, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
-import { useProgress, useTexture } from "@react-three/drei";
+import { useMaps } from "./maps";
+import { Graphics, type Tier } from "./graphics";
 import { DirectionalLight, Mesh, MeshStandardMaterial, SRGBColorSpace, Vector3 } from "three";
 import { GTAOPass } from "three/examples/jsm/postprocessing/GTAOPass.js";
 import { FullScreenQuad } from "three/examples/jsm/postprocessing/Pass.js";
@@ -10,11 +11,21 @@ import { openingRect } from "@/lib/furniture-placement";
 import { traditionalHalls } from "@/data/buildings/traditional";
 import { suiteHalls } from "@/data/buildings/suite";
 
-function Occlusion({ closeContact }: { closeContact: boolean }) {
-  const { camera, scene, size, gl, performance } = useThree();
-  const slow = useRef(0);
+type Rendering = {
+  auto: boolean;
+  setTier: (tier: Tier) => void;
+  onReady: () => void;
+  fail: () => void;
+};
+
+function Occlusion({ closeContact, auto, setTier, onReady, fail }: Rendering & { closeContact: boolean }) {
+  const { tier, tour } = useContext(Graphics);
+  const high = tier === "High";
+  const renderedFrames = useRef(0);
+  const sample = useRef({ frames: 0, seconds: 0, fast: 0, slow: 0 });
+  const { camera, scene, size, gl } = useThree();
   const pass = useMemo(() => {
-    if (!gl.extensions.has("EXT_color_buffer_float")) return null;
+    if (!high || !gl.extensions.has("EXT_color_buffer_float")) return null;
     const ao = new GTAOPass(scene, camera, 1, 1);
     ao.updateGtaoMaterial({ radius: closeContact ? .17 : .28, thickness: closeContact ? .12 : .21, samples: 12 });
     ao.updatePdMaterial({ radius: 3, depthPhi: closeContact ? .036 : .055, normalPhi: 4, samples: 8 });
@@ -23,23 +34,66 @@ function Occlusion({ closeContact }: { closeContact: boolean }) {
     ao.blendMaterial.uniforms.intensity.value = .72;
     ao.blendMaterial.uniforms.tDiffuse.value = ao.gtaoMap;
     return { ao, blend: new FullScreenQuad(ao.blendMaterial) };
-  }, [camera, gl, scene, closeContact]);
+  }, [camera, gl, scene, closeContact, high]);
   useLayoutEffect(() => {
     const scale = Math.min(.75, 1100 / size.width);
     pass?.ao.setSize(Math.ceil(size.width * scale), Math.ceil(size.height * scale));
   }, [pass, size]);
   useEffect(() => () => {
     pass?.ao.gtaoMaterial.dispose();
+    pass?.ao.pdMaterial.dispose();
     pass?.ao.blendMaterial.dispose();
     pass?.ao.dispose();
   }, [pass]);
-  useFrame((state, dt) => {
-    slow.current = dt > .031 && dt < .15 ? slow.current + 1 : 0;
-    if (slow.current >= 6) performance.regress();
-    if (!pass || state.performance.current < 1) {
-      gl.render(scene, camera);
+  useFrame(({ frameloop, invalidate }, dt) => {
+    if (frameloop === "never") return;
+    try {
+      if (pass) renderOcclusion(dt);
+      else gl.render(scene, camera);
+    } catch {
+      fail();
       return;
     }
+    if (renderedFrames.current === 0 && tour) {
+      // Keep the still visible through the first frame of the resolved scene.
+      renderedFrames.current++;
+      invalidate();
+      return;
+    }
+    if (renderedFrames.current < 2) {
+      renderedFrames.current = 2;
+      onReady();
+      return;
+    }
+    // Demand frames after idle periods must not count as slow animation.
+    const stats = sample.current;
+    if (dt > .25 || dt <= 0) {
+      sample.current = { frames: 0, seconds: 0, fast: 0, slow: 0 };
+      return;
+    }
+    stats.frames++;
+    stats.seconds += dt;
+    if (stats.seconds < 1) return;
+    const fps = stats.frames / stats.seconds;
+    stats.frames = stats.seconds = 0;
+    stats.slow = fps < 28 ? stats.slow + 1 : 0;
+    stats.fast = fps >= 52 ? stats.fast + 1 : 0;
+    if (tour && fps < 18 && (tier === "Low" || !auto)) {
+      fail();
+      return;
+    }
+    if (!auto) return;
+    if (stats.slow >= 2 && tier !== "Low") {
+      stats.slow = 0;
+      setTier(high ? "Medium" : "Low");
+    } else if (stats.fast >= 5 && !high) {
+      stats.fast = 0;
+      setTier(tier === "Low" ? "Medium" : "High");
+    }
+  }, 1);
+
+  function renderOcclusion(dt: number) {
+    if (!pass) return;
     // The normal pass overrides materials. Exclude faded walls, contact decals and selection overlays.
     const hidden: Mesh[] = [];
     scene.traverseVisible(node => {
@@ -63,14 +117,15 @@ function Occlusion({ closeContact }: { closeContact: boolean }) {
     } finally {
       gl.autoClear = autoClear;
     }
-  }, 1);
+  }
   return null;
 }
 
-export function Interior({ room, evening, showFurniture, decorated, inside }: { room: Room; decorated: boolean; inside: boolean; evening: boolean; showFurniture: boolean }) {
+export function Interior({ room, evening, showFurniture, decorated, inside, ...rendering }: Rendering & { room: Room; decorated: boolean; inside: boolean; evening: boolean; showFurniture: boolean }) {
   const { scene, size, gl, invalidate } = useThree();
-  const loaded = useProgress(state => state.loaded);
-  const shadowSize = size.width < 850 ? 1024 : 2048;
+  const { tier } = useContext(Graphics);
+  const low = tier === "Low";
+  const shadowSize = tier !== "High" || size.width < 850 ? 1024 : 2048;
   useLayoutEffect(() => {
     const exposure = gl.toneMappingExposure;
     gl.toneMappingExposure = evening ? .94 : 1.02;
@@ -95,21 +150,21 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
   useLayoutEffect(() => {
     sun.current!.shadow.needsUpdate = true;
     invalidate();
-  }, [invalidate, loaded, room.defaultLayout.furniture, showFurniture, decorated, shadowSize, evening, inside]);
+  }, [invalidate, tier, room.defaultLayout.furniture, showFurniture, decorated, shadowSize, evening, inside]);
   const reach = span * .85;
   const distance = position.distanceTo(new Vector3(b.centerX, 1, b.centerZ));
   const texel = 2 * reach / shadowSize;
   return <>
-    <Occlusion closeContact={!!(traditionalHalls[room.buildingId] || suiteHalls[room.buildingId])} />
+    <Occlusion {...rendering} closeContact={!!(traditionalHalls[room.buildingId] || suiteHalls[room.buildingId])} />
     <color attach="background" args={[evening ? "#343047" : "#e3e3e7"]} />
     <hemisphereLight args={[evening ? "#aaa4de" : "#fff7ee", "#c2a98e", evening ? .68 : 1.22]} />
     <directionalLight key={shadowSize} ref={sun} position={position} color={evening ? "#b5c5ff" : "#ffe5b8"} intensity={inside ? (evening ? .15 : 5.4) : (evening ? .65 : 1.32)}
-      castShadow={!inside || !evening} shadow-autoUpdate={!inside} shadow-mapSize={[shadowSize, shadowSize]}
+      castShadow={!low && (!inside || !evening)} shadow-autoUpdate={!inside} shadow-mapSize={[shadowSize, shadowSize]}
       shadow-radius={3} shadow-bias={-.0002} shadow-normalBias={texel * 1.2}
       shadow-camera-left={-reach} shadow-camera-right={reach} shadow-camera-top={reach} shadow-camera-bottom={-reach}
       shadow-camera-near={distance - span} shadow-camera-far={distance + span} />
     {window && pane && light && <>
-      <pointLight position={[light.x, window.bottom + window.height * .57, light.z]} intensity={evening ? .72 : 2.6} color={evening ? "#809aff" : "#fff6e4"} distance={6} decay={1.65} />
+      {!low && <pointLight position={[light.x, window.bottom + window.height * .57, light.z]} intensity={evening ? .72 : 2.6} color={evening ? "#809aff" : "#fff6e4"} distance={6} decay={1.65} />}
       {inside && <group position={[pane.x + direction.x * .55, window.bottom + window.height / 2, pane.z + direction.z * .55]}
         rotation={[0, Math.atan2(-direction.x, -direction.z), 0]}>
         <Backdrop evening={evening} />
@@ -132,7 +187,7 @@ export function Interior({ room, evening, showFurniture, decorated, inside }: { 
 export const eveningWindowView = "/textures/courtyard-evening.webp";
 
 function Backdrop({ evening }: { evening: boolean }) {
-  const photo = useTexture(evening ? eveningWindowView : "/textures/mckeldin-mall.webp");
+  const [photo] = useMaps([evening ? eveningWindowView : "/textures/mckeldin-mall.webp"]);
   const backdrop = useMemo(() => {
     const map = photo.clone();
     map.colorSpace = SRGBColorSpace;

@@ -8,6 +8,8 @@ const title = "TerpSpace · Plan your dorm room in 3D";
 const description = "Plan your University of Maryland dorm room in 3D. Arrange furniture and save your layout in your browser.";
 const domain = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
 
+export const viewport = { viewportFit: "cover", interactiveWidget: "resizes-content" } as const;
+
 export const metadata: Metadata = {
   icons: { icon: brandLogo },
   metadataBase: new URL(domain ? `https://${domain}` : "http://localhost:3000"),

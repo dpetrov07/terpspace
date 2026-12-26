@@ -61,6 +61,10 @@ export function FurnitureInteraction(props: Props) {
     circle.style.left = `${cx - radius}px`;
     circle.style.top = `${cy - radius}px`;
     circle.style.width = circle.style.height = `${radius * 2}px`;
+    if (bar.parentElement?.classList.contains("compact")) {
+      bar.style.transform = "";
+      return;
+    }
     const x = Math.max(6, Math.min(size.width - bar.offsetWidth - 6, (center.x + 1) * size.width / 2 - bar.offsetWidth / 2));
     const above = top - bar.offsetHeight - 12;
     const py = above > 56 ? above : bottom + 12;
@@ -87,7 +91,7 @@ export function FurnitureInteraction(props: Props) {
       pointer: number; item: FurniturePlacement; start: PointerEvent; grab: Vector3;
       angle?: number; pivot: Vector2; last?: FurniturePlacement; moved: boolean;
     } | undefined;
-    let empty: PointerEvent | undefined;
+    let tap: { start: PointerEvent; id: string | null } | undefined;
 
     function pointer(e: PointerEvent) {
       const rect = canvas.getBoundingClientRect();
@@ -129,11 +133,24 @@ export function FurnitureInteraction(props: Props) {
       else current.current.editing.cancelPlacement();
     }
     function down(e: PointerEvent) {
+      if (!e.isPrimary) {
+        tap = undefined;
+        if (drag?.start.pointerType === "touch" && !drag.moved && drag.angle === undefined) {
+          drag = undefined;
+          cancelAnimationFrame(frame);
+          controls!.enabled = true;
+          canvas.style.cursor = "";
+        }
+      }
       if (drag) { e.stopImmediatePropagation(); return; }
       if (e.button !== 0 || !e.isPrimary || !models.current) return;
       const { room, editing, showFurniture } = current.current;
       if (!showFurniture) return;
       if (pending) {
+        if (e.pointerType === "touch" && pending.pointer === undefined) {
+          tap = { start: e, id: null };
+          return;
+        }
         e.stopImmediatePropagation();
         e.preventDefault();
         if (pending.pointer === undefined) drop(e);
@@ -148,32 +165,41 @@ export function FurnitureInteraction(props: Props) {
         const targets = models.current.children.filter(group => !editing.invalidId || group.userData.itemId === editing.invalidId);
         const hits = ray.intersectObjects(targets);
         const hit = hits.find(h => !h.object.userData.hitArea) ?? hits[0];
-        if (!hit) { empty = e; return; }
+        if (!hit) { tap = { start: e, id: null }; return; }
         let group = hit.object;
         while (group.parent && group.parent !== models.current) group = group.parent;
         item = room.defaultLayout.furniture.find(i => i.id === group.userData.itemId);
         grab = hit.point;
       }
       if (!item) return;
+      if (e.pointerType === "touch" && !handle && item.id !== editing.active?.id) {
+        tap = { start: e, id: item.id };
+        return;
+      }
       grab ??= handle === "rotate" ? new Vector3() : project(item.elevation ?? 0);
       if (!grab) return;
       const center = new Vector3(item.x, (item.elevation ?? 0) + itemHeight(item) / 2, item.z).project(camera);
       const pivot = new Vector2(rect.left + (center.x + 1) * rect.width / 2, rect.top + (1 - center.y) * rect.height / 2);
       const angle = handle === "rotate" ? Math.atan2(e.clientY - pivot.y, e.clientX - pivot.x) : undefined;
-      e.stopImmediatePropagation();
+      // Let OrbitControls register the first finger for a possible pinch.
+      const touchDrag = e.pointerType === "touch" && !handle;
+      if (!touchDrag) e.stopImmediatePropagation();
       e.preventDefault();
       if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
-      empty = undefined;
-      controls!.enabled = false;
+      tap = undefined;
+      if (!touchDrag) controls!.enabled = false;
       canvas.setPointerCapture(e.pointerId);
       canvas.style.cursor = "grabbing";
       rotating.current = angle !== undefined;
       drag = { pointer: e.pointerId, item, start: e, grab, pivot, angle, moved: false };
-      editing.select(item.id);
+      if (item.id !== editing.active?.id) editing.select(item.id);
     }
 
     let frame = 0;
     function scheduleMove(e: PointerEvent) {
+      if (tap?.start.pointerId === e.pointerId && Math.hypot(e.clientX - tap.start.clientX, e.clientY - tap.start.clientY) > 8) tap = undefined;
+      if (pending && e.pointerType === "touch") return;
+      if (drag?.pointer === e.pointerId) controls!.enabled = false;
       if (pending ? pending.pointer !== undefined && pending.pointer !== e.pointerId : drag?.pointer !== e.pointerId) return;
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => pending ? catalogPreview(e) : move(e));
@@ -182,7 +208,7 @@ export function FurnitureInteraction(props: Props) {
     function move(e: PointerEvent) {
       if (!drag || drag.pointer !== e.pointerId) return;
       const { item, start, grab, pivot, angle } = drag;
-      if (!drag.moved && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < 3) return;
+      if (!drag.moved && Math.hypot(e.clientX - start.clientX, e.clientY - start.clientY) < (e.pointerType === "touch" ? 8 : 3)) return;
       drag.moved = true;
       const { room } = current.current;
       const align = !e.altKey;
@@ -215,6 +241,7 @@ export function FurnitureInteraction(props: Props) {
       if (!drag) return;
       cancelAnimationFrame(frame);
       const { pointer, item, last, moved, angle } = drag;
+
       rotating.current = false;
       drag = undefined;
       if (canvas.hasPointerCapture(pointer)) canvas.releasePointerCapture(pointer);
@@ -235,13 +262,16 @@ export function FurnitureInteraction(props: Props) {
         move(e);
         finish(true);
       }
-      if (empty?.pointerId === e.pointerId && Math.hypot(e.clientX - empty.clientX, e.clientY - empty.clientY) < 3) current.current.editing.select(null);
-      empty = undefined;
+      if (tap?.start.pointerId === e.pointerId && Math.hypot(e.clientX - tap.start.clientX, e.clientY - tap.start.clientY) <= 8) {
+        if (pending) drop(e);
+        else current.current.editing.select(tap.id);
+      }
+      tap = undefined;
     }
     function cancel() {
       if (pending) current.current.editing.cancelPlacement();
       finish(false);
-      empty = undefined;
+      tap = undefined;
     }
     function key(e: KeyboardEvent) {
       if (pending && e.key === "Escape") {
@@ -294,7 +324,9 @@ export function FurnitureInteraction(props: Props) {
     circle.addEventListener("pointerdown", down, options);
     window.addEventListener("pointermove", scheduleMove, options);
     window.addEventListener("pointerup", up, options);
-    canvas.addEventListener("lostpointercapture", cancel, options);
+    canvas.addEventListener("lostpointercapture", event => {
+      if (drag?.pointer === event.pointerId) finish(false);
+    }, options);
     window.addEventListener("pointercancel", cancel, options);
     window.addEventListener("blur", cancel, options);
     window.addEventListener("keydown", key, options);

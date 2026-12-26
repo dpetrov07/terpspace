@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, type RefObject } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { MathUtils, PerspectiveCamera, Vector3 } from "three";
 import type { Room } from "@/data/room";
@@ -10,11 +10,11 @@ export type WalkOptions = {
   onEnter: () => void;
 };
 
-export function FirstPerson({ room, showFurniture, tour, stallAngles }: { stallAngles: Record<string, number>; tour?: WalkOptions; room: Room; showFurniture: boolean }) {
+export function FirstPerson({ room, showFurniture, tour, stallAngles, keys, wake }: { keys: RefObject<Set<string>>; wake: RefObject<(() => void) | null>; stallAngles: Record<string, number>; tour?: WalkOptions; room: Room; showFurniture: boolean }) {
   const { intro, onEnter } = tour ?? {};
   const home = !!tour;
   const { camera, gl, size, invalidate } = useThree();
-  const keys = useRef(new Set<string>());
+  useLayoutEffect(() => { wake.current = invalidate; }, [wake, invalidate]);
   const elapsed = useRef(0);
   const clear = useMemo(() => walkingClearance(room, showFurniture, stallAngles), [room.walls, room.defaultLayout.furniture, showFurniture, stallAngles]);
   const path = useMemo(() => {

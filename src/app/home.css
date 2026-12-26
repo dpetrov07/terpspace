@@ -54,30 +54,56 @@
 .tour-panel ol { padding-left: 1.3em; }
 .tour-panel li { margin-bottom: .75em; }
 .tour-panel .tour-action { margin-top: 24px; }
-@media (max-width: 940px) {
-  .tour .tour-hint { display: none; }
-  .tour nav { gap: 1.25em; }
+.tour .tour-menu { display: none; }
+.tour-panel { max-height: calc(var(--visible-height, 100dvh) - 24px); overflow-y: auto; }
+.tour-panel .tour-close { width: 44px; height: 44px; justify-content: center; }
+@media (max-width: 1024px), (pointer: coarse) and (max-width: 1366px) {
+  .tour {
+    --edge: clamp(20px, 6vw, 56px);
+    font-size: 17px;
+    padding: max(12px, env(safe-area-inset-top)) max(var(--edge), env(safe-area-inset-right))
+      max(22px, env(safe-area-inset-bottom)) max(var(--edge), env(safe-area-inset-left));
+  }
+  body:has(> .tour) > .site-footer { position: static; background: #241912; }
+  .tour header { position: relative; z-index: 2; }
+  .tour .tour-brand { font-size: clamp(23px, 6vw, 32px); }
+  .tour .tour-menu { display: grid; place-items: center; width: 48px; height: 48px; font-size: 27px; }
+  .tour nav {
+    display: none;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    padding: 10px;
+    width: min(280px, 100%);
+    background: #fffaff;
+    color: #32144e;
+    text-shadow: none;
+    border-radius: 16px;
+    box-shadow: 0 8px 32px #160e0940;
+    pointer-events: auto;
+  }
+  .tour nav[data-open=true] { display: grid; gap: 0; opacity: 1; visibility: visible; }
+  .tour nav :is(a,button) { min-height: 48px; padding: 0 14px; border: 0; }
+  .tour nav :is(a,button):hover { color: var(--violet); }
+  .tour :is(.tour-copy,.tour-status), .tour-scene::before { opacity: 1; visibility: visible; }
+  .tour-copy { margin: auto 0 clamp(26px, 6dvh, 65px); padding-top: 10dvh; font-size: clamp(16px, 4.5vw, 21px); }
+  .tour-copy h1 { font-size: clamp(40px, min(13vw, 7.6dvh), 78px); line-height: .98; }
+  .tour-copy p { max-width: 20em; font-weight: 600; }
+  .tour-copy .tour-action { width: 100%; min-height: 56px; font-size: clamp(16px, 5vw, 21px); padding: 10px 8px; }
+  .tour-scene::before { background: linear-gradient(0deg,#1d130fee 0%,#20130eac 36%,transparent 76%); }
+  .tour-status { font-size: 15px; min-height: 36px; }
+  .tour-skip { bottom: max(18px, env(safe-area-inset-bottom)); min-height: 44px; font-size: 14px; }
+
+  .tour-panel { padding: 24px; }
 }
-@media (max-width: 720px) {
-  .tour { font-size: 14px; padding: 18px 5vw var(--site-footer-height); }
-  .tour header { flex-wrap: wrap; gap: 1.2em; }
-  .tour .tour-brand { font-size: 22px; }
-  .tour nav { width: 100%; gap: 1.2em; }
-  .tour .tour-rooms { position: absolute; right: 5vw; top: 18px; }
-  .tour-copy { margin: auto 0 4vh; padding-top: 15vh; }
-  .tour-copy h1 { font-size: clamp(42px, 12vw, 67px); }
-  .tour-copy p { max-width: 21em; }
-  .tour-scene::before { background: linear-gradient(0deg,#1c100dee 0%,#21120db3 37%,transparent 79%); }
-}
-@media (max-width: 370px) {
-  .tour .tour-rooms { position: static; margin-left: auto; }
-  .tour nav { gap: .75em; font-size: 13px; }
-}
-@media (max-height: 570px) and (min-width: 600px) {
-  .tour { padding: 12px 3vw var(--site-footer-height); font-size: 14px; }
-  .tour-copy { margin: 12px 0; padding-top: 0; font-size: 14px; }
-  .tour-copy h1 { font-size: 9vh; }
-  .tour-copy .tour-action { margin-top: .75em; }
+@media (orientation: landscape) and (max-height: 600px) {
+  .tour { --edge: 4vw; font-size: 15px; }
+  .tour-copy { margin: auto 0 0; padding: 0; font-size: 15px; }
+  .tour-copy h1 { font-size: clamp(28px, 10dvh, 52px); }
+  .tour-copy .tour-action { margin-top: 12px; min-height: 46px; font-size: 16px; }
+  .tour-scene::before { background: linear-gradient(90deg,#180d09d9, #220f0a99 25%, transparent 60%); }
+  .tour-status { position: absolute; right: max(var(--edge), env(safe-area-inset-right)); bottom: max(22px, env(safe-area-inset-bottom)); }
+  .tour-copy .tour-action { width: fit-content; }
 }
 @media (prefers-reduced-motion: reduce) {
   .tour :is(nav,.tour-status,.tour-copy), .tour-scene::before { transition: none; }

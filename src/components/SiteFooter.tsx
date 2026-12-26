@@ -32,6 +32,22 @@ function Feedback({ context, editor }: { context?: string; editor: boolean }) {
 
 export function SiteFooter() {
   const pathname = usePathname();
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const style = document.documentElement.style;
+    const resize = () => {
+      style.setProperty("--visible-height", `${viewport.height}px`);
+      style.setProperty("--keyboard-offset", `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+    };
+    resize();
+    viewport.addEventListener("resize", resize);
+    viewport.addEventListener("scroll", resize);
+    return () => {
+      viewport.removeEventListener("resize", resize);
+      viewport.removeEventListener("scroll", resize);
+    };
+  }, []);
   const [feedback, setFeedback] = useState<{ context?: string }>();
   const editor = pathname === "/rooms";
   function openFeedback() {

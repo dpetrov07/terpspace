@@ -1,7 +1,10 @@
 import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { Brand } from "@/components/Brand";
 
 const paths = {
+  menu: "M3 6h18M3 12h18M3 18h18",
+  close: "M5 5l14 14M19 5 5 19",
   person: "M17 7a5 5 0 1 1-10 0 5 5 0 1 1 10 0ZM3 22a9 8 0 0 1 18 0",
   pin: "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z",
   mouse: "M5 9a7 7 0 1 1 14 0v6a7 7 0 1 1-14 0ZM12 6v4",
@@ -26,9 +29,32 @@ export function Icon({ name }: { name: keyof typeof paths }) {
 }
 
 export function PlanHeader({ home, planner, backHref }: { home?: boolean; planner: string; backHref?: string }) {
-  return <header className="home-header">
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const toggle = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    function dismiss(event: PointerEvent) {
+      if (!header.current?.contains(event.target as Node)) setOpen(false);
+    }
+    document.addEventListener("pointerdown", dismiss);
+    return () => document.removeEventListener("pointerdown", dismiss);
+  }, [open]);
+
+  return <header ref={header} className="home-header" onBlur={event => {
+    if (event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+  }} onKeyDown={event => {
+    if (event.key === "Escape" && open) {
+      setOpen(false);
+      toggle.current?.focus();
+    }
+  }}>
     <Brand className="home-brand" />
-    <nav className="home-nav" aria-label="Main navigation">
+    {!backHref && <button ref={toggle} type="button" className="hall-menu" aria-label="Navigation menu"
+      aria-controls="plan-navigation" aria-expanded={open} onClick={() => setOpen(!open)}>
+      <Icon name={open ? "close" : "menu"} />
+    </button>}
+    <nav id="plan-navigation" className="home-nav" aria-label="Main navigation" data-open={open} onClick={() => setOpen(false)}>
       <Link aria-current={home ? "page" : undefined} href="/">Home</Link>
       <Link aria-current={!home ? "location" : undefined} href="/halls">Residence Halls</Link>
       <Link href={planner} prefetch={false}>Planner</Link>

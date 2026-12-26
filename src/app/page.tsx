@@ -38,7 +38,7 @@ function HomePanel({ title, close }: { title: Panel; close: () => void }) {
     <h2 id="panel-title">{title}</h2>
     {title === "How It Works" ? <ol>
       <li>Choose a hall and room type.</li>
-      <li>Drag furniture to arrange it. In first-person view, drag to look around and use WASD on a keyboard to walk.</li>
+      <li>Select furniture, then drag it to arrange it. In first-person view, drag to look around and use the direction buttons or WASD to walk.</li>
       <li>Save your layout on this device and reopen it from My Rooms.</li>
     </ol> : saved.length ? saved.map(item => <Link key={item.href} className="tour-saved" href={item.href}>{item.label} <Icon name="arrow" /></Link>) : <p>No layouts saved on this device yet.</p>}
     <Link className="tour-action" href={planner} prefetch={false}>Open Planner <Icon name="arrow" /></Link>
@@ -49,6 +49,7 @@ export default function Home() {
   const [intro, setIntro] = useState<boolean>();
   const [reset, setReset] = useState(0);
   const [panel, setPanel] = useState<Panel>();
+  const [menu, setMenu] = useState(false);
   const [failed, setFailed] = useState(false);
   const enter = useCallback(() => {
     setIntro(false);
@@ -70,21 +71,30 @@ export default function Home() {
         <HomeRoom id={example} intro={intro} onEnter={enter} reset={reset} />
       </SceneBoundary>}
     </div>
-    <header>
+    <header onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setMenu(false);
+    }} onKeyDown={event => {
+      if (event.key === "Escape" && menu) {
+        event.currentTarget.querySelector<HTMLButtonElement>(".tour-menu")?.focus();
+        setMenu(false);
+      }
+    }}>
       <Brand className="tour-brand" onClick={() => setReset(n => n + 1)} />
-      <nav aria-label="Main navigation" inert={intro !== false}>
+      <button className="tour-menu" aria-label="Navigation menu" aria-expanded={menu} aria-controls="tour-nav"
+        onClick={() => setMenu(!menu)}>{menu ? "×" : "☰"}</button>
+      <nav id="tour-nav" aria-label="Main navigation" data-open={menu} onClick={() => setMenu(false)}>
         <Link href="/halls">Explore Halls</Link>
         <button onClick={() => setPanel("How It Works")}>How It Works</button>
         <button className="tour-rooms" onClick={() => setPanel("My Rooms")}><Icon name="bookmark" />My Rooms</button>
       </nav>
     </header>
     {intro !== false && <button className="tour-skip" onClick={enter}>Skip intro <Icon name="arrow" /></button>}
-    <section className="tour-copy" inert={intro !== false}>
+    <section className="tour-copy">
       <h1>Your dorm.<br />Your space.<br /><span>Your way.</span></h1>
       <p>Plan your UMD dorm room in 3D before move-in.</p>
       <Link className="tour-action" href="/halls">Explore Residence Halls <Icon name="arrow" /></Link>
     </section>
-    <div className="tour-status" inert={intro !== false}>
+    <div className="tour-status">
       {failed ? <span>3D preview unavailable</span> : <span className="tour-hint"><Icon name="mouse" />Drag to look around</span>}
     </div>
     {panel && <HomePanel title={panel} close={() => setPanel(undefined)} />}

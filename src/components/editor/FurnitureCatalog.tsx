@@ -17,7 +17,7 @@ const categories: Record<ProductCategory, string> = {
 const recommended = "Recommended";
 const allFurniture = "All furniture";
 const views = [recommended, allFurniture, ...[...new Set(Object.values(categories))].sort()];
-const pageSize = 20;
+const desktopPageSize = 20;
 const drawerQuery = "(max-width: 1320px)";
 
 function searchable(value: string) {
@@ -25,30 +25,36 @@ function searchable(value: string) {
 }
 
 type Props = {
+  compact: boolean;
   open: boolean;
   setOpen: (open: boolean) => void;
   room: Room;
   add: (id: ProductId, pointer?: number) => void;
 };
 
-export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
+export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
   const panel = useRef<HTMLDialogElement>(null);
   const productDialog = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
-  const [drawer, setDrawer] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [pageSize, setPageSize] = useState(desktopPageSize);
+  const sheetStart = useRef<number | null>(null);
+  const backdropPress = useRef(false);
+  const [narrow, setNarrow] = useState(false);
+  const drawer = compact || narrow;
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState(recommended);
   const [retailer, setRetailer] = useState("All");
   const [shop, setShop] = useState(false);
   const [detailId, setDetailId] = useState<ProductId | null>(null);
-  const [page, setPage] = useState(1);
+  const [offset, setOffset] = useState(0);
   const deferredRoom = useDeferredValue(room);
   const showRecommended = open && category === recommended;
   const suggestions = useMemo(() => showRecommended ? recommendFurniture(deferredRoom) : [], [showRecommended, deferredRoom]);
 
   useLayoutEffect(() => {
     const media = window.matchMedia(drawerQuery);
-    const sync = () => setDrawer(media.matches);
+    const sync = () => setNarrow(media.matches);
     sync();
     media.addEventListener("change", sync);
     return () => media.removeEventListener("change", sync);
@@ -57,9 +63,25 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
   useLayoutEffect(() => {
     const dialog = panel.current;
     if (!open || !dialog) return;
+    setExpanded(false);
     dialog.showModal();
     return () => dialog.close();
   }, [open, drawer]);
+
+  useLayoutEffect(() => {
+    const grid = results.current;
+    if (!open || !grid) return;
+    const observer = new ResizeObserver(() => {
+      const height = grid.clientHeight;
+      const row = grid.querySelector<HTMLElement>(".product-card")?.offsetHeight;
+      const count = compact && row
+        ? Math.max(2, Math.floor((height + 10) / (row + 10)) * 2)
+        : desktopPageSize;
+      setPageSize(count);
+    });
+    observer.observe(grid);
+    return () => observer.disconnect();
+  }, [open, drawer, compact, showRecommended]);
 
   useLayoutEffect(() => {
     const dialog = productDialog.current;
@@ -102,7 +124,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
       setSearch("");
       setRetailer("All");
     }
-    setPage(1);
+    setOffset(0);
   }
 
   const query = searchable(search);
@@ -114,7 +136,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
   });
   const items = showRecommended ? suggestions.map(item => item.id) : matches;
   const pages = Math.max(1, Math.ceil(items.length / pageSize));
-  const currentPage = Math.min(page, pages);
+  const currentPage = Math.min(Math.floor(offset / pageSize) + 1, pages);
   const start = (currentPage - 1) * pageSize;
   const firstPage = Math.max(1, Math.min(currentPage - 1, pages - 2));
   const pageNumbers = Array.from({ length: Math.min(3, pages) }, (_, i) => firstPage + i);
@@ -132,6 +154,22 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
 
   const content = (
     <>
+      {compact && <button className="sheet-handle" aria-label={expanded ? "Collapse catalog" : "Expand catalog"}
+        aria-expanded={expanded} onClick={event => { if (!event.detail) setExpanded(!expanded); }}
+        onPointerDown={event => {
+          sheetStart.current = event.clientY;
+          event.currentTarget.setPointerCapture(event.pointerId);
+        }}
+        onPointerCancel={() => { sheetStart.current = null; }}
+        onPointerUp={event => {
+          if (sheetStart.current === null) return;
+          const delta = event.clientY - sheetStart.current;
+          sheetStart.current = null;
+          if (Math.abs(delta) <= 35) setExpanded(!expanded);
+          else if (delta < 0) setExpanded(true);
+          else if (expanded) setExpanded(false);
+          else setOpen(false);
+        }} />}
       <div className="catalog-heading">
         <div className="catalog-tabs" role="group" aria-label="Furniture panel view">
           <button aria-pressed={!shop} onClick={() => changeTab(false)}><Icon name="add" /> Add Furniture</button>
@@ -149,7 +187,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
             const value = event.target.value;
             setSearch(value);
             if (category === recommended && searchable(value)) setCategory(allFurniture);
-            setPage(1);
+            setOffset(0);
           }} />
         </label>
         <div className="catalog-filters">
@@ -159,7 +197,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
               setCategory(value);
               if (value === recommended) setRetailer("All");
               if (value === recommended) setSearch("");
-              setPage(1);
+              setOffset(0);
             }}>
               {views.filter(view => !shop || view !== recommended).map(view => <option key={view}>{view}</option>)}
             </select>
@@ -168,7 +206,7 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
             <select value={retailer} onChange={event => {
               setRetailer(event.target.value);
               if (category === recommended) setCategory(allFurniture);
-              setPage(1);
+              setOffset(0);
             }}>
               <option value="All">All retailers</option>
               {retailers.map(name => <option key={name}>{name}</option>)}
@@ -200,13 +238,13 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
         {!items.length && <p role="status">No matching furniture. Try another search or filter.</p>}
       </div>
       {items.length > 0 && <nav className="catalog-pagination" aria-label="Furniture results pages">
-        <button className="catalog-page-step" disabled={currentPage === 1} onClick={() => setPage(currentPage - 1)}>‹ Previous</button>
+        <button className="catalog-page-step" disabled={currentPage === 1} onClick={() => setOffset(start - pageSize)}>‹ Previous</button>
         <div className="catalog-page-numbers">
           {pageNumbers.map(number => <button key={number} aria-label={`Page ${number}`}
-            aria-current={number === currentPage ? "page" : undefined} onClick={() => setPage(number)}>{number}</button>)}
+            aria-current={number === currentPage ? "page" : undefined} onClick={() => setOffset((number - 1) * pageSize)}>{number}</button>)}
         </div>
         <span className="visually-hidden" aria-live="polite">Page {currentPage} of {pages}</span>
-        <button className="catalog-page-step" disabled={currentPage === pages} onClick={() => setPage(currentPage + 1)}>Next ›</button>
+        <button className="catalog-page-step" disabled={currentPage === pages} onClick={() => setOffset(start + pageSize)}>Next ›</button>
       </nav>}
       {detailId && detailProduct && <dialog className="catalog-product-dialog" ref={productDialog}
         aria-labelledby="catalog-product-title" onClose={() => setDetailId(null)}
@@ -240,9 +278,17 @@ export function FurnitureCatalog({ open, setOpen, room, add }: Props) {
   );
 
   if (drawer) return (
-    <dialog id="furniture-catalog" className="furniture-catalog" ref={panel} aria-label="Furniture catalog"
+    <dialog id="furniture-catalog" className="furniture-catalog" data-expanded={expanded} ref={panel} aria-label="Furniture catalog"
       onCancel={() => setOpen(false)}
-      onClick={event => { if (event.target === panel.current && event.clientX < event.currentTarget.getBoundingClientRect().left) setOpen(false); }}>
+      onPointerDown={event => {
+        backdropPress.current = event.target === panel.current && event.clientY < event.currentTarget.getBoundingClientRect().top;
+      }}
+      onPointerCancel={() => { backdropPress.current = false; }}
+      onClick={event => {
+        const rect = event.currentTarget.getBoundingClientRect();
+        if (compact && !backdropPress.current) return;
+        if (event.target === panel.current && (event.clientX < rect.left || event.clientY < rect.top)) setOpen(false);
+      }}>
       {content}
     </dialog>
   );

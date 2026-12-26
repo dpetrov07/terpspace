@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Brand } from "@/components/Brand";
 import { RoomViewer } from "@/components/RoomViewer";
@@ -12,13 +12,27 @@ import { FurnitureThumbnail } from "../FurnitureThumbnail";
 import { FurnitureCatalog } from "./FurnitureCatalog";
 import { useRoomEditor } from "./useRoomEditor";
 
+const compactQuery = "(max-width: 1024px), (pointer: coarse) and (max-width: 1366px)";
+
 export function RoomEditor({ roomId, example }: { roomId: string; example: boolean }) {
+  const [compact, setCompact] = useState(false);
+  const [itemsOpen, setItemsOpen] = useState(true);
   const [evening, setEvening] = useState(false);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const editor = useRoomEditor(roomId, example);
   const { room, layout, layouts, placements, selected, invalidId, message, dirty, active,
     showFurniture, setShowFurniture, view, setView, wallMode, setWallMode, resetViewKey, setResetViewKey,
     changeLayout, select, addFurniture, save, reset } = editor;
+  useEffect(() => {
+    const media = matchMedia(compactQuery);
+    const sync = () => {
+      setCompact(media.matches);
+      setItemsOpen(!media.matches);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
   if (!room) return <main className="editor-shell">Loading room…</main>;
   const storageError = message.startsWith("Could not");
   const hall = residenceHalls.find((candidate) => candidate.id === room.buildingId)!;
@@ -26,19 +40,28 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
     if (view === "walk") setView("perspective");
     setShowFurniture(true);
     select(id);
+    if (compact) setItemsOpen(false);
   }
+  const launch = !catalogOpen && <button disabled={!!invalidId} className="catalog-launch" aria-controls="furniture-catalog"
+    onClick={() => { if (compact) setItemsOpen(false); setCatalogOpen(true); }}>
+    <span aria-hidden="true">＋</span> Add Furniture
+  </button>;
+  const resetButton = <button className="editor-reset" type="button" onClick={reset}><span aria-hidden="true">↶</span> Reset Layout</button>;
+  const title = `${hall.name} · ${editor.exampleTitle ?? `Room ${room.plan?.roomNumber}`}`;
   return (
     <main className="editor-shell">
       <header className="editor-bar">
         <Brand className="editor-brand" />
-        <span className="editor-room-title">{hall.name} · {editor.exampleTitle ?? `Room ${room.plan?.roomNumber}`}</span>
-        <Link className="change-room" href={`/halls/${hall.id}?${example ? "example" : "room"}=${encodeURIComponent(roomId)}`}><span aria-hidden="true">‹</span> Change Room</Link>
+        <span className="editor-room-title">{title}</span>
+        <Link className="change-room" aria-label={`Change room, ${title}`} href={`/halls/${hall.id}?${example ? "example" : "room"}=${encodeURIComponent(roomId)}`}><span aria-hidden="true">‹</span><span className="desktop-label">Change Room</span><strong>{title}</strong></Link>
         <span className={storageError ? "save-badge warning" : dirty ? "save-badge unsaved" : "save-badge"}><span aria-hidden="true">{storageError ? "!" : dirty ? "•" : "✓"}</span>{storageError ? "Storage error" : dirty ? "Unsaved" : "Saved"}</span>
       </header>
       <div className="editor-main">
         <section className="editor-canvas" aria-label="3D room editor">
-          <RoomViewer room={room} evening={evening} showFurniture={showFurniture} wallMode={wallMode} editing={editor} view={view} resetViewKey={resetViewKey} />
-          {view === "walk" && <span className="walk-hint">Drag to look around · WASD to walk</span>}
+          <div className={compact ? "editor-viewport compact" : "editor-viewport"}>
+            <RoomViewer room={room} evening={evening} showFurniture={showFurniture} wallMode={wallMode} editing={editor} view={view} resetViewKey={resetViewKey} />
+          </div>
+          {view === "walk" && <span className="walk-hint">Drag to look around<span> · WASD to walk</span></span>}
           <div className="camera-controls" role="group" aria-label="Camera controls">
             <button type="button" className={view === "perspective" ? "active" : ""} onClick={() => setView("perspective")} title="Perspective view" aria-label="Perspective view" aria-pressed={view === "perspective"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m16 3 12 7v13l-12 7-12-7V10l12-7Zm0 14v13m0-13L4 10m12 7 12-7" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg></button>
             <button type="button" className={view === "top" ? "active" : ""} onClick={() => setView("top")} title="Top-down view" aria-label="Top-down view" aria-pressed={view === "top"}><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="m3 11 13-7 13 7-13 7L3 11Zm0 6 13 7 13-7M3 23l13 7 13-7" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg></button>
@@ -49,42 +72,43 @@ export function RoomEditor({ roomId, example }: { roomId: string; example: boole
           </div>
         </section>
         <aside className="editor-sidebar" aria-label="Furniture controls">
-          {!catalogOpen && <button disabled={!!invalidId} className="catalog-launch" aria-controls="furniture-catalog" onClick={() => setCatalogOpen(true)}>
-            <span aria-hidden="true">＋</span> Add Furniture
-          </button>}
-          <p className="touch-tip">Tap an item, then tap the room to place it. A computer with a mouse and keyboard works best for precise edits.</p>
+          {!compact && launch}
           <div className="editor-bottom">
+            {compact && launch}
             <button disabled={!!invalidId || !!editor.pending} className="editor-save" type="button" onClick={save}><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M4 3h13l4 4v14H3V3h1Zm3 0v7h9V3M7 21v-7h10v7" /></svg> Save Layout</button>
-            <button className="editor-reset" type="button" onClick={reset}><span aria-hidden="true">↶</span> Reset Layout</button>
+            {!compact && resetButton}
             <p className="editor-status" role="status">{message}</p>
           </div>
-          <details className="room-items" open>
-            <summary>Room Items ({placements.length})</summary>
-            {placements.map((item, index) => (
-              <button key={item.id} disabled={!!invalidId && invalidId !== item.id} aria-pressed={item.id === selected} onClick={() => selectItem(item.id)}>
-                <FurnitureThumbnail id={item.furnitureId} />
-                {furniture[item.furnitureId].name}
-                <span>#{index + 1}</span>
-              </button>
-            ))}
-            {active && isProductId(active.furnitureId) && <a href={products[active.furnitureId].affiliateUrl ?? products[active.furnitureId].productUrl} target="_blank" rel="noopener noreferrer">
-              View {furniture[active.furnitureId].name} at {products[active.furnitureId].retailer} ↗
-            </a>}
-            {!placements.length && <p>Add furniture from the catalog.</p>}
-          </details>
-          <details className="editor-options">
-            <summary>Room Options</summary>
-            {layouts.length > 1 && <fieldset>
-              <legend>Starting layout</legend>
-              {layouts.map(candidate => <label key={candidate.id}>
-                <input type="radio" name="layout" checked={layout.id === candidate.id} onChange={() => changeLayout(candidate.id)} />
-                {candidate.name.replace(" · illustrative", "")}
-              </label>)}
-            </fieldset>}
-            <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
-          </details>
+          <div className="editor-panels">
+            <details className="room-items" open={itemsOpen} onToggle={event => setItemsOpen(event.currentTarget.open)}>
+              <summary>Room Items ({placements.length})</summary>
+              {placements.map((item, index) => (
+                <button key={item.id} disabled={!!invalidId && invalidId !== item.id} aria-pressed={item.id === selected} onClick={() => selectItem(item.id)}>
+                  <FurnitureThumbnail id={item.furnitureId} />
+                  {furniture[item.furnitureId].name}
+                  <span>#{index + 1}</span>
+                </button>
+              ))}
+              {active && isProductId(active.furnitureId) && <a href={products[active.furnitureId].affiliateUrl ?? products[active.furnitureId].productUrl} target="_blank" rel="noopener noreferrer">
+                View {furniture[active.furnitureId].name} at {products[active.furnitureId].retailer} ↗
+              </a>}
+              {!placements.length && <p>Add furniture from the catalog.</p>}
+            </details>
+            <details className="editor-options">
+              <summary>Room Options</summary>
+              {layouts.length > 1 && <fieldset>
+                <legend>Starting layout</legend>
+                {layouts.map(candidate => <label key={candidate.id}>
+                  <input type="radio" name="layout" checked={layout.id === candidate.id} onChange={() => changeLayout(candidate.id)} />
+                  {candidate.name.replace(" · illustrative", "")}
+                </label>)}
+              </fieldset>}
+              <label><input type="checkbox" checked={showFurniture} onChange={event => { setShowFurniture(event.target.checked); select(null); }} /> Show furniture</label>
+            </details>
+            {compact && resetButton}
+          </div>
         </aside>
-        <FurnitureCatalog open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} add={addFurniture} />
+        <FurnitureCatalog compact={compact} open={catalogOpen && !invalidId} setOpen={setCatalogOpen} room={room} add={addFurniture} />
       </div>
     </main>
   );

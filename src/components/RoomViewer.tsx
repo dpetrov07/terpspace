@@ -59,6 +59,8 @@ export class RoomViewer extends Component<Props> {
 function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", editing, view = "perspective", resetViewKey = 0, tour, evening = false, decorated = false }: Props & { canvasRef: Ref<HTMLCanvasElement> }) {
   const bounds = roomBounds(room);
   const distance = Math.max(bounds.width, bounds.depth);
+  const keys = useRef(new Set<string>());
+  const invalidate = useRef<() => void>(null);
   const toolbar = useRef<HTMLDivElement>(null);
   const cursor = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
@@ -72,7 +74,7 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
       style={{ touchAction: "none", cursor: "grab", background: evening ? "#343047" : "#e3e3e7" }} camera={{ fov: 45, near: 0.025, far: 100 }}>
       <Suspense fallback={<Html center><span role="status" className="scene-loading">Loading 3D room…</span></Html>}>
         {walking ? <>
-          <FirstPerson key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} stallAngles={stallAngles} />
+          <FirstPerson keys={keys} wake={invalidate} key={`${room.id}-${resetViewKey}`} room={room} showFurniture={showFurniture} tour={tour} stallAngles={stallAngles} />
           <RoomModel {...scene} wallMode={tour?.intro ? "intro" : "inside"} selectedId={editing?.invalidId} invalid={!!editing?.invalidId} />
         </> : <>
           <FitCamera fitOnResize={!editing} room={room} view={view} resetKey={resetViewKey} padding={editing ? 1.05 : 1.13} />
@@ -86,6 +88,20 @@ function Viewer({ canvasRef, room, showFurniture = true, wallMode = "adaptive", 
         <Interior room={room} evening={evening} showFurniture={showFurniture} decorated={decorated} inside={walking} />
       </Suspense>
     </Canvas>
+    {editing && walking && <div className="walk-controls" role="group" aria-label="Walk">
+      {(["W", "A", "S", "D"] as const).map((key, index) => {
+        const code = "Key" + key;
+        const stop = () => keys.current.delete(code);
+        return <button key={key} aria-label={["Walk forward", "Walk left", "Walk backward", "Walk right"][index]}
+          onPointerDown={event => {
+            event.currentTarget.setPointerCapture(event.pointerId);
+            keys.current.add(code);
+            invalidate.current?.();
+          }} onLostPointerCapture={stop} onPointerUp={stop} onPointerCancel={stop}
+          onKeyDown={event => { if (event.key === " " || event.key === "Enter") { keys.current.add(code); invalidate.current?.(); } }}
+          onKeyUp={stop} onBlur={stop}>{["↑", "←", "↓", "→"][index]}</button>;
+      })}
+    </div>}
     {editing && !walking && <>
       <div className="edit-tools" role="group" aria-label="Editing controls">
         <button title="Undo (Ctrl/⌘ Z)" aria-label="Undo" disabled={!editing.canUndo} onClick={editing.undo}>↶</button>

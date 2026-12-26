@@ -18,6 +18,7 @@ const recommended = "Recommended";
 const allFurniture = "All furniture";
 const views = [recommended, allFurniture, ...[...new Set(Object.values(categories))].sort()];
 const desktopPageSize = 20;
+const sheetPageSize = 8;
 const drawerQuery = "(max-width: 1320px)";
 
 function searchable(value: string) {
@@ -37,7 +38,7 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
   const productDialog = useRef<HTMLDialogElement>(null);
   const results = useRef<HTMLDivElement>(null);
   const [expanded, setExpanded] = useState(false);
-  const [pageSize, setPageSize] = useState(desktopPageSize);
+  const pageSize = compact ? sheetPageSize : desktopPageSize;
   const sheetStart = useRef<number | null>(null);
   const backdropPress = useRef(false);
   const [narrow, setNarrow] = useState(false);
@@ -67,21 +68,6 @@ export function FurnitureCatalog({ compact, open, setOpen, room, add }: Props) {
     dialog.showModal();
     return () => dialog.close();
   }, [open, drawer]);
-
-  useLayoutEffect(() => {
-    const grid = results.current;
-    if (!open || !grid) return;
-    const observer = new ResizeObserver(() => {
-      const height = grid.clientHeight;
-      const row = grid.querySelector<HTMLElement>(".product-card")?.offsetHeight;
-      const count = compact && row
-        ? Math.max(2, Math.floor((height + 10) / (row + 10)) * 2)
-        : desktopPageSize;
-      setPageSize(count);
-    });
-    observer.observe(grid);
-    return () => observer.disconnect();
-  }, [open, drawer, compact, showRecommended]);
 
   useLayoutEffect(() => {
     const dialog = productDialog.current;

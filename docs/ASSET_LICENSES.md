@@ -4,8 +4,8 @@
 
 | Material | Basis and obligations |
 | --- | --- |
-| Residence hall exteriors | The photographer supplied the originals for Cumberland, Easton, Centreville, Hagerstown, Prince Frederick and Oakland halls directly to TerpSpace. The [hall photos](../public/hall-photos/) are optimized WebP copies. No attribution required. |
-| Four representative rooms | [Public dimensions](../src/data/public-halls.json) contain factual measurements for one single and double per hall. The planner reconstructs walls, closets and openings in its own coordinate system. Numbered room mappings, source PDFs, traces and full catalogs stay private. |
+| Residence hall exteriors | The photographer supplied the originals for Pyon-Chen, Cumberland, Easton, Centreville, Hagerstown, Prince Frederick and Oakland halls directly to TerpSpace. The [hall photos](../public/hall-photos/) are optimized WebP copies. Johnson-Whittle uses a reprojected Mapillary panorama by geocruizer under CC BY-SA 4.0. Keep the photographer and license credits in the public notices. |
+| Sixteen representative rooms | [Public dimensions](../src/data/public-halls.json) contain factual measurements for one single and double per hall. The planner reconstructs walls, closets and openings in its own coordinate system. Numbered room mappings, source PDFs, traces and full catalogs stay private. |
 | Product GLBs and previews | [Catalog source records](../furniture/products.json) identify the geometry, license, and relevant listing for each product. [Prompted cutouts](../furniture/prompts.json) document ImageGen inputs to TripoSR. Procedural assets use original geometry and textures or the CC0 oak finish listed below. Trimesh exports have no external resources. Blender renders the previews. Retailer photos and diagrams are used for visual review and kept out of distributed assets. |
 | University furniture | Four original [scripted models](../scripts/furniture/umd.py) based on [measurements](PYON_CHEN_FURNITURE_SPECS.md), with a project-rendered chair thumbnail and original SVG silhouettes. Reference photos and diagrams are excluded. |
 | Wood, floor and plaster | Adapted [Red Oak Veneer](https://polyhaven.com/a/red_oak_veneer), [Laminate Floor 03](https://polyhaven.com/a/laminate_floor_03) and [White Plaster 02](https://polyhaven.com/a/white_plaster_02) from Poly Haven. Plaster checksum matches the publisher. [CC0](https://polyhaven.com/license) allows redistribution without credit. |
@@ -19,7 +19,7 @@ The actual converter runs locally. [TripoSR code](https://github.com/VAST-AI-Res
 
 ## Withheld in private/assets
 
-- [Resident Life](https://reslife.umd.edu/explore-halls/residence-halls/heritage-community) hall photos lack documented redistribution rights. Hall selection links to the photos on UMD Facilities pending licensed exterior photos.
+- [Resident Life](https://reslife.umd.edu/explore-halls/residence-halls/heritage-community) hall photos lack documented redistribution rights. The public hall cards use the separate sources listed above.
 - Source or permission is unresolved for `maryland.png`, `quad.webp`, `prints.webp`, `knit.webp` and `oak-veneer-03.jpg`. Use text, original SVGs and CC0 oak. The previous bed, desk and dresser GLBs embedded that JPEG. Keep those originals and their renders private. Unused legacy thumbnails and spare floor maps are also archived.
 
 ## Software

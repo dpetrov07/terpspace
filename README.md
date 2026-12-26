@@ -54,3 +54,9 @@ Open [localhost:3000](http://localhost:3000). The public examples work without A
 ## Project Status
 
 TerpSpace currently offers 16 example rooms across eight halls. The [roadmap](PROJECT_ROADMAP.md) includes expanding hall and furniture coverage, refining room details and improving mobile performance.
+
+## Public beta
+
+The planner includes a first-use tutorial, 137 catalog products and a shopping list. Layouts and ownership choices stay in the current browser. My Rooms reopens saved layouts from the homepage.
+
+For deployment, configure PostHog for anonymous product usage and enable Vercel Web Analytics and Speed Insights. See the [analytics setup, event inventory and release checks](docs/ANALYTICS.md). Run `npm run build` for a public build. The sitemap lists public routes only.

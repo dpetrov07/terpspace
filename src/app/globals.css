@@ -764,5 +764,3 @@ body:has(> .tour) > .site-footer .site-links { pointer-events: auto; }
   .room-types > button { flex-direction: row; align-items: center; }
   .room-types svg { width: 30%; height: 64px; }
 }
-
-.hall-photo:empty { background: var(--home-lilac) url(/terpspace.svg) center / 22% auto no-repeat; }

@@ -42,4 +42,4 @@ Built with Next.js App Router, React, TypeScript, Three.js, React Three Fiber an
 
 ## Credits
 
-TerpSpace is an independent student project. Product models are approximations. The credits file lists third-party artwork, photographs and software notices. The project uses the TerpSpace mark on hall cards where a photograph is unavailable.
+TerpSpace is an independent student project. Product models are approximations. The credits file lists third-party artwork, photographs and software notices. The hall directory features exterior photographs of all eight halls. The photographer supplied seven images directly to TerpSpace, and the project owner confirmed permission for public redistribution. The Johnson-Whittle photograph is adapted from a Mapillary panorama by geocruizer under CC BY-SA 4.0.

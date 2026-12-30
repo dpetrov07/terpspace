@@ -1,0 +1,66 @@
+[
+  {
+    "id": "pyon-chen",
+    "name": "Pyon-Chen Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "johnson-whittle",
+    "name": "Johnson-Whittle Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "cumberland",
+    "name": "Cumberland Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "easton",
+    "name": "Easton Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "centreville",
+    "name": "Centreville Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "hagerstown",
+    "name": "Hagerstown Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "prince-frederick",
+    "name": "Prince Frederick Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  },
+  {
+    "id": "oakland",
+    "name": "Oakland Hall",
+    "types": [
+      "double",
+      "single"
+    ]
+  }
+]

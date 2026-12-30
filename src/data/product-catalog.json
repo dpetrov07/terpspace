@@ -1,0 +1,6508 @@
+{
+  "target-whirlpool-wh31s1e": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "category": "mini-fridge",
+    "retailer": "Target",
+    "color": "Stainless steel",
+    "colorHex": "#aeb5b7",
+    "productUrl": "https://www.target.com/p/-/A-17304429",
+    "regularPriceUsd": 219.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "id": "target-whirlpool-wh31s1e",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31s1e.png?v=fa6b6084ac7b08cd",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-whirlpool-wh31s1e.glb?v=fa6b6084ac7b08cd",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-whirlpool-wh31bke": {
+    "name": "Whirlpool 3.1 cu ft mini refrigerator",
+    "category": "mini-fridge",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#292b2e",
+    "productUrl": "https://www.target.com/p/-/A-51812669",
+    "regularPriceUsd": 209.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 21.1,
+      "height": 32.8
+    },
+    "id": "target-whirlpool-wh31bke",
+    "thumbnail": "/product-thumbnails/target-whirlpool-wh31bke.png?v=ab5d4b5acf436907",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-whirlpool-wh31bke.glb?v=ab5d4b5acf436907",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-black-decker-50568401": {
+    "name": "BLACK+DECKER 0.7 cu ft microwave",
+    "category": "microwave",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#303237",
+    "productUrl": "https://www.target.com/p/-/A-50568401",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 17.3,
+      "depth": 13.0,
+      "height": 10.2
+    },
+    "id": "target-black-decker-50568401",
+    "thumbnail": "/product-thumbnails/target-black-decker-50568401.png?v=74a73f2be2af676d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-black-decker-50568401.glb?v=74a73f2be2af676d",
+      "base": "microwave",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-20631663": {
+    "name": "KALLAX shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeae2",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-20631663/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-20631663",
+    "thumbnail": "/product-thumbnails/ikea-kallax-20631663.png?v=f15e75f27b3007ef",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-20631663.glb?v=f15e75f27b3007ef",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-raskog-40582181": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#292d2e",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-black-40582181/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "id": "ikea-raskog-40582181",
+    "thumbnail": "/product-thumbnails/ikea-raskog-40582181.png?v=43d182f2c08b06e0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-40582181.glb?v=43d182f2c08b06e0",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-30586783": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#e9e8e3",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-30586783/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 13.75,
+      "height": 30.375
+    },
+    "id": "ikea-raskog-30586783",
+    "thumbnail": "/product-thumbnails/ikea-raskog-30586783.png?v=030366f8ef2fdc5e",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-30586783.glb?v=030366f8ef2fdc5e",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-30605423": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#282b2b",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-black-30605423/",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-30605423",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-30605423.png?v=a1baa50182346e60",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-30605423.glb?v=a1baa50182346e60",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-nyhamn-39306373": {
+    "name": "NYHAMN sleeper sofa / futon",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Knisa gray/beige",
+    "colorHex": "#b5a89c",
+    "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-knisa-gray-beige-s39306373/",
+    "regularPriceUsd": 439,
+    "dimensionsInches": {
+      "length": 78.75,
+      "depth": 38.25,
+      "height": 35.375
+    },
+    "id": "ikea-nyhamn-39306373",
+    "thumbnail": "/product-thumbnails/ikea-nyhamn-39306373.png?v=6a29a514123142ac",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-nyhamn-39306373.glb?v=6a29a514123142ac",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tagarp-60464049": {
+    "name": "TÅGARP floor uplighter",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "Black / white",
+    "colorHex": "#26262a",
+    "productUrl": "https://www.ikea.com/us/en/p/tagarp-floor-uplighter-black-white-60464049/",
+    "regularPriceUsd": 11.99,
+    "dimensionsInches": {
+      "length": 9,
+      "depth": 9,
+      "height": 71
+    },
+    "id": "ikea-tagarp-60464049",
+    "thumbnail": "/product-thumbnails/ikea-tagarp-60464049.png?v=16d8f4e92f932537",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tagarp-60464049.glb?v=16d8f4e92f932537",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-helmer-20625025": {
+    "name": "HELMER drawer unit on casters",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Red",
+    "colorHex": "#c91e1e",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-red-20625025/",
+    "regularPriceUsd": 69.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-20625025",
+    "thumbnail": "/product-thumbnails/ikea-helmer-20625025.png?v=99b37a04714ad95c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-20625025.glb?v=99b37a04714ad95c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-00473546": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-white-00473546/",
+    "regularPriceUsd": 95,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-00473546",
+    "thumbnail": "/product-thumbnails/ikea-alex-00473546.png?v=534fd427372aa644",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-00473546.glb?v=534fd427372aa644",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-60588894": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#49494c",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-dark-gray-60588894/",
+    "regularPriceUsd": 115,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-60588894",
+    "thumbnail": "/product-thumbnails/ikea-alex-60588894.png?v=ee01c25d67d8a732",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-60588894.glb?v=ee01c25d67d8a732",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-alex-60473548": {
+    "name": "ALEX 5-drawer unit",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Black brown",
+    "colorHex": "#382d28",
+    "productUrl": "https://www.ikea.com/us/en/p/alex-drawer-unit-black-brown-60473548/",
+    "regularPriceUsd": 115,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 22.875,
+      "height": 27.5
+    },
+    "id": "ikea-alex-60473548",
+    "thumbnail": "/product-thumbnails/ikea-alex-60473548.png?v=063c7c42be8b80f4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-alex-60473548.glb?v=063c7c42be8b80f4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-core300-81910071": {
+    "name": "Levoit Core 300 air purifier",
+    "category": "appliance",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-81910071",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 8.7,
+      "depth": 8.7,
+      "height": 14
+    },
+    "id": "target-core300-81910071",
+    "thumbnail": "/product-thumbnails/target-core300-81910071.png?v=9ca7706b4f8d7370",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-core300-81910071.glb?v=9ca7706b4f8d7370",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fado-70096377": {
+    "name": "FADO globe table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/fado-table-lamp-white-70096377/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 10,
+      "depth": 10,
+      "height": 9
+    },
+    "id": "ikea-fado-70096377",
+    "thumbnail": "/product-thumbnails/ikea-fado-70096377.png?v=9850b530eac1c03f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fado-70096377.glb?v=9850b530eac1c03f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fado-00592634": {
+    "name": "FADO globe table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "Pink glass",
+    "colorHex": "#f6c9c8",
+    "productUrl": "https://www.ikea.com/us/en/p/fado-table-lamp-pink-glass-00592634/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 10,
+      "depth": 10,
+      "height": 9
+    },
+    "id": "ikea-fado-00592634",
+    "thumbnail": "/product-thumbnails/ikea-fado-00592634.png?v=8905b28e787e0201",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fado-00592634.glb?v=8905b28e787e0201",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-fejka-50621002": {
+    "name": "FEJKA artificial potted grass",
+    "category": "decor",
+    "retailer": "IKEA",
+    "color": "Green",
+    "colorHex": "#749333",
+    "productUrl": "https://www.ikea.com/us/en/p/fejka-artificial-potted-plant-indoor-outdoor-grass-50621002/",
+    "regularPriceUsd": 5.99,
+    "dimensionsInches": {
+      "length": 3.5,
+      "depth": 3.5,
+      "height": 8.25
+    },
+    "id": "ikea-fejka-50621002",
+    "thumbnail": "/product-thumbnails/ikea-fejka-50621002.png?v=80cc4e4408be0a85",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fejka-50621002.glb?v=80cc4e4408be0a85",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-2265294122": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.walmart.com/ip/2265294122",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-2265294122",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-2265294122.png?v=f565fe10a8dfdd51",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-2265294122.glb?v=f565fe10a8dfdd51",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-1559100018": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Gray",
+    "colorHex": "#838083",
+    "productUrl": "https://www.walmart.com/ip/1559100018",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-1559100018",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-1559100018.png?v=871904c1999232ef",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-1559100018.glb?v=871904c1999232ef",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-ottoman-5314437654": {
+    "name": "Mainstays collapsible storage ottoman",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Cream",
+    "colorHex": "#e8dfcf",
+    "productUrl": "https://www.walmart.com/ip/5314437654",
+    "regularPriceUsd": 21.84,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 15,
+      "height": 15
+    },
+    "id": "walmart-ottoman-5314437654",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-5314437654.png?v=39855494504ff995",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-5314437654.glb?v=39855494504ff995",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-pillow-13970482": {
+    "name": "Room Essentials soft plush pillow",
+    "category": "pillow",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-13970482",
+    "regularPriceUsd": 3.5,
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 20,
+      "height": 5.8
+    },
+    "id": "target-pillow-13970482",
+    "thumbnail": "/product-thumbnails/target-pillow-13970482.png?v=bac17f10da9315ed",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-pillow-13970482.glb?v=bac17f10da9315ed",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-pillow-95019889": {
+    "name": "Threshold medium hotel sateen pillow",
+    "category": "pillow",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-95019889",
+    "regularPriceUsd": 25,
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 20,
+      "height": 6
+    },
+    "id": "target-pillow-95019889",
+    "thumbnail": "/product-thumbnails/target-pillow-95019889.png?v=e31c13d49e809787",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-pillow-13970482.glb?v=bac17f10da9315ed",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.0,
+        1.0344827586206897,
+        1.0
+      ]
+    }
+  },
+  "target-topper-87239732": {
+    "name": "Threshold Cool Touch topper · Twin XL",
+    "category": "topper",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-87239732",
+    "regularPriceUsd": 70,
+    "dimensionsInches": {
+      "length": 78.5,
+      "depth": 38,
+      "height": 2
+    },
+    "id": "target-topper-87239732",
+    "thumbnail": "/product-thumbnails/target-topper-87239732.png?v=7d7b2dff423c24c7",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-topper-87239732.glb?v=7d7b2dff423c24c7",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-topper-87239750": {
+    "name": "Threshold Cool Touch topper · Twin",
+    "category": "topper",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-87239750",
+    "regularPriceUsd": 70,
+    "dimensionsInches": {
+      "length": 73.5,
+      "depth": 38,
+      "height": 2
+    },
+    "id": "target-topper-87239750",
+    "thumbnail": "/product-thumbnails/target-topper-87239750.png?v=094a021619055f8a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-topper-87239732.glb?v=7d7b2dff423c24c7",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.9363057324840764,
+        1.0,
+        1.0
+      ]
+    }
+  },
+  "ikea-droena-60508430": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-black-60508430/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-60508430",
+    "thumbnail": "/product-thumbnails/ikea-droena-60508430.png?v=995c377cf4778116",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-60508430.glb?v=995c377cf4778116",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-droena-30574006": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-white-30574006/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-30574006",
+    "thumbnail": "/product-thumbnails/ikea-droena-30574006.png?v=7b3ef4772989e6dc",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-30574006.glb?v=7b3ef4772989e6dc",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-droena-60580812": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Blue",
+    "colorHex": "#486683",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-blue-60580812/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 13,
+      "depth": 15,
+      "height": 13
+    },
+    "id": "ikea-droena-60580812",
+    "thumbnail": "/product-thumbnails/ikea-droena-60580812.png?v=4adafb107154fea6",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-60580812.glb?v=4adafb107154fea6",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-droena-90467065": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-black-90467065/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-90467065",
+    "thumbnail": "/product-thumbnails/ikea-droena-90467065.png?v=f290414f9de0d921",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-90467065.glb?v=f290414f9de0d921",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-droena-50467067": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-white-50467067/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-50467067",
+    "thumbnail": "/product-thumbnails/ikea-droena-50467067.png?v=d223d4d20b62b095",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-50467067.glb?v=d223d4d20b62b095",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-droena-30632129": {
+    "name": "DRÖNA fabric box",
+    "category": "storage",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/droena-box-dark-gray-30632129/",
+    "regularPriceUsd": 3.99,
+    "dimensionsInches": {
+      "length": 9.75,
+      "depth": 13.75,
+      "height": 9.75
+    },
+    "id": "ikea-droena-30632129",
+    "thumbnail": "/product-thumbnails/ikea-droena-30632129.png?v=33c7af8e7be6a272",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-droena-30632129.glb?v=33c7af8e7be6a272",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "target-turbo-11153539": {
+    "name": "Honeywell TurboForce HT900 desk fan",
+    "category": "appliance",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.target.com/p/-/A-11153539",
+    "regularPriceUsd": 19.99,
+    "dimensionsInches": {
+      "length": 8.94,
+      "depth": 6.3,
+      "height": 10.9
+    },
+    "id": "target-turbo-11153539",
+    "thumbnail": "/product-thumbnails/target-turbo-11153539.png?v=dcb92e7aabaed9be",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-turbo-11153539.glb?v=dcb92e7aabaed9be",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-lampan-20055421": {
+    "name": "LAMPAN table lamp",
+    "category": "lamp",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/lampan-table-lamp-white-20055421/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 7,
+      "depth": 7,
+      "height": 11
+    },
+    "id": "ikea-lampan-20055421",
+    "thumbnail": "/product-thumbnails/ikea-lampan-20055421.png?v=521c2b5597fb487f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lampan-20055421.glb?v=521c2b5597fb487f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-70591061": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-70591061/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 25.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-70591061",
+    "thumbnail": "/product-thumbnails/ikea-skubb-70591061.png?v=6b1f5864daecc1ed",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-70591061.glb?v=6b1f5864daecc1ed",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-30591058": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-30591058/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 25.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-30591058",
+    "thumbnail": "/product-thumbnails/ikea-skubb-30591058.png?v=c72037282b637809",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-30591058-fitted.glb?v=c72037282b637809",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-90591055": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-90591055/",
+    "regularPriceUsd": 8.99,
+    "dimensionsInches": {
+      "length": 17,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-90591055",
+    "thumbnail": "/product-thumbnails/ikea-skubb-90591055.png?v=282a094590b934ab",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-90591055.glb?v=282a094590b934ab",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-20591054": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-20591054/",
+    "regularPriceUsd": 8.99,
+    "dimensionsInches": {
+      "length": 17,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-20591054",
+    "thumbnail": "/product-thumbnails/ikea-skubb-20591054.png?v=74147cd0465c39f4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-20591054.glb?v=74147cd0465c39f4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-80591051": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-white-80591051/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-80591051",
+    "thumbnail": "/product-thumbnails/ikea-skubb-80591051.png?v=5d58db37304133f6",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-80591051.glb?v=5d58db37304133f6",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-skubb-10591064": {
+    "name": "SKUBB under-bed storage case",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Dark gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.ikea.com/us/en/p/skubb-storage-case-dark-gray-10591064/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 20.75,
+      "height": 7.5
+    },
+    "id": "ikea-skubb-10591064",
+    "thumbnail": "/product-thumbnails/ikea-skubb-10591064.png?v=ce7da3a000116f9c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-10591064.glb?v=ce7da3a000116f9c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-helmer-00619902": {
+    "name": "HELMER drawer unit on casters",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-white-00619902/",
+    "regularPriceUsd": 69.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-00619902",
+    "thumbnail": "/product-thumbnails/ikea-helmer-00619902.png?v=13df91393e40aa89",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-00619902.glb?v=13df91393e40aa89",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-helmer-70625023": {
+    "name": "HELMER drawer unit on casters",
+    "category": "drawers",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#303033",
+    "productUrl": "https://www.ikea.com/us/en/p/helmer-drawer-unit-on-casters-black-70625023/",
+    "regularPriceUsd": 69.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 17.375,
+      "height": 25.625
+    },
+    "id": "ikea-helmer-70625023",
+    "thumbnail": "/product-thumbnails/ikea-helmer-70625023.png?v=d99988db1ab133e1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-helmer-70625023.glb?v=d99988db1ab133e1",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-10605424": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-white-10605424/",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-10605424",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-10605424.png?v=0612017dbb489aa0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-10605424.glb?v=0612017dbb489aa0",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-sandsberg-80605425": {
+    "name": "SANDSBERG chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Blue",
+    "colorHex": "#426397",
+    "productUrl": "https://www.ikea.com/us/en/p/sandsberg-chair-blue-80605425/",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 18.5,
+      "height": 30.375
+    },
+    "id": "ikea-sandsberg-80605425",
+    "thumbnail": "/product-thumbnails/ikea-sandsberg-80605425.png?v=eafb1422d6cdd697",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-sandsberg-80605425.glb?v=eafb1422d6cdd697",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-nyhamn-19499990": {
+    "name": "NYHAMN sleeper sofa / futon",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Naggen dark gray",
+    "colorHex": "#514f50",
+    "productUrl": "https://www.ikea.com/us/en/p/nyhamn-sleeper-sofa-with-foam-mattress-naggen-dark-gray-s19499990/",
+    "regularPriceUsd": 499,
+    "dimensionsInches": {
+      "length": 78.75,
+      "depth": 38.25,
+      "height": 35.375
+    },
+    "id": "ikea-nyhamn-19499990",
+    "thumbnail": "/product-thumbnails/ikea-nyhamn-19499990.png?v=d318c68fc7e1952a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-nyhamn-19499990.glb?v=d318c68fc7e1952a",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-50591769": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Gray-green",
+    "colorHex": "#829b8b",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-gray-green-50591769/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-50591769",
+    "thumbnail": "/product-thumbnails/ikea-raskog-50591769.png?v=0e8cfde1db06153c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-50591769.glb?v=0e8cfde1db06153c",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-90591767": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Beige-yellow",
+    "colorHex": "#e6cd88",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-beige-yellow-90591767/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-90591767",
+    "thumbnail": "/product-thumbnails/ikea-raskog-90591767.png?v=bb689c679108c1e4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-90591767.glb?v=bb689c679108c1e4",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-20629716": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "Pink",
+    "colorHex": "#e5abae",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-pink-20629716/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-20629716",
+    "thumbnail": "/product-thumbnails/ikea-raskog-20629716.png?v=ebdf6e4332ed0a7b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-20629716.glb?v=ebdf6e4332ed0a7b",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-raskog-00586789": {
+    "name": "RÅSKOG utility cart",
+    "category": "cart",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/raskog-utility-cart-white-00586789/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 15,
+      "depth": 11,
+      "height": 24
+    },
+    "id": "ikea-raskog-00586789",
+    "thumbnail": "/product-thumbnails/ikea-raskog-00586789.png?v=41643a1ccf9d38b2",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raskog-00586789.glb?v=41643a1ccf9d38b2",
+      "base": "cart",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-kallax-00631640": {
+    "name": "KALLAX shelf unit · 2×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-00631640/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-00631640",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00631640.png?v=8a7d84636974bc3b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00631640.glb?v=8a7d84636974bc3b",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-20631639": {
+    "name": "KALLAX shelf unit · 2×2",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-20631639/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 30.125
+    },
+    "id": "ikea-kallax-20631639",
+    "thumbnail": "/product-thumbnails/ikea-kallax-20631639.png?v=79a2e050588847ba",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-20631639.glb?v=79a2e050588847ba",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-70637304": {
+    "name": "KALLAX shelf unit · 2×2",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-70637304/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 30.125,
+      "depth": 15.375,
+      "height": 30.125
+    },
+    "id": "ikea-kallax-70637304",
+    "thumbnail": "/product-thumbnails/ikea-kallax-70637304.png?v=81d358c3062eb7a3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-70637304.glb?v=81d358c3062eb7a3",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-40631638": {
+    "name": "KALLAX shelf unit · 1×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-40631638/",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 16.375,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-40631638",
+    "thumbnail": "/product-thumbnails/ikea-kallax-40631638.png?v=4487c85cf03926de",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-40631638.glb?v=4487c85cf03926de",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-00631635": {
+    "name": "KALLAX shelf unit · 1×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black-brown",
+    "colorHex": "#332c28",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-black-brown-00631635/",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 16.375,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-00631635",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00631635.png?v=12fbedd2fd281a93",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00631635.glb?v=12fbedd2fd281a93",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-00415599": {
+    "name": "KALLAX shelf unit · 3×3",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-00415599/",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 43.875,
+      "depth": 15.375,
+      "height": 43.875
+    },
+    "id": "ikea-kallax-00415599",
+    "thumbnail": "/product-thumbnails/ikea-kallax-00415599.png?v=9cebdab73784210d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-00415599.glb?v=9cebdab73784210d",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-kallax-90637299": {
+    "name": "KALLAX shelf unit · 3×4",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.ikea.com/us/en/p/kallax-shelf-unit-white-90637299/",
+    "regularPriceUsd": 129.99,
+    "dimensionsInches": {
+      "length": 43.875,
+      "depth": 15.375,
+      "height": 57.625
+    },
+    "id": "ikea-kallax-90637299",
+    "thumbnail": "/product-thumbnails/ikea-kallax-90637299.png?v=f51cbf2413dae3e6",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-kallax-90637299.glb?v=f51cbf2413dae3e6",
+      "base": "cube-shelf",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "amazon-levoit-b08l73ql1v": {
+    "name": "Levoit Core 300S-P smart air purifier",
+    "category": "appliance",
+    "retailer": "Amazon",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.amazon.com/dp/B08L73QL1V",
+    "dimensionsInches": {
+      "length": 8.7,
+      "depth": 8.7,
+      "height": 14.2
+    },
+    "id": "amazon-levoit-b08l73ql1v",
+    "thumbnail": "/product-thumbnails/amazon-levoit-b08l73ql1v.png?v=af3c6ff3c4b2e2f1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-core300-81910071.glb?v=9ca7706b4f8d7370",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.0,
+        1.0142857142857142,
+        1.0
+      ]
+    }
+  },
+  "target-bigjoe-92498799": {
+    "name": "Big Joe Dorm bean bag chair",
+    "category": "seating",
+    "retailer": "Target",
+    "color": "Stretch limo black",
+    "colorHex": "#252527",
+    "productUrl": "https://www.target.com/p/-/A-92498799",
+    "regularPriceUsd": 74.99,
+    "dimensionsInches": {
+      "length": 32,
+      "depth": 29,
+      "height": 26
+    },
+    "id": "target-bigjoe-92498799",
+    "thumbnail": "/product-thumbnails/target-bigjoe-92498799.png?v=2988412423a38712",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-bigjoe-92498799.glb?v=2988412423a38712",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-vollerslev-40519161": {
+    "name": "VOLLERSLEV high pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Gray",
+    "colorHex": "#989697",
+    "productUrl": "https://www.ikea.com/us/en/p/vollerslev-rug-high-pile-gray-40519161/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 1.25
+    },
+    "id": "ikea-vollerslev-40519161",
+    "thumbnail": "/product-thumbnails/ikea-vollerslev-40519161.png?v=a17e6856ab324f63",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-vollerslev-40519161.glb?v=a17e6856ab324f63",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-vanity-78646691": {
+    "name": "Room Essentials vanity mirror",
+    "category": "decor",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efeee9",
+    "productUrl": "https://www.target.com/p/-/A-78646691",
+    "regularPriceUsd": 8,
+    "dimensionsInches": {
+      "length": 4.72,
+      "depth": 4.72,
+      "height": 8.54
+    },
+    "id": "target-vanity-78646691",
+    "thumbnail": "/product-thumbnails/target-vanity-78646691.png?v=4b2945ae6e35b702",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-vanity-78646691.glb?v=4b2945ae6e35b702",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-compact-40685377": {
+    "name": "Galanz 2.7 cu ft single-door fridge with freezer",
+    "category": "mini-fridge",
+    "retailer": "Walmart",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.walmart.com/ip/40685377",
+    "regularPriceUsd": 139.99,
+    "dimensionsInches": {
+      "length": 19.13,
+      "depth": 19.69,
+      "height": 24.69
+    },
+    "id": "walmart-compact-40685377",
+    "thumbnail": "/product-thumbnails/walmart-compact-40685377.png?v=3cd5e3eed641818f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-compact-40685377.glb?v=3cd5e3eed641818f",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "bestbuy-compact-6625569": {
+    "name": "Insignia 1.7 cu ft mini fridge",
+    "category": "mini-fridge",
+    "retailer": "Best Buy",
+    "color": "Black",
+    "colorHex": "#242528",
+    "productUrl": "https://www.bestbuy.com/product/insignia-1-7-cu-ft-mini-fridge-with-door-storage-and-energy-star-certification-black/J2FPJK9XLZ/sku/6625569",
+    "regularPriceUsd": 89.99,
+    "dimensionsInches": {
+      "length": 18.58,
+      "depth": 17.56,
+      "height": 19.29
+    },
+    "id": "bestbuy-compact-6625569",
+    "thumbnail": "/product-thumbnails/bestbuy-compact-6625569.png?v=1eac824b9970f266",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-compact-40685377.glb?v=3cd5e3eed641818f",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.9712493465760585,
+        0.7812879708383961,
+        0.8918232605383444
+      ]
+    }
+  },
+  "homedepot-fridge-334854203": {
+    "name": "Magic Chef 3.1 cu ft fridge with top freezer",
+    "category": "mini-fridge",
+    "retailer": "Home Depot",
+    "color": "Black",
+    "colorHex": "#292b2e",
+    "productUrl": "https://www.homedepot.com/p/334854203",
+    "regularPriceUsd": 261.32,
+    "dimensionsInches": {
+      "length": 18.7,
+      "depth": 20.3,
+      "height": 33.5
+    },
+    "id": "homedepot-fridge-334854203",
+    "thumbnail": "/product-thumbnails/homedepot-fridge-334854203.png?v=3b3e92f2e302e882",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-whirlpool-wh31bke.glb?v=ab5d4b5acf436907",
+      "base": "fridge",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.9775222164140094,
+        1.0213414634146343,
+        0.962085308056872
+      ]
+    }
+  },
+  "target-sterilite-84242466": {
+    "name": "Brightroom medium 3-drawer rolling cart",
+    "category": "drawers",
+    "retailer": "Target",
+    "color": "White / clear",
+    "colorHex": "#eeeeec",
+    "productUrl": "https://www.target.com/p/-/A-84242466",
+    "regularPriceUsd": 16,
+    "dimensionsInches": {
+      "length": 12.625,
+      "depth": 14.625,
+      "height": 26.125
+    },
+    "id": "target-sterilite-84242466",
+    "thumbnail": "/product-thumbnails/target-sterilite-84242466.png?v=def4e2e8b5ca9e6d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-sterilite-84242466.glb?v=def4e2e8b5ca9e6d",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-elloven-50474770": {
+    "name": "ELLOVEN monitor stand with drawer",
+    "category": "monitor-stand",
+    "retailer": "IKEA",
+    "color": "White / bamboo",
+    "colorHex": "#eeebe4",
+    "productUrl": "https://www.ikea.com/us/en/p/elloven-monitor-stand-with-drawer-white-50474770/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 18.5,
+      "depth": 10.25,
+      "height": 4
+    },
+    "id": "ikea-elloven-50474770",
+    "thumbnail": "/product-thumbnails/ikea-elloven-50474770.png?v=0933513a65a8eb94",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-elloven-50474770.glb?v=0933513a65a8eb94",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-lackmini-30514791": {
+    "name": "LACK small bedside table",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#f1efe9",
+    "productUrl": "https://www.ikea.com/us/en/p/lack-side-table-white-30514791/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 13.75,
+      "depth": 13.75,
+      "height": 13.75
+    },
+    "placementInches": {
+      "solids": [
+        [
+          -5.875,
+          -5.875,
+          2,
+          2,
+          0,
+          12
+        ],
+        [
+          -5.875,
+          5.875,
+          2,
+          2,
+          0,
+          12
+        ],
+        [
+          5.875,
+          -5.875,
+          2,
+          2,
+          0,
+          12
+        ],
+        [
+          5.875,
+          5.875,
+          2,
+          2,
+          0,
+          12
+        ],
+        [
+          0,
+          0,
+          13.75,
+          13.75,
+          12,
+          13.75
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          13.75,
+          13.75,
+          13.75
+        ]
+      ]
+    },
+    "id": "ikea-lackmini-30514791",
+    "thumbnail": "/product-thumbnails/ikea-lackmini-30514791.png?v=0edd41d643cbb866",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lackmini-30514791.glb?v=0edd41d643cbb866",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to retailer listing references"
+    }
+  },
+  "ikea-fniss-60295438": {
+    "name": "FNISS 3 gallon trash can",
+    "category": "bin",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#242326",
+    "productUrl": "https://www.ikea.com/us/en/p/fniss-trash-can-black-60295438/",
+    "regularPriceUsd": 1.99,
+    "dimensionsInches": {
+      "length": 11,
+      "depth": 11,
+      "height": 11
+    },
+    "id": "ikea-fniss-60295438",
+    "thumbnail": "/product-thumbnails/ikea-fniss-60295438.png?v=8ca31ab686695376",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fniss-60295438.glb?v=8ca31ab686695376",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-stripemat-94257857": {
+    "name": "Threshold washable striped bedside rug",
+    "category": "rug",
+    "retailer": "Target",
+    "color": "Heathered gray / almond",
+    "colorHex": "#b6a99a",
+    "productUrl": "https://www.target.com/p/-/A-94257857",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 36,
+      "depth": 24,
+      "height": 0.25
+    },
+    "sizeNote": "Low pile under ½″. Thickness estimated.",
+    "id": "target-stripemat-94257857",
+    "thumbnail": "/product-thumbnails/target-stripemat-94257857.png?v=1626f8df61d3852f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-stripemat-94257857.glb?v=1626f8df61d3852f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-vollerslev-53113114": {
+    "name": "Threshold washable tufted runner",
+    "category": "rug",
+    "retailer": "Target",
+    "color": "Blue",
+    "colorHex": "#455d79",
+    "productUrl": "https://www.target.com/p/-/A-53113114",
+    "regularPriceUsd": 35,
+    "dimensionsInches": {
+      "length": 84,
+      "depth": 24,
+      "height": 0.25
+    },
+    "sizeNote": "Low pile under ½″. Thickness estimated.",
+    "id": "target-vollerslev-53113114",
+    "thumbnail": "/product-thumbnails/target-vollerslev-53113114.png?v=40e9a86e19be68f9",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-vollerslev-53113114.glb?v=40e9a86e19be68f9",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-vollerslev-50304615": {
+    "name": "Room Essentials washable shag area rug",
+    "category": "rug",
+    "retailer": "Target",
+    "color": "Cream",
+    "colorHex": "#e9dfcf",
+    "productUrl": "https://www.target.com/p/-/A-50304615",
+    "regularPriceUsd": 50,
+    "dimensionsInches": {
+      "length": 66,
+      "depth": 48,
+      "height": 1.25
+    },
+    "sizeNote": "High pile over 1″. Thickness estimated.",
+    "id": "target-vollerslev-50304615",
+    "thumbnail": "/product-thumbnails/target-vollerslev-50304615.png?v=9027fe903154323d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-vollerslev-50304615.glb?v=9027fe903154323d",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-duvet-81784951": {
+    "name": "Room Essentials reversible Twin XL comforter",
+    "category": "bedding",
+    "retailer": "Target",
+    "color": "Navy / shearling",
+    "colorHex": "#253452",
+    "productUrl": "https://www.target.com/p/-/A-81784951",
+    "regularPriceUsd": 40,
+    "dimensionsInches": {
+      "length": 78,
+      "depth": 36,
+      "height": 2
+    },
+    "sizeNote": "94″ × 66″ flat. Approximate tucked size shown.",
+    "id": "target-duvet-81784951",
+    "thumbnail": "/product-thumbnails/target-duvet-81784951.png?v=22c125ebd545a931",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-duvet-81784951.glb?v=22c125ebd545a931",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-corduroy-93388635": {
+    "name": "Threshold pieced corduroy throw pillow",
+    "category": "pillow",
+    "retailer": "Target",
+    "color": "Rust",
+    "colorHex": "#a75535",
+    "productUrl": "https://www.target.com/p/-/A-93388635",
+    "regularPriceUsd": 22,
+    "dimensionsInches": {
+      "length": 18,
+      "depth": 6,
+      "height": 18
+    },
+    "sizeNote": "18″ × 18″ × 6″, upright.",
+    "id": "target-corduroy-93388635",
+    "thumbnail": "/product-thumbnails/target-corduroy-93388635.png?v=1cb3c1113c86ebdc",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-corduroy-93388635.glb?v=1cb3c1113c86ebdc",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "bestbuy-microsteel-6568215": {
+    "name": "Insignia 0.9 cu ft countertop microwave",
+    "category": "microwave",
+    "retailer": "Best Buy",
+    "color": "Stainless steel",
+    "colorHex": "#999b9c",
+    "productUrl": "https://www.bestbuy.com/product/Insignia%E2%84%A2%20-%20.9%20Cu.%20Ft.%20Compact%20Countertop%20Microwave%20-%20Stainless%20Steel/6568215",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 18.625,
+      "depth": 14.5,
+      "height": 10.75
+    },
+    "id": "bestbuy-microsteel-6568215",
+    "thumbnail": "/product-thumbnails/bestbuy-microsteel-6568215.png?v=7085472e36728137",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/bestbuy-microsteel-6568215.glb?v=7085472e36728137",
+      "base": "microwave",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-quietset-1012022254": {
+    "name": "Honeywell QuietSet 8-speed tower fan",
+    "category": "tower-fan",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#232427",
+    "productUrl": "https://www.target.com/p/-/A-1012022254",
+    "regularPriceUsd": 84.99,
+    "dimensionsInches": {
+      "length": 10.95,
+      "depth": 10.95,
+      "height": 39.8
+    },
+    "id": "target-quietset-1012022254",
+    "thumbnail": "/product-thumbnails/target-quietset-1012022254.png?v=042a03d6a2fb9f55",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-quietset-1012022254.glb?v=042a03d6a2fb9f55",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-core300-94475757": {
+    "name": "Levoit Core Mini air purifier with night light",
+    "category": "appliance",
+    "retailer": "Target",
+    "color": "Cream white",
+    "colorHex": "#f0ece2",
+    "productUrl": "https://www.target.com/p/-/A-94475757",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 6.5,
+      "depth": 6.5,
+      "height": 10.4
+    },
+    "id": "target-core300-94475757",
+    "thumbnail": "/product-thumbnails/target-core300-94475757.png?v=a59b5d828efefbd1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-core300-81910071.glb?v=9ca7706b4f8d7370",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        0.7471264367816093,
+        0.7428571428571429,
+        0.7471264367816093
+      ]
+    }
+  },
+  "ikea-fylla-60522049": {
+    "name": "FYLLEN pop-up laundry basket",
+    "category": "hamper",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#f4f1ed",
+    "productUrl": "https://www.ikea.com/us/en/p/fyllen-laundry-basket-white-60522049/",
+    "regularPriceUsd": 12.99,
+    "dimensionsInches": {
+      "length": 17.75,
+      "depth": 17.75,
+      "height": 19.75
+    },
+    "id": "ikea-fylla-60522049",
+    "thumbnail": "/product-thumbnails/ikea-fylla-60522049.png?v=b411742c55903746",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-fylla-60522049.glb?v=b411742c55903746",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-vihals-90651742": {
+    "name": "VIHALS folding chair",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#292a2b",
+    "productUrl": "https://www.ikea.com/us/en/p/vihals-folding-chair-black-90651742/",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 16.875,
+      "depth": 18.5,
+      "height": 31.5
+    },
+    "id": "ikea-vihals-90651742",
+    "thumbnail": "/product-thumbnails/ikea-vihals-90651742.png?v=08c9e6bf11e0834d",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-vihals-90651742.glb?v=08c9e6bf11e0834d",
+      "base": "chair",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-tasklight-94909392": {
+    "name": "Room Essentials task lamp with charging",
+    "category": "desk-accessory",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#222426",
+    "productUrl": "https://www.target.com/p/-/A-94909392",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 7,
+      "depth": 5,
+      "height": 16
+    },
+    "id": "target-tasklight-94909392",
+    "thumbnail": "/product-thumbnails/target-tasklight-94909392.png?v=0a537aa34a1f70f3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-tasklight-94909392.glb?v=0a537aa34a1f70f3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-throwgray-90323611": {
+    "name": "Cannon solid plush throw",
+    "category": "blanket",
+    "retailer": "Target",
+    "color": "Gray",
+    "colorHex": "#848384",
+    "productUrl": "https://www.target.com/p/-/A-90323611",
+    "regularPriceUsd": 19.49,
+    "dimensionsInches": {
+      "length": 30,
+      "depth": 16.667,
+      "height": 2.5
+    },
+    "sizeNote": "60″ × 50″ flat. Approximate folded size shown.",
+    "id": "target-throwgray-90323611",
+    "thumbnail": "/product-thumbnails/target-throwgray-90323611.png?v=935b9fc35c5ff1d4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-throwgray-90323611.glb?v=935b9fc35c5ff1d4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-skubb-b07jgwsb8t": {
+    "name": "Amazon Basics under-bed storage bags · 2 pack",
+    "category": "underbed",
+    "retailer": "Amazon",
+    "color": "Gray",
+    "colorHex": "#535356",
+    "productUrl": "https://www.amazon.com/dp/B07JGWSB8T",
+    "dimensionsInches": {
+      "length": 42,
+      "depth": 18,
+      "height": 6
+    },
+    "sizeNote": "Places one bag.",
+    "id": "amazon-skubb-b07jgwsb8t",
+    "thumbnail": "/product-thumbnails/amazon-skubb-b07jgwsb8t.png?v=1507f3c4166347e3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-skubb-30591058.glb?v=1e9e37e10e964560",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)",
+      "scale": [
+        1.647058823529412,
+        0.7999999999999999,
+        0.8674698795180722
+      ]
+    }
+  },
+  "ikea-knarrevik-20569977": {
+    "name": "KNARREVIK two-tier nightstand",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#262628",
+    "productUrl": "https://www.ikea.com/us/en/p/knarrevik-nightstand-black-20569977/",
+    "regularPriceUsd": 14.99,
+    "dimensionsInches": {
+      "length": 16.5,
+      "depth": 13.25,
+      "height": 20.5
+    },
+    "id": "ikea-knarrevik-20569977",
+    "thumbnail": "/product-thumbnails/ikea-knarrevik-20569977.png?v=50b4365005a172af",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-knarrevik-20569977.glb?v=50b4365005a172af",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-93327184": {
+    "name": "Brightroom 41 qt under-bed storage box",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / White",
+    "colorHex": "#e6e6e5",
+    "productUrl": "https://www.target.com/p/-/A-93327184",
+    "regularPriceUsd": 10,
+    "dimensionsInches": {
+      "length": 29.25,
+      "depth": 18.25,
+      "height": 6
+    },
+    "id": "target-brightroom-93327184",
+    "thumbnail": "/product-thumbnails/target-brightroom-93327184.png?v=fb441c10d36e8748",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93327184.glb?v=fb441c10d36e8748",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-94908607": {
+    "name": "Brightroom 3-drawer storage tower with natural top",
+    "category": "drawers",
+    "retailer": "Target",
+    "color": "White / Natural",
+    "colorHex": "#efeeeb",
+    "productUrl": "https://www.target.com/p/-/A-94908607",
+    "regularPriceUsd": 50,
+    "dimensionsInches": {
+      "length": 15.95,
+      "depth": 21.46,
+      "height": 25.4
+    },
+    "sizeNote": "Listed dimensions, as pictured without casters.",
+    "id": "target-brightroom-94908607",
+    "thumbnail": "/product-thumbnails/target-brightroom-94908607.png?v=e3b4ccde36ba4fa4",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-94908607.glb?v=e3b4ccde36ba4fa4",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model; CC0 wood texture",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references; grain texture adapted from Poly Haven Red Oak Veneer (CC0)"
+    }
+  },
+  "walmart-sterilite-3174193941": {
+    "name": "Sterilite Stackers 40 qt under-bed latch tote",
+    "category": "underbed",
+    "retailer": "Walmart",
+    "color": "Clear / Dark Gray",
+    "colorHex": "#535458",
+    "productUrl": "https://www.walmart.com/ip/3174193941",
+    "regularPriceUsd": 10.98,
+    "dimensionsInches": {
+      "length": 25.75,
+      "depth": 18.375,
+      "height": 7.25
+    },
+    "id": "walmart-sterilite-3174193941",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-3174193941.png?v=96e172a37959c801",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-3174193941.glb?v=96e172a37959c801",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-sterilite-b0grjmpd1t": {
+    "name": "Sterilite wide 3-drawer rolling cart",
+    "category": "drawers",
+    "retailer": "Amazon",
+    "color": "White / Clear",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.amazon.com/dp/B0GRJMPD1T",
+    "regularPriceUsd": 45.58,
+    "dimensionsInches": {
+      "length": 21.875,
+      "depth": 15.375,
+      "height": 26.125
+    },
+    "id": "amazon-sterilite-b0grjmpd1t",
+    "thumbnail": "/product-thumbnails/amazon-sterilite-b0grjmpd1t.png?v=8a55cd5ef4dd771c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/amazon-sterilite-b0grjmpd1t.glb?v=8a55cd5ef4dd771c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-93327178": {
+    "name": "Brightroom 90 qt deep storage tote",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / White",
+    "colorHex": "#e6e6e5",
+    "productUrl": "https://www.target.com/p/-/A-93327178",
+    "regularPriceUsd": 12,
+    "dimensionsInches": {
+      "length": 29.25,
+      "depth": 18.25,
+      "height": 13.75
+    },
+    "sizeNote": "For raised beds. Check clearance before buying.",
+    "id": "target-brightroom-93327178",
+    "thumbnail": "/product-thumbnails/target-brightroom-93327178.png?v=98e67e3cfc9ca447",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93327178.glb?v=98e67e3cfc9ca447",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "walmart-sterilite-631966786": {
+    "name": "Sterilite Stackers 76 qt deep latch tote",
+    "category": "underbed",
+    "retailer": "Walmart",
+    "color": "Clear / Dark Gray",
+    "colorHex": "#535458",
+    "productUrl": "https://www.walmart.com/ip/631966786",
+    "regularPriceUsd": 13.98,
+    "dimensionsInches": {
+      "length": 25.75,
+      "depth": 18.375,
+      "height": 13.25
+    },
+    "sizeNote": "For raised beds. Check clearance before buying.",
+    "id": "walmart-sterilite-631966786",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-631966786.png?v=2669f256248edfcb",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-631966786.glb?v=2669f256248edfcb",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-samla-39440814": {
+    "name": "SAMLA 15 gal low storage box with lid",
+    "category": "underbed",
+    "retailer": "IKEA",
+    "color": "Clear",
+    "colorHex": "#e0e1e2",
+    "productUrl": "https://www.ikea.com/us/en/p/samla-box-with-lid-clear-s39440814/",
+    "regularPriceUsd": 27.99,
+    "dimensionsInches": {
+      "length": 31,
+      "depth": 22.5,
+      "height": 7
+    },
+    "id": "ikea-samla-39440814",
+    "thumbnail": "/product-thumbnails/ikea-samla-39440814.png?v=aee10f91d6300c36",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-samla-39440814.glb?v=aee10f91d6300c36",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-brimnes-10234942": {
+    "name": "BRIMNES nightstand with drawer and shelf",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#ecebe8",
+    "productUrl": "https://www.ikea.com/us/en/p/brimnes-nightstand-white-10234942/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 15.375,
+      "depth": 16.125,
+      "height": 20.875
+    },
+    "id": "ikea-brimnes-10234942",
+    "thumbnail": "/product-thumbnails/ikea-brimnes-10234942.png?v=14344276457ee466",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-brimnes-10234942.glb?v=14344276457ee466",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-storklinta-90559296": {
+    "name": "STORKLINTA 2-drawer bedside chest",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#ebeae8",
+    "productUrl": "https://www.ikea.com/us/en/p/storklinta-2-drawer-chest-white-with-2-drawers-90559296/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 19.625,
+      "depth": 18.875,
+      "height": 20.875
+    },
+    "sizeNote": "Requires wall anchoring per IKEA.",
+    "id": "ikea-storklinta-90559296",
+    "thumbnail": "/product-thumbnails/ikea-storklinta-90559296.png?v=02c59575ef1d90e5",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-storklinta-90559296.glb?v=02c59575ef1d90e5",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-eket-20333951": {
+    "name": "EKET 2-door storage cabinet",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.ikea.com/us/en/p/eket-cabinet-with-2-doors-and-shelf-white-20333951/",
+    "regularPriceUsd": 95,
+    "dimensionsInches": {
+      "length": 27.5,
+      "depth": 13.75,
+      "height": 27.5
+    },
+    "sizeNote": "Cabinet body dimensions. Floor placement requires separately sold feet or legs.",
+    "id": "ikea-eket-20333951",
+    "thumbnail": "/product-thumbnails/ikea-eket-20333951.png?v=40f318351772c272",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-eket-20333951.glb?v=40f318351772c272",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-brightroom-84242464": {
+    "name": "Brightroom wide 3-drawer rolling cart",
+    "category": "drawers",
+    "retailer": "Target",
+    "color": "White / Clear",
+    "colorHex": "#eeedeb",
+    "productUrl": "https://www.target.com/p/-/A-84242464",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 21.875,
+      "depth": 15.375,
+      "height": 26.125
+    },
+    "sizeNote": "Height includes casters.",
+    "id": "target-brightroom-84242464",
+    "thumbnail": "/product-thumbnails/target-brightroom-84242464.png?v=af24dfc8a726530e",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-84242464.glb?v=af24dfc8a726530e",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-94908628": {
+    "name": "Brightroom wide rolling under-bed drawer",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#ecebea",
+    "productUrl": "https://www.target.com/p/-/A-94908628",
+    "regularPriceUsd": 22,
+    "dimensionsInches": {
+      "length": 26.7,
+      "depth": 18.3,
+      "height": 7.78
+    },
+    "sizeNote": "Height includes casters (6.3″ without).",
+    "id": "target-brightroom-94908628",
+    "thumbnail": "/product-thumbnails/target-brightroom-94908628.png?v=128926232e15a134",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-94908628.glb?v=128926232e15a134",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-93251461": {
+    "name": "Brightroom 27 gal heavy-duty storage tote",
+    "category": "storage",
+    "retailer": "Target",
+    "color": "Black / Yellow",
+    "colorHex": "#27282a",
+    "productUrl": "https://www.target.com/p/-/A-93251461",
+    "regularPriceUsd": 10,
+    "dimensionsInches": {
+      "length": 28.5,
+      "depth": 19.625,
+      "height": 15.5
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "target-brightroom-93251461",
+    "thumbnail": "/product-thumbnails/target-brightroom-93251461.png?v=142bd1010574c8b1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93251461.glb?v=142bd1010574c8b1",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-89977301": {
+    "name": "Brightroom 20 gal latching storage tote",
+    "category": "storage",
+    "retailer": "Target",
+    "color": "Gray / Sage",
+    "colorHex": "#3d3e3e",
+    "productUrl": "https://www.target.com/p/-/A-89977301",
+    "regularPriceUsd": 9,
+    "dimensionsInches": {
+      "length": 23,
+      "depth": 18.25,
+      "height": 15.75
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "target-brightroom-89977301",
+    "thumbnail": "/product-thumbnails/target-brightroom-89977301.png?v=87e18ba81da0aefd",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-89977301.glb?v=87e18ba81da0aefd",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "target-brightroom-93286400": {
+    "name": "Brightroom 60 qt under-bed latching bin",
+    "category": "underbed",
+    "retailer": "Target",
+    "color": "Clear / Teal",
+    "colorHex": "#cae1df",
+    "productUrl": "https://www.target.com/p/-/A-93286400",
+    "regularPriceUsd": 20,
+    "dimensionsInches": {
+      "length": 35.5,
+      "depth": 18.875,
+      "height": 7
+    },
+    "id": "target-brightroom-93286400",
+    "thumbnail": "/product-thumbnails/target-brightroom-93286400.png?v=5289ce7f3e005b75",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93286400.glb?v=5289ce7f3e005b75",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references"
+    }
+  },
+  "walmart-sterilite-17927557021": {
+    "name": "Sterilite 18 gal snap-lid storage tote",
+    "category": "storage",
+    "retailer": "Walmart",
+    "color": "Blue",
+    "colorHex": "#264c80",
+    "productUrl": "https://www.walmart.com/ip/17927557021",
+    "regularPriceUsd": 4.98,
+    "dimensionsInches": {
+      "length": 22.625,
+      "depth": 17.125,
+      "height": 15.5
+    },
+    "sizeNote": "Fits the modeled bed at medium or high settings.",
+    "id": "walmart-sterilite-17927557021",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-17927557021.png?v=041717d044eb02d2",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-17927557021.glb?v=041717d044eb02d2",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-baggebo-50481172": {
+    "name": "BAGGEBO metal shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeede8",
+    "productUrl": "https://www.ikea.com/us/en/p/baggebo-shelf-unit-metal-white-50481172/",
+    "regularPriceUsd": 24.99,
+    "dimensionsInches": {
+      "length": 23.625,
+      "depth": 9.875,
+      "height": 45.625
+    },
+    "id": "ikea-baggebo-50481172",
+    "thumbnail": "/product-thumbnails/ikea-baggebo-50481172.png?v=f89d4e4f727fda22",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-baggebo-50481172.glb?v=f89d4e4f727fda22",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-hyllis-30428326": {
+    "name": "HYLLIS 3-tier shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Galvanized steel",
+    "colorHex": "#acb0ad",
+    "productUrl": "https://www.ikea.com/us/en/p/hyllis-shelf-unit-indoor-outdoor-30428326/",
+    "regularPriceUsd": 22.99,
+    "dimensionsInches": {
+      "length": 23.625,
+      "depth": 10.625,
+      "height": 29.125
+    },
+    "id": "ikea-hyllis-30428326",
+    "thumbnail": "/product-thumbnails/ikea-hyllis-30428326.png?v=6875e7142cd1c922",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-hyllis-30428326.glb?v=6875e7142cd1c922",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "target-room-essentials-94938840": {
+    "name": "Room Essentials modern nightstand with drawer",
+    "category": "nightstand",
+    "retailer": "Target",
+    "color": "Black",
+    "colorHex": "#29282a",
+    "productUrl": "https://www.target.com/p/-/A-94938840",
+    "regularPriceUsd": 60,
+    "dimensionsInches": {
+      "length": 18.9,
+      "depth": 18.03,
+      "height": 25.51
+    },
+    "id": "target-room-essentials-94938840",
+    "thumbnail": "/product-thumbnails/target-room-essentials-94938840.png?v=5e4a5b9d9d4228e0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-room-essentials-94938840.glb?v=5e4a5b9d9d4228e0",
+      "base": "box",
+      "representation": "approximate",
+      "license": "TerpSpace original model; CC0 wood texture",
+      "attribution": "TerpSpace original geometry and materials, fitted to Target listing references; grain texture adapted from Poly Haven Red Oak Veneer (CC0)"
+    }
+  },
+  "ikea-smagora-60465529": {
+    "name": "SMÅGÖRA shelf unit",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeede7",
+    "productUrl": "https://www.ikea.com/us/en/p/smagoera-shelf-unit-white-60465529/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 11.375,
+      "depth": 9.875,
+      "height": 34.625
+    },
+    "id": "ikea-smagora-60465529",
+    "thumbnail": "/product-thumbnails/ikea-smagora-60465529.png?v=fbe16b6955d9a470",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-smagora-60465529.glb?v=fbe16b6955d9a470",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-mainstays-524813286": {
+    "name": "Mainstays 3-shelf bookcase",
+    "category": "shelving",
+    "retailer": "Walmart",
+    "color": "True Black Oak",
+    "colorHex": "#302e2c",
+    "productUrl": "https://www.walmart.com/ip/524813286",
+    "regularPriceUsd": 29.96,
+    "dimensionsInches": {
+      "length": 24.8,
+      "depth": 11.65,
+      "height": 31.65
+    },
+    "id": "walmart-mainstays-524813286",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-524813286.png?v=f0d114b521cd3a85",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-524813286.glb?v=f0d114b521cd3a85",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-gladom-50411990": {
+    "name": "GLADOM bedside tray table",
+    "category": "nightstand",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#292929",
+    "productUrl": "https://www.ikea.com/us/en/p/gladom-tray-table-black-50411990/",
+    "regularPriceUsd": 19.99,
+    "dimensionsInches": {
+      "length": 17.5,
+      "depth": 17.5,
+      "height": 20.625
+    },
+    "id": "ikea-gladom-50411990",
+    "thumbnail": "/product-thumbnails/ikea-gladom-50411990.png?v=33f5475097172d51",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-gladom-50411990.glb?v=33f5475097172d51",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-arende-60605073": {
+    "name": "ÄRENDE high-pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Gray",
+    "colorHex": "#908f8d",
+    "productUrl": "https://www.ikea.com/us/en/p/aerende-rug-high-pile-gray-60605073/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 1.25
+    },
+    "sizeNote": "Height uses the listed pile length.",
+    "id": "ikea-arende-60605073",
+    "thumbnail": "/product-thumbnails/ikea-arende-60605073.png?v=c074726387fad3f3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-arende-60605073.glb?v=c074726387fad3f3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-lattbetong-70620964": {
+    "name": "LÄTTBETONG flatwoven runner",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Beige / Light Brown",
+    "colorHex": "#b5a68e",
+    "productUrl": "https://www.ikea.com/us/en/p/laettbetong-runner-flatwoven-beige-light-brown-70620964/",
+    "regularPriceUsd": 39.99,
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 0.2
+    },
+    "sizeNote": "Thickness estimated for the model.",
+    "id": "ikea-lattbetong-70620964",
+    "thumbnail": "/product-thumbnails/ikea-lattbetong-70620964.png?v=2877525f68b2861f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lattbetong-70620964.glb?v=2877525f68b2861f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tanum-30212675": {
+    "name": "TÅNUM flatwoven rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Assorted colors",
+    "colorHex": "#92867f",
+    "productUrl": "https://www.ikea.com/us/en/p/tanum-rug-flatwoven-assorted-colors-30212675/",
+    "regularPriceUsd": 4.99,
+    "dimensionsInches": {
+      "length": 35,
+      "depth": 24,
+      "height": 0.25
+    },
+    "sizeNote": "Color and pattern vary by rug.",
+    "id": "ikea-tanum-30212675",
+    "thumbnail": "/product-thumbnails/ikea-tanum-30212675.png?v=9869f6e341c00467",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tanum-30212675.glb?v=9869f6e341c00467",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-tiphede-40456757": {
+    "name": "TIPHEDE flatwoven rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Natural / Black",
+    "colorHex": "#bfb6a2",
+    "productUrl": "https://www.ikea.com/us/en/p/tiphede-rug-flatwoven-natural-black-40456757/",
+    "regularPriceUsd": 14.99,
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 0.125
+    },
+    "sizeNote": "Modeled with a thin profile.",
+    "id": "ikea-tiphede-40456757",
+    "thumbnail": "/product-thumbnails/ikea-tiphede-40456757.png?v=b39ee859f8ce1952",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-tiphede-40456757.glb?v=b39ee859f8ce1952",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "walmart-mainstays-5408951480": {
+    "name": "Mainstays 2-drawer fabric nightstand",
+    "category": "nightstand",
+    "retailer": "Walmart",
+    "color": "Gray",
+    "colorHex": "#69686b",
+    "productUrl": "https://www.walmart.com/ip/5408951480",
+    "regularPriceUsd": 39.96,
+    "dimensionsInches": {
+      "length": 17.7,
+      "depth": 13.75,
+      "height": 21
+    },
+    "id": "walmart-mainstays-5408951480",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-5408951480.png?v=73706ffb29848c4a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-5408951480.glb?v=73706ffb29848c4a",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "amazon-furinno-b07fkx3h1h": {
+    "name": "Furinno JUST 3-tier bedside table",
+    "category": "nightstand",
+    "retailer": "Amazon",
+    "color": "Columbia Walnut / Black",
+    "colorHex": "#574334",
+    "productUrl": "https://www.amazon.com/dp/B07FKX3H1H",
+    "regularPriceUsd": 16.99,
+    "dimensionsInches": {
+      "length": 13.39,
+      "depth": 11.5,
+      "height": 22.8
+    },
+    "id": "amazon-furinno-b07fkx3h1h",
+    "thumbnail": "/product-thumbnails/amazon-furinno-b07fkx3h1h.png?v=51521c1d5659468a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/amazon-furinno-b07fkx3h1h.glb?v=51521c1d5659468a",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI Terms of Use – output ownership",
+      "attribution": "TerpSpace original AI cutout (OpenAI ImageGen)"
+    }
+  },
+  "ikea-stoense-30607686": {
+    "name": "STOENSE low pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Beige",
+    "colorHex": "#a2967e",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-beige-30607686/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 59,
+      "depth": 31,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "id": "ikea-stoense-30607686",
+    "thumbnail": "/product-thumbnails/ikea-stoense-30607686.png?v=6cf1bc96fff42d83",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-stoense-30607686.glb?v=6cf1bc96fff42d83",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-stoense-40629145": {
+    "name": "STOENSE low pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Pale green",
+    "colorHex": "#62766e",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-pale-green-40629145/",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 77,
+      "depth": 52,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "id": "ikea-stoense-40629145",
+    "thumbnail": "/product-thumbnails/ikea-stoense-40629145.png?v=70c3be921e6a3b85",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-stoense-40629145.glb?v=70c3be921e6a3b85",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-stoense-00426828": {
+    "name": "STOENSE low pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Medium gray",
+    "colorHex": "#747572",
+    "productUrl": "https://www.ikea.com/us/en/p/stoense-rug-low-pile-medium-gray-00426828/",
+    "regularPriceUsd": 149.99,
+    "dimensionsInches": {
+      "length": 94,
+      "depth": 67,
+      "height": 0.75
+    },
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "id": "ikea-stoense-00426828",
+    "thumbnail": "/product-thumbnails/ikea-stoense-00426828.png?v=31003bfd370193ae",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-stoense-00426828.glb?v=31003bfd370193ae",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-arende-10605075": {
+    "name": "ÄRENDE high pile rug",
+    "category": "rug",
+    "retailer": "IKEA",
+    "color": "Off-white",
+    "colorHex": "#dcd6c8",
+    "productUrl": "https://www.ikea.com/us/en/p/aerende-rug-high-pile-off-white-10605075/",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 71,
+      "depth": 47,
+      "height": 1.25
+    },
+    "sizeNote": "Height uses the listed 1¼-inch pile length. IKEA does not publish total thickness with the backing.",
+    "materials": "Polypropylene pile, synthetic rubber backing",
+    "id": "ikea-arende-10605075",
+    "thumbnail": "/product-thumbnails/ikea-arende-10605075.png?v=2becd8110d612183",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-arende-10605075.glb?v=2becd8110d612183",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-organize-it-all-322718627": {
+    "name": "Organize It All Metal Mini Fridge and Microwave Stand",
+    "category": "shelving",
+    "retailer": "Walmart",
+    "color": "Black",
+    "colorHex": "#252628",
+    "productUrl": "https://www.walmart.com/ip/322718627",
+    "regularPriceUsd": 56.8,
+    "dimensionsInches": {
+      "length": 24,
+      "depth": 17.75,
+      "height": 53
+    },
+    "sizeNote": "Two adjustable wire shelves. 25 lb per shelf. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "materials": "Powder-coated tubular and wire steel",
+    "placementInches": {
+      "solids": [
+        [
+          -11.64,
+          -8.515,
+          0.72,
+          0.72,
+          0,
+          53
+        ],
+        [
+          -11.64,
+          8.515,
+          0.72,
+          0.72,
+          0,
+          53
+        ],
+        [
+          11.64,
+          -8.515,
+          0.72,
+          0.72,
+          0,
+          53
+        ],
+        [
+          11.64,
+          8.515,
+          0.72,
+          0.72,
+          0,
+          53
+        ],
+        [
+          0,
+          0,
+          23.28,
+          17.03,
+          31.759999999999998,
+          32.8
+        ],
+        [
+          0,
+          0,
+          23.28,
+          17.03,
+          50.51,
+          51.55
+        ],
+        [
+          -11.64,
+          0,
+          0.3,
+          17.03,
+          5.75,
+          6.17
+        ],
+        [
+          11.64,
+          0,
+          0.3,
+          17.03,
+          5.75,
+          6.17
+        ],
+        [
+          0,
+          -8.515,
+          23.28,
+          0.32,
+          9.4,
+          9.82
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          22.56,
+          17.03,
+          51.55
+        ],
+        [
+          0,
+          0,
+          22.56,
+          17.03,
+          32.8
+        ]
+      ]
+    },
+    "id": "walmart-organize-it-all-322718627",
+    "thumbnail": "/product-thumbnails/walmart-organize-it-all-322718627.png?v=f070df857bc6117b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-organize-it-all-322718627.glb?v=f070df857bc6117b",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-advwin-15198302429": {
+    "name": "Advwin 4-Tier Mini Fridge & Microwave Oven Stand",
+    "category": "shelving",
+    "retailer": "Walmart",
+    "color": "Rustic brown",
+    "colorHex": "#5d3724",
+    "productUrl": "https://www.walmart.com/ip/15198302429",
+    "regularPriceUsd": 129.99,
+    "dimensionsInches": {
+      "length": 35,
+      "depth": 22,
+      "height": 44.9
+    },
+    "sizeNote": "Fridge bay is 21.7 inches wide. Model shows the fridge bay on the right, as pictured in the dimension diagram. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "materials": "MDF, laminate and powder-coated steel",
+    "placementInches": {
+      "solids": [
+        [
+          -17.25,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          -17.25,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          -4.95,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          -4.95,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          17.25,
+          -10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          17.25,
+          10.75,
+          0.5,
+          0.5,
+          0,
+          36
+        ],
+        [
+          -17.25,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95
+        ],
+        [
+          -4.95,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95
+        ],
+        [
+          17.25,
+          0,
+          0.5,
+          22,
+          0.45,
+          0.95
+        ],
+        [
+          -17.25,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35
+        ],
+        [
+          -4.95,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35
+        ],
+        [
+          17.25,
+          0,
+          0.5,
+          22,
+          17.85,
+          18.35
+        ],
+        [
+          -17.25,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9
+        ],
+        [
+          -4.95,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9
+        ],
+        [
+          17.25,
+          0,
+          0.05,
+          21.5,
+          0.95,
+          35.9
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          0.35,
+          0.95
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          17.75,
+          18.35
+        ],
+        [
+          0,
+          0,
+          35,
+          22,
+          36,
+          36.6
+        ],
+        [
+          0,
+          -7.05,
+          35,
+          7.9,
+          40.1,
+          40.7
+        ],
+        [
+          0,
+          -10.7,
+          35,
+          0.6,
+          36.6,
+          44.9
+        ],
+        [
+          -17.2,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          44.9
+        ],
+        [
+          17.2,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          44.9
+        ],
+        [
+          0,
+          -7.05,
+          0.6,
+          7.9,
+          36.6,
+          40.1
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          3.95,
+          35,
+          14.1,
+          36.6
+        ],
+        [
+          0,
+          -6.75,
+          33.8,
+          7.3,
+          40.7
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          18.35
+        ],
+        [
+          -11.1,
+          0,
+          11.8,
+          22,
+          0.95
+        ]
+      ]
+    },
+    "id": "walmart-advwin-15198302429",
+    "thumbnail": "/product-thumbnails/walmart-advwin-15198302429.png?v=846bf27a4aa8a95c",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-advwin-15198302429.glb?v=846bf27a4aa8a95c",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-mainstays-30643682": {
+    "name": "Mainstays Adult Saucer Chair, Super Soft Microsuede",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Black",
+    "colorHex": "#222226",
+    "productUrl": "https://www.walmart.com/ip/30643682",
+    "regularPriceUsd": 48,
+    "dimensionsInches": {
+      "length": 28,
+      "depth": 30,
+      "height": 29
+    },
+    "materials": "Polyester microsuede, metal folding frame",
+    "id": "walmart-mainstays-30643682",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-30643682.png?v=1829eb5757128f44",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-30643682.glb?v=1829eb5757128f44",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-mainstays-3357732624": {
+    "name": "Mainstays Saucer Chair for Kids and Teens",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "White faux shearling",
+    "colorHex": "#e8e2d9",
+    "productUrl": "https://www.walmart.com/ip/3357732624",
+    "regularPriceUsd": 29.97,
+    "dimensionsInches": {
+      "length": 31,
+      "depth": 27.95,
+      "height": 28.74
+    },
+    "materials": "Polyester faux shearling, powder-coated steel",
+    "id": "walmart-mainstays-3357732624",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-3357732624.png?v=10f71dcf4b9fa0e1",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-3357732624.glb?v=10f71dcf4b9fa0e1",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "target-brightroom-93209258": {
+    "name": "Brightroom 11″ 6 Cube Organizer",
+    "category": "shelving",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#e9e7e2",
+    "productUrl": "https://www.target.com/p/-/A-93209258",
+    "regularPriceUsd": 35,
+    "dimensionsInches": {
+      "length": 24.02,
+      "depth": 11.73,
+      "height": 35.94
+    },
+    "sizeNote": "Shown upright with three included back panels installed in alternating openings.",
+    "materials": "Particle board, paper laminate and optional back panels",
+    "placementInches": {
+      "solids": [
+        [
+          -11.685,
+          0,
+          0.65,
+          11.73,
+          0,
+          35.94
+        ],
+        [
+          11.685,
+          0,
+          0.65,
+          11.73,
+          0,
+          35.94
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          0.0,
+          0.65
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          11.76333333,
+          12.41333333
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          23.52666667,
+          24.17666667
+        ],
+        [
+          0,
+          0,
+          22.72,
+          11.73,
+          35.29,
+          35.94
+        ],
+        [
+          0,
+          0,
+          0.65,
+          11.73,
+          0.65,
+          35.29
+        ],
+        [
+          -5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          0.65,
+          11.76333333
+        ],
+        [
+          5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          12.41333333,
+          23.52666667
+        ],
+        [
+          -5.8425,
+          -5.79,
+          11.035,
+          0.15,
+          24.17666667,
+          35.29
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          24.02,
+          11.73,
+          35.94
+        ],
+        [
+          -5.8425,
+          0.075,
+          11.035,
+          11.58,
+          0.65
+        ],
+        [
+          5.8425,
+          0.0,
+          11.035,
+          11.73,
+          0.65
+        ],
+        [
+          -5.8425,
+          0.0,
+          11.035,
+          11.73,
+          12.41333333
+        ],
+        [
+          5.8425,
+          0.075,
+          11.035,
+          11.58,
+          12.41333333
+        ],
+        [
+          -5.8425,
+          0.075,
+          11.035,
+          11.58,
+          24.17666667
+        ],
+        [
+          5.8425,
+          0.0,
+          11.035,
+          11.73,
+          24.17666667
+        ]
+      ]
+    },
+    "id": "target-brightroom-93209258",
+    "thumbnail": "/product-thumbnails/target-brightroom-93209258.png?v=e0f4e3ee12618c3f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-93209258.glb?v=e0f4e3ee12618c3f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "target-brightroom-83500078": {
+    "name": "Brightroom 3 Tier Wide Wire Shelving",
+    "category": "shelving",
+    "retailer": "Target",
+    "color": "Chrome",
+    "colorHex": "#c1c2c4",
+    "productUrl": "https://www.target.com/p/-/A-83500078",
+    "regularPriceUsd": 45,
+    "dimensionsInches": {
+      "length": 35.63,
+      "depth": 18,
+      "height": 36.63
+    },
+    "materials": "Chrome-plated steel",
+    "placementInches": {
+      "solids": [
+        [
+          -17.315,
+          -8.5,
+          1,
+          1,
+          0,
+          36.63
+        ],
+        [
+          -17.315,
+          8.5,
+          1,
+          1,
+          0,
+          36.63
+        ],
+        [
+          17.315,
+          -8.5,
+          1,
+          1,
+          0,
+          36.63
+        ],
+        [
+          17.315,
+          8.5,
+          1,
+          1,
+          0,
+          36.63
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          2.71,
+          3.75
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          18.560000000000002,
+          19.6
+        ],
+        [
+          0,
+          0,
+          34.63,
+          17,
+          34.660000000000004,
+          35.7
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          33.63,
+          17,
+          35.7
+        ],
+        [
+          0,
+          0,
+          33.63,
+          17,
+          19.6
+        ],
+        [
+          0,
+          0,
+          33.63,
+          17,
+          3.75
+        ]
+      ]
+    },
+    "id": "target-brightroom-83500078",
+    "thumbnail": "/product-thumbnails/target-brightroom-83500078.png?v=8ced41d1b34a801a",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-83500078.glb?v=8ced41d1b34a801a",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    },
+    "sizeNote": "Adjustable shelves shown at the heights pictured by Target."
+  },
+  "target-brightroom-83756280": {
+    "name": "Brightroom 3 Tier Utility Cart",
+    "category": "cart",
+    "retailer": "Target",
+    "color": "White",
+    "colorHex": "#efefed",
+    "productUrl": "https://www.target.com/p/-/A-83756280",
+    "regularPriceUsd": 16,
+    "dimensionsInches": {
+      "length": 14.125,
+      "depth": 17.625,
+      "height": 32.125
+    },
+    "sizeNote": "Assembled height with the four included casters.",
+    "materials": "Molded plastic trays and frame, plastic casters",
+    "placementInches": {
+      "solids": [
+        [
+          -5.9125,
+          -7.5125,
+          0.88,
+          0.88,
+          4.4,
+          27.8
+        ],
+        [
+          -5.9125,
+          7.5125,
+          0.88,
+          0.88,
+          4.4,
+          27.8
+        ],
+        [
+          5.9125,
+          -7.5125,
+          0.88,
+          0.88,
+          4.4,
+          27.8
+        ],
+        [
+          5.9125,
+          7.5125,
+          0.88,
+          0.88,
+          4.4,
+          27.8
+        ],
+        [
+          0,
+          0,
+          12.875,
+          16.125,
+          29.075,
+          29.215
+        ],
+        [
+          -6.6625,
+          0,
+          0.8,
+          17.625,
+          29.215,
+          32.125
+        ],
+        [
+          0,
+          -8.3625,
+          14.125,
+          0.9,
+          29.215,
+          32.125
+        ],
+        [
+          6.6625,
+          0,
+          0.8,
+          17.625,
+          29.215,
+          32.125
+        ],
+        [
+          0,
+          8.3625,
+          14.125,
+          0.9,
+          29.215,
+          32.125
+        ],
+        [
+          0,
+          0,
+          12.875,
+          16.125,
+          16.55,
+          16.69
+        ],
+        [
+          -6.6625,
+          0,
+          0.8,
+          17.625,
+          16.69,
+          19.6
+        ],
+        [
+          0,
+          -8.3625,
+          14.125,
+          0.9,
+          16.69,
+          19.6
+        ],
+        [
+          6.6625,
+          0,
+          0.8,
+          17.625,
+          16.69,
+          19.6
+        ],
+        [
+          0,
+          8.3625,
+          14.125,
+          0.9,
+          16.69,
+          19.6
+        ],
+        [
+          0,
+          0,
+          12.875,
+          16.125,
+          3.95,
+          4.09
+        ],
+        [
+          -6.6625,
+          0,
+          0.8,
+          17.625,
+          4.09,
+          7.0
+        ],
+        [
+          0,
+          -8.3625,
+          14.125,
+          0.9,
+          4.09,
+          7.0
+        ],
+        [
+          6.6625,
+          0,
+          0.8,
+          17.625,
+          4.09,
+          7.0
+        ],
+        [
+          0,
+          8.3625,
+          14.125,
+          0.9,
+          4.09,
+          7.0
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          12.575,
+          15.825,
+          29.215
+        ],
+        [
+          0,
+          0,
+          12.575,
+          15.825,
+          16.69
+        ],
+        [
+          0,
+          0,
+          12.575,
+          15.825,
+          4.09
+        ]
+      ]
+    },
+    "id": "target-brightroom-83756280",
+    "thumbnail": "/product-thumbnails/target-brightroom-83756280.png?v=bd6937dca764baa5",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-brightroom-83756280.glb?v=bd6937dca764baa5",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-mainstays-13840558435": {
+    "name": "Mainstays 3 Drawer Fabric Nightstand with USB",
+    "category": "nightstand",
+    "retailer": "Walmart",
+    "color": "Grey",
+    "colorHex": "#4b4a4a",
+    "productUrl": "https://www.walmart.com/ip/13840558435",
+    "regularPriceUsd": 54.96,
+    "dimensionsInches": {
+      "length": 17.7,
+      "depth": 13.75,
+      "height": 39
+    },
+    "materials": "Iron frame, particle board, polyester nonwoven fabric",
+    "id": "walmart-mainstays-13840558435",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-13840558435.png?v=93cf39ef2b82ceeb",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-13840558435.glb?v=93cf39ef2b82ceeb",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-sterilite-17876504201": {
+    "name": "Sterilite Wide 3 Drawer Storage Tower",
+    "category": "drawers",
+    "retailer": "Walmart",
+    "color": "White / clear",
+    "colorHex": "#f0f1ef",
+    "productUrl": "https://www.walmart.com/ip/17876504201",
+    "regularPriceUsd": 21.47,
+    "dimensionsInches": {
+      "length": 21,
+      "depth": 15.625,
+      "height": 25.25
+    },
+    "materials": "Molded plastic frame and translucent drawers",
+    "id": "walmart-sterilite-17876504201",
+    "thumbnail": "/product-thumbnails/walmart-sterilite-17876504201.png?v=92f0785705347ea3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-sterilite-17876504201.glb?v=92f0785705347ea3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-ottoman-20059870767": {
+    "name": "30″ Folding Storage Ottoman Bench",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Grey",
+    "colorHex": "#666569",
+    "productUrl": "https://www.walmart.com/ip/20059870767",
+    "regularPriceUsd": 31.84,
+    "dimensionsInches": {
+      "length": 30,
+      "depth": 15,
+      "height": 15
+    },
+    "materials": "Polyester fabric, foam padding, MDF core",
+    "id": "walmart-ottoman-20059870767",
+    "thumbnail": "/product-thumbnails/walmart-ottoman-20059870767.png?v=675ac1b6cbe45816",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-ottoman-20059870767.glb?v=675ac1b6cbe45816",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "seville-web714": {
+    "name": "2-Tier Resin Shoe Rack, Aspen",
+    "category": "shelving",
+    "retailer": "Seville Classics",
+    "color": "Aspen / black",
+    "colorHex": "#c89b57",
+    "productUrl": "https://www.sevilleclassics.com/products/web714",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 26.5,
+      "depth": 12.2,
+      "height": 12.5
+    },
+    "materials": "Wood-effect resin slats and steel frame",
+    "placementInches": {
+      "solids": [
+        [
+          -12.89,
+          -5.74,
+          0.72,
+          0.72,
+          0,
+          0.17
+        ],
+        [
+          -12.89,
+          5.74,
+          0.72,
+          0.72,
+          0,
+          0.17
+        ],
+        [
+          12.89,
+          -5.74,
+          0.72,
+          0.72,
+          0,
+          0.17
+        ],
+        [
+          12.89,
+          5.74,
+          0.72,
+          0.72,
+          0,
+          0.17
+        ],
+        [
+          -12.89,
+          -5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5
+        ],
+        [
+          -12.89,
+          5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5
+        ],
+        [
+          12.89,
+          -5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5
+        ],
+        [
+          12.89,
+          5.74,
+          0.5,
+          0.5,
+          0.15,
+          12.5
+        ],
+        [
+          0,
+          -5.94,
+          26.5,
+          0.32,
+          4.73,
+          5.25
+        ],
+        [
+          0,
+          5.94,
+          26.5,
+          0.32,
+          4.73,
+          5.25
+        ],
+        [
+          -12.89,
+          0,
+          0.4,
+          11.56,
+          4.73,
+          5.25
+        ],
+        [
+          12.89,
+          0,
+          0.4,
+          11.56,
+          4.73,
+          5.25
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          4.82,
+          5.25
+        ],
+        [
+          0,
+          -5.94,
+          26.5,
+          0.32,
+          11.860000000000001,
+          12.38
+        ],
+        [
+          0,
+          5.94,
+          26.5,
+          0.32,
+          11.860000000000001,
+          12.38
+        ],
+        [
+          -12.89,
+          0,
+          0.4,
+          11.56,
+          11.860000000000001,
+          12.38
+        ],
+        [
+          12.89,
+          0,
+          0.4,
+          11.56,
+          11.860000000000001,
+          12.38
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          11.950000000000001,
+          12.38
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          12.38
+        ],
+        [
+          0,
+          0,
+          25.42,
+          11.56,
+          5.25
+        ]
+      ]
+    },
+    "id": "seville-web714",
+    "thumbnail": "/product-thumbnails/seville-web714.png?v=d4d4fb88bbf03124",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/seville-web714.glb?v=d4d4fb88bbf03124",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "target-clevermade-1015584470": {
+    "name": "CleverMade LUXE Lidded Double Laundry Hamper",
+    "category": "hamper",
+    "retailer": "Target",
+    "color": "Sandy cream / cream",
+    "colorHex": "#c8bbad",
+    "productUrl": "https://www.target.com/p/-/A-1015584470",
+    "regularPriceUsd": 49.99,
+    "dimensionsInches": {
+      "length": 22.25,
+      "depth": 14.5,
+      "height": 27
+    },
+    "materials": "Polyester, bamboo trim and frame",
+    "id": "target-clevermade-1015584470",
+    "thumbnail": "/product-thumbnails/target-clevermade-1015584470.png?v=f50ea1fe4e56b0da",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/target-clevermade-1015584470.glb?v=f50ea1fe4e56b0da",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "walmart-mainstays-231838007": {
+    "name": "Mainstays Studio 66 in Convertible Futon",
+    "category": "seating",
+    "retailer": "Walmart",
+    "color": "Gray",
+    "colorHex": "#747679",
+    "productUrl": "https://www.walmart.com/ip/231838007",
+    "regularPriceUsd": 148,
+    "dimensionsInches": {
+      "length": 66,
+      "depth": 32.5,
+      "height": 29.25
+    },
+    "sizeNote": "Dimensions in the upright seating position.",
+    "materials": "Polyester upholstery, high-density foam, solid wood and plywood frame",
+    "id": "walmart-mainstays-231838007",
+    "thumbnail": "/product-thumbnails/walmart-mainstays-231838007.png?v=937cf0cd8438f8ca",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/walmart-mainstays-231838007.glb?v=937cf0cd8438f8ca",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "wayfair-suprima-w006115585": {
+    "name": "Byourbed Suprima Classic Fridge Stand",
+    "category": "shelving",
+    "retailer": "Wayfair",
+    "color": "Black",
+    "colorHex": "#252528",
+    "productUrl": "https://www.wayfair.com/Byourbed--Suprima-Classic-Fridge-Stand-G1GM03BK-L136-K~W006115585.html?PiID=1146034627",
+    "regularPriceUsd": 64.99,
+    "dimensionsInches": {
+      "length": 24,
+      "depth": 18,
+      "height": 17
+    },
+    "sizeNote": "Shown without the included casters at the published 17-inch height. UMD permits small refrigerators up to 3.6 cu ft. Standalone microwaves are restricted to approved halls.",
+    "materials": "Black epoxy-coated steel",
+    "placementInches": {
+      "solids": [
+        [
+          -11.56,
+          -8.56,
+          0.88,
+          0.88,
+          0,
+          17
+        ],
+        [
+          -11.56,
+          8.56,
+          0.88,
+          0.88,
+          0,
+          17
+        ],
+        [
+          11.56,
+          -8.56,
+          0.88,
+          0.88,
+          0,
+          17
+        ],
+        [
+          11.56,
+          8.56,
+          0.88,
+          0.88,
+          0,
+          17
+        ],
+        [
+          0,
+          0,
+          23.12,
+          17.8,
+          14.809999999999999,
+          15.85
+        ],
+        [
+          0,
+          0,
+          21.82,
+          15.82,
+          2.1,
+          2.34
+        ],
+        [
+          -11.23,
+          0,
+          0.66,
+          17.12,
+          2.34,
+          4.7
+        ],
+        [
+          0,
+          -8.23,
+          23.12,
+          0.66,
+          2.34,
+          4.7
+        ],
+        [
+          11.23,
+          0,
+          0.66,
+          17.12,
+          2.34,
+          4.7
+        ],
+        [
+          0,
+          8.23,
+          23.12,
+          0.66,
+          2.34,
+          4.7
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          22.24,
+          17.8,
+          15.85
+        ],
+        [
+          0,
+          0,
+          21.8,
+          15.8,
+          2.34
+        ]
+      ],
+      "fridgeSupport": true
+    },
+    "id": "wayfair-suprima-w006115585",
+    "thumbnail": "/product-thumbnails/wayfair-suprima-w006115585.png?v=1db25c345ac71b15",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/wayfair-suprima-w006115585.glb?v=1db25c345ac71b15",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "wayfair-big-joe-fr10048-40160728": {
+    "name": "Big Joe Oversized Foam Filled Bean Bag Chair with Soft Removable Cover",
+    "category": "seating",
+    "retailer": "Wayfair",
+    "color": "Cobalt Lenox / Blue Polyester",
+    "colorHex": "#203851",
+    "productUrl": "https://www.wayfair.com/furniture/pdp/big-joe-oversized-foam-filled-bean-bag-chair-with-soft-removable-cover-fr10048.html?piid=40160728",
+    "regularPriceUsd": 156.24,
+    "dimensionsInches": {
+      "length": 38,
+      "depth": 49,
+      "height": 38
+    },
+    "sizeNote": "Expanded footprint. Size varies with settling and use.",
+    "materials": "Woven polyester Lenox cover, shredded foam fill",
+    "id": "wayfair-big-joe-fr10048-40160728",
+    "thumbnail": "/product-thumbnails/wayfair-big-joe-fr10048-40160728.png?v=e1534f6351ff2d68",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/wayfair-big-joe-fr10048-40160728.glb?v=e1534f6351ff2d68",
+      "base": "box",
+      "representation": "approximate",
+      "license": "OpenAI ImageGen output terms; TripoSR (MIT)",
+      "attribution": "TerpSpace original OpenAI ImageGen cutout from a text description, converted with TripoSR"
+    }
+  },
+  "ikea-lack-90449905": {
+    "name": "LACK coffee table with shelf",
+    "category": "table",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/lack-coffee-table-white-90449905/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 35.375,
+      "depth": 21.625,
+      "height": 17.75
+    },
+    "materials": "Painted engineered wood, honeycomb paper core",
+    "placementInches": {
+      "solids": [
+        [
+          -16.6875,
+          -9.8125,
+          2,
+          2,
+          0,
+          15.75
+        ],
+        [
+          -16.6875,
+          9.8125,
+          2,
+          2,
+          0,
+          15.75
+        ],
+        [
+          16.6875,
+          -9.8125,
+          2,
+          2,
+          0,
+          15.75
+        ],
+        [
+          16.6875,
+          9.8125,
+          2,
+          2,
+          0,
+          15.75
+        ],
+        [
+          0,
+          0,
+          35.375,
+          21.625,
+          15.75,
+          17.75
+        ],
+        [
+          0,
+          0,
+          31.375,
+          20.625,
+          7.25,
+          7.75
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          35.375,
+          21.625,
+          17.75
+        ],
+        [
+          0,
+          0,
+          31.375,
+          20.625,
+          7.75
+        ]
+      ]
+    },
+    "id": "ikea-lack-90449905",
+    "thumbnail": "/product-thumbnails/ikea-lack-90449905.png?v=25fc1dd876e37d82",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-lack-90449905.glb?v=25fc1dd876e37d82",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-mackapaer-50530993": {
+    "name": "MACKAPÄR two-tier shoe rack",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/mackapaer-shoe-rack-white-50530993/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 30.75,
+      "depth": 12.625,
+      "height": 15.75
+    },
+    "sizeNote": "Use one rack on the floor. Stacking requires wall anchoring.",
+    "materials": "Powder-coated steel",
+    "placementInches": {
+      "solids": [
+        [
+          -14.85,
+          -5.7875,
+          0.65,
+          0.65,
+          0,
+          14.25
+        ],
+        [
+          -14.85,
+          5.7875,
+          0.65,
+          0.65,
+          0,
+          14.25
+        ],
+        [
+          14.85,
+          -5.7875,
+          0.65,
+          0.65,
+          0,
+          14.25
+        ],
+        [
+          14.85,
+          5.7875,
+          0.65,
+          0.65,
+          0,
+          14.25
+        ],
+        [
+          0,
+          0,
+          30.75,
+          12.625,
+          14.25,
+          14.35
+        ],
+        [
+          0,
+          -6.2125,
+          30.75,
+          0.2,
+          14.35,
+          15.75
+        ],
+        [
+          -15.275,
+          0,
+          0.2,
+          12.225,
+          14.35,
+          15.75
+        ],
+        [
+          0,
+          6.2125,
+          30.75,
+          0.2,
+          14.35,
+          15.75
+        ],
+        [
+          15.275,
+          0,
+          0.2,
+          12.225,
+          14.35,
+          15.75
+        ],
+        [
+          0,
+          0,
+          30.75,
+          12.625,
+          4.5,
+          4.6
+        ],
+        [
+          0,
+          -6.2125,
+          30.75,
+          0.2,
+          4.6,
+          6
+        ],
+        [
+          -15.275,
+          0,
+          0.2,
+          12.225,
+          4.6,
+          6
+        ],
+        [
+          0,
+          6.2125,
+          30.75,
+          0.2,
+          4.6,
+          6
+        ],
+        [
+          15.275,
+          0,
+          0.2,
+          12.225,
+          4.6,
+          6
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          29.25,
+          11.125,
+          14.35
+        ],
+        [
+          0,
+          0,
+          29.25,
+          11.125,
+          4.6
+        ]
+      ]
+    },
+    "id": "ikea-mackapaer-50530993",
+    "thumbnail": "/product-thumbnails/ikea-mackapaer-50530993.png?v=db284ff8d000efbf",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-mackapaer-50530993.glb?v=db284ff8d000efbf",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-perjohan-60485339": {
+    "name": "PERJOHAN bench with storage",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Pine",
+    "colorHex": "#e5c59d",
+    "productUrl": "https://www.ikea.com/us/en/p/perjohan-bench-with-storage-pine-60485339/",
+    "regularPriceUsd": 79.99,
+    "dimensionsInches": {
+      "length": 39.375,
+      "depth": 11,
+      "height": 17.75
+    },
+    "materials": "Solid pine",
+    "placementInches": {
+      "solids": [
+        [
+          -17.625,
+          0,
+          0.75,
+          9.875,
+          0,
+          16.85
+        ],
+        [
+          0,
+          -4.375,
+          34.5,
+          0.75,
+          3,
+          8.125
+        ],
+        [
+          0,
+          -3.5,
+          39.375,
+          4,
+          16.85,
+          17.75
+        ],
+        [
+          -10.5,
+          0,
+          18,
+          3,
+          16.85,
+          17.75
+        ],
+        [
+          17.625,
+          0,
+          0.75,
+          9.875,
+          0,
+          16.85
+        ],
+        [
+          0,
+          4.375,
+          34.5,
+          0.75,
+          3,
+          8.125
+        ],
+        [
+          0,
+          3.5,
+          39.375,
+          4,
+          16.85,
+          17.75
+        ],
+        [
+          10.5,
+          0,
+          18,
+          3,
+          16.85,
+          17.75
+        ],
+        [
+          0,
+          0,
+          34.5,
+          8,
+          3,
+          3.75
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          39.375,
+          9.875,
+          17.75
+        ],
+        [
+          0,
+          0,
+          34.5,
+          8,
+          3.75
+        ]
+      ]
+    },
+    "id": "ikea-perjohan-60485339",
+    "thumbnail": "/product-thumbnails/ikea-perjohan-60485339.png?v=2edff3067ca313a3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-perjohan-60485339.glb?v=2edff3067ca313a3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-hemnes-00243800": {
+    "name": "HEMNES bench with shoe storage",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/hemnes-bench-with-shoe-storage-white-00243800/",
+    "regularPriceUsd": 99.99,
+    "dimensionsInches": {
+      "length": 33.5,
+      "depth": 12.625,
+      "height": 25.625
+    },
+    "materials": "Painted solid birch and powder-coated steel",
+    "placementInches": {
+      "solids": [
+        [
+          -16.0,
+          -5.5625,
+          1.5,
+          1.5,
+          0,
+          24.325
+        ],
+        [
+          -16.0,
+          5.5625,
+          1.5,
+          1.5,
+          0,
+          24.325
+        ],
+        [
+          16.0,
+          -5.5625,
+          1.5,
+          1.5,
+          0,
+          24.325
+        ],
+        [
+          16.0,
+          5.5625,
+          1.5,
+          1.5,
+          0,
+          24.325
+        ],
+        [
+          -16,
+          0,
+          1.5,
+          12.625,
+          24.325,
+          25.625
+        ],
+        [
+          16,
+          0,
+          1.5,
+          12.625,
+          24.325,
+          25.625
+        ],
+        [
+          0,
+          0,
+          30.5,
+          12.625,
+          17.75,
+          18.75
+        ],
+        [
+          0,
+          0,
+          30.5,
+          0.65,
+          15.75,
+          17.75
+        ],
+        [
+          0,
+          -5,
+          30.5,
+          0.625,
+          11.875,
+          12.5
+        ],
+        [
+          0,
+          -2.5,
+          30.5,
+          0.625,
+          11.875,
+          12.5
+        ],
+        [
+          0,
+          0,
+          30.5,
+          0.625,
+          11.875,
+          12.5
+        ],
+        [
+          0,
+          2.5,
+          30.5,
+          0.625,
+          11.875,
+          12.5
+        ],
+        [
+          0,
+          5,
+          30.5,
+          0.625,
+          11.875,
+          12.5
+        ],
+        [
+          0,
+          -5,
+          30.5,
+          0.625,
+          4.375,
+          5
+        ],
+        [
+          0,
+          -2.5,
+          30.5,
+          0.625,
+          4.375,
+          5
+        ],
+        [
+          0,
+          0,
+          30.5,
+          0.625,
+          4.375,
+          5
+        ],
+        [
+          0,
+          2.5,
+          30.5,
+          0.625,
+          4.375,
+          5
+        ],
+        [
+          0,
+          5,
+          30.5,
+          0.625,
+          4.375,
+          5
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          30.5,
+          12.625,
+          18.75
+        ],
+        [
+          0,
+          0,
+          30.5,
+          11,
+          12.5
+        ],
+        [
+          0,
+          0,
+          30.5,
+          11,
+          5
+        ]
+      ]
+    },
+    "id": "ikea-hemnes-00243800",
+    "thumbnail": "/product-thumbnails/ikea-hemnes-00243800.png?v=752b60122e3daf7f",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-hemnes-00243800.glb?v=752b60122e3daf7f",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-vittsjoe-40619537": {
+    "name": "VITTSJÖ laptop table with shelf",
+    "category": "table",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/vittsjoe-laptop-table-white-glass-40619537/",
+    "regularPriceUsd": 59.99,
+    "dimensionsInches": {
+      "length": 39.375,
+      "depth": 14.125,
+      "height": 29.125
+    },
+    "materials": "Tempered glass, powder-coated steel and melamine",
+    "placementInches": {
+      "solids": [
+        [
+          -19.2875,
+          -6.6625,
+          0.8,
+          0.8,
+          0,
+          28.875
+        ],
+        [
+          -19.2875,
+          6.6625,
+          0.8,
+          0.8,
+          0,
+          28.875
+        ],
+        [
+          19.2875,
+          -6.6625,
+          0.8,
+          0.8,
+          0,
+          28.875
+        ],
+        [
+          19.2875,
+          6.6625,
+          0.8,
+          0.8,
+          0,
+          28.875
+        ],
+        [
+          0,
+          0,
+          39.375,
+          14.125,
+          28.875,
+          29.125
+        ],
+        [
+          0,
+          -6.6625,
+          37.775,
+          0.8,
+          28.075,
+          28.875
+        ],
+        [
+          -19.2875,
+          0,
+          0.8,
+          12.525,
+          28.075,
+          28.875
+        ],
+        [
+          -19.2875,
+          0,
+          0.8,
+          12.525,
+          3,
+          3.8
+        ],
+        [
+          0,
+          6.6625,
+          37.775,
+          0.8,
+          28.075,
+          28.875
+        ],
+        [
+          19.2875,
+          0,
+          0.8,
+          12.525,
+          28.075,
+          28.875
+        ],
+        [
+          19.2875,
+          0,
+          0.8,
+          12.525,
+          3,
+          3.8
+        ],
+        [
+          0,
+          -6.6625,
+          37.775,
+          0.8,
+          3,
+          3.8
+        ],
+        [
+          11,
+          0,
+          14.75,
+          12.525,
+          23.125,
+          23.625
+        ],
+        [
+          3.625,
+          0,
+          0.7,
+          12.525,
+          23.125,
+          28.075
+        ],
+        [
+          18.375,
+          0,
+          0.7,
+          12.525,
+          23.125,
+          28.075
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          39.375,
+          14.125,
+          29.125
+        ],
+        [
+          11,
+          0,
+          14,
+          12.525,
+          23.625
+        ]
+      ]
+    },
+    "id": "ikea-vittsjoe-40619537",
+    "thumbnail": "/product-thumbnails/ikea-vittsjoe-40619537.png?v=949892b9ffdcdd3b",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-vittsjoe-40619537.glb?v=949892b9ffdcdd3b",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-mulig-60179434": {
+    "name": "MULIG clothes rack",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/mulig-clothes-rack-white-60179434/",
+    "regularPriceUsd": 9.99,
+    "dimensionsInches": {
+      "length": 39,
+      "depth": 18.125,
+      "height": 59.875
+    },
+    "materials": "Powder-coated steel and polypropylene",
+    "placementInches": {
+      "solids": [
+        [
+          -19,
+          0,
+          1,
+          1,
+          3,
+          59.375
+        ],
+        [
+          -19,
+          0,
+          1,
+          18.125,
+          2,
+          3
+        ],
+        [
+          -19,
+          -8.5625,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          -19,
+          8.5625,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          19,
+          0,
+          1,
+          1,
+          3,
+          59.375
+        ],
+        [
+          19,
+          0,
+          1,
+          18.125,
+          2,
+          3
+        ],
+        [
+          19,
+          -8.5625,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          19,
+          8.5625,
+          1,
+          1,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          38,
+          1,
+          58.875,
+          59.875
+        ],
+        [
+          0,
+          0,
+          38,
+          1,
+          2,
+          3
+        ]
+      ],
+      "surfaces": []
+    },
+    "id": "ikea-mulig-60179434",
+    "thumbnail": "/product-thumbnails/ikea-mulig-60179434.png?v=b84878514fc528b5",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-mulig-60179434.glb?v=b84878514fc528b5",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-olivblad-10486647": {
+    "name": "OLIVBLAD two-tier plant stand",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black",
+    "colorHex": "#252525",
+    "productUrl": "https://www.ikea.com/us/en/p/olivblad-plant-stand-indoor-outdoor-black-10486647/",
+    "regularPriceUsd": 29.99,
+    "dimensionsInches": {
+      "length": 21.75,
+      "depth": 9.75,
+      "height": 22
+    },
+    "materials": "Powder-coated steel and polypropylene",
+    "placementInches": {
+      "solids": [
+        [
+          -10.5,
+          0,
+          0.75,
+          0.75,
+          0,
+          21
+        ],
+        [
+          0,
+          -4.5,
+          0.75,
+          0.75,
+          0,
+          21
+        ],
+        [
+          10.5,
+          0,
+          0.75,
+          0.75,
+          0,
+          21
+        ],
+        [
+          0,
+          4.5,
+          0.75,
+          0.75,
+          0,
+          21
+        ],
+        [
+          0,
+          0,
+          12.0,
+          9.75,
+          21,
+          21.14
+        ],
+        [
+          0,
+          -4.775,
+          12.0,
+          0.2,
+          21.14,
+          22
+        ],
+        [
+          -6.630871422437394,
+          0,
+          1.2617428448747887,
+          9.75,
+          21,
+          21.14
+        ],
+        [
+          -6.630871422437394,
+          -4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          21.14,
+          22
+        ],
+        [
+          -6.630871422437394,
+          4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          21.14,
+          22
+        ],
+        [
+          -7.849621422437394,
+          0,
+          1.1757571551252108,
+          9.417776806318416,
+          21,
+          21.14
+        ],
+        [
+          -7.849621422437394,
+          -4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          21.14,
+          22
+        ],
+        [
+          -7.849621422437394,
+          4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          21.14,
+          22
+        ],
+        [
+          -8.94232277914221,
+          0,
+          1.0096455582844195,
+          8.443747686898277,
+          21,
+          21.14
+        ],
+        [
+          -8.94232277914221,
+          -3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          21.14,
+          22
+        ],
+        [
+          -8.94232277914221,
+          3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          21.14,
+          22
+        ],
+        [
+          -9.834509700866779,
+          0,
+          0.7747282851647195,
+          6.894291116568839,
+          21,
+          21.14
+        ],
+        [
+          -9.834509700866779,
+          -2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          21.14,
+          22
+        ],
+        [
+          -9.834509700866779,
+          2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          21.14,
+          22
+        ],
+        [
+          -10.465381123304173,
+          0,
+          0.4870145597100688,
+          4.875000000000001,
+          21,
+          21.14
+        ],
+        [
+          -10.465381123304173,
+          -1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          21.14,
+          22
+        ],
+        [
+          -10.465381123304173,
+          1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          21.14,
+          22
+        ],
+        [
+          -10.791944201579604,
+          0,
+          0.16611159684079269,
+          2.523485689749579,
+          21,
+          21.14
+        ],
+        [
+          -10.791944201579604,
+          -0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          21.14,
+          22
+        ],
+        [
+          -10.791944201579604,
+          0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          21.14,
+          22
+        ],
+        [
+          0,
+          4.775,
+          12.0,
+          0.2,
+          21.14,
+          22
+        ],
+        [
+          6.630871422437394,
+          0,
+          1.2617428448747887,
+          9.75,
+          21,
+          21.14
+        ],
+        [
+          6.630871422437394,
+          -4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          21.14,
+          22
+        ],
+        [
+          6.630871422437394,
+          4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          21.14,
+          22
+        ],
+        [
+          7.849621422437394,
+          0,
+          1.1757571551252108,
+          9.417776806318416,
+          21,
+          21.14
+        ],
+        [
+          7.849621422437394,
+          -4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          21.14,
+          22
+        ],
+        [
+          7.849621422437394,
+          4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          21.14,
+          22
+        ],
+        [
+          8.94232277914221,
+          0,
+          1.0096455582844195,
+          8.443747686898277,
+          21,
+          21.14
+        ],
+        [
+          8.94232277914221,
+          -3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          21.14,
+          22
+        ],
+        [
+          8.94232277914221,
+          3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          21.14,
+          22
+        ],
+        [
+          9.834509700866779,
+          0,
+          0.7747282851647195,
+          6.894291116568839,
+          21,
+          21.14
+        ],
+        [
+          9.834509700866779,
+          -2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          21.14,
+          22
+        ],
+        [
+          9.834509700866779,
+          2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          21.14,
+          22
+        ],
+        [
+          10.465381123304173,
+          0,
+          0.4870145597100688,
+          4.875000000000001,
+          21,
+          21.14
+        ],
+        [
+          10.465381123304173,
+          -1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          21.14,
+          22
+        ],
+        [
+          10.465381123304173,
+          1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          21.14,
+          22
+        ],
+        [
+          10.791944201579604,
+          0,
+          0.16611159684079269,
+          2.523485689749579,
+          21,
+          21.14
+        ],
+        [
+          10.791944201579604,
+          -0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          21.14,
+          22
+        ],
+        [
+          10.791944201579604,
+          0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          21.14,
+          22
+        ],
+        [
+          0,
+          0,
+          12.0,
+          9.75,
+          4,
+          4.14
+        ],
+        [
+          0,
+          -4.775,
+          12.0,
+          0.2,
+          4.14,
+          5
+        ],
+        [
+          -6.630871422437394,
+          0,
+          1.2617428448747887,
+          9.75,
+          4,
+          4.14
+        ],
+        [
+          -6.630871422437394,
+          -4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          4.14,
+          5
+        ],
+        [
+          -6.630871422437394,
+          4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          4.14,
+          5
+        ],
+        [
+          -7.849621422437394,
+          0,
+          1.1757571551252108,
+          9.417776806318416,
+          4,
+          4.14
+        ],
+        [
+          -7.849621422437394,
+          -4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          4.14,
+          5
+        ],
+        [
+          -7.849621422437394,
+          4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          4.14,
+          5
+        ],
+        [
+          -8.94232277914221,
+          0,
+          1.0096455582844195,
+          8.443747686898277,
+          4,
+          4.14
+        ],
+        [
+          -8.94232277914221,
+          -3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          4.14,
+          5
+        ],
+        [
+          -8.94232277914221,
+          3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          4.14,
+          5
+        ],
+        [
+          -9.834509700866779,
+          0,
+          0.7747282851647195,
+          6.894291116568839,
+          4,
+          4.14
+        ],
+        [
+          -9.834509700866779,
+          -2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          4.14,
+          5
+        ],
+        [
+          -9.834509700866779,
+          2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          4.14,
+          5
+        ],
+        [
+          -10.465381123304173,
+          0,
+          0.4870145597100688,
+          4.875000000000001,
+          4,
+          4.14
+        ],
+        [
+          -10.465381123304173,
+          -1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          4.14,
+          5
+        ],
+        [
+          -10.465381123304173,
+          1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          4.14,
+          5
+        ],
+        [
+          -10.791944201579604,
+          0,
+          0.16611159684079269,
+          2.523485689749579,
+          4,
+          4.14
+        ],
+        [
+          -10.791944201579604,
+          -0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          4.14,
+          5
+        ],
+        [
+          -10.791944201579604,
+          0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          4.14,
+          5
+        ],
+        [
+          0,
+          4.775,
+          12.0,
+          0.2,
+          4.14,
+          5
+        ],
+        [
+          6.630871422437394,
+          0,
+          1.2617428448747887,
+          9.75,
+          4,
+          4.14
+        ],
+        [
+          6.630871422437394,
+          -4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          4.14,
+          5
+        ],
+        [
+          6.630871422437394,
+          4.791944201579604,
+          1.2617428448747887,
+          0.3661115968407918,
+          4.14,
+          5
+        ],
+        [
+          7.849621422437394,
+          0,
+          1.1757571551252108,
+          9.417776806318416,
+          4,
+          4.14
+        ],
+        [
+          7.849621422437394,
+          -4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          4.14,
+          5
+        ],
+        [
+          7.849621422437394,
+          4.465381123304173,
+          1.1757571551252108,
+          0.6870145597100696,
+          4.14,
+          5
+        ],
+        [
+          8.94232277914221,
+          0,
+          1.0096455582844195,
+          8.443747686898277,
+          4,
+          4.14
+        ],
+        [
+          8.94232277914221,
+          -3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          4.14,
+          5
+        ],
+        [
+          8.94232277914221,
+          3.834509700866779,
+          1.0096455582844195,
+          0.974728285164719,
+          4.14,
+          5
+        ],
+        [
+          9.834509700866779,
+          0,
+          0.7747282851647195,
+          6.894291116568839,
+          4,
+          4.14
+        ],
+        [
+          9.834509700866779,
+          -2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          4.14,
+          5
+        ],
+        [
+          9.834509700866779,
+          2.94232277914221,
+          0.7747282851647195,
+          1.209645558284419,
+          4.14,
+          5
+        ],
+        [
+          10.465381123304173,
+          0,
+          0.4870145597100688,
+          4.875000000000001,
+          4,
+          4.14
+        ],
+        [
+          10.465381123304173,
+          -1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          4.14,
+          5
+        ],
+        [
+          10.465381123304173,
+          1.849621422437395,
+          0.4870145597100688,
+          1.3757571551252108,
+          4.14,
+          5
+        ],
+        [
+          10.791944201579604,
+          0,
+          0.16611159684079269,
+          2.523485689749579,
+          4,
+          4.14
+        ],
+        [
+          10.791944201579604,
+          -0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          4.14,
+          5
+        ],
+        [
+          10.791944201579604,
+          0.6308714224373949,
+          0.16611159684079269,
+          1.4617428448747893,
+          4.14,
+          5
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          20.25,
+          8.25,
+          21.14
+        ],
+        [
+          0,
+          0,
+          12.0,
+          9.35,
+          21.14
+        ],
+        [
+          0,
+          0,
+          20.25,
+          8.25,
+          4.14
+        ],
+        [
+          0,
+          0,
+          12.0,
+          9.35,
+          4.14
+        ]
+      ]
+    },
+    "id": "ikea-olivblad-10486647",
+    "thumbnail": "/product-thumbnails/ikea-olivblad-10486647.png?v=813f5ccb078467de",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-olivblad-10486647.glb?v=813f5ccb078467de",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-naemmaroe-40532742": {
+    "name": "NÄMMARÖ storage box",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Light brown",
+    "colorHex": "#995f3c",
+    "productUrl": "https://www.ikea.com/us/en/p/naemmaroe-storage-box-light-brown-stained-indoor-outdoor-40532742/",
+    "regularPriceUsd": 129.99,
+    "dimensionsInches": {
+      "length": 31.5,
+      "depth": 15.75,
+      "height": 17.75
+    },
+    "materials": "Stained solid acacia",
+    "placementInches": {
+      "solids": [
+        [
+          -15.125,
+          -7.25,
+          1.25,
+          1.25,
+          0,
+          16.95
+        ],
+        [
+          -15.125,
+          7.25,
+          1.25,
+          1.25,
+          0,
+          16.95
+        ],
+        [
+          15.125,
+          -7.25,
+          1.25,
+          1.25,
+          0,
+          16.95
+        ],
+        [
+          15.125,
+          7.25,
+          1.25,
+          1.25,
+          0,
+          16.95
+        ],
+        [
+          -13.2,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -10.8,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -8.4,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -6.0,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -3.6,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -1.2,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          1.2,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          3.6,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          6.0,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          8.4,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          10.8,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          13.2,
+          -7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          -5.875,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          -3.525,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          -1.175,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          1.175,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          3.525,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          -15.35,
+          5.875,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          0,
+          -7.425,
+          31.5,
+          0.9,
+          1.25,
+          2.5
+        ],
+        [
+          -13.2,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -10.8,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -8.4,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -6.0,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -3.6,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          -1.2,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          1.2,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          3.6,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          6.0,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          8.4,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          10.8,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          13.2,
+          7.475,
+          1.8,
+          0.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          -5.875,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          -3.525,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          -1.175,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          1.175,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          3.525,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          15.35,
+          5.875,
+          0.8,
+          1.8,
+          2,
+          16.95
+        ],
+        [
+          0,
+          7.425,
+          31.5,
+          0.9,
+          1.25,
+          2.5
+        ],
+        [
+          0,
+          0,
+          30.5,
+          14.75,
+          1.25,
+          2
+        ],
+        [
+          -14.625,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -12.375,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -10.125,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -7.875,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -5.625,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -3.375,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          -1.125,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          1.125,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          3.375,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          5.625,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          7.875,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          10.125,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          12.375,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ],
+        [
+          14.625,
+          0,
+          2,
+          15.75,
+          16.95,
+          17.75
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          31.5,
+          15.75,
+          17.75
+        ]
+      ]
+    },
+    "id": "ikea-naemmaroe-40532742",
+    "thumbnail": "/product-thumbnails/ikea-naemmaroe-40532742.png?v=346f0a814e3f51dd",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-naemmaroe-40532742.glb?v=346f0a814e3f51dd",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-bror-30333286": {
+    "name": "BROR workbench with two shelves",
+    "category": "shelving",
+    "retailer": "IKEA",
+    "color": "Black / pine plywood",
+    "colorHex": "#303030",
+    "productUrl": "https://www.ikea.com/us/en/p/bror-work-bench-black-pine-plywood-30333286/",
+    "regularPriceUsd": 249.0,
+    "dimensionsInches": {
+      "length": 43.25,
+      "depth": 21.625,
+      "height": 34.625
+    },
+    "materials": "Powder-coated steel and pine plywood",
+    "placementInches": {
+      "solids": [
+        [
+          -21.0,
+          -10.1875,
+          1.25,
+          1.25,
+          0,
+          33.825
+        ],
+        [
+          -21.0,
+          10.1875,
+          1.25,
+          1.25,
+          0,
+          33.825
+        ],
+        [
+          21.0,
+          -10.1875,
+          1.25,
+          1.25,
+          0,
+          33.825
+        ],
+        [
+          21.0,
+          10.1875,
+          1.25,
+          1.25,
+          0,
+          33.825
+        ],
+        [
+          0,
+          0,
+          43.25,
+          21.625,
+          33.825,
+          34.625
+        ],
+        [
+          0,
+          0,
+          40.75,
+          21.625,
+          23.25,
+          25
+        ],
+        [
+          0,
+          0,
+          40.75,
+          21.625,
+          8.25,
+          10
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          43.25,
+          21.625,
+          34.625
+        ],
+        [
+          0,
+          0,
+          40.75,
+          21.625,
+          25
+        ],
+        [
+          0,
+          0,
+          40.75,
+          21.625,
+          10
+        ]
+      ]
+    },
+    "id": "ikea-bror-30333286",
+    "thumbnail": "/product-thumbnails/ikea-bror-30333286.png?v=44d85a7e447196a3",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-bror-30333286.glb?v=44d85a7e447196a3",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-raggberg-50611159": {
+    "name": "RAGGBERG bench with shoe storage",
+    "category": "seating",
+    "retailer": "IKEA",
+    "color": "Pine",
+    "colorHex": "#e5c59d",
+    "productUrl": "https://www.ikea.com/us/en/p/raggberg-bench-with-shoe-storage-pine-50611159/",
+    "regularPriceUsd": 24.99,
+    "dimensionsInches": {
+      "length": 23.625,
+      "depth": 13.75,
+      "height": 17.75
+    },
+    "materials": "Solid pine",
+    "placementInches": {
+      "solids": [
+        [
+          -11.4125,
+          0,
+          0.8,
+          13.75,
+          0,
+          17.75
+        ],
+        [
+          11.4125,
+          0,
+          0.8,
+          13.75,
+          0,
+          17.75
+        ],
+        [
+          0,
+          0,
+          22.025,
+          13.75,
+          16.75,
+          17.5
+        ],
+        [
+          0,
+          -5.625,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          -3.375,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          -1.125,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          1.125,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          3.375,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          5.625,
+          22.025,
+          2,
+          7.25,
+          8
+        ],
+        [
+          0,
+          0,
+          22.025,
+          13.75,
+          6.25,
+          7.25
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          22.025,
+          13.75,
+          17.5
+        ],
+        [
+          0,
+          0,
+          22.025,
+          13.75,
+          8
+        ]
+      ]
+    },
+    "id": "ikea-raggberg-50611159",
+    "thumbnail": "/product-thumbnails/ikea-raggberg-50611159.png?v=3631ac5fe5c689b0",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-raggberg-50611159.glb?v=3631ac5fe5c689b0",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  },
+  "ikea-variera-80136622": {
+    "name": "VARIERA shelf insert",
+    "category": "desk-accessory",
+    "retailer": "IKEA",
+    "color": "White",
+    "colorHex": "#eeeeeb",
+    "productUrl": "https://www.ikea.com/us/en/p/variera-shelf-insert-white-80136622/",
+    "regularPriceUsd": 19.99,
+    "dimensionsInches": {
+      "length": 12.625,
+      "depth": 5.125,
+      "height": 6.25
+    },
+    "materials": "Powder-coated steel",
+    "placementInches": {
+      "solids": [
+        [
+          0,
+          0,
+          12.625,
+          5.125,
+          5.85,
+          6.25
+        ],
+        [
+          -6.0625,
+          -2.3125,
+          0.5,
+          0.5,
+          0,
+          5.85
+        ],
+        [
+          -6.0625,
+          2.3125,
+          0.5,
+          0.5,
+          0,
+          5.85
+        ],
+        [
+          6.0625,
+          -2.3125,
+          0.5,
+          0.5,
+          0,
+          5.85
+        ],
+        [
+          6.0625,
+          2.3125,
+          0.5,
+          0.5,
+          0,
+          5.85
+        ],
+        [
+          -6.0625,
+          0,
+          0.5,
+          5.125,
+          0,
+          0.2
+        ],
+        [
+          6.0625,
+          0,
+          0.5,
+          5.125,
+          0,
+          0.2
+        ]
+      ],
+      "surfaces": [
+        [
+          0,
+          0,
+          12.625,
+          5.125,
+          6.25
+        ]
+      ]
+    },
+    "id": "ikea-variera-80136622",
+    "thumbnail": "/product-thumbnails/ikea-variera-80136622.png?v=c2615f2fcd6ecedd",
+    "model": {
+      "kind": "glb",
+      "src": "/product-models/ikea-variera-80136622.glb?v=c2615f2fcd6ecedd",
+      "base": "box",
+      "representation": "approximate",
+      "license": "Original TerpSpace procedural geometry and materials",
+      "attribution": "TerpSpace original geometry and textures, checked against retailer references"
+    }
+  }
+}

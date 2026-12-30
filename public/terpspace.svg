@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="59 88 237 237">
+  <defs>
+    <radialGradient id="left" cx="0" cy=".56" r="1">
+      <stop stop-color="#cf86f5"/>
+      <stop offset="1" stop-color="#762bb0"/>
+    </radialGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#ba72e9"/>
+      <stop offset="1" stop-color="#bc7ced"/>
+    </linearGradient>
+    <linearGradient id="floor">
+      <stop stop-color="#e3c4f8"/>
+      <stop offset=".55" stop-color="#d2a1ef"/>
+      <stop offset=".58" stop-color="#e1b9fa"/>
+      <stop offset="1" stop-color="#d5a4ed"/>
+    </linearGradient>
+    <linearGradient id="top" x1=".4" y1="0" x2=".55" y2=".6">
+      <stop stop-color="#ad65e3"/>
+      <stop offset=".7" stop-color="#e4c6fa"/>
+      <stop offset="1" stop-color="#efd6ff"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#rim)" d="M185 185 278 141Q284 145 284 158V257Q284 270 273 277L195 320Q190 323 181 322Z"/>
+  <path fill="#6924a4" d="M186 191 261 151V259Q261 263 257 262L186 238Z"/>
+  <path fill="url(#left)" d="M71 158Q71 145 82 141L186 184V318L80 275Q71 270 71 256Z"/>
+  <path fill="url(#floor)" d="M80 275 172 232Q178 229 185 232L260 263 189 300V321Q180 325 168 320Z"/>
+  <path fill="url(#top)" d="M71 158Q71 146 82 140L164 93Q177 86 191 92L272 136Q278 139 279 143L195 189Q188.5 192 188.5 201V317Q188.5 321 184.5 322V201Q184.5 193 178 190L94 147Q75 138 71 158Z"/>
+</svg>
